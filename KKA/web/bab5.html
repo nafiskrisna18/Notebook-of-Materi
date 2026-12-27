@@ -1,0 +1,2367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>Bab 5: Literasi dan Etika Kecerdasan Artifisial — Koding dan KA Fase E Kelas 10 SMK</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Bauhaus) */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+
+      /* Ink */
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      /* Lines */
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      /* Accents */
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --on-tertiary: #ffffff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      /* Fonts */
+      --font-headline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Grotesk', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Shared semantic & foundation tokens */
+      --positive: #166534;
+      --positive-surface: #dcfce7;
+      --warning: #9a7300;
+      --error-surface: #fee2e2;
+      --focus: #0055ff;
+
+      /* Type scale */
+      --display-size: clamp(2.5rem, 1.5rem + 4.2vw, 4.75rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.55vw, 1.4375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    a:hover {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title {
+      font-size: var(--display-size);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      max-width: 18ch;
+    }
+    .title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-xs);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    h2.section-title {
+      font-size: var(--headline-size);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin-top: var(--space-sm);
+      max-width: 24ch;
+    }
+    h3.sub-title {
+      font-size: var(--subhead-size);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .label-voice {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Bauhaus blocks & treatments */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+    .block-yellow {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-lg);
+    }
+    .block-blue {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+      padding: var(--space-lg);
+    }
+    .block-dark {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-lg);
+    }
+    .block-dark .muted-light {
+      color: var(--surface-container-high);
+    }
+    .block-blue .muted-light {
+      color: var(--surface-container-high);
+    }
+
+    .divider {
+      border: 0;
+      border-top: var(--rule-heavy);
+      margin-block: var(--space-xl);
+    }
+
+    /* Section openings (One-accent rule) */
+    .section-open {
+      --accent: var(--tertiary);
+      border-top: var(--space-sm) solid var(--accent);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .section-open--blue { --accent: var(--tertiary); }
+    .section-open--yellow { --accent: var(--primary-container); }
+    .section-open--red { --accent: var(--secondary); }
+    .section-open--black { --accent: var(--primary); }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .kicker--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .kicker--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      background: var(--background);
+      color: var(--on-surface);
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-1px, -1px);
+    }
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .btn-primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .btn-blue:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--outline);
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-block;
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      padding: 2px var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tag-blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .tag-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Hero asymmetric layout */
+    .hero-header {
+      border-bottom: var(--rule-heavy);
+      padding-bottom: var(--space-xl);
+    }
+    .hero-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+    .lede {
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+      line-height: 1.5;
+      color: var(--on-surface);
+      font-weight: 500;
+      max-width: 58ch;
+    }
+
+    /* Pedagogical pillars strip */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .pillar-card {
+      border: var(--border-medium);
+      background: var(--surface-container);
+      padding: var(--space-md);
+    }
+    .pillar-num {
+      display: inline-block;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 2px var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Chapter Jump Strip */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      box-shadow: var(--offset-shadow-sm);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .jump-link:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translate(-1px, -1px);
+    }
+    .jump-link.is-done {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .jump-link.is-done:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Progress Tracker Card */
+    .progress-bar-track {
+      width: 100%;
+      height: 18px;
+      border: var(--border-medium);
+      background: var(--background);
+      margin-block: var(--space-sm);
+      position: relative;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--tertiary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .status-list {
+      list-style: none;
+      margin: var(--space-md) 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .status-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--outline-variant);
+      padding-block: var(--space-xs);
+      font-size: 0.92rem;
+    }
+    .status-badge {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 6px;
+      border: 1px solid var(--outline);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .status-badge--done {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Asymmetric content grids */
+    .split-2-1 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+    .split-1-1 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+    .split-1-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      box-shadow: var(--offset-shadow-sm);
+      margin-top: var(--space-md);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--surface-container-high);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-thick);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: 0; }
+
+    /* Interactive Lab 1: Classifier */
+    .lab-box {
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--border-thick);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .classifier-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .case-card {
+      border: var(--border-medium);
+      background: var(--background);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .case-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .case-actions .btn {
+      flex: 1 1 120px;
+      min-height: 44px;
+    }
+    .feedback-box {
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-medium);
+      font-size: 0.92rem;
+      line-height: 1.45;
+      margin-top: var(--space-xs);
+    }
+    .feedback-ok {
+      background: var(--positive-surface);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .feedback-err {
+      background: var(--error-surface);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    /* Sub-bab 2: Pipeline + Vision Pixel Matrix + Audio Canvas */
+    .pipeline-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .pipeline-step {
+      border: var(--border-thick);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      position: relative;
+    }
+    .pipeline-step--accent {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .vision-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .pixel-grid-board {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+      max-width: 260px;
+      border: var(--border-thick);
+      padding: 6px;
+      background: var(--background);
+    }
+    .pixel-cell {
+      aspect-ratio: 1 / 1;
+      min-height: 44px;
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .pixel-cell.is-on {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .pixel-cell.is-noisy {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .matrix-readout {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-medium);
+      line-height: 1.5;
+      letter-spacing: 0.14em;
+      overflow-x: auto;
+    }
+    .bar-meter-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .bar-meter-row {
+      display: grid;
+      grid-template-columns: 140px minmax(0, 1fr) 52px;
+      gap: var(--space-sm);
+      align-items: center;
+      font-size: 0.9rem;
+    }
+    .bar-track {
+      height: 20px;
+      border: var(--border-medium);
+      background: var(--background);
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--tertiary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .bar-fill--top {
+      background: var(--secondary);
+    }
+
+    /* Audio canvas */
+    .canvas-frame {
+      border: var(--border-thick);
+      background: var(--background);
+      padding: var(--space-sm);
+      min-height: 240px;
+    }
+    canvas.viz-canvas {
+      display: block;
+      width: 100%;
+      height: 220px;
+    }
+
+    /* Sub-bab 3: Career Explorer & SVG Competency Chart */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .career-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .career-card {
+      border: var(--border-thick);
+      background: var(--background);
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      box-shadow: var(--offset-shadow-sm);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .career-card:hover {
+      transform: translate(-2px, -2px);
+      background: var(--surface-container-high);
+    }
+    .career-card.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-shadow);
+    }
+
+    /* Sub-bab 4: Ethics & Legal Dilemma Lab */
+    .ethics-pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .dilemma-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .option-stack {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .option-btn {
+      text-align: left;
+      justify-content: flex-start;
+      text-transform: none;
+      letter-spacing: 0;
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 0.98rem;
+      line-height: 1.4;
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    /* Quiz & Reflection */
+    .quiz-item {
+      border: var(--border-thick);
+      background: var(--background);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+    }
+    textarea.bauhaus-input {
+      width: 100%;
+      min-height: 110px;
+      padding: var(--space-sm) var(--space-md);
+      border: 0;
+      border-bottom: var(--border-thick);
+      border-top: var(--border-medium);
+      border-left: var(--border-medium);
+      border-right: var(--border-medium);
+      background: var(--background);
+      color: var(--on-surface);
+      resize: vertical;
+      line-height: 1.5;
+    }
+    textarea.bauhaus-input:focus {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      border-bottom-color: var(--tertiary);
+    }
+
+    /* Container queries */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 480px) {
+      .bar-meter-row { grid-template-columns: 1fr; }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateX(-12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--rule-heavy);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-2xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-md);
+      }
+      .hero-grid,
+      .pillars-grid,
+      .split-2-1,
+      .split-1-1,
+      .split-1-2,
+      .pipeline-strip,
+      .vision-workspace,
+      .site-footer {
+        grid-template-columns: 1fr;
+      }
+      .block, .block-yellow, .block-blue, .block-dark, .lab-box {
+        padding: var(--space-md);
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- ==================== HERO / PEMBUKA ==================== -->
+    <header class="hero-header">
+      <div class="hero-meta-bar">
+        <span class="kicker">Bab 5 · Fase E · Kelas 10 SMK</span>
+        <span class="tag tag-yellow">Koding dan Kecerdasan Artifisial</span>
+        <span class="tag">Alokasi 2 JP / Minggu</span>
+      </div>
+
+      <h1 class="title">Literasi dan <mark>Etika</mark> Kecerdasan Artifisial</h1>
+
+      <div class="hero-grid">
+        <div>
+          <p class="lede">
+            Sebagai calon teknisi, kreator digital, dan profesional SMK, menggunakan AI saja tidak cukup. Kamu perlu memahami bagaimana mesin membaca pola citra dan suara, peluang profesi di ekosistem industri AI, serta mengapa manusia tetap wajib memegang kendali etis dan hukum.
+          </p>
+
+          <div class="pillars-grid" aria-label="Pendekatan Pembelajaran Mendalam">
+            <div class="pillar-card">
+              <span class="pillar-num">01</span>
+              <h2 class="label-voice">Mindful Learning</h2>
+              <p style="font-size:0.92rem; margin-top:var(--space-xs);">Sadar cara kerja algoritma dan peka terhadap bias data maupun dampak etisnya bagi pengguna.</p>
+            </div>
+            <div class="pillar-card">
+              <span class="pillar-num">02</span>
+              <h2 class="label-voice">Meaningful Learning</h2>
+              <p style="font-size:0.92rem; margin-top:var(--space-xs);">Terhubung langsung dengan praktik bengkel, studio DKV, jaringan TKJ, dan layanan bisnis SMK.</p>
+            </div>
+            <div class="pillar-card">
+              <span class="pillar-num">03</span>
+              <h2 class="label-voice">Joyful Learning</h2>
+              <p style="font-size:0.92rem; margin-top:var(--space-xs);">Belajar lewat eksperimen interaktif matriks piksel, spektrum suara, peta karier, dan studi dilema.</p>
+            </div>
+          </div>
+
+          <nav class="jump-nav" aria-label="Navigasi Sub-bab">
+            <a class="jump-link" href="#subbab-1" id="nav-subbab-1">01. Mengenal KA</a>
+            <a class="jump-link" href="#subbab-2" id="nav-subbab-2">02. Cara Kerja &amp; Pola</a>
+            <a class="jump-link" href="#subbab-3" id="nav-subbab-3">03. Profesi Bidang KA</a>
+            <a class="jump-link" href="#subbab-4" id="nav-subbab-4">04. Etika &amp; Hukum</a>
+            <a class="jump-link" href="#evaluasi" id="nav-evaluasi">05. Uji Pemahaman</a>
+          </nav>
+        </div>
+
+        <aside class="block-yellow" aria-label="Pelacak Progres Belajar">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <span class="label-voice">Progres Belajar Bab 5</span>
+            <span class="kicker tabular" id="progress-percent">0%</span>
+          </div>
+          <div class="progress-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-aria">
+            <div class="progress-bar-fill" id="progress-bar-fill"></div>
+          </div>
+          <p style="font-size:0.9rem; margin-bottom:var(--space-sm);">
+            Selesaikan praktik di tiap sub-bab. Progres dan jawabanmu tersimpan otomatis.
+          </p>
+          <ul class="status-list" id="progress-checklist">
+            <li class="status-item"><span>Lab 1: Pemilah Mesin</span><span class="status-badge" id="badge-lab1">0/6</span></li>
+            <li class="status-item"><span>Lab 2: Pola Citra &amp; Suara</span><span class="status-badge" id="badge-lab2">Belum</span></li>
+            <li class="status-item"><span>Lab 3: Eksplorasi Profesi</span><span class="status-badge" id="badge-lab3">Belum</span></li>
+            <li class="status-item"><span>Lab 4: Dilema Etis</span><span class="status-badge" id="badge-lab4">0/4</span></li>
+            <li class="status-item"><span>Evaluasi Akhir</span><span class="status-badge" id="badge-quiz">0/6</span></li>
+          </ul>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); margin-top:var(--space-md);">
+            <button type="button" class="btn" onclick="exportLearningReport()">Ekspor Catatan</button>
+            <button type="button" class="btn" id="btn-reset-all" onclick="handleResetProgress(this)">Reset Progres</button>
+          </div>
+          <p id="reset-status-msg" style="font-size:0.85rem; margin-top:var(--space-xs);"></p>
+        </aside>
+      </div>
+    </header>
+
+    <!-- ==================== SUB-BAB 1: MENGENAL KA ==================== -->
+    <section id="subbab-1" class="section-open section-open--blue reveal">
+      <span class="kicker kicker--blue">Sub-bab 1 · Fondasi Konsep</span>
+      <h2 class="section-title">1. Mengenal Kecerdasan Artifisial: Dari Otomasi Kaku ke Mesin Belajar</h2>
+
+      <div class="split-2-1">
+        <div>
+          <p>
+            <strong>Kecerdasan Artifisial (KA)</strong> atau <em>Artificial Intelligence</em> adalah cabang ilmu komputer yang merancang sistem agar mampu meniru kemampuan kognitif manusia—seperti mengenali pola visual, memahami suara, menarik kesimpulan dari data, hingga beradaptasi terhadap situasi baru.
+          </p>
+          <p>
+            Di bengkel atau kantor, tidak semua mesin otomatis merupakan KA. Perbedaan kuncinya terletak pada <strong>cara mengambil keputusan</strong>: apakah sistem hanya menjalankan aturan kaku yang ditulis programmer (<em>if–else</em>), atau ia <strong>belajar mengenali pola dari data contoh</strong>.
+          </p>
+          <p>
+            Saat ini, hampir seluruh KA yang dipakai di industri SMK termasuk kategori <strong>KA Sempit (<em>Narrow AI</em>)</strong>—yaitu sistem yang sangat unggul pada satu tugas spesifik (misalnya membaca pelat nomor kendaraan atau mendeteksi cacat las), namun tidak memiliki kesadaran atau kemampuan umum seperti manusia.
+          </p>
+
+          <div class="table-wrap" role="region" aria-label="Perbandingan Mesin Non-Cerdas dan Mesin Cerdas">
+            <table>
+              <thead>
+                <tr>
+                  <th>Aspek Pembanding</th>
+                  <th>Mesin Non-Cerdas (Otomasi Kaku)</th>
+                  <th>Mesin Cerdas (Kecerdasan Artifisial)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Sumber Kepintaran</strong></td>
+                  <td>Aturan logika eksplisit (<em>if suhu &gt; 26°C then nyala</em>).</td>
+                  <td>Belajar pola statistik dari ribuan hingga jutaan data contoh.</td>
+                </tr>
+                <tr>
+                  <td><strong>Reaksi Data Baru</strong></td>
+                  <td>Gagal atau kaku jika input sedikit melenceng dari aturan.</td>
+                  <td>Mampu memprediksi atau mengenali input baru yang mirip pola latih.</td>
+                </tr>
+                <tr>
+                  <td><strong>Contoh di SMK</strong></td>
+                  <td>Timer lampu lalu lintas 60 detik; kalkulator kasir toko.</td>
+                  <td>Kamera inspeksi retak keramik; transkripsi suara mekanik bengkel.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="block-blue">
+          <span class="tag tag-yellow">Konteks Kejuruan SMK</span>
+          <h3 class="sub-title" style="color:var(--on-tertiary); margin-top:var(--space-sm);">Mengapa Siswa SMK Wajib Paham Konsep Ini?</h3>
+          <p class="muted-light" style="font-size:0.95rem; margin-top:var(--space-sm);">
+            Dalam Capaian Pembelajaran Fase E, kamu dilatih melihat sistem di sekitarmu secara kritis:
+          </p>
+          <ul style="padding-left:1.2rem; margin:var(--space-sm) 0 0; display:grid; gap:var(--space-sm); font-size:0.94rem;">
+            <li><strong>PPLG / RPL:</strong> Kapan cukup memakai logika percabangan biasa, kapan harus memanggil model AI.</li>
+            <li><strong>TJKT:</strong> Membedakan <em>firewall</em> aturan port statis dengan deteksi anomali jaringan berbasis AI.</li>
+            <li><strong>Teknik &amp; Manufaktur:</strong> Memahami sensor otomatis biasa vs sistem visi komputer kendali mutu.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- INTERACTIVE LAB 1 -->
+      <div class="lab-box">
+        <div class="lab-header">
+          <div>
+            <span class="tag tag-blue">Praktik Inkuiri 1</span>
+            <h3 class="sub-title" style="margin-top:var(--space-xs);">Pemilah Mesin Non-Cerdas vs Mesin Cerdas</h3>
+          </div>
+          <span class="label-voice tabular" id="lab1-score-readout">Terjawab: 0 / 6</span>
+        </div>
+        <p style="font-size:0.95rem; margin-bottom:var(--space-md);">
+          Uji ketajamanmu membedakan teknologi di lingkungan SMK dan industri. Pilih kategori yang paling tepat untuk setiap perangkat berikut.
+        </p>
+        <div class="classifier-grid" id="lab1-grid"></div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ==================== SUB-BAB 2: CARA KERJA KA ==================== -->
+    <section id="subbab-2" class="section-open section-open--yellow reveal">
+      <span class="kicker kicker--yellow">Sub-bab 2 · Mekanisme Inti</span>
+      <h2 class="section-title">2. Cara Kerja Kecerdasan Artifisial: Pengenalan Pola Citra dan Suara</h2>
+
+      <p>
+        Bagaimana sebuah aplikasi bisa menebak jenis penyakit daun padi dari foto kamera, atau mengubah ucapan pelanggan bengkel menjadi teks pesanan? KA tidak pernah "melihat gambar" atau "mendengar suara" seperti manusia. Seluruh dunia nyata diterjemahkan menjadi <strong>angka</strong>, lalu diproses melalui tiga tahapan utama:
+      </p>
+
+      <div class="pipeline-strip">
+        <div class="pipeline-step">
+          <span class="label-voice">Tahap 01 · Input &amp; Kualitas Data</span>
+          <h3 class="sub-title" style="margin-block:var(--space-xs);">Data Mentah ke Angka</h3>
+          <p style="font-size:0.94rem;">Foto dipecah menjadi kisi piksel bernilai 0–255; suara dicuplik menjadi gelombang amplitudo dan frekuensi. Kualitas dan keberagaman data sangat menentukan hasil.</p>
+        </div>
+        <div class="pipeline-step pipeline-step--accent">
+          <span class="label-voice">Tahap 02 · Training (Pelatihan)</span>
+          <h3 class="sub-title" style="margin-block:var(--space-xs);">Ekstraksi Pola &amp; Bobot</h3>
+          <p style="font-size:0.94rem;">Algoritma memeriksa ribuan contoh berlabel, menyesuaikan bobot matematis untuk membedakan ciri khas (tepi objek pada citra, pita frekuensi pada suara).</p>
+        </div>
+        <div class="pipeline-step">
+          <span class="label-voice">Tahap 03 · Inferensi (Prediksi)</span>
+          <h3 class="sub-title" style="margin-block:var(--space-xs);">Skor Keyakinan Output</h3>
+          <p style="font-size:0.94rem;">Saat menerima input baru, model menghitung kemiripan terhadap pola yang pernah dipelajari dan mengeluarkan prediksi beserta persentase keyakinan (<em>confidence</em>).</p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 2A: PENGENALAN POLA CITRA -->
+      <div class="lab-box card-wrapper">
+        <div class="lab-header">
+          <div>
+            <span class="tag tag-yellow">Lab 2A · Computer Vision</span>
+            <h3 class="sub-title" style="margin-top:var(--space-xs);">Simulator Matriks Piksel &amp; Deteksi Pola Citra (5×5)</h3>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+            <button type="button" class="btn" onclick="loadPixelPreset('pass')">Pola: Lulus QC (O)</button>
+            <button type="button" class="btn" onclick="loadPixelPreset('crack')">Pola: Retak Diagonal (/)</button>
+            <button type="button" class="btn" onclick="loadPixelPreset('stop')">Pola: Tanda Berhenti (+)</button>
+            <button type="button" class="btn" id="btn-noise-toggle" onclick="togglePixelNoise()">Uji Noise Data: MATI</button>
+          </div>
+        </div>
+
+        <div class="vision-workspace">
+          <div>
+            <p style="font-size:0.93rem; margin-bottom:var(--space-sm);">
+              <strong>Klik kotak piksel</strong> di bawah untuk menggambar ulang bentuk, atau pilih pola bawaan inspeksi pabrik di atas. Lihat bagaimana KA mengubah gambar menjadi matriks angka biner <code>0</code> dan <code>1</code>.
+            </p>
+            <div class="pixel-grid-board" id="pixel-grid-board" role="group" aria-label="Grid Piksel 5 kali 5"></div>
+            <div style="margin-top:var(--space-sm); display:flex; gap:var(--space-sm);">
+              <button type="button" class="btn" onclick="clearPixelGrid()">Bersihkan Kanvas</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="label-voice">Representasi Matriks Numerik (Yang Dibaca Mesin)</span>
+            <pre class="matrix-readout tabular" id="matrix-readout" style="margin-top:var(--space-xs); margin-bottom:var(--space-md);"></pre>
+
+            <span class="label-voice">Prediksi Model Pengenalan Pola Citra</span>
+            <div class="block-yellow" style="margin-top:var(--space-xs); padding:var(--space-md); box-shadow:var(--offset-shadow-sm);">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; gap:var(--space-sm);">
+                <strong id="vision-top-label" style="font-family:var(--font-headline); font-size:1.2rem;">—</strong>
+                <span class="kicker tabular" id="vision-top-conf">0%</span>
+              </div>
+              <p id="vision-explain" style="font-size:0.9rem; margin-top:var(--space-xs);"></p>
+            </div>
+
+            <div class="bar-meter-list" id="vision-bars"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 2B: PENGENALAN POLA SUARA -->
+      <div class="lab-box">
+        <div class="lab-header">
+          <div>
+            <span class="tag tag-yellow">Lab 2B · Audio &amp; Speech Recognition</span>
+            <h3 class="sub-title" style="margin-top:var(--space-xs);">Eksperimen Gelombang &amp; Spektrum Suara Industri</h3>
+          </div>
+          <button type="button" class="btn btn-blue" onclick="playSyntheticTone()">Dengarkan Simulasi Sinyal</button>
+        </div>
+
+        <p style="font-size:0.95rem; margin-bottom:var(--space-md);">
+          Pada pengenalan suara (<em>Speech Recognition</em> maupun deteksi kerusakan mesin berbasis audio), KA mengubah sinyal getaran waktu menjadi <strong>peta frekuensi (Spektrum)</strong>. Pilih empat skenario audio di bawah dan amati bagaimana <em>noise</em> memengaruhi akurasi model.
+        </p>
+
+        <div class="filter-row" id="audio-scenario-buttons">
+          <button type="button" class="btn is-active" data-audio="command" onclick="selectAudioScenario('command')">1. Perintah Suara: "Buka Gerbang"</button>
+          <button type="button" class="btn" data-audio="normal" onclick="selectAudioScenario('normal')">2. Mesin Bubut Normal (Stabil)</button>
+          <button type="button" class="btn" data-audio="fault" onclick="selectAudioScenario('fault')">3. Anomali Bearing Aus (Getar Tinggi)</button>
+          <button type="button" class="btn" data-audio="noise" onclick="selectAudioScenario('noise')">4. Rekaman Bengkel Bising (Noise Tinggi)</button>
+        </div>
+
+        <div class="split-2-1">
+          <div class="canvas-frame">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-xs); padding-inline:var(--space-xs);">
+              <span class="label-voice">Gelombang Waktu &amp; Pita Frekuensi (Hz)</span>
+              <span class="label-voice tabular" id="audio-hz-tag">420 Hz</span>
+            </div>
+            <canvas id="audio-viz-canvas" class="viz-canvas" aria-label="Visualisasi gelombang dan spektrum frekuensi suara"></canvas>
+          </div>
+
+          <div class="block" style="box-shadow:var(--offset-shadow-sm); background:var(--background);">
+            <span class="label-voice">Hasil Analisis Fitur Audio</span>
+            <h4 id="audio-result-title" style="font-size:1.25rem; margin-top:var(--space-xs);">—</h4>
+            <p id="audio-result-desc" style="font-size:0.92rem; margin-top:var(--space-xs);"></p>
+            <div style="border-top:var(--border-medium); margin-top:var(--space-md); padding-top:var(--space-sm); display:grid; gap:var(--space-xs); font-size:0.9rem;">
+              <div style="display:flex; justify-content:space-between;"><span>Frekuensi Dominan</span><strong class="tabular" id="audio-stat-freq">—</strong></div>
+              <div style="display:flex; justify-content:space-between;"><span>Tingkat Noise Latar</span><strong class="tabular" id="audio-stat-noise">—</strong></div>
+              <div style="display:flex; justify-content:space-between;"><span>Keyakinan Klasifikasi</span><strong class="tabular" id="audio-stat-conf">—</strong></div>
+            </div>
+            <p id="audio-play-feedback" style="font-size:0.84rem; color:var(--on-surface-variant); margin-top:var(--space-sm);"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ==================== SUB-BAB 3: PROFESI DI BIDANG KA ==================== -->
+    <section id="subbab-3" class="section-open section-open--red reveal">
+      <span class="kicker">Sub-bab 3 · Peta Karier &amp; Industri</span>
+      <h2 class="section-title">3. Profesi di Bidang Kecerdasan Artifisial untuk Lulusan SMK</h2>
+
+      <p>
+        Banyak pelajar mengira bekerja di bidang KA berarti harus menjadi ilmuwan matematika atau programmer senior. Nyatanya, membangun satu sistem AI industri membutuhkan rantai kerja tim yang luas—mulai dari kurator data yang jeli, desainer <em>prompt</em>, teknisi integrasi perangkat keras, hingga pengawas etika.
+      </p>
+
+      <!-- INTERACTIVE LAB 3: CAREER EXPLORER -->
+      <div class="lab-box">
+        <div class="lab-header">
+          <div>
+            <span class="tag">Lab 3 · Eksplorasi Karier SMK</span>
+            <h3 class="sub-title" style="margin-top:var(--space-xs);">Pencocok Profesi KA × Kompetensi Keahlian</h3>
+          </div>
+          <span class="label-voice" id="career-count-label">Menampilkan 6 Profesi</span>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Filter berdasarkan jurusan SMK">
+          <button type="button" class="btn is-active" data-filter="all" onclick="filterCareers('all')">Semua Jurusan</button>
+          <button type="button" class="btn" data-filter="rpl" onclick="filterCareers('rpl')">PPLG / RPL</button>
+          <button type="button" class="btn" data-filter="tkj" onclick="filterCareers('tkj')">TJKT / Jaringan</button>
+          <button type="button" class="btn" data-filter="dkv" onclick="filterCareers('dkv')">DKV / Multimedia</button>
+          <button type="button" class="btn" data-filter="bisnis" onclick="filterCareers('bisnis')">Bisnis / Pemasaran</button>
+          <button type="button" class="btn" data-filter="teknik" onclick="filterCareers('teknik')">Teknik / Manufaktur</button>
+        </div>
+
+        <div class="split-1-2">
+          <div class="career-cards" id="career-card-list"></div>
+
+          <div class="block" id="career-detail-panel" style="background:var(--background); box-shadow:var(--offset-shadow-sm);">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <span class="kicker kicker--blue" id="career-detail-entry">Jalur Masuk</span>
+              <span class="label-voice" id="career-detail-majors">Jurusan Relevan</span>
+            </div>
+            <h4 id="career-detail-title" style="font-size:1.5rem; margin-top:var(--space-sm);">—</h4>
+            <p id="career-detail-summary" style="margin-top:var(--space-xs);"></p>
+
+            <div class="block-yellow" style="margin-top:var(--space-md); padding:var(--space-md); box-shadow:none; border-width:2px;">
+              <span class="label-voice">Contoh Tugas Nyata di Industri</span>
+              <p id="career-detail-task" style="font-size:0.94rem; margin-top:var(--space-xs);"></p>
+            </div>
+
+            <div style="margin-top:var(--space-md);">
+              <span class="label-voice">Komposisi Kompetensi (Skala 0–100)</span>
+              <div id="career-svg-chart" style="margin-top:var(--space-sm);"></div>
+            </div>
+
+            <div style="margin-top:var(--space-md); border-top:var(--border-medium); padding-top:var(--space-sm);">
+              <span class="label-voice">Bekal Awal dari Kelas 10 SMK:</span>
+              <p id="career-detail-smk" style="font-size:0.94rem; margin-top:var(--space-xs);"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ==================== SUB-BAB 4: TANGGUNG JAWAB ETIS DAN HUKUM ==================== -->
+    <section id="subbab-4" class="section-open section-open--blue reveal">
+      <span class="kicker kicker--blue">Sub-bab 4 · Etika, Hukum &amp; Kendali Manusia</span>
+      <h2 class="section-title">4. Tanggung Jawab Etis dan Hukum: Mengapa Keputusan Kritis Tetap di Tangan Manusia</h2>
+
+      <div class="split-2-1">
+        <div>
+          <p>
+            Kecerdasan Artifisial hanyalah perangkat lunak dan model statistik—ia <strong>tidak memiliki kesadaran moral, empati, maupun status subjek hukum</strong>. Jika sebuah sistem AI salah mendiagnosis kerusakan rem kendaraan atau menolak pelamar kerja secara diskriminatif, mesin tidak bisa dimintai pertanggungjawaban di pengadilan.
+          </p>
+          <p>
+            Oleh karena itu, sesuai prinsip Capaian Pembelajaran Fase E, <strong>manusia (pengembang, operator, maupun pengguna) wajib memikul tanggung jawab etis dan hukum</strong> atas penggunaan KA. Pada kondisi berisiko tinggi—yang menyangkut keselamatan jiwa, hak asasi, keadilan sosial, dan hukum—pengambilan keputusan <strong>tidak boleh diserahkan sepenuhnya kepada KA</strong> (prinsip <em>Human-in-the-Loop</em>).
+          </p>
+        </div>
+
+        <aside class="block-dark">
+          <span class="tag tag-yellow">Prinsip Utama</span>
+          <h3 class="sub-title" style="color:var(--on-primary); margin-top:var(--space-sm);">Kapan KA Harus Dikawal Manusia?</h3>
+          <p class="muted-light" style="font-size:0.94rem; margin-top:var(--space-xs);">
+            Semakin tinggi dampak keputusan terhadap keselamatan, reputasi, dan hak individu, semakin mutlak pengawasan manusia. Gunakan KA sebagai <strong>asisten analisis</strong>, bukan hakim tunggal.
+          </p>
+        </aside>
+      </div>
+
+      <div class="ethics-pillar-grid">
+        <div class="block" style="box-shadow:var(--offset-shadow-sm);">
+          <span class="tag">Pilar 01</span>
+          <h3 class="sub-title" style="margin-top:var(--space-sm);">Bias Data &amp; Keadilan</h3>
+          <p style="font-size:0.92rem; margin-top:var(--space-xs);">Jika data latih historis timpang (misal kurang mewakili kelompok atau wilayah tertentu), prediksi AI ikut tidak adil.</p>
+        </div>
+        <div class="block" style="box-shadow:var(--offset-shadow-sm);">
+          <span class="tag">Pilar 02</span>
+          <h3 class="sub-title" style="margin-top:var(--space-sm);">Privasi &amp; Data Pribadi</h3>
+          <p style="font-size:0.92rem; margin-top:var(--space-xs);">Memasukkan data sensitif siswa, KTP, atau rahasia pelanggan bengkel ke AI publik melanggar prinsip UU Pelindungan Data Pribadi (UU PDP).</p>
+        </div>
+        <div class="block" style="box-shadow:var(--offset-shadow-sm);">
+          <span class="tag">Pilar 03</span>
+          <h3 class="sub-title" style="margin-top:var(--space-sm);">Hak Cipta &amp; Deepfake</h3>
+          <p style="font-size:0.92rem; margin-top:var(--space-xs);">Meniru suara atau wajah orang lain tanpa izin (<em>deepfake</em>) maupun mengklaim karya generatif secara curang berisiko sanksi UU ITE &amp; Hak Cipta.</p>
+        </div>
+        <div class="block" style="box-shadow:var(--offset-shadow-sm);">
+          <span class="tag">Pilar 04</span>
+          <h3 class="sub-title" style="margin-top:var(--space-sm);">Akuntabilitas Manusia</h3>
+          <p style="font-size:0.92rem; margin-top:var(--space-xs);">Operator dan institusi wajib melakukan verifikasi akhir sebelum hasil kerja AI dipakai dalam keputusan hukum, medis, atau keselamatan kerja.</p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 4: ETHICS DILEMMA LAB -->
+      <div class="lab-box">
+        <div class="lab-header">
+          <div>
+            <span class="tag tag-blue">Lab 4 · Simulasi Keputusan Etis &amp; Hukum</span>
+            <h3 class="sub-title" style="margin-top:var(--space-xs);">Studio Dilema <em>Human-in-the-Loop</em> untuk Siswa SMK</h3>
+          </div>
+          <span class="label-voice tabular" id="ethics-score-readout">Skenario Selesai: 0 / 4</span>
+        </div>
+
+        <div class="dilemma-tabs" id="dilemma-tabs" role="tablist" aria-label="Daftar skenario dilema etika"></div>
+
+        <div class="block" style="background:var(--background); box-shadow:none;">
+          <span class="kicker" id="dilemma-tag">Skenario</span>
+          <h4 id="dilemma-title" style="font-size:1.3rem; margin-top:var(--space-sm);">—</h4>
+          <p id="dilemma-context" style="margin-top:var(--space-xs);"></p>
+
+          <div class="option-stack" id="dilemma-options"></div>
+          <div id="dilemma-feedback" style="margin-top:var(--space-md);"></div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ==================== EVALUASI & REFLEKSI PEMBELAJARAN MENDALAM ==================== -->
+    <section id="evaluasi" class="section-open section-open--yellow reveal">
+      <span class="kicker kicker--yellow">Asesmen Formatif &amp; Refleksi</span>
+      <h2 class="section-title">Uji Pemahaman Bab 5 &amp; Komitmen Etis Siswa SMK</h2>
+
+      <div class="split-2-1">
+        <div>
+          <p style="margin-bottom:var(--space-lg);">
+            Uji pemahamanmu pada empat sub-bab dengan 6 kasus evaluatif berikut. Setiap pilihan langsung menampilkan alasan konseptual agar belajarmu bermakna.
+          </p>
+          <div id="quiz-container"></div>
+        </div>
+
+        <aside class="block">
+          <span class="tag tag-yellow">Refleksi Mindful Learning</span>
+          <h3 class="sub-title" style="margin-top:var(--space-sm);">Jurnal Komitmen Penggunaan KA</h3>
+          <p style="font-size:0.93rem; margin-top:var(--space-xs);">
+            Sebagai siswa kelas 10 SMK, tuliskan satu aturan pribadi yang akan kamu pegang saat memakai AI dalam tugas sekolah atau praktik kejuruan nanti.
+          </p>
+
+          <div class="field-group">
+            <label class="field-label" for="reflection-input">Catatan Refleksi Pribadi</label>
+            <textarea id="reflection-input" class="bauhaus-input" oninput="saveReflection(this.value)"></textarea>
+          </div>
+          <p id="reflection-status" style="font-size:0.84rem; color:var(--on-surface-variant); margin-top:var(--space-xs);">
+            Catatan tersimpan otomatis di sesi belajarmu.
+          </p>
+
+          <div class="block-yellow" style="margin-top:var(--space-md); padding:var(--space-md); box-shadow:none; border-width:2px;">
+            <span class="label-voice">Skor Kuis Akhir</span>
+            <div style="font-family:var(--font-headline); font-size:2rem; font-weight:700; line-height:1.1; margin-top:var(--space-xs);" class="tabular" id="quiz-total-score">0 / 6 Benar</div>
+            <p id="quiz-summary-note" style="font-size:0.9rem; margin-top:var(--space-xs);">Jawab seluruh pertanyaan untuk melihat umpan balik ringkasan.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER / SUMBER ==================== -->
+    <footer class="site-footer">
+      <div>
+        <span class="label-voice" style="color:var(--on-surface);">Landasan Kurikulum &amp; Sumber Materi</span>
+        <p style="margin-top:var(--space-xs);">
+          Materi disusun mengacu pada Permendikdasmen Nomor 13 Tahun 2025 tentang struktur kurikulum mata pelajaran pilihan Koding dan Kecerdasan Artifisial (KKA), Keputusan Kepala BSKAP Nomor 46 Tahun 2025 tentang Capaian Pembelajaran KKA Fase E (Elemen 3.5: Literasi dan Etika Kecerdasan Artifisial), Modul Ajar Fase E Ruang GTK Kemendikdasmen, serta pendekatan Pembelajaran Mendalam (Mindful, Meaningful, dan Joyful Learning).
+        </p>
+      </div>
+      <div>
+        <span class="label-voice" style="color:var(--on-surface);">Ringkasan Kompetensi Bab 5</span>
+        <p style="margin-top:var(--space-xs);">
+          Memahami hakikat KA, mekanisme pengenalan pola citra dan suara, ragam profesi bidang KA untuk SMK, serta kewajiban tanggung jawab etis dan hukum di tangan manusia.
+        </p>
+      </div>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ==================== DATA SOURCES ==================== */
+    const LAB1_CASES = [
+      {
+        id: `c1`,
+        title: `Thermostat AC Ruang Server TKJ`,
+        desc: `Menyalakan kompresor pendingin otomatis tepat saat sensor suhu melewati batas tetap 26°C.`,
+        answer: `non-smart`,
+        why: `Ini mesin non-cerdas berbasis aturan tetap (if suhu > 26 then nyala). Tidak ada pelatihan data atau pengenalan pola kompleks.`
+      },
+      {
+        id: `c2`,
+        title: `Kamera QC Deteksi Retak Keramik`,
+        desc: `Memindai ribuan foto keramik di ban berjalan untuk membedakan goresan wajar dan retakan mikro berdasarkan latihan dataset.`,
+        answer: `smart`,
+        why: `Ini mesin cerdas (Computer Vision). Model mempelajari pola piksel cacat dari ribuan contoh citra sebelumnya.`
+      },
+      {
+        id: `c3`,
+        title: `Mesin Kasir & Kalkulator Diskon Toko`,
+        desc: `Menghitung total belanja dan potongan harga 15% sesuai rumus matematika tetap yang diprogramkan.`,
+        answer: `non-smart`,
+        why: `Kalkulator dan logika aritmetika kaku adalah komputasi biasa (non-cerdas) karena outputnya pasti mengikuti rumus tanpa belajar dari data.`
+      },
+      {
+        id: `c4`,
+        title: `Filter Deteksi Email Phishing Sekolah`,
+        desc: `Menyaring email mencurigakan dengan mempelajari pola kalimat penipuan dan kebiasaan pengirim dari jutaan contoh pesan.`,
+        answer: `smart`,
+        why: `Ini mesin cerdas. Penipu terus mengubah gaya bahasa, sehingga filter memerlukan pembelajaran pola dari data baru.`
+      },
+      {
+        id: `c5`,
+        title: `Lampu Lalu Lintas Timer 60 Detik`,
+        desc: `Berganti warna merah-kuning-hijau setiap 60 detik secara bergiliran tanpa memperhatikan kepadatan kendaraan.`,
+        answer: `non-smart`,
+        why: `Sistem pengatur waktu tetap bekerja berdasarkan jadwal statis (non-cerdas), berbeda dengan sistem lalu lintas cerdas berbasis kamera kepadatan.`
+      },
+      {
+        id: `c6`,
+        title: `Asisten Transkripsi Keluhan Pelanggan Bengkel`,
+        desc: `Mengubah rekaman suara pelanggan yang beragam logatnya menjadi catatan teks keluhan servis secara otomatis.`,
+        answer: `smart`,
+        why: `Ini mesin cerdas (Speech Recognition). Suara manusia memiliki ribuan variasi nada dan logat yang hanya bisa dikenali lewat pelatihan pola.`
+      }
+    ];
+
+    const VISION_PRESETS = {
+      pass: [
+        0,1,1,1,0,
+        1,0,0,0,1,
+        1,0,0,0,1,
+        1,0,0,0,1,
+        0,1,1,1,0
+      ],
+      crack: [
+        0,0,0,0,1,
+        0,0,0,1,0,
+        0,0,1,0,0,
+        0,1,0,0,0,
+        1,0,0,0,0
+      ],
+      stop: [
+        0,0,1,0,0,
+        0,0,1,0,0,
+        1,1,1,1,1,
+        0,0,1,0,0,
+        0,0,1,0,0
+      ]
+    };
+
+    const AUDIO_SCENARIOS = {
+      command: {
+        title: `Perintah Suara: "Buka Gerbang"`,
+        hzLabel: `420 Hz (Vokal Jelas)`,
+        freqText: `300 – 2.400 Hz (Pola Fonem Manusia)`,
+        noiseText: `Rendah (8%)`,
+        confText: `96% — Terbaca Akurat`,
+        desc: `Gelombang suara memiliki intonasi teratur dan kontras energi jelas di pita frekuensi ucapan manusia. Model mengubah spektrogram menjadi perintah aksi "BUKA_GERBANG".`,
+        toneFreq: 420,
+        noiseLevel: 0.08,
+        bars: [35, 78, 92, 68, 44, 25, 18, 12]
+      },
+      normal: {
+        title: `Mesin Bubut Normal (Stabil)`,
+        hzLabel: `180 Hz (Putaran Halus)`,
+        freqText: `180 Hz (Harmonik Teratur)`,
+        noiseText: `Rendah (12%)`,
+        confText: `93% — Status Aman`,
+        desc: `Sensor mikrofon industri menangkap getaran periodik yang seragam tanpa lonjakan frekuensi tinggi. Model pemeliharaan prediktif menyimpulkan kondisi bantalan normal.`,
+        toneFreq: 180,
+        noiseLevel: 0.12,
+        bars: [85, 55, 22, 14, 10, 8, 6, 5]
+      },
+      fault: {
+        title: `Anomali Bearing Aus (Getar Tinggi)`,
+        hzLabel: `860 Hz (Lonjakan Gesekan)`,
+        freqText: `860 Hz + Harmonik Kasar > 2 kHz`,
+        noiseText: `Sedang (28%)`,
+        confText: `91% — Peringatan Servis`,
+        desc: `Muncul energi besar di pita frekuensi tinggi akibat gesekan logam aus. KA mengenali pola spektrum anomali ini jauh sebelum mesin macet total.`,
+        toneFreq: 860,
+        noiseLevel: 0.28,
+        bars: [30, 38, 45, 72, 95, 88, 76, 62]
+      },
+      noise: {
+        title: `Rekaman Bengkel Bising (Noise Tinggi)`,
+        hzLabel: `Campuran Acak (100–3500 Hz)`,
+        freqText: `Tersebar Merata (Tersamar Kebisingan)`,
+        noiseText: `Sangat Tinggi (74%)`,
+        confText: `41% — Ragu / Perlu Filter`,
+        desc: `Suara gerinda dan kompresor latar menutupi pola sinyal utama. Tanpa prapemrosesan data atau penyaring noise, tingkat keyakinan KA turun drastis.`,
+        toneFreq: 310,
+        noiseLevel: 0.74,
+        bars: [70, 68, 74, 65, 72, 69, 75, 67]
+      }
+    };
+
+    const CAREERS = [
+      {
+        id: `annotator`,
+        title: `Data Annotator & Kurator Dataset`,
+        entry: `Jalur Masuk Kuat Lulusan SMK`,
+        majors: [`rpl`, `dkv`, `bisnis`],
+        majorText: `PPLG/RPL, DKV, Bisnis Digital`,
+        summary: `Bertugas memberi label, menyaring, dan memverifikasi ribuan data citra, audio, atau teks agar model AI belajar dari contoh yang bersih dan bebas bias.`,
+        task: `Menandai area cacat las pada 2.000 foto komponen pabrik atau mengecek ketepatan transkripsi audio layanan pelanggan berbahasa daerah.`,
+        smkPrep: `Ketelitian analisis data, pemahaman kualitas dataset, dan kepekaan terhadap keberagaman data agar terhindar dari bias.`,
+        skills: { koding: 25, data: 95, desain: 45, etika: 75 }
+      },
+      {
+        id: `prompt`,
+        title: `Prompt Engineer & Evaluator Konten KA`,
+        entry: `Jalur Kreatif & Bisnis`,
+        majors: [`dkv`, `bisnis`, `rpl`],
+        majorText: `DKV/Multimedia, Bisnis, PPLG`,
+        summary: `Merancang instruksi terstruktur bagi KA generatif dan mengaudit akurasi, orisinalitas, serta kelayakan etis konten yang dihasilkan mesin.`,
+        task: `Menyusun alur prompt untuk aset desain katalog UMKM dan memverifikasi agar output bebas klaim palsu maupun pelanggaran hak cipta.`,
+        smkPrep: `Literasi digital, komunikasi terstruktur, evaluasi kritis konten berbasis KA, serta kepekaan hak cipta.`,
+        skills: { koding: 35, data: 60, desain: 90, etika: 85 }
+      },
+      {
+        id: `vision`,
+        title: `Teknisi Integrasi Vision & IoT-AI`,
+        entry: `Jalur Teknik & Jaringan`,
+        majors: [`tkj`, `teknik`, `rpl`],
+        majorText: `TJKT, Teknik Elektronika/Mesin, PPLG`,
+        summary: `Memasang kamera sensor, perangkat edge-AI, dan jaringan lokal untuk menjalankan model pengenalan pola di jalur produksi pintar.`,
+        task: `Mengatur pencahayaan kamera di jalur sortir buah atau bengkel otomotif agar model deteksi citra tetap akurat di kondisi pabrik nyata.`,
+        smkPrep: `Dasar jaringan dan perangkat keras, kalibrasi input sensor citra/suara, dan pemecahan masalah lapangan.`,
+        skills: { koding: 65, data: 70, desain: 30, etika: 60 }
+      },
+      {
+        id: `ml_eng`,
+        title: `Machine Learning / AI Engineer`,
+        entry: `Jalur Rekayasa Perangkat Lunak`,
+        majors: [`rpl`, `tkj`],
+        majorText: `PPLG/RPL, TJKT`,
+        summary: `Merancang, melatih, menguji, dan mengintegrasikan model pembelajaran mesin ke dalam aplikasi web, mobile, atau sistem perusahaan.`,
+        task: `Membangun skrip Python untuk melatih model klasifikasi keluhan pelanggan dan menghubungkannya lewat API aplikasi kasir.`,
+        smkPrep: `Algoritma pemrograman berbasis teks (Python), debugging, perbandingan algoritma, dan pengelolaan basis data.`,
+        skills: { koding: 95, data: 85, desain: 30, etika: 70 }
+      },
+      {
+        id: `scientist`,
+        title: `Data Scientist & Analis Data Industri`,
+        entry: `Jalur Analisis Bisnis & Data`,
+        majors: [`rpl`, `bisnis`],
+        majorText: `PPLG/RPL, Akuntansi/Bisnis`,
+        summary: `Mengolah basis data berukuran besar untuk menemukan pola penjualan, memprediksi stok gudang, dan mengukur kinerja model prediktif.`,
+        task: `Menganalisis pola jam sibuk bengkel dan meneliti mengapa model prediksi stok suku cadang meleset pada musim hujan.`,
+        smkPrep: `Konsep dasar basis data, logika statistik, berpikir komputasional, dan membaca metrik akurasi.`,
+        skills: { koding: 75, data: 95, desain: 40, etika: 75 }
+      },
+      {
+        id: `ethics`,
+        title: `AI Ethics & Governance Officer`,
+        entry: `Jalur Tata Kelola & Hukum`,
+        majors: [`bisnis`, `rpl`, `dkv`],
+        majorText: `Bisnis/Manajemen, PPLG, DKV`,
+        summary: `Mengaudit sistem AI perusahaan agar adil bagi semua pengguna, menjaga privasi data pribadi, serta mematuhi regulasi hukum yang berlaku.`,
+        task: `Menilai risiko sebelum sekolah atau perusahaan memakai sistem absensi pengenalan wajah dan menyusun SOP persetujuan data siswa.`,
+        smkPrep: `Pemahaman tanggung jawab etis, regulasi privasi data, serta evaluasi dampak sosial teknologi.`,
+        skills: { koding: 30, data: 65, desain: 50, etika: 100 }
+      }
+    ];
+
+    const ETHICS_DILEMMAS = [
+      {
+        id: `d1`,
+        tag: `Skenario 01 · Bias Algoritma`,
+        title: `Filter Otomatis Lamaran Praktik Kerja (PKL)`,
+        context: `Sebuah perusahaan mitra memakai sistem AI untuk menyaring 500 berkas PKL secara otomatis. Karena data alumni tahun lalu didominasi siswa laki-laki dari kota besar, AI memberi skor rendah kepada pendaftar perempuan dan siswa dari daerah pinggiran.`,
+        options: [
+          { key: `A`, text: `A. Tetap pakai keputusan AI sepenuhnya karena dianggap objektif dan menghemat waktu HRD.`, correct: false, msg: `Kurang tepat. AI tidak netral jika data latihnya timpang. Menyerahkan seleksi sepenuhnya pada model bias akan melanggengkan diskriminasi dan merugikan perusahaan.` },
+          { key: `B`, text: `B. Terapkan Human-in-the-Loop: audit ulang data latih, hentikan penyaringan otomatis berbasis demografi, dan wajibkan peninjauan tim HRD.`, correct: true, msg: `Tepat! Keputusan yang menyangkut masa depan dan hak seseorang wajib diawasi manusia. Model boleh membantu merangkum kompetensi teknis, bukan memutuskan lolos-tidaknya secara sepihak.` },
+          { key: `C`, text: `C. Hapus seluruh data pendaftar dari daerah agar skor rata-rata model terlihat rapi.`, correct: false, msg: `Salah besar. Menghapus data kelompok tertentu justru memperparah ketimpangan dan melanggar prinsip keadilan.` }
+        ]
+      },
+      {
+        id: `d2`,
+        tag: `Skenario 02 · Deepfake & Hak Citra`,
+        title: `Konten Video Promosi Menggunakan Suara Guru Tanpa Izin`,
+        context: `Untuk tugas proyek video kreatif DKV, seorang siswa menggandakan suara wali kelas menggunakan aplikasi voice-cloning AI sehingga seolah-olah sang guru mempromosikan produk jajanan kantin tanpa sepengetahuan beliau.`,
+        options: [
+          { key: `A`, text: `A. Diperbolehkan karena hanya untuk tugas kelas dan tidak menjual produk berbahaya.`, correct: false, msg: `Tidak tepat. Meniru identitas suara/wajah orang lain tanpa persetujuan (deepfake) melanggar etika privasi serta berisiko hukum pencemaran atau manipulasi informasi.` },
+          { key: `B`, text: `B. Minta izin tertulis dari yang bersangkutan terlebih dahulu, atau gunakan suara pengisi suara asli/sintetis generik dengan label jelas konten AI.`, correct: true, msg: `Tepat! Menghormati hak atas citra dan suara pribadi adalah tanggung jawab etis dan hukum. Transparansi pelabelan AI mencegah penyesatan audiens.` },
+          { key: `C`, text: `C. Unggah ke media sosial publik dengan tagar lucu agar viral lebih dulu baru meminta maaf jika diprotes.`, correct: false, msg: `Berisiko hukum! Penyebaran konten manipulasi identitas di ruang publik dapat dikenai sanksi berdasarkan peraturan informasi elektronik (UU ITE).` }
+        ]
+      },
+      {
+        id: `d3`,
+        tag: `Skenario 03 · Privasi & UU PDP`,
+        title: `Mengunggah Daftar Nilai & NIK Siswa ke Chatbot AI Publik`,
+        context: `Saat magang di bagian tata usaha, kamu diminta merapikan rekap ratusan data siswa yang berisi nama lengkap, alamat rumah, nomor HP orang tua, dan NIK. Kamu tergoda menempel seluruh tabel tersebut ke chatbot AI gratis di internet agar cepat selesai.`,
+        options: [
+          { key: `A`, text: `A. Langsung salin-tempel seluruh tabel ke chatbot gratis supaya tugas selesai dalam 2 menit.`, correct: false, msg: `Berbahaya! Banyak layanan AI publik menyimpan riwayat prompt untuk melatih ulang modelnya. Mengunggah NIK dan alamat orang lain melanggar kerahasiaan serta prinsip UU Pelindungan Data Pribadi.` },
+          { key: `B`, text: `B. Anonimkan data sensitif terlebih dahulu (hapus nama, NIK, nomor HP), atau gunakan skrip lokal/perangkat resmi yang disetujui sekolah.`, correct: true, msg: `Tepat! Melakukan anonimisasi data atau memprosesnya secara lokal melindungi data pribadi sambil tetap memanfaatkan otomatisasi secara aman dan bertanggung jawab.` },
+          { key: `C`, text: `C. Ganti nama file-nya menjadi "Latihan" lalu unggah ke AI publik agar tidak ketahuan.`, correct: false, msg: `Tidak aman. Mengganti nama file tidak melindungi isi kolom NIK dan data pribadi yang terbaca oleh server pihak ketiga.` }
+        ]
+      },
+      {
+        id: `d4`,
+        tag: `Skenario 04 · Keselamatan Kerja Kritis`,
+        title: `Sistem AI Diagnosis Rem Kendaraan di Bengkel Otomotif`,
+        context: `Bengkel mitra SMK mencoba kamera dan sensor suara berbasis AI untuk mendeteksi keausan kampas rem mobil pelanggan. Pada satu unit mobil, AI memberi label "92% Aman", namun teknisi melihat selang rem agak basah.`,
+        options: [
+          { key: `A`, text: `A. Percaya 100% pada skor 92% AI dan langsung serahkan mobil ke pelanggan tanpa pengecekan fisik.`, correct: false, msg: `Sangat berbahaya! Model AI memiliki peluang kesalahan (di sini ada sisa ketidakpastian dan keterbatasan sensor). Dalam keselamatan jiwa, kelalaian tetap menjadi tanggung jawab hukum bengkel dan teknisi.` },
+          { key: `B`, text: `B. Jadikan skor AI sebagai informasi awal, lalu lakukan inspeksi fisik wajib oleh mekanik bersertifikat sebelum kendaraan dinyatakan laik jalan.`, correct: true, msg: `Tepat! Prinsip Human-in-the-Loop menempatkan keputusan keselamatan kritis di tangan manusia yang memiliki kompetensi dan akuntabilitas hukum.` },
+          { key: `C`, text: `C. Salahkan pembuat aplikasi AI jika di jalan terjadi kecelakaan karena bengkel hanya mengikuti layar.`, correct: false, msg: `Tidak dapat dibenarkan secara hukum maupun etika profesi. Bengkel sebagai penyedia jasa tetap memikul tanggung jawab kehati-hatian atas kendaraan yang diperiksanya.` }
+        ]
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        prompt: `1. Mesin penyortir buah di pabrik yang mempelajari ribuan foto warna kulit matang dan busuk untuk menentukan kualitas buah termasuk contoh…`,
+        options: [
+          `Mesin non-cerdas karena memakai sensor cahaya`,
+          `Mesin cerdas (Narrow AI) berbasis pengenalan pola data citra`,
+          `Otomasi timer mekanik berbasis aturan tetap`,
+          `Komputasi kalkulator aritmetika standar`
+        ],
+        correct: 1,
+        explain: `Sistem tersebut belajar mengenali pola piksel dari ribuan contoh citra berlabel untuk satu tugas spesifik (Narrow AI / Computer Vision).`
+      },
+      {
+        id: `q2`,
+        prompt: `2. Apa yang sebenarnya dibaca oleh komputer pada tahap awal ketika memproses sebuah foto untuk pengenalan pola citra?`,
+        options: [
+          `Makna emosional dari objek di dalam foto`,
+          `Matriks angka intensitas warna/kecerahan tiap piksel`,
+          `Gelombang getaran suara di sekitar kamera`,
+          `Keterangan teks yang ditulis fotografer di kertas`
+        ],
+        correct: 1,
+        explain: `Citra digital direpresentasikan sebagai grid piksel berisi angka (misalnya 0–255), yang kemudian diekstraksi menjadi fitur tepi, tekstur, dan bentuk.`
+      },
+      {
+        id: `q3`,
+        prompt: `3. Mengapa suara bising di bengkel (noise tinggi) dapat menurunkan tingkat keyakinan model pengenalan suara?`,
+        options: [
+          `Karena file audio menjadi terlalu kecil ukurannya`,
+          `Karena pola frekuensi sinyal utama tertutup oleh gelombang acak noise`,
+          `Karena model AI langsung menghapus seluruh data pelatihan`,
+          `Karena mikrofon berubah menjadi sensor citra piksel`
+        ],
+        correct: 1,
+        explain: `Spektrum frekuensi noise menutupi ciri khas fonem atau getaran mesin yang dicari model—membuktikan prinsip pengaruh kualitas data input.`
+      },
+      {
+        id: `q4`,
+        prompt: `4. Lulusan SMK DKV atau Bisnis Digital yang terampil menyusun instruksi terstruktur serta mengaudit orisinalitas dan keamanan hasil AI generatif sangat cocok berperan sebagai…`,
+        options: [
+          `Teknisi las bawah air`,
+          `Prompt Engineer & Evaluator Konten KA`,
+          `Operator timer lampu lalu lintas konvensional`,
+          `Pengganti mesin server fisik`
+        ],
+        correct: 1,
+        explain: `Prompt Engineer & Evaluator Konten KA menggabungkan pemahaman konteks komunikasi/desain dengan kemampuan menguji mutu serta etika keluaran AI.`
+      },
+      {
+        id: `q5`,
+        prompt: `5. Mengapa pada keputusan berisiko tinggi (seperti keselamatan rem kendaraan, medis, atau seleksi hukum) pengambilan keputusan tidak boleh diserahkan sepenuhnya pada KA?`,
+        options: [
+          `Karena AI membutuhkan listrik yang terlalu mahal`,
+          `Karena AI tidak memiliki kesadaran moral maupun tanggung jawab hukum; manusia tetap memikul akuntabilitasnya`,
+          `Karena komputer tidak pernah bisa menghitung angka desimal`,
+          `Karena hukum melarang penggunaan layar monitor di bengkel`
+        ],
+        correct: 1,
+        explain: `Sesuai CP Fase E, manusia wajib memikul tanggung jawab etis dan hukum atas penggunaan KA sehingga keputusan kritis memerlukan kendali manusia (Human-in-the-Loop).`
+      },
+      {
+        id: `q6`,
+        prompt: `6. Tindakan paling bertanggung jawab saat ingin menggunakan data transaksi pelanggan bengkel untuk diringkas oleh layanan AI publik adalah…`,
+        options: [
+          `Menghapus/menganonimkan identitas pribadi (nama, NIK, nomor HP) sebelum diproses`,
+          `Menempelkan seluruh foto KTP pelanggan ke dalam prompt`,
+          `Mengubah warna tabel agar tidak terbaca mata manusia`,
+          `Membagikan tautan percakapan AI ke grup media sosial umum`
+        ],
+        correct: 0,
+        explain: `Anonimisasi data pribadi melindungi privasi pelanggan dan mematuhi prinsip pelindungan data pribadi (UU PDP).`
+      }
+    ];
+
+    /* ==================== STATE MANAGEMENT ==================== */
+    let appState = {
+      classifierAnswers: {},
+      visionTouched: false,
+      audioTouched: false,
+      careerTouched: false,
+      pixelGrid: [...VISION_PRESETS.pass],
+      pixelNoise: false,
+      audioScenario: `command`,
+      careerFilter: `all`,
+      selectedCareerId: `annotator`,
+      ethicsChoices: {},
+      activeDilemmaId: `d1`,
+      quizAnswers: {},
+      reflectionText: ``
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Silent fallback if host unavailable
+      }
+    }
+
+    function getThemeToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    /* ==================== PROGRESS TRACKER ==================== */
+    function updateProgressUI() {
+      const lab1Done = Object.keys(appState.classifierAnswers).length;
+      const lab2Done = appState.visionTouched && appState.audioTouched;
+      const lab3Done = appState.careerTouched;
+      const lab4Done = Object.keys(appState.ethicsChoices).length;
+      const quizDone = Object.keys(appState.quizAnswers).length;
+
+      const b1 = document.getElementById(`badge-lab1`);
+      const b2 = document.getElementById(`badge-lab2`);
+      const b3 = document.getElementById(`badge-lab3`);
+      const b4 = document.getElementById(`badge-lab4`);
+      const bq = document.getElementById(`badge-quiz`);
+
+      if (b1) {
+        b1.textContent = `${lab1Done}/6`;
+        b1.classList.toggle(`status-badge--done`, lab1Done === 6);
+      }
+      if (b2) {
+        b2.textContent = lab2Done ? `Selesai` : (appState.visionTouched || appState.audioTouched ? `1/2` : `Belum`);
+        b2.classList.toggle(`status-badge--done`, lab2Done);
+      }
+      if (b3) {
+        b3.textContent = lab3Done ? `Selesai` : `Belum`;
+        b3.classList.toggle(`status-badge--done`, lab3Done);
+      }
+      if (b4) {
+        b4.textContent = `${lab4Done}/4`;
+        b4.classList.toggle(`status-badge--done`, lab4Done === 4);
+      }
+      if (bq) {
+        bq.textContent = `${quizDone}/6`;
+        bq.classList.toggle(`status-badge--done`, quizDone === 6);
+      }
+
+      const n1 = document.getElementById(`nav-subbab-1`);
+      const n2 = document.getElementById(`nav-subbab-2`);
+      const n3 = document.getElementById(`nav-subbab-3`);
+      const n4 = document.getElementById(`nav-subbab-4`);
+      const n5 = document.getElementById(`nav-evaluasi`);
+      if (n1) n1.classList.toggle(`is-done`, lab1Done === 6);
+      if (n2) n2.classList.toggle(`is-done`, lab2Done);
+      if (n3) n3.classList.toggle(`is-done`, lab3Done);
+      if (n4) n4.classList.toggle(`is-done`, lab4Done === 4);
+      if (n5) n5.classList.toggle(`is-done`, quizDone === 6);
+
+      const totalSteps = 6 + 2 + 1 + 4 + 6;
+      const doneSteps = lab1Done + (appState.visionTouched ? 1 : 0) + (appState.audioTouched ? 1 : 0) + (lab3Done ? 1 : 0) + lab4Done + quizDone;
+      const pct = Math.round((doneSteps / totalSteps) * 100);
+
+      const pctEl = document.getElementById(`progress-percent`);
+      const fillEl = document.getElementById(`progress-bar-fill`);
+      const ariaEl = document.getElementById(`progress-bar-aria`);
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (ariaEl) ariaEl.setAttribute(`aria-valuenow`, String(pct));
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      const msgEl = document.getElementById(`reset-status-msg`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik Lagi untuk Reset`;
+        if (msgEl) msgEl.textContent = `Klik tombol sekali lagi untuk menghapus seluruh jawaban dan mengulang dari awal.`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Progres`;
+      appState = {
+        classifierAnswers: {},
+        visionTouched: false,
+        audioTouched: false,
+        careerTouched: false,
+        pixelGrid: [...VISION_PRESETS.pass],
+        pixelNoise: false,
+        audioScenario: `command`,
+        careerFilter: `all`,
+        selectedCareerId: `annotator`,
+        ethicsChoices: {},
+        activeDilemmaId: `d1`,
+        quizAnswers: {},
+        reflectionText: ``
+      };
+      const refl = document.getElementById(`reflection-input`);
+      if (refl) refl.value = ``;
+      renderAllModules();
+      persistState();
+      if (msgEl) msgEl.textContent = `Progres berhasil direset ke kondisi awal.`;
+    }
+
+    function exportLearningReport() {
+      const quizCorrect = QUIZ_QUESTIONS.filter(q => appState.quizAnswers[q.id] === q.correct).length;
+      const lab1Correct = LAB1_CASES.filter(c => appState.classifierAnswers[c.id] === c.answer).length;
+      const ethicsRight = ETHICS_DILEMMAS.filter(d => {
+        const picked = appState.ethicsChoices[d.id];
+        const opt = d.options.find(o => o.key === picked);
+        return opt && opt.correct;
+      }).length;
+
+      const report = [
+        `CATATAN BELAJAR BAB 5: LITERASI DAN ETIKA KECERDASAN ARTIFISIAL`,
+        `Mata Pelajaran: Koding dan Kecerdasan Artifisial (Fase E / Kelas 10 SMK)`,
+        `------------------------------------------------------------------`,
+        `1. Lab 1 (Pemilah Mesin Cerdas vs Non-Cerdas): ${lab1Correct}/6 tepat`,
+        `2. Lab 2 (Eksperimen Pola Citra & Suara): Citra=${appState.visionTouched ? `Sudah` : `Belum`}, Suara=${appState.audioTouched ? `Sudah` : `Belum`}`,
+        `3. Lab 3 (Profesi KA Dipelajari): ${appState.selectedCareerId}`,
+        `4. Lab 4 (Simulasi Dilema Etis & Hukum): ${ethicsRight}/4 tepat`,
+        `5. Evaluasi Akhir Bab 5: ${quizCorrect}/6 benar`,
+        ``,
+        `REFLEKSI MINDFUL LEARNING SISWA:`,
+        appState.reflectionText && appState.reflectionText.trim() ? appState.reflectionText.trim() : `(Belum diisi)`
+      ].join(`\n`);
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+          window.notebookAppApi.triggerFileDownload({
+            content: report,
+            contentType: `text/plain`,
+            encoding: `UTF-8`,
+            filename: `catatan-bab5-literasi-etika-ka.txt`
+          });
+          const msgEl = document.getElementById(`reset-status-msg`);
+          if (msgEl) msgEl.textContent = `Catatan belajar berhasil diunduh (.txt).`;
+          return;
+        }
+      } catch (e) {
+        // Fallback below
+      }
+      const msgEl = document.getElementById(`reset-status-msg`);
+      if (msgEl) msgEl.textContent = `Catatan siap: skor kuis ${quizCorrect}/6, dilema etis ${ethicsRight}/4.`;
+    }
+
+    /* ==================== LAB 1: CLASSIFIER ==================== */
+    function renderLab1() {
+      const grid = document.getElementById(`lab1-grid`);
+      const readout = document.getElementById(`lab1-score-readout`);
+      if (!grid) return;
+
+      const answeredCount = Object.keys(appState.classifierAnswers).length;
+      if (readout) readout.textContent = `Terjawab: ${answeredCount} / ${LAB1_CASES.length}`;
+
+      grid.innerHTML = LAB1_CASES.map(item => {
+        const chosen = appState.classifierAnswers[item.id];
+        const isAnswered = chosen !== undefined;
+        const isCorrect = chosen === item.answer;
+        return `
+          <div class="case-card">
+            <div>
+              <strong style="font-family:var(--font-headline); font-size:1.05rem;">${item.title}</strong>
+              <p style="font-size:0.9rem; color:var(--on-surface-variant); margin-top:var(--space-xs);">${item.desc}</p>
+            </div>
+            <div>
+              <div class="case-actions">
+                <button type="button" class="btn ${chosen === `non-smart` ? `is-active` : ``}" onclick="answerLab1('${item.id}', 'non-smart')">Mesin Non-Cerdas</button>
+                <button type="button" class="btn ${chosen === `smart` ? `is-active` : ``}" onclick="answerLab1('${item.id}', 'smart')">Mesin Cerdas (KA)</button>
+              </div>
+              ${isAnswered ? `
+                <div class="feedback-box ${isCorrect ? `feedback-ok` : `feedback-err`}">
+                  <strong>${isCorrect ? `Tepat!` : `Perlu Ditinjau:`}</strong> ${item.why}
+                </div>
+              ` : ``}
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function answerLab1(caseId, choice) {
+      appState.classifierAnswers[caseId] = choice;
+      renderLab1();
+      updateProgressUI();
+      persistState();
+    }
+
+    /* ==================== LAB 2A: VISION PIXEL MATRIX ==================== */
+    function renderVisionLab() {
+      const board = document.getElementById(`pixel-grid-board`);
+      const matrixEl = document.getElementById(`matrix-readout`);
+      const topLabelEl = document.getElementById(`vision-top-label`);
+      const topConfEl = document.getElementById(`vision-top-conf`);
+      const explainEl = document.getElementById(`vision-explain`);
+      const barsEl = document.getElementById(`vision-bars`);
+      const noiseBtn = document.getElementById(`btn-noise-toggle`);
+
+      if (!board) return;
+
+      if (noiseBtn) {
+        noiseBtn.textContent = appState.pixelNoise ? `Uji Noise Data: AKTIF` : `Uji Noise Data: MATI`;
+        noiseBtn.classList.toggle(`is-active`, appState.pixelNoise);
+      }
+
+      // Compute effective display grid with deterministic simulated noise on specific corners/edges if enabled
+      const noiseMask = [1,0,0,1,0, 0,1,0,0,1, 0,0,0,1,0, 1,0,0,0,0, 0,1,0,0,1];
+      const effectiveGrid = appState.pixelGrid.map((val, idx) => {
+        if (appState.pixelNoise && noiseMask[idx] === 1) {
+          return val === 1 ? 0 : 1;
+        }
+        return val;
+      });
+
+      board.innerHTML = effectiveGrid.map((val, idx) => {
+        const flippedByNoise = appState.pixelNoise && noiseMask[idx] === 1;
+        const cls = flippedByNoise ? `pixel-cell is-noisy` : (val === 1 ? `pixel-cell is-on` : `pixel-cell`);
+        return `<button type="button" class="${cls}" aria-label="Piksel baris ${Math.floor(idx/5)+1} kolom ${(idx%5)+1}, nilai ${val}" onclick="togglePixel(${idx})">${val}</button>`;
+      }).join(``);
+
+      if (matrixEl) {
+        const rows = [];
+        for (let r = 0; r < 5; r++) {
+          rows.push(`[ ${effectiveGrid.slice(r * 5, r * 5 + 5).join(`  `)} ]`);
+        }
+        matrixEl.textContent = rows.join(`\n`);
+      }
+
+      // Compute similarity against 3 target patterns
+      const targets = [
+        { key: `pass`, label: `Lulus QC (Bentuk O)`, ref: VISION_PRESETS.pass },
+        { key: `crack`, label: `Retak Diagonal (/)`, ref: VISION_PRESETS.crack },
+        { key: `stop`, label: `Tanda Berhenti (+)`, ref: VISION_PRESETS.stop }
+      ];
+
+      const activeSum = effectiveGrid.reduce((acc, v) => acc + v, 0);
+      const scores = targets.map(t => {
+        let matches = 0;
+        for (let i = 0; i < 25; i++) {
+          if (effectiveGrid[i] === t.ref[i]) matches++;
+        }
+        const pct = activeSum === 0 ? 0 : Math.round((matches / 25) * 100);
+        return { label: t.label, pct };
+      }).sort((a, b) => b.pct - a.pct);
+
+      const best = scores[0];
+      if (topLabelEl) topLabelEl.textContent = activeSum === 0 ? `Kanvas Kosong (Tidak Ada Fitur)` : best.label;
+      if (topConfEl) topConfEl.textContent = `${best.pct}%`;
+      if (explainEl) {
+        if (activeSum === 0) {
+          explainEl.textContent = `Nyalakan beberapa piksel atau pilih preset agar model dapat mengekstrak pola.`;
+        } else if (appState.pixelNoise) {
+          explainEl.textContent = `Noise merusak 8 piksel input (kotak biru). Keyakinan prediksi turun karena fitur tepi tidak lagi murni ("Garbage In, Garbage Out").`;
+        } else if (best.pct >= 84) {
+          explainEl.textContent = `Pola matriks sangat cocok dengan bobot fitur target! Begitulah cara kamera pabrik menyortir komponen.`;
+        } else {
+          explainEl.textContent = `Pola campuran memiliki kemiripan parsial dengan beberapa kelas. Model ragu karena fitur belum dominan.`;
+        }
+      }
+
+      if (barsEl) {
+        barsEl.innerHTML = scores.map((s, idx) => `
+          <div class="bar-meter-row">
+            <span>${s.label}</span>
+            <div class="bar-track"><div class="bar-fill ${idx === 0 ? `bar-fill--top` : ``}" style="width:${s.pct}%"></div></div>
+            <strong class="tabular" style="text-align:right;">${s.pct}%</strong>
+          </div>
+        `).join(``);
+      }
+    }
+
+    function togglePixel(idx) {
+      appState.pixelGrid[idx] = appState.pixelGrid[idx] === 1 ? 0 : 1;
+      appState.visionTouched = true;
+      renderVisionLab();
+      updateProgressUI();
+      persistState();
+    }
+
+    function loadPixelPreset(key) {
+      if (!VISION_PRESETS[key]) return;
+      appState.pixelGrid = [...VISION_PRESETS[key]];
+      appState.visionTouched = true;
+      renderVisionLab();
+      updateProgressUI();
+      persistState();
+    }
+
+    function clearPixelGrid() {
+      appState.pixelGrid = new Array(25).fill(0);
+      appState.visionTouched = true;
+      renderVisionLab();
+      updateProgressUI();
+      persistState();
+    }
+
+    function togglePixelNoise() {
+      appState.pixelNoise = !appState.pixelNoise;
+      appState.visionTouched = true;
+      renderVisionLab();
+      updateProgressUI();
+      persistState();
+    }
+
+    /* ==================== LAB 2B: AUDIO CANVAS & SPECTRUM ==================== */
+    function renderAudioLab() {
+      const scenario = AUDIO_SCENARIOS[appState.audioScenario] || AUDIO_SCENARIOS.command;
+      const btns = document.querySelectorAll(`#audio-scenario-buttons .btn`);
+      btns.forEach(b => {
+        b.classList.toggle(`is-active`, b.dataset.audio === appState.audioScenario);
+      });
+
+      const hzTag = document.getElementById(`audio-hz-tag`);
+      const titleEl = document.getElementById(`audio-result-title`);
+      const descEl = document.getElementById(`audio-result-desc`);
+      const fEl = document.getElementById(`audio-stat-freq`);
+      const nEl = document.getElementById(`audio-stat-noise`);
+      const cEl = document.getElementById(`audio-stat-conf`);
+
+      if (hzTag) hzTag.textContent = scenario.hzLabel;
+      if (titleEl) titleEl.textContent = scenario.title;
+      if (descEl) descEl.textContent = scenario.desc;
+      if (fEl) fEl.textContent = scenario.freqText;
+      if (nEl) nEl.textContent = scenario.noiseText;
+      if (cEl) cEl.textContent = scenario.confText;
+
+      const canvas = document.getElementById(`audio-viz-canvas`);
+      if (!canvas) return;
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      const w = canvas.clientWidth || 540;
+      const h = 220;
+      canvas.width = w;
+      canvas.height = h;
+
+      const ink = getThemeToken(`--on-surface`) || `#1a1a1a`;
+      const blue = getThemeToken(`--tertiary`) || `#0055ff`;
+      const red = getThemeToken(`--secondary`) || `#e63b2e`;
+      const yellow = getThemeToken(`--primary-container`) || `#ffcc00`;
+      const gridColor = getThemeToken(`--outline-variant`) || `#d0cbc3`;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Top half: Time-domain waveform
+      const waveMid = 56;
+      ctx.strokeStyle = gridColor;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, waveMid);
+      ctx.lineTo(w, waveMid);
+      ctx.stroke();
+
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      const cycles = scenario.toneFreq / 70;
+      for (let x = 0; x < w; x++) {
+        const t = (x / w) * Math.PI * 2 * cycles;
+        const pseudoJitter = Math.sin(x * 0.73) * Math.cos(x * 0.31) * scenario.noiseLevel * 36;
+        const y = waveMid + Math.sin(t) * (30 * (1 - scenario.noiseLevel * 0.45)) + pseudoJitter;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Divider rule
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, 114);
+      ctx.lineTo(w, 114);
+      ctx.stroke();
+
+      // Bottom half: Frequency Spectrum Bars (Bauhaus flat solid bars)
+      const bars = scenario.bars;
+      const barAreaTop = 128;
+      const barAreaHeight = 68;
+      const gap = 10;
+      const barW = Math.max(16, Math.floor((w - gap * (bars.length + 1)) / bars.length));
+      const freqLabels = [`125Hz`, `250Hz`, `500Hz`, `1kHz`, `1.5k`, `2kHz`, `3kHz`, `4kHz`];
+
+      bars.forEach((val, i) => {
+        const bh = Math.round((val / 100) * barAreaHeight);
+        const bx = gap + i * (barW + gap);
+        const by = barAreaTop + (barAreaHeight - bh);
+
+        if (appState.audioScenario === `fault` && i >= 4) {
+          ctx.fillStyle = red;
+        } else if (appState.audioScenario === `noise`) {
+          ctx.fillStyle = yellow;
+        } else {
+          ctx.fillStyle = i < 3 ? blue : ink;
+        }
+        ctx.fillRect(bx, by, barW, bh);
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(bx, by, barW, bh);
+
+        ctx.fillStyle = ink;
+        ctx.font = `700 10px Space Grotesk, sans-serif`;
+        ctx.textAlign = `center`;
+        ctx.fillText(freqLabels[i] || ``, bx + barW / 2, h - 6);
+      });
+    }
+
+    function selectAudioScenario(key) {
+      if (!AUDIO_SCENARIOS[key]) return;
+      appState.audioScenario = key;
+      appState.audioTouched = true;
+      renderAudioLab();
+      updateProgressUI();
+      persistState();
+    }
+
+    function playSyntheticTone() {
+      const scenario = AUDIO_SCENARIOS[appState.audioScenario] || AUDIO_SCENARIOS.command;
+      const fb = document.getElementById(`audio-play-feedback`);
+      appState.audioTouched = true;
+      updateProgressUI();
+      persistState();
+
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) {
+          if (fb) fb.textContent = `Peramban tidak mendukung Web Audio; amati bentuk gelombang di kanvas.`;
+          return;
+        }
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = appState.audioScenario === `fault` ? `sawtooth` : `sine`;
+        osc.frequency.setValueAtTime(scenario.toneFreq, ctx.currentTime);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.55);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.55);
+        if (fb) fb.textContent = `Memutar simulasi frekuensi ${scenario.toneFreq} Hz (${scenario.title}).`;
+      } catch (e) {
+        if (fb) fb.textContent = `Audio dibatasi pratinjau; perhatikan pola tinggi gelombang pada grafik.`;
+      }
+    }
+
+    /* ==================== LAB 3: CAREERS ==================== */
+    function renderCareerLab() {
+      const filterBtns = document.querySelectorAll(`[data-filter]`);
+      filterBtns.forEach(b => {
+        b.classList.toggle(`is-active`, b.dataset.filter === appState.careerFilter);
+      });
+
+      const list = CAREERS.filter(c => appState.careerFilter === `all` || c.majors.includes(appState.careerFilter));
+      const countEl = document.getElementById(`career-count-label`);
+      if (countEl) countEl.textContent = `Menampilkan ${list.length} Profesi`;
+
+      if (!list.some(c => c.id === appState.selectedCareerId) && list.length > 0) {
+        appState.selectedCareerId = list[0].id;
+      }
+
+      const cardListEl = document.getElementById(`career-card-list`);
+      if (cardListEl) {
+        cardListEl.innerHTML = list.map(c => `
+          <button type="button" class="career-card ${c.id === appState.selectedCareerId ? `is-selected` : ``}" onclick="selectCareer('${c.id}')">
+            <span class="label-voice" style="font-size:0.7rem;">${c.majorText}</span>
+            <strong style="font-family:var(--font-headline); font-size:1.05rem; line-height:1.2;">${c.title}</strong>
+            <span style="font-size:0.85rem; color:var(--on-surface-variant);">${c.entry}</span>
+          </button>
+        `).join(``);
+      }
+
+      const active = CAREERS.find(c => c.id === appState.selectedCareerId) || CAREERS[0];
+      if (!active) return;
+
+      const entryEl = document.getElementById(`career-detail-entry`);
+      const majorsEl = document.getElementById(`career-detail-majors`);
+      const titleEl = document.getElementById(`career-detail-title`);
+      const sumEl = document.getElementById(`career-detail-summary`);
+      const taskEl = document.getElementById(`career-detail-task`);
+      const smkEl = document.getElementById(`career-detail-smk`);
+      const chartEl = document.getElementById(`career-svg-chart`);
+
+      if (entryEl) entryEl.textContent = active.entry;
+      if (majorsEl) majorsEl.textContent = active.majorText;
+      if (titleEl) titleEl.textContent = active.title;
+      if (sumEl) sumEl.textContent = active.summary;
+      if (taskEl) taskEl.textContent = active.task;
+      if (smkEl) smkEl.textContent = active.smkPrep;
+
+      if (chartEl) {
+        const metrics = [
+          { label: `Koding & Logika`, val: active.skills.koding, color: `var(--data-2)` },
+          { label: `Kurasi & Analisis Data`, val: active.skills.data, color: `var(--data-3)` },
+          { label: `Desain / Domain`, val: active.skills.desain, color: `var(--data-4)` },
+          { label: `Etika & Regulasi`, val: active.skills.etika, color: `var(--data-1)` }
+        ];
+        chartEl.innerHTML = metrics.map(m => `
+          <div class="bar-meter-row" style="margin-bottom:var(--space-xs);">
+            <span style="font-size:0.85rem;">${m.label}</span>
+            <div class="bar-track" style="height:16px;"><div class="bar-fill" style="width:${m.val}%; background:${m.color};"></div></div>
+            <strong class="tabular" style="text-align:right; font-size:0.85rem;">${m.val}</strong>
+          </div>
+        `).join(``);
+      }
+    }
+
+    function filterCareers(filterKey) {
+      appState.careerFilter = filterKey;
+      appState.careerTouched = true;
+      renderCareerLab();
+      updateProgressUI();
+      persistState();
+    }
+
+    function selectCareer(careerId) {
+      appState.selectedCareerId = careerId;
+      appState.careerTouched = true;
+      renderCareerLab();
+      updateProgressUI();
+      persistState();
+    }
+
+    /* ==================== LAB 4: ETHICS DILEMMA ==================== */
+    function renderEthicsLab() {
+      const tabsEl = document.getElementById(`dilemma-tabs`);
+      const readoutEl = document.getElementById(`ethics-score-readout`);
+      const tagEl = document.getElementById(`dilemma-tag`);
+      const titleEl = document.getElementById(`dilemma-title`);
+      const ctxEl = document.getElementById(`dilemma-context`);
+      const optsEl = document.getElementById(`dilemma-options`);
+      const fbEl = document.getElementById(`dilemma-feedback`);
+
+      const doneCount = Object.keys(appState.ethicsChoices).length;
+      if (readoutEl) readoutEl.textContent = `Skenario Selesai: ${doneCount} / ${ETHICS_DILEMMAS.length}`;
+
+      if (tabsEl) {
+        tabsEl.innerHTML = ETHICS_DILEMMAS.map((d, idx) => {
+          const isPicked = appState.ethicsChoices[d.id] !== undefined;
+          const isActive = d.id === appState.activeDilemmaId;
+          return `<button type="button" class="btn ${isActive ? `is-active` : ``}" onclick="selectDilemma('${d.id}')">Kasus ${idx + 1} ${isPicked ? `· Terjawab` : ``}</button>`;
+        }).join(``);
+      }
+
+      const current = ETHICS_DILEMMAS.find(d => d.id === appState.activeDilemmaId) || ETHICS_DILEMMAS[0];
+      if (!current) return;
+
+      if (tagEl) tagEl.textContent = current.tag;
+      if (titleEl) titleEl.textContent = current.title;
+      if (ctxEl) ctxEl.textContent = current.context;
+
+      const userChoice = appState.ethicsChoices[current.id];
+      if (optsEl) {
+        optsEl.innerHTML = current.options.map(opt => `
+          <button type="button" class="btn option-btn ${userChoice === opt.key ? `is-active` : ``}" onclick="chooseDilemmaOption('${current.id}', '${opt.key}')">
+            ${opt.text}
+          </button>
+        `).join(``);
+      }
+
+      if (fbEl) {
+        if (userChoice) {
+          const matched = current.options.find(o => o.key === userChoice);
+          if (matched) {
+            fbEl.innerHTML = `
+              <div class="feedback-box ${matched.correct ? `feedback-ok` : `feedback-err`}">
+                <strong>${matched.correct ? `Keputusan Etis &amp; Hukum Tepat:` : `Risiko Etis / Hukum Terdeteksi:`}</strong> ${matched.msg}
+              </div>
+            `;
+          }
+        } else {
+          fbEl.innerHTML = `<p style="font-size:0.88rem; color:var(--on-surface-variant);">Pilih salah satu tindakan di atas untuk melihat analisis dampak etis dan hukum.</p>`;
+        }
+      }
+    }
+
+    function selectDilemma(id) {
+      appState.activeDilemmaId = id;
+      renderEthicsLab();
+      persistState();
+    }
+
+    function chooseDilemmaOption(dilemmaId, optKey) {
+      appState.ethicsChoices[dilemmaId] = optKey;
+      renderEthicsLab();
+      updateProgressUI();
+      persistState();
+    }
+
+    /* ==================== EVALUASI AKHIR & REFLEKSI ==================== */
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      const scoreEl = document.getElementById(`quiz-total-score`);
+      const noteEl = document.getElementById(`quiz-summary-note`);
+      if (!container) return;
+
+      container.innerHTML = QUIZ_QUESTIONS.map(q => {
+        const picked = appState.quizAnswers[q.id];
+        const hasPicked = picked !== undefined;
+        const isCorrect = picked === q.correct;
+        return `
+          <div class="quiz-item">
+            <strong style="display:block; margin-bottom:var(--space-sm);">${q.prompt}</strong>
+            <div class="quiz-options">
+              ${q.options.map((optText, idx) => `
+                <button type="button" class="btn option-btn ${picked === idx ? `is-active` : ``}" onclick="answerQuiz('${q.id}', ${idx})">
+                  ${String.fromCharCode(65 + idx)}. ${optText}
+                </button>
+              `).join(``)}
+            </div>
+            ${hasPicked ? `
+              <div class="feedback-box ${isCorrect ? `feedback-ok` : `feedback-err`}" style="margin-top:var(--space-sm);">
+                <strong>${isCorrect ? `Benar!` : `Kurang Tepat:`}</strong> ${q.explain}
+              </div>
+            ` : ``}
+          </div>
+        `;
+      }).join(``);
+
+      const answered = Object.keys(appState.quizAnswers).length;
+      const correctCount = QUIZ_QUESTIONS.filter(q => appState.quizAnswers[q.id] === q.correct).length;
+      if (scoreEl) scoreEl.textContent = `${correctCount} / ${QUIZ_QUESTIONS.length} Benar`;
+      if (noteEl) {
+        if (answered < QUIZ_QUESTIONS.length) {
+          noteEl.textContent = `Sudah dijawab ${answered} dari ${QUIZ_QUESTIONS.length} soal.`;
+        } else if (correctCount >= 5) {
+          noteEl.textContent = `Luar biasa! Kamu menguasai konsep literasi, mekanisme pola, karier, dan etika tanggung jawab KA.`;
+        } else {
+          noteEl.textContent = `Tinjau kembali umpan balik pada soal yang masih keliru untuk memperdalam pemahamanmu.`;
+        }
+      }
+    }
+
+    function answerQuiz(qId, optionIdx) {
+      appState.quizAnswers[qId] = optionIdx;
+      renderQuiz();
+      updateProgressUI();
+      persistState();
+    }
+
+    function saveReflection(val) {
+      appState.reflectionText = val;
+      const st = document.getElementById(`reflection-status`);
+      if (st) st.textContent = val.trim() ? `Catatan refleksi diperbarui (${val.trim().length} karakter).` : `Catatan tersimpan otomatis di sesi belajarmu.`;
+      persistState();
+    }
+
+    function renderAllModules() {
+      renderLab1();
+      renderVisionLab();
+      renderAudioLab();
+      renderCareerLab();
+      renderEthicsLab();
+      renderQuiz();
+      updateProgressUI();
+    }
+
+    /* ==================== SCROLL REVEAL & INIT ==================== */
+    function initScrollReveal() {
+      const els = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach(el => el.classList.add(`is-visible`));
+        return;
+      }
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(el => obs.observe(el));
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (err) {
+        // Ignore if host shim is absent
+      }
+
+      const refl = document.getElementById(`reflection-input`);
+      if (refl && typeof appState.reflectionText === `string`) {
+        refl.value = appState.reflectionText;
+      }
+
+      renderAllModules();
+      initScrollReveal();
+
+      window.addEventListener(`resize`, () => {
+        renderAudioLab();
+      });
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        // Safe fallback
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,2708 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>BAB 6: Alat Ukur — Dasar-Dasar TJKT Kelas X SMK (Fase E)</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #00703c;
+      --positive-container: #e2f2e9;
+      --warning: #b35900;
+      --warning-container: #fff2e2;
+      --error-container: #fdeae7;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-rule-error: 5px solid var(--error);
+      --inset-rule-positive: 5px solid var(--positive);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Focus token */
+      --focus: var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.4rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.08;
+      margin-bottom: var(--space-md);
+      max-width: 24ch;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: var(--space-sm);
+    }
+    h4 {
+      font-size: var(--body-size);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: var(--space-xs);
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+    ul, ol {
+      margin: 0 0 var(--space-md) 0;
+      padding-left: var(--space-lg);
+      max-width: 68ch;
+    }
+    li { margin-bottom: var(--space-xs); }
+    .caption {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Links */
+    a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: text-decoration-thickness var(--dur-micro) var(--ease-out);
+    }
+    a:hover { text-decoration-thickness: 3px; }
+    a:visited { color: var(--secondary); }
+    a:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    /* Handbook Treatment 1: Top index header & step badges */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .index-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .status-tag--positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .status-tag--warning {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+    .status-tag--error {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 1rem;
+      margin-top: 2px;
+    }
+
+    /* Handbook Treatment 2: Inset blue rule */
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .inset--white {
+      background: var(--background);
+    }
+    .inset--error {
+      border-left: var(--inset-rule-error);
+      background: var(--background);
+    }
+    .inset--positive {
+      border-left: var(--inset-rule-positive);
+      background: var(--surface-container-low);
+    }
+
+    /* Handbook Treatment 3: Grounded action buttons */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: 0.65rem var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      box-shadow: var(--button-ground);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .button:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary), var(--on-surface) 18%);
+    }
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+    }
+    .button--secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .button--active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--button-ground);
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+    }
+    .button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: var(--space-md);
+    }
+
+    /* Quick Jump TOC */
+    .toc-strip {
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) 0;
+      margin: var(--space-md) 0 var(--space-lg) 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      align-items: center;
+    }
+    .toc-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Key figure strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .kpi-tile {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+    .kpi-label {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Ruled Tables (Handbook style: no vertical lines, no zebra) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-bottom: var(--space-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96875rem;
+    }
+    th {
+      text-align: left;
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 2px solid var(--on-surface);
+      vertical-align: bottom;
+    }
+    td {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    tr.is-selected td {
+      background: var(--primary-container);
+    }
+
+    /* Asymmetric split layout for Explorer & Simulator */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-bottom: var(--space-lg);
+    }
+    .split-layout--wide-left {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    }
+
+    /* Tool List Selector */
+    .tool-list {
+      border-top: 1px solid var(--outline-variant);
+    }
+    .tool-row {
+      width: 100%;
+      text-align: left;
+      background: var(--background);
+      border: 0;
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md) var(--space-sm);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-family: inherit;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .tool-row:hover {
+      background: var(--surface-container-low);
+    }
+    .tool-row.is-active {
+      background: var(--surface-container-low);
+      border-left: 5px solid var(--primary);
+      padding-left: var(--space-md);
+    }
+    .tool-row:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: -2px;
+      box-shadow: var(--focus-bar);
+    }
+    .tool-row-title {
+      font-weight: 700;
+      font-size: 1.0625rem;
+      display: block;
+    }
+    .tool-row-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Form Controls */
+    .field-group {
+      margin-bottom: var(--space-md);
+    }
+    .field-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      margin-bottom: var(--space-xs);
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    input[type="number"],
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.55rem var(--space-sm);
+      min-height: 44px;
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .dual-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(90px, 0.7fr);
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    /* Summary Key-Value List */
+    .summary-list {
+      border-top: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-md);
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .summary-key {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .summary-val {
+      font-family: var(--font-mono);
+      text-align: right;
+      color: var(--on-surface);
+    }
+
+    /* SVG Container Panels */
+    .instrument-stage {
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .meter-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 300px;
+    }
+    .formula-box {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      margin-top: var(--space-sm);
+    }
+    .result-readout {
+      font-family: var(--font-mono);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.15;
+    }
+
+    /* LAN Tester Simulator */
+    .lan-unit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .lan-box {
+      background: var(--background);
+      border: 2px solid var(--outline);
+      padding: var(--space-md);
+    }
+    .lan-box-head {
+      font-weight: 800;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+      margin-bottom: var(--space-sm);
+      display: flex;
+      justify-content: space-between;
+    }
+    .led-strip {
+      display: grid;
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .led-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: var(--space-xs) 2px;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+    .led-dot {
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--outline);
+      background: var(--surface-container-high);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .led-cell.is-lit .led-dot {
+      background: var(--positive);
+      border-color: var(--positive);
+    }
+    .led-cell.is-fault .led-dot {
+      background: var(--error);
+      border-color: var(--error);
+    }
+    .led-cell.is-cross .led-dot {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+
+    /* Terminal Output (Ping Test Simulation) */
+    .cli-panel {
+      background: var(--on-surface);
+      color: var(--background);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      line-height: 1.5;
+      padding: var(--space-md);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      margin-top: var(--space-sm);
+    }
+
+    /* Checklist SOP */
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 var(--space-md) 0;
+      border-top: 1px solid var(--outline-variant);
+    }
+    .check-item {
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) 0;
+      margin: 0;
+    }
+    .check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      cursor: pointer;
+      min-height: 44px;
+      padding: var(--space-xs) 0;
+    }
+    .check-label input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      min-height: 24px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Quiz Styling */
+    .quiz-card {
+      border-top: 1px solid var(--outline-variant);
+      padding: var(--space-lg) 0;
+    }
+    .quiz-q-title {
+      font-weight: 700;
+      font-size: 1.0625rem;
+      margin-bottom: var(--space-md);
+      max-width: 68ch;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .quiz-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border: 2px solid var(--outline-variant);
+      background: var(--background);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+    .quiz-opt.is-chosen {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .quiz-opt.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+    .quiz-opt:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+    .quiz-opt-key {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Collapsible details (progressive disclosure) */
+    details {
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) 0;
+      margin-bottom: var(--space-md);
+    }
+    summary {
+      font-weight: 700;
+      color: var(--tertiary);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    summary:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      box-shadow: var(--focus-underline);
+    }
+    .details-body {
+      padding-top: var(--space-sm);
+    }
+
+    .feedback-inline {
+      font-weight: 700;
+      margin-top: var(--space-xs);
+    }
+    .feedback-inline--ok { color: var(--positive); }
+    .feedback-inline--err { color: var(--error); }
+
+    footer {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive container & mobile rules */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .lan-unit-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 780px) {
+      .split-layout,
+      .split-layout--wide-left {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .dual-input-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .result-readout {
+        font-size: 1.55rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Top Index Header -->
+    <div class="index-header">
+      <span>SMK KELAS X · DASAR-DASAR TJKT (FASE E) · BAB 6</span>
+      <div class="index-meta">
+        <span>PANDUAN &amp; SIMULATOR ALAT UKUR</span>
+        <span class="status-tag" id="header-progress-tag">PROGRES: 0%</span>
+      </div>
+    </div>
+
+    <!-- Hero Title & Intro -->
+    <header>
+      <h1>Alat Ukur Jaringan Komputer dan Telekomunikasi</h1>
+      <p>
+        Pembangunan infrastruktur jaringan tidak pernah lepas dari pengukuran yang akurat. Sebelum jaringan resmi beroperasi maupun saat pemeliharaan berlangsung, teknisi TJKT wajib menguasai pemilihan, pengoperasian, pembacaan, hingga perawatan alat ukur perangkat keras dan perangkat lunak.
+      </p>
+
+      <div class="toc-strip" aria-label="Navigasi bab">
+        <span class="toc-label">Lompat ke bagian:</span>
+        <a href="#hakikat">1. Hakikat &amp; Klasifikasi</a>
+        <a href="#penggunaan">2. Cara Penggunaan</a>
+        <a href="#simulator">3. Simulator &amp; Kalkulator</a>
+        <a href="#pemeliharaan">4. Pemeliharaan &amp; SOP</a>
+        <a href="#kuis">5. Uji Kompetensi &amp; Refleksi</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-tile">
+          <div class="kpi-label">Klasifikasi Alat Ukur</div>
+          <div class="kpi-value">8 Alat</div>
+          <p class="kpi-desc">5 perangkat keras dan 3 perangkat lunak diagnostik jaringan.</p>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-label">Prioritas Utama Fase E</div>
+          <div class="kpi-value">2 Alat Inti</div>
+          <p class="kpi-desc">LAN Tester dan Multimeter wajib dikuasai sejak Kelas X.</p>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-label">Pilar Pemeliharaan</div>
+          <div class="kpi-value">3 Metode</div>
+          <p class="kpi-desc">Preventif, korektif, dan kualitatif berbasis SOP industri.</p>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-label">Skor Uji Kompetensi</div>
+          <div class="kpi-value" id="hero-quiz-score">Belum Diuji</div>
+          <p class="kpi-desc">10 soal skenario lapangan dan hitung multimeter analog.</p>
+        </div>
+      </div>
+
+      <details>
+        <summary>Lihat Capaian Pembelajaran Fase E &amp; Keterampilan Prasyarat Siswa</summary>
+        <div class="details-body">
+          <p>
+            Berdasarkan Keputusan Kepala BSKAP Kemendikbudristek Nomor 033/H/KR/2022 dan pembaruan 032/H/KR/2024, pada akhir Fase E peserta didik mampu memahami jenis alat ukur dan penggunaannya, serta melakukan pemeliharaan alat ukur untuk seluruh jaringan komputer dan sistem telekomunikasi.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Aktivitas Pengukuran</th>
+                  <th>Kemampuan Prasyarat</th>
+                  <th>Prioritas Fase E</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>LAN Tester (Kabel Tembaga)</td>
+                  <td>Mengenal visualisasi kabel LAN (UTP/STP RJ45) dan konektor RJ11</td>
+                  <td><span class="status-tag">Mendesak &amp; Esensial</span></td>
+                </tr>
+                <tr>
+                  <td>Multimeter &amp; Earth Tester</td>
+                  <td>Mengenal istilah AC/DC, tegangan (Volt), arus (Ampere), dan hambatan (Ohm)</td>
+                  <td><span class="status-tag">Multimeter: Esensial</span></td>
+                </tr>
+                <tr>
+                  <td>OPM &amp; OTDR (Fiber Optik)</td>
+                  <td>Mengenal istilah <em>loss</em>, daya optik, adapter, <em>patch cord</em>, dan konektor optik</td>
+                  <td><span class="status-tag">Lanjutan ke Fase F</span></td>
+                </tr>
+                <tr>
+                  <td>Speed Test &amp; Ping Test</td>
+                  <td>Mampu mengoperasikan peramban (<em>browser</em>) atau Command Prompt</td>
+                  <td><span class="status-tag">Praktik Pendukung</span></td>
+                </tr>
+                <tr>
+                  <td>Wi-Fi Analyzer</td>
+                  <td>Mampu mengunduh dan menjalankan aplikasi pada ponsel seluler</td>
+                  <td><span class="status-tag">Praktik Pendukung</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </header>
+
+    <!-- SECTION 1: HAKIKAT & KLASIFIKASI -->
+    <section id="hakikat" aria-labelledby="heading-hakikat">
+      <div class="section-head">
+        <span class="step-badge">1</span>
+        <div>
+          <h2 id="heading-hakikat">Alat ukur terbagi atas perangkat keras fisik dan perangkat lunak diagnostik</h2>
+          <p class="caption">Subbab A — Hakikat, Klasifikasi, Fungsi Tombol, dan Spesifikasi Merek</p>
+        </div>
+      </div>
+
+      <p>
+        Dalam pekerjaan Teknik Jaringan Komputer dan Telekomunikasi, alat ukur digunakan pada dua momen penting: <strong>pra-operasional</strong> (memastikan kelayakan jaringan sebelum dipakai pelanggan) dan <strong>pemeliharaan</strong> (melacak sumber gangguan saat koneksi bermasalah). Secara umum, alat ukur dibedakan menjadi alat ukur <strong>perangkat keras (<em>hardware</em>)</strong> dan <strong>perangkat lunak (<em>software</em>)</strong>.
+      </p>
+
+      <div class="button-row" role="group" aria-label="Filter kategori alat ukur">
+        <button type="button" class="button button--active" id="filter-all" onclick="setToolFilter('all')">Semua Alat (8)</button>
+        <button type="button" class="button button--secondary" id="filter-hw" onclick="setToolFilter('hardware')">Perangkat Keras (5)</button>
+        <button type="button" class="button button--secondary" id="filter-sw" onclick="setToolFilter('software')">Perangkat Lunak (3)</button>
+      </div>
+
+      <div class="split-layout">
+        <div>
+          <div class="tool-list" id="tool-list-container" role="listbox" aria-label="Daftar alat ukur TJKT"></div>
+        </div>
+        <div class="inset" id="tool-detail-panel" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <h3>Studi Kasus Pemilihan Alat Ukur yang Tepat</h3>
+      <p>
+        Di lapangan, teknisi tidak cukup hanya tahu nama alat—ia harus memilih merek dan spesifikasi yang sesuai dengan masalah. Uji kemampuanmu memilih spesifikasi alat untuk lima kasus nyata berikut:
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kasus Permasalahan Lapangan</th>
+              <th>Pilihan Alat / Spesifikasi</th>
+              <th>Status &amp; Penjelasan</th>
+            </tr>
+          </thead>
+          <tbody id="case-matcher-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CARA PENGGUNAAN -->
+    <section id="penggunaan" aria-labelledby="heading-penggunaan">
+      <div class="section-head">
+        <span class="step-badge">2</span>
+        <div>
+          <h2 id="heading-penggunaan">Prosedur penggunaan menentukan keselamatan teknisi dan keakuratan hasil ukur</h2>
+          <p class="caption">Subbab B — Langkah Kerja Pengukuran Perangkat Keras dan Perangkat Lunak</p>
+        </div>
+      </div>
+
+      <p>
+        Kesalahan memilih batas ukur atau memasang probe dapat merusak alat ukur sekaligus membahayakan teknisi. Ikuti prosedur standar untuk delapan alat ukur TJKT berikut, mulai dari dua instrumen prioritas Fase E (LAN Tester dan Multimeter) hingga perangkat fiber optik dan perangkat lunak uji jaringan.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Alat Ukur</th>
+              <th>Persiapan &amp; Kalibrasi Awal</th>
+              <th>Langkah Pengukuran Inti</th>
+              <th>Hal Kritis yang Wajib Diperhatikan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. LAN Tester</strong><br><span class="caption">Prioritas Fase E</span></td>
+              <td>Periksa baterai 9V dan pastikan kedua ujung kabel RJ45/RJ11 terpasang rapat pada soket <em>Master</em> dan <em>Remote</em>.</td>
+              <td>Geser sakelar ke <code>ON</code> (normal) atau <code>S</code> (lambat). Amati urutan nyala lampu LED 1–8 dan G secara berurutan pada Master dan Remote.</td>
+              <td>Pada kabel <em>straight-through</em>, LED 1–8 menyala serempak di angka yang sama. LED mati menandakan kabel putus atau konektor gagal terjepit.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Multimeter Analog</strong><br><span class="caption">Prioritas Fase E</span></td>
+              <td>Atur sekrup <em>zero-adjust</em> agar jarum tepat di angka 0 kiri. Khusus mode Ohm (Ω), satukan kedua probe lalu putar <code>0 Ω ADJ</code> hingga jarum tepat di 0 kanan.</td>
+              <td>Putar sakelar pemilih ke mode (DCV, ACV, DCA, atau Ω) dengan batas ukur lebih tinggi dari nilai perkiraan, tempelkan probe, lalu baca skala meter.</td>
+              <td><strong>Jangan mengukur tegangan</strong> saat sakelar berada di posisi Ohm (Ω) atau DCA karena dapat membakar sekring dan kumparan alat.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Earth Tester</strong><br><span class="caption">Grounding</span></td>
+              <td>Cek baterai via sakelar pemilih dan pastikan tegangan tanah tidak mengganggu pengukuran. Tancapkan dua pasak besi bantu berjarak 5–10 m.</td>
+              <td>Hubungkan kabel hijau (E), kuning (P), dan merah (C). Tekan dan putar tombol oranye (<em>press to test</em>) searah jarum jam untuk mengunci pembacaan.</td>
+              <td>Standar nilai tahanan pentanahan yang baik untuk menara/perangkat telekomunikasi umumnya di bawah 1–5 Ω sesuai spesifikasi instalasi.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Optical Power Meter (OPM)</strong><br><span class="caption">Fiber Optik</span></td>
+              <td>Bersihkan ujung konektor <em>patch cord</em> dan pastikan lubang adapter bersih dari debu sebelum menghubungkan serat optik.</td>
+              <td>Nyalakan alat, pilih panjang gelombang (<code>λ</code>) sesuai sumber laser (misal 1.310, 1.490, atau 1.550 nm), lalu baca nilai daya pada satuan <code>dBm</code>.</td>
+              <td>Jangan pernah menatap langsung ujung serat optik aktif karena sinar laser inframerah tidak terlihat mata namun merusak retina.</td>
+            </tr>
+            <tr>
+              <td><strong>5. OTDR</strong><br><span class="caption">Fiber Optik</span></td>
+              <td>Bersihkan konektor dan gunakan <em>launch cable</em> bila perlu. Atur parameter <code>IOR</code> (indeks bias), <code>Distance Range</code>, <code>Pulse Width</code>, dan <code>Duration</code>.</td>
+              <td>Mulai pemindaian. Amati grafik jejak (<em>trace</em>) untuk membaca total atenuasi (dB/km), lokasi sambungan (<em>splice</em>), bengkokan (<em>macrobend</em>), dan titik putus.</td>
+              <td>Jika mengukur saluran fiber yang sedang aktif (<em>live</em>), wajib memakai OTDR dengan panjang gelombang <strong>1.625 nm</strong> (contoh: Joinwit JW3302F).</td>
+            </tr>
+            <tr>
+              <td><strong>6. Speed Test</strong><br><span class="caption">Software</span></td>
+              <td>Pastikan perangkat terhubung ke jaringan target dan hentikan sementara unduhan/<em>streaming</em> lain agar tidak memengaruhi hasil.</td>
+              <td>Buka layanan uji kecepatan di peramban, pilih server terdekat, lalu tekan tombol <code>GO</code> untuk mengukur ping, <em>download</em>, dan <em>upload</em> (Mbps).</td>
+              <td>Bandingkan hasil pengukuran dengan paket <em>bandwidth</em> berlangganan pada proses bisnis layanan pelanggan.</td>
+            </tr>
+            <tr>
+              <td><strong>7. Wi-Fi Analyzer</strong><br><span class="caption">Software</span></td>
+              <td>Aktifkan Wi-Fi dan izin lokasi pada ponsel seluler, lalu buka aplikasi Wi-Fi Analyzer di area titik akses (<em>access point</em>).</td>
+              <td>Pantau grafik kekuatan sinyal (dBm) dan kepadatan kanal pada pita 2,4 GHz atau 5 GHz untuk mengevaluasi tumpang tindih kanal.</td>
+              <td>Sinyal sekitar −30 hingga −65 dBm tergolong kuat dan stabil; di bawah −80 dBm koneksi mudah terputus.</td>
+            </tr>
+            <tr>
+              <td><strong>8. Ping Test</strong><br><span class="caption">Software</span></td>
+              <td>Buka Command Prompt / Terminal pada komputer yang sudah terkonfigurasi alamat IP atau terhubung ke jaringan.</td>
+              <td>Ketik perintah <code class="mono">ping [alamat IP atau domain]</code>, lalu amati waktu respons (<code>time=..ms</code>), <code>TTL</code>, dan persentase <em>packet loss</em>.</td>
+              <td>Pesan <code>Request timed out</code> atau <code>Destination host unreachable</code> menandakan gangguan jalur, <em>firewall</em>, atau konfigurasi IP.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SIMULATOR INTERAKTIF -->
+    <section id="simulator" aria-labelledby="heading-simulator">
+      <div class="section-head">
+        <span class="step-badge">3</span>
+        <div>
+          <h2 id="heading-simulator">Simulasi pembacaan multimeter analog dan pengujian kabel LAN</h2>
+          <p class="caption">Laboratorium Virtual — Hitung Skala Jarum Sunwa YX-360TR &amp; Uji Jalur Kabel UTP</p>
+        </div>
+      </div>
+
+      <div class="inset">
+        <h4>Rumus Pembacaan Multimeter Analog</h4>
+        <p style="margin-bottom: var(--space-sm);">
+          Untuk pengukuran <strong>Tegangan DC (DCV)</strong>, <strong>Tegangan AC (ACV)</strong>, dan <strong>Arus DC (DCA)</strong>, nilai ukur dihitung dari perbandingan batas ukur terhadap skala maksimal yang dipilih:
+        </p>
+        <div class="formula-box">
+          Hasil Pengukuran = (Batas Ukur / Skala Meter Maksimal) × Penunjukan Jarum
+        </div>
+        <p style="margin-top: var(--space-sm); margin-bottom: 0;">
+          Sedangkan untuk pengukuran <strong>Hambatan / Resistansi (Ω)</strong>, pembacaan mengikuti skala teratas (dibaca dari <strong>kanan ke kiri</strong>) lalu dikalikan faktor pengali sakelar (×1, ×10, ×100, ×1k, ×10k):
+          <span class="mono"><strong>Hasil = Penunjukan Jarum Ω × Pengali</strong></span>.
+        </p>
+      </div>
+
+      <!-- SIMULATOR A: ANALOG MULTIMETER -->
+      <h3>Simulator A: Kalkulator &amp; Jarum Multimeter Analog (Sunwa YX-360TR)</h3>
+      <p>
+        Geser penunjukan jarum atau pilih salah satu soal praktik dari Buku Panduan (Aktivitas Kelompok 3.2) untuk mengamati posisi jarum pada busur skala dan cara perhitungannya secara langsung.
+      </p>
+
+      <div class="button-row" aria-label="Preset soal Aktivitas 3.2">
+        <button type="button" class="button button--secondary" onclick="loadMeterPreset('dca_25ma')">Soal 1: 25 mA (185)</button>
+        <button type="button" class="button button--secondary" onclick="loadMeterPreset('dcv_50v')">Soal 2: 50 VDC (185)</button>
+        <button type="button" class="button button--secondary" onclick="loadMeterPreset('dca_025a')">Soal 3: 0,25 A (60)</button>
+        <button type="button" class="button button--secondary" onclick="loadMeterPreset('dcv_250v')">Soal 4: 250 VDC (60)</button>
+        <button type="button" class="button button--secondary" onclick="loadMeterPreset('ohm_10k')">Soal 5: ×10 kΩ (7,5)</button>
+        <button type="button" class="button button--secondary" onclick="loadMeterPreset('ohm_1k')">Soal 6: ×1 kΩ (44)</button>
+      </div>
+
+      <div class="split-layout split-layout--wide-left">
+        <div>
+          <div class="instrument-stage">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+              <span class="status-tag" id="meter-mode-badge">MODE: ARUS DC (DCA)</span>
+              <span class="caption mono" id="meter-model-label" style="margin: 0;">MODEL ACUAN: SUNWA YX-360TR</span>
+            </div>
+
+            <!-- Interactive Precision SVG Analog Meter -->
+            <svg class="meter-svg" viewBox="0 0 520 300" role="img" aria-labelledby="svg-meter-title">
+              <title id="svg-meter-title">Tampilan Skala Jarum Multimeter Analog Interaktif</title>
+              <!-- Outer Bezel -->
+              <rect x="10" y="10" width="500" height="280" fill="var(--background)" stroke="var(--outline)" stroke-width="3"></rect>
+              <rect x="22" y="22" width="476" height="256" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+
+              <!-- Ohm Scale Arc (Top, reversed ∞ on left to 0 on right) -->
+              <path d="M 80 215 A 195 195 0 0 1 440 215" fill="none" stroke="var(--tertiary)" stroke-width="3"></path>
+              <!-- DCV/DCA Scale Arc (Middle) -->
+              <path d="M 105 225 A 168 168 0 0 1 415 225" fill="none" stroke="var(--outline)" stroke-width="2.5"></path>
+              <!-- Mirror Anti-Parallax Band -->
+              <path d="M 128 232 A 142 142 0 0 1 392 232" fill="none" stroke="var(--data-context)" stroke-width="6" opacity="0.45"></path>
+
+              <!-- Scale Markings generated dynamically by JS -->
+              <g id="svg-scale-ticks"></g>
+
+              <!-- Center Labels -->
+              <text x="58" y="96" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="var(--tertiary)">Ω</text>
+              <text x="56" y="138" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="var(--on-surface)">DCV·A</text>
+              <text x="260" y="190" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface-variant)">MULTIMETER ANALOG</text>
+
+              <!-- Pivot & Needle (pivot at 260, 268; radius 198) -->
+              <line id="svg-meter-needle" x1="260" y1="268" x2="260" y2="70" stroke="var(--error)" stroke-width="3.5" stroke-linecap="square"></line>
+              <circle cx="260" cy="268" r="12" fill="var(--outline)"></circle>
+              <circle cx="260" cy="268" r="5" fill="var(--surface-container-low)"></circle>
+            </svg>
+
+            <div style="margin-top: var(--space-md); border-top: 1px solid var(--outline-variant); padding-top: var(--space-md);">
+              <div class="kpi-label">HASIL PEMBACAAN AKHIR</div>
+              <div class="result-readout" id="meter-result-value">18,5 mA</div>
+              <div class="formula-box" id="meter-formula-step">
+                (25 mA / 250) × 185 = 18,5 mA
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="field-group">
+            <label for="select-meter-mode">Jenis Pengukuran</label>
+            <select id="select-meter-mode" onchange="onMeterModeChange()">
+              <option value="DCA">Arus DC (DCA)</option>
+              <option value="DCV">Tegangan DC (DCV)</option>
+              <option value="ACV">Tegangan AC (ACV)</option>
+              <option value="OHM">Hambatan / Resistansi (Ω)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="select-meter-range">Batas Ukur / Faktor Pengali (Sakelar Pemilih)</label>
+            <select id="select-meter-range" onchange="updateMultimeter()"></select>
+          </div>
+
+          <div class="field-group" id="group-skala-max">
+            <label for="select-meter-scale">Skala Meter Maksimal yang Dibaca</label>
+            <span class="field-hint">Pilih 250, 50, atau 10 pada papan skala agar pembagian mudah dihitung.</span>
+            <select id="select-meter-scale" onchange="onScaleMaxChange()">
+              <option value="250">Skala Maksimal 250</option>
+              <option value="50">Skala Maksimal 50</option>
+              <option value="10">Skala Maksimal 10</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="slider-needle">Penunjukan Jarum pada Skala</label>
+            <span class="field-hint" id="needle-hint">Geser pengatur atau ketik angka tepat di kotak kanan (0 – 250).</span>
+            <div class="dual-input-row">
+              <input type="range" id="slider-needle" min="0" max="250" step="1" value="185" oninput="syncFromNeedleSlider(this.value)">
+              <input type="number" id="input-needle" min="0" max="250" step="0.5" value="185" oninput="syncFromNeedleNumber(this.value)" aria-label="Nilai angka penunjukan jarum">
+            </div>
+          </div>
+
+          <div class="inset inset--white">
+            <h4>Latih Hitungan Mandiri</h4>
+            <p class="caption" style="margin-bottom: var(--space-sm);">
+              Masukkan hasil hitunganmu (angka saja, misal <span class="mono">18.5</span> atau <span class="mono">18,5</span>) untuk posisi jarum dan batas ukur di atas:
+            </p>
+            <div class="dual-input-row" style="margin-bottom: var(--space-sm);">
+              <div>
+                <label for="input-student-calc" style="font-size: 0.875rem; font-weight: 700; display: block; margin-bottom: 4px;">Jawabanmu (<span id="calc-unit-label">mA</span>)</label>
+                <input type="text" id="input-student-calc" placeholder="Contoh: 18,5">
+              </div>
+              <button type="button" class="button" onclick="checkStudentCalculation()">Periksa</button>
+            </div>
+            <div id="calc-check-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMULATOR B: LAN TESTER & DIAGNOSTIK -->
+      <h3>Simulator B: Uji Konektivitas Kabel LAN Tester &amp; Diagnostik Jaringan</h3>
+      <p>
+        Pilih skenario kondisi kabel UTP atau pengujian saluran jaringan untuk melihat respons lampu LED indikator pada unit <strong>Master</strong> dan <strong>Remote</strong> LAN Tester serta analisis gangguannya.
+      </p>
+
+      <div class="button-row" role="group" aria-label="Skenario uji LAN Tester">
+        <button type="button" class="button button--active" id="lan-btn-straight" onclick="setLanScenario('straight')">1. Straight Normal</button>
+        <button type="button" class="button button--secondary" id="lan-btn-cross" onclick="setLanScenario('cross')">2. Cross-Over Normal</button>
+        <button type="button" class="button button--secondary" id="lan-btn-open" onclick="setLanScenario('open')">3. Putus Pin 3</button>
+        <button type="button" class="button button--secondary" id="lan-btn-short" onclick="setLanScenario('short')">4. Short Pin 4 &amp; 5</button>
+        <button type="button" class="button button--secondary" id="lan-btn-ping" onclick="setLanScenario('ping')">5. Ping &amp; OPM Live</button>
+      </div>
+
+      <div class="card-wrapper">
+        <div class="split-layout">
+          <div class="instrument-stage">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+              <span class="status-tag" id="lan-step-label">PIN AKTIF: 1 / 8</span>
+              <div style="display: flex; gap: var(--space-xs);">
+                <button type="button" class="button button--secondary" id="btn-lan-toggle" onclick="toggleLanAuto()">Jeda Scan</button>
+                <button type="button" class="button button--secondary" onclick="stepLanOnce()">Langkah Berikutnya</button>
+              </div>
+            </div>
+
+            <div class="lan-unit-grid">
+              <div class="lan-box">
+                <div class="lan-box-head">
+                  <span>UNIT MASTER</span>
+                  <span class="mono">RJ45 TX</span>
+                </div>
+                <div class="led-strip" id="lan-leds-master"></div>
+              </div>
+              <div class="lan-box">
+                <div class="lan-box-head">
+                  <span>UNIT REMOTE</span>
+                  <span class="mono">RJ45 RX</span>
+                </div>
+                <div class="led-strip" id="lan-leds-remote"></div>
+              </div>
+            </div>
+
+            <div class="cli-panel" id="lan-cli-output" aria-live="polite"></div>
+          </div>
+
+          <div class="inset" id="lan-diagnosis-panel" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PEMELIHARAAN & SOP -->
+    <section id="pemeliharaan" aria-labelledby="heading-pemeliharaan">
+      <div class="section-head">
+        <span class="step-badge">4</span>
+        <div>
+          <h2 id="heading-pemeliharaan">Pemeliharaan preventif, korektif, dan kualitatif memperpanjang usia dan presisi alat ukur</h2>
+          <p class="caption">Subbab D — Jenis Pemeliharaan dan Standar Operasional Prosedur (SOP) Alat Ukur</p>
+        </div>
+      </div>
+
+      <p>
+        Alat ukur bernilai tinggi seperti OTDR maupun perangkat sederhana seperti LAN tester akan cepat mengalami penyimpangan hasil (<em>error</em> pembacaan) jika diperlakukan sembarangan. Pemeliharaan di laboratorium sekolah dan industri dibagi menjadi tiga pendekatan utama:
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-tile">
+          <div class="kpi-label">Jenis 01</div>
+          <div class="kpi-value" style="font-size: 1.35rem;">Preventif</div>
+          <p class="kpi-desc">Perawatan berkala sebelum rusak: menutup adapter OPM/OTDR dari debu, melepas baterai saat disimpan lama, menyimpan di suhu ruang kering, dan kalibrasi tahunan OTDR.</p>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-label">Jenis 02</div>
+          <div class="kpi-value" style="font-size: 1.35rem;">Korektif</div>
+          <p class="kpi-desc">Tindakan perbaikan saat ditemukan kerusakan: mengganti sekring (<em>fuse</em>) multimeter sesuai spesifikasi pabrik, mengganti baterai lemah, atau mengganti kabel probe putus.</p>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-label">Jenis 03</div>
+          <div class="kpi-value" style="font-size: 1.35rem;">Kualitatif</div>
+          <p class="kpi-desc">Inspeksi kondisi fisik dan keandalan fungsi secara rutin: uji nol jarum multimeter sebelum ukur, pemeriksaan kebersihan konektor optik, dan pencatatan kondisi alat.</p>
+        </div>
+      </div>
+
+      <h3>SOP Pemeliharaan Spesifik Per Alat Ukur</h3>
+      <p>Pilih instrumen di bawah ini untuk meninjau SOP pemeliharaan sesuai Buku Panduan Guru TJKT dan praktik nyata laboratorium elektronika/telekomunikasi:</p>
+
+      <div class="button-row" role="group" aria-label="Pilih SOP alat ukur">
+        <button type="button" class="button button--active" id="sop-btn-lan" onclick="showSopTool('lan')">LAN Tester</button>
+        <button type="button" class="button button--secondary" id="sop-btn-multi" onclick="showSopTool('multi')">Multimeter</button>
+        <button type="button" class="button button--secondary" id="sop-btn-earth" onclick="showSopTool('earth')">Earth Tester</button>
+        <button type="button" class="button button--secondary" id="sop-btn-opm" onclick="showSopTool('opm')">Power Meter (OPM)</button>
+        <button type="button" class="button button--secondary" id="sop-btn-otdr" onclick="showSopTool('otdr')">OTDR</button>
+      </div>
+
+      <div class="split-layout">
+        <div class="inset" id="sop-detail-box" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+
+        <div>
+          <h4>Checklist Kesiapan &amp; Pemeliharaan Pasca-Praktikum</h4>
+          <p class="caption">Centang prosedur yang telah kamu terapkan di laboratorium sekolah (tersimpan otomatis):</p>
+          <ul class="check-list" id="sop-checklist"></ul>
+          <div class="caption" id="sop-check-count">0 dari 6 prosedur selesai dicentang.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: KUIS & REFLEKSI -->
+    <section id="kuis" aria-labelledby="heading-kuis">
+      <div class="section-head">
+        <span class="step-badge">5</span>
+        <div>
+          <h2 id="heading-kuis">Uji Kompetensi Bab 6 dan Refleksi Pembelajaran</h2>
+          <p class="caption">Asesmen Formatif — 10 Soal Klasifikasi, Penggunaan, Hitungan Multimeter, dan Pemeliharaan</p>
+        </div>
+      </div>
+
+      <p>
+        Jawab seluruh 10 soal di bawah ini untuk mengukur pemahamanmu terhadap materi Alat Ukur TJKT Fase E. Kamu dapat mengklik tombol periksa kapan saja untuk melihat umpan balik dan pembahasan tiap soal.
+      </p>
+
+      <div id="quiz-container"></div>
+
+      <div class="button-row" style="margin-top: var(--space-md);">
+        <button type="button" class="button" onclick="submitQuiz()">Periksa Semua Jawaban Kuis</button>
+        <button type="button" class="button button--secondary" id="btn-reset-quiz" onclick="handleResetQuiz(this)">Ulangi Kuis</button>
+      </div>
+
+      <div id="quiz-summary-panel" aria-live="polite"></div>
+
+      <div class="inset" style="margin-top: var(--space-xl);">
+        <h3>Refleksi Peserta Didik &amp; Ekspor Laporan Belajar</h3>
+        <p style="margin-bottom: var(--space-sm);">
+          Tuliskan satu konsep alat ukur yang paling kamu kuasai dan satu bagian yang masih perlu dilatih di laboratorium bengkel TJKT:
+        </p>
+        <div class="field-group">
+          <label for="reflection-input">Catatan Refleksi Pribadi (Tersimpan Otomatis)</label>
+          <textarea id="reflection-input" rows="3" placeholder="Contoh: Saya sudah memahami cara menghitung tegangan DCV pada multimeter analog, namun masih perlu latihan membaca grafik event pada OTDR." oninput="saveReflectionNote(this.value)"></textarea>
+        </div>
+        <div class="button-row" style="margin-bottom: 0;">
+          <button type="button" class="button" onclick="exportLearningReport()">Unduh Ringkasan Belajar (.txt)</button>
+          <button type="button" class="button button--secondary" id="btn-reset-all" onclick="handleResetAll(this)">Reset Semua Progres</button>
+        </div>
+        <div id="export-status" class="caption" style="margin-top: var(--space-xs); margin-bottom: 0;" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <footer>
+      <p style="margin-bottom: var(--space-xs);">
+        <strong>Sumber Referensi Materi:</strong> Buku Panduan Guru Dasar-Dasar Teknik Jaringan Komputer dan Telekomunikasi untuk SMK/MAK Kelas X (Ibnu Indarwati, Arif Muttakin, Agung Puspita Bantala — Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi, 2023) serta Capaian Pembelajaran TJKT Fase E (Keputusan Kepala BSKAP Nomor 033/H/KR/2022 &amp; 032/H/KR/2024).
+      </p>
+      <p style="margin: 0;">
+        Materi disusun sebagai modul ajar dan laboratorium virtual interaktif siswa SMK Kelas X Program Keahlian TJKT.
+      </p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    (function () {
+      'use strict';
+      window.__APP_INTERACTIVE__ = true;
+    })();
+
+    // =========================================================================
+    // DATA SOURCES (Grounded strictly in Kemendikbudristek TJKT Kelas X)
+    // =========================================================================
+    const TOOLS_DATA = [
+      {
+        id: `multimeter`,
+        name: `Multimeter`,
+        category: `hardware`,
+        categoryLabel: `Perangkat Keras`,
+        priority: `Mendesak & Esensial (Fase E)`,
+        functions: [
+          `Mengukur tegangan listrik AC dan DC (ACV / DCV)`,
+          `Mengukur arus listrik AC dan DC (ACA / DCA)`,
+          `Mengukur hambatan atau resistansi rangkaian (Ohm / Ω)`,
+          `Mengukur kapasitans dan frekuensi (pada tipe digital tertentu)`
+        ],
+        buttons: [
+          `Pengatur nol ohm (0 Ω ADJ): memosisikan jarum pada angka 0 saat mengukur resistansi`,
+          `Pengatur nol jarum (sekrup tengah): memosisikan jarum presisi di angka 0 pada pengukuran selain resistansi`,
+          `Sakelar pemilih (selector): memilih mode DCV, ACV, DCA, atau Ohm beserta batas ukurnya`,
+          `Lubang probe merah (+) dan hitam (−): tempat pemasangan kabel uji`
+        ],
+        specs: `Sunwa YX-360TR (analog dasar); Hioki DT4256 (digital, mampu mengukur frekuensi untuk kebutuhan teknisi lanjut).`
+      },
+      {
+        id: `lan-tester`,
+        name: `LAN Tester`,
+        category: `hardware`,
+        categoryLabel: `Perangkat Keras`,
+        priority: `Mendesak & Esensial (Fase E)`,
+        functions: [
+          `Mengecek konektivitas tiap pin pada kabel LAN (UTP/FTP/STP RJ45)`,
+          `Mengetahui letak kerusakan, putus, atau tertukarnya urutan kabel UTP`,
+          `Mengecek konektivitas kabel telepon RJ11 atau kawat utas`
+        ],
+        buttons: [
+          `Sakelar ON / OFF / S: menyalakan, mematikan, atau memilih kecepatan kedip LED lambat (Slow)`,
+          `Lampu indikator 1–8 dan G: menandakan konektivitas antar-ujung kabel dari Master ke Remote`,
+          `Port RJ45 & RJ11: soket pengujian pada unit Master dan unit Remote`
+        ],
+        specs: `SY 468 (standar LED); Noyafa NF-308 (UTP/FTP/RJ11/BNC koaksial maks 300–500 m, LCD, fitur Tone Checker / Wire Fault Locator, 2 baterai 9V); JW-360 Wire Tracker (UTP/RJ11 maks 300 m, deteksi kabel putus di tengah).`
+      },
+      {
+        id: `earth-tester`,
+        name: `Earth Tester`,
+        category: `hardware`,
+        categoryLabel: `Perangkat Keras`,
+        priority: `Lanjutan (Pendukung Fase F)`,
+        functions: [
+          `Mengukur nilai resistansi atau hambatan tanah`,
+          `Mengukur kualitas sistem pentanahan (grounding) perangkat jaringan dan menara telekomunikasi`
+        ],
+        buttons: [
+          `Sakelar pemilih: memilih batas maksimal pengukuran, cek kondisi baterai, dan cek tegangan pentanahan`,
+          `Tombol oranye (Press to Test): menekan sambil memutar searah jarum jam untuk menguji`,
+          `Pengatur nol jarum: memutar dengan obeng minus kecil untuk kalibrasi posisi nol`,
+          `Lubang probe hijau (E), kuning (P), merah (C): menghubungkan alat ke kabel penjepit pasak tanah`
+        ],
+        specs: `Kyoritsu 4102A (mampu mengukur resistansi tanah secara detail hingga skala 1 Ω).`
+      },
+      {
+        id: `opm`,
+        name: `Optical Power Meter (OPM)`,
+        category: `hardware`,
+        categoryLabel: `Perangkat Keras`,
+        priority: `Lanjutan (Pendukung Fase F)`,
+        functions: [
+          `Mengetahui nilai level daya output saluran kabel fiber optik (dBm / mW)`,
+          `Membantu menghitung nilai redaman total (loss) pada saluran optik`
+        ],
+        buttons: [
+          `Tombol ON/OFF: menyalakan dan mematikan OPM`,
+          `Tombol λ (Lamda): mengubah panjang gelombang uji (misal 850, 1.300, 1.310, 1.490, 1.550, 1.625 nm)`,
+          `Tombol Light: menyalakan lampu latar layar LCD`,
+          `Tombol dBm / ZERO / dB: mengatur satuan hasil pengukuran daya atau selisih redaman`,
+          `Lubang adaptor optik: tempat memasang konektor patch cord`
+        ],
+        specs: `Joinwit JW3208 (mendukung panjang gelombang kerja standar termasuk 1.490 nm untuk jaringan akses FTTH).`
+      },
+      {
+        id: `otdr`,
+        name: `Optical Time Domain Reflectometer (OTDR)`,
+        category: `hardware`,
+        categoryLabel: `Perangkat Keras`,
+        priority: `Lanjutan (Pendukung Fase F)`,
+        functions: [
+          `Mengukur total redaman dan nilai atenuasi (dB/km) kabel fiber optik`,
+          `Mendeteksi event di sepanjang saluran optik (sambungan splice, tekukan, patahan)`,
+          `Mengetahui nilai Optical Return Loss (ORL) saluran optik`
+        ],
+        buttons: [
+          `Tombol ON/OFF: menghidupkan dan mematikan perangkat`,
+          `Menu Distance Range: mengatur jarak jangkauan maksimal pengukuran`,
+          `Menu IOR: mengatur besarnya indeks bias inti (core) serat optik`,
+          `Menu Pulse Width: mengatur lebar pulsa cahaya laser`,
+          `Menu Duration: mengatur lama waktu pemindaian saluran`
+        ],
+        specs: `EXFO Max 710B (1.310/1.550 nm, jarak 0,1–160 km, deadzone 1 m); Yokogawa AQ1000 (1.310/1.550 nm, Wi-Fi, 0,2–256 km, deadzone < 0,8 m); Joinwit JW3302F (1.310/1.550/1.625 nm untuk pengukuran live, 100 m–240 km, deadzone 1,5 m).`
+      },
+      {
+        id: `speed-test`,
+        name: `Speed Test`,
+        category: `software`,
+        categoryLabel: `Perangkat Lunak`,
+        priority: `Praktik Pendukung`,
+        functions: [
+          `Mengukur kecepatan mengunduh (download speed) dalam satuan Mbps`,
+          `Mengukur kecepatan mengunggah (upload speed) dalam satuan Mbps`,
+          `Mengetahui nilai latensi atau ping test koneksi internet`
+        ],
+        buttons: [
+          `Menu GO: tombol utama untuk memulai proses pengukuran kecepatan unggah, unduh, dan latensi`
+        ],
+        specs: `Aplikasi berbasis peramban web maupun aplikasi seluler (tidak bergantung pada merek perangkat keras khusus).`
+      },
+      {
+        id: `wifi-analyzer`,
+        name: `Wi-Fi Analyzer`,
+        category: `software`,
+        categoryLabel: `Perangkat Lunak`,
+        priority: `Praktik Pendukung`,
+        functions: [
+          `Mengetahui kualitas dan kekuatan sinyal jaringan Wi-Fi (dBm) di sekitar`,
+          `Memberikan rekomendasi kanal dan jaringan terbaik untuk meminimalkan interferensi`,
+          `Sebagai media evaluasi kinerja penempatan Access Point`
+        ],
+        buttons: [
+          `Grafik Kanal (Channel Graph): memantau tumpang tindih kanal 2,4 GHz dan 5 GHz`,
+          `Signal Meter: memantau kekuatan sinyal secara waktu nyata`
+        ],
+        specs: `Aplikasi seluler/desktop untuk pemindaian gelombang radio IEEE 802.11.`
+      },
+      {
+        id: `ping-test`,
+        name: `Ping Test`,
+        category: `software`,
+        categoryLabel: `Perangkat Lunak`,
+        priority: `Praktik Pendukung`,
+        functions: [
+          `Mengetahui ada tidaknya gangguan konektivitas pada jaringan komputer lokal maupun internet`,
+          `Mengecek kualitas kestabilan koneksi (packet loss dan waktu tempuh paket dalam ms)`,
+          `Mengukur seberapa cepat atau lambat sebuah server atau situs web merespons`
+        ],
+        buttons: [
+          `Tidak memiliki menu tombol grafis; dijalankan melalui perintah teks Command Prompt / Terminal (ping <tujuan>)`
+        ],
+        specs: `Utilitas jaringan bawaan sistem operasi (Windows Command Prompt, Linux/macOS Terminal) menggunakan protokol ICMP.`
+      }
+    ];
+
+    const CASE_MATCHER_DATA = [
+      {
+        id: `case1`,
+        problem: `1. Teknisi harus mengukur daya optik jaringan akses FTTH pada panjang gelombang 1.490 nm.`,
+        options: [`Pilih opsi…`, `OPM (misal Joinwit JW3208 pada λ 1.490 nm)`, `LAN Tester Noyafa NF-308`, `Multimeter Sunwa YX-360TR`],
+        answer: 1,
+        explanation: `OPM mendukung panjang gelombang 1.490 nm (selain 1.310 dan 1.550 nm) sehingga tepat untuk mengukur level daya optik.`
+      },
+      {
+        id: `case2`,
+        problem: `2. Pengukuran redaman saluran fiber optik harus dilakukan secara live saat saluran masih aktif melayani trafik.`,
+        options: [`Pilih opsi…`, `EXFO Max 710B (1.310/1.550 nm)`, `OTDR Joinwit JW3302F (mendukung λ 1.625 nm)`, `Speed Test & Ping Test`],
+        answer: 2,
+        explanation: `Pengukuran saluran aktif (live) wajib memakai panjang gelombang 1.625 nm agar tidak mengganggu trafik data; spesifikasi ini dimiliki Joinwit JW3302F.`
+      },
+      {
+        id: `case3`,
+        problem: `3. Kabel UTP tertanam di dalam plafon dan teknisi perlu melacak jalur serta mendeteksi letak kabel putus di tengah.`,
+        options: [`Pilih opsi…`, `LAN Tester dengan Tone Checker (Noyafa NF-308 / JW-360)`, `Earth Tester Kyoritsu 4102A`, `Wi-Fi Analyzer`],
+        answer: 1,
+        explanation: `Noyafa NF-308 dan JW-360 Wire Tracker memiliki fitur tone checker dan wire fault locator hingga 300 m untuk melacak kabel putus.`
+      },
+      {
+        id: `case4`,
+        problem: `4. Instalasi sistem grounding menara telekomunikasi menuntut pengukuran hambatan tanah detail hingga skala 1 Ohm.`,
+        options: [`Pilih opsi…`, `Multimeter Analog batas ×10 kΩ`, `Earth Tester Kyoritsu 4102A`, `OPM Joinwit JW3208`],
+        answer: 1,
+        explanation: `Earth tester (seperti Kyoritsu 4102A) dirancang khusus mengukur resistansi tanah secara presisi hingga ketelitian 1 Ω.`
+      },
+      {
+        id: `case5`,
+        problem: `5. Teknisi membutuhkan multimeter yang mampu mengukur parameter frekuensi gelombang listrik selain tegangan dan arus.`,
+        options: [`Pilih opsi…`, `Multimeter Analog Sunwa YX-360TR`, `LAN Tester standar SY 468`, `Multimeter Digital Hioki DT4256`],
+        answer: 2,
+        explanation: `Berdasarkan spesifikasi Aktivitas 2.1, multimeter digital Hioki DT4256 memiliki fitur pengukuran frekuensi.`
+      }
+    ];
+
+    const METER_RANGES = {
+      DCA: [
+        { label: `25 mA`, value: 25, unit: `mA`, defaultScale: 250 },
+        { label: `0,25 A`, value: 0.25, unit: `A`, defaultScale: 250 },
+        { label: `2,5 mA`, value: 2.5, unit: `mA`, defaultScale: 250 },
+        { label: `50 µA`, value: 50, unit: `µA`, defaultScale: 50 }
+      ],
+      DCV: [
+        { label: `50 VDC`, value: 50, unit: `VDC`, defaultScale: 250 },
+        { label: `250 VDC`, value: 250, unit: `VDC`, defaultScale: 250 },
+        { label: `10 VDC`, value: 10, unit: `VDC`, defaultScale: 10 },
+        { label: `1000 VDC`, value: 1000, unit: `VDC`, defaultScale: 10 }
+      ],
+      ACV: [
+        { label: `250 VAC`, value: 250, unit: `VAC`, defaultScale: 250 },
+        { label: `50 VAC`, value: 50, unit: `VAC`, defaultScale: 50 },
+        { label: `10 VAC`, value: 10, unit: `VAC`, defaultScale: 10 }
+      ],
+      OHM: [
+        { label: `× 1 Ω`, value: 1, unit: `Ω`, defaultScale: 100 },
+        { label: `× 10 Ω`, value: 10, unit: `Ω`, defaultScale: 100 },
+        { label: `× 100 Ω`, value: 100, unit: `Ω`, defaultScale: 100 },
+        { label: `× 1 kΩ`, value: 1, unit: `kΩ`, defaultScale: 100 },
+        { label: `× 10 kΩ`, value: 10, unit: `kΩ`, defaultScale: 100 }
+      ]
+    };
+
+    const METER_PRESETS = {
+      dca_25ma: { mode: `DCA`, rangeIdx: 0, scaleMax: 250, needle: 185 },
+      dcv_50v:  { mode: `DCV`, rangeIdx: 0, scaleMax: 250, needle: 185 },
+      dca_025a: { mode: `DCA`, rangeIdx: 1, scaleMax: 250, needle: 60 },
+      dcv_250v: { mode: `DCV`, rangeIdx: 1, scaleMax: 250, needle: 60 },
+      ohm_10k:  { mode: `OHM`, rangeIdx: 4, scaleMax: 100, needle: 7.5 },
+      ohm_1k:   { mode: `OHM`, rangeIdx: 3, scaleMax: 100, needle: 44 }
+    };
+
+    const LAN_SCENARIOS = {
+      straight: {
+        title: `Kabel UTP Straight-Through Normal (T568B – T568B)`,
+        tag: `KONDISI: NORMAL (LULUS UJI)`,
+        tagClass: `status-tag--positive`,
+        mapping: [1, 2, 3, 4, 5, 6, 7, 8, 9], // 9 = G
+        faultPin: null,
+        shortPins: [],
+        stepsNote: `Lampu 1 sampai 8 pada Master dan Remote menyala berurutan pada nomor pin yang sama secara serempak. Pin G (Ground) menyala hanya jika menggunakan kabel berpelindung (STP/FTP).`,
+        action: `Kabel siap digunakan untuk menghubungkan perangkat berbeda jenis (misalnya PC ke Switch atau Switch ke Router).`,
+        cli: `C:\\Users\\TeknisiTJKT> ping 192.168.10.1 -n 4\n\nPinging 192.168.10.1 with 32 bytes of data:\nReply from 192.168.10.1: bytes=32 time<1ms TTL=64\nReply from 192.168.10.1: bytes=32 time=1ms TTL=64\nReply from 192.168.10.1: bytes=32 time<1ms TTL=64\nReply from 192.168.10.1: bytes=32 time=1ms TTL=64\n\nPing statistics: Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)`
+      },
+      cross: {
+        title: `Kabel UTP Cross-Over Normal (T568A – T568B)`,
+        tag: `KONDISI: CROSS-OVER VALID`,
+        tagClass: `status-tag`,
+        mapping: [3, 6, 1, 4, 5, 2, 7, 8, 9],
+        faultPin: null,
+        shortPins: [],
+        stepsNote: `Saat Master menyalakan Pin 1, Remote menyala pada Pin 3; saat Master Pin 2, Remote Pin 6; saat Master Pin 3, Remote Pin 1; saat Master Pin 6, Remote Pin 2. Pin 4, 5, 7, 8 tetap lurus.`,
+        action: `Kabel cross-over terpasang benar. Cocok untuk koneksi langsung perangkat sejenis tanpa dukungan Auto-MDIX (PC ke PC atau Switch lama ke Switch lama).`,
+        cli: `C:\\Users\\TeknisiTJKT> ping 10.10.10.2 -n 4\n\nPinging 10.10.10.2 with 32 bytes of data:\nReply from 10.10.10.2: bytes=32 time<1ms TTL=128\nReply from 10.10.10.2: bytes=32 time<1ms TTL=128\n\nPing statistics: Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)`
+      },
+      open: {
+        title: `Gangguan Kabel Putus (Open Circuit) pada Pin 3 (Putih-Hijau)`,
+        tag: `GANGGUAN: PUTUS PIN 3`,
+        tagClass: `status-tag--error`,
+        mapping: [1, 2, 0, 4, 5, 6, 7, 8, 9],
+        faultPin: 3,
+        shortPins: [],
+        stepsNote: `Ketika Master mengirim sinyal pada Pin 3, lampu Pin 3 di Master mungkin redup/berkedip namun lampu Pin 3 pada unit Remote sama sekali tidak menyala.`,
+        action: `Periksa crimping konektor RJ45 (kemungkinan tembaga pin 3 belum menyentuh pin kuningan) atau potong ulang ujung kabel dan lakukan crimping baru. Jika putus di tengah plafon, gunakan Noyafa NF-308 Wire Fault Locator.`,
+        cli: `C:\\Users\\TeknisiTJKT> ping 192.168.10.1 -n 4\n\nPinging 192.168.10.1 with 32 bytes of data:\nRequest timed out.\nRequest timed out.\nRequest timed out.\n\nPing statistics: Packets: Sent = 4, Received = 0, Lost = 4 (100% loss)\n[Catatan: Pin 3 adalah jalur RX+ pada Fast Ethernet 100BASE-TX]`
+      },
+      short: {
+        title: `Hubung Singkat (Short Circuit) antara Pin 4 dan Pin 5`,
+        tag: `GANGGUAN: SHORT PIN 4 & 5`,
+        tagClass: `status-tag--warning`,
+        mapping: [1, 2, 3, 45, 45, 6, 7, 8, 9],
+        faultPin: null,
+        shortPins: [4, 5],
+        stepsNote: `Saat Master menguji Pin 4 atau Pin 5, dua lampu sekaligus (Pin 4 dan Pin 5) menyala bersamaan di sisi Remote karena kedua urat tembaga saling bersentuhan.`,
+        action: `Segera potong konektor RJ45 yang mengalami short karena berisiko merusak port switch atau PoE. Susun ulang urutan warna dan pastikan isolasi kabel tidak terkelupas saat crimping.`,
+        cli: `C:\\Users\\TeknisiTJKT> ping 192.168.10.1\n\nPING: transmit failed. General failure.\n[Peringatan: Hubung singkat pada pasangan biru 4–5 berbahaya pada jalur Power over Ethernet (PoE)]`
+      },
+      ping: {
+        title: `Pengukuran Saluran Fiber Optik (OPM / OTDR) & Ping Test`,
+        tag: `SIMULASI: SALURAN AKTIF 1.625 nm`,
+        tagClass: `status-tag`,
+        mapping: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+        faultPin: null,
+        shortPins: [],
+        stepsNote: `Pada pengujian jaringan fiber optik aktif, teknisi menyambungkan patch cord melalui adapter OPM Joinwit JW3208 (λ 1.490 nm) dan memantau jejak redaman dengan OTDR 1.625 nm agar layanan pelanggan tidak terputus.`,
+        action: `Jika hasil OPM terbaca -18,4 dBm (masih dalam batas sensitivitas ONT -8 s.d. -27 dBm) dan Ping Test stabil di bawah 15 ms tanpa packet loss, jaringan dinyatakan layak operasi.`,
+        cli: `[OPM Joinwit JW3208] Lambda: 1490 nm | Power: -18.42 dBm (PASS)\n[OTDR JW3302F Live] Lambda: 1625 nm | Total Loss: 0.34 dB/km | Event: Splice @ 1.24 km (0.08 dB)\n\nC:\\Users\\TeknisiTJKT> ping smk-server.lokal -n 4\nReply from 172.16.1.10: bytes=32 time=4ms TTL=64\nReply from 172.16.1.10: bytes=32 time=5ms TTL=64\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss)`
+      }
+    };
+
+    const SOP_DATA = {
+      lan: {
+        title: `SOP Pemeliharaan LAN Tester (SY 468 / Noyafa NF-308)`,
+        items: [
+          `Gunakan catu daya (baterai 9V) yang sesuai dengan spesifikasi perangkat.`,
+          `Simpan peralatan di tempat tertutup pada suhu ruang yang kering.`,
+          `Selalu matikan sakelar ON/OFF setelah selesai melakukan pengujian kabel.`,
+          `Lepas baterai apabila alat akan disimpan dan tidak digunakan dalam jangka waktu lama untuk mencegah kebocoran cairan baterai.`,
+          `Hindarkan perangkat dari air hujan atau kelembapan tinggi untuk mengurangi risiko korsleting maupun sengatan listrik.`
+        ]
+      },
+      multi: {
+        title: `SOP Pemeliharaan Multimeter (Sunwa YX-360TR / Hioki DT4256)`,
+        items: [
+          `Pastikan penutup kompartemen baterai terpasang rapat sebelum mengoperasikan alat.`,
+          `Gunakan catu daya dan sekring (fuse) pengaman yang sesuai dengan spesifikasi pabrikan alat.`,
+          `Lepas baterai jika multimeter tidak akan digunakan dalam waktu cukup lama.`,
+          `Hindari penyimpanan pada tempat bersuhu terlalu panas atau memiliki kelembapan tinggi.`,
+          `Kembalikan sakelar pemilih ke posisi OFF (atau batas ACV tertinggi pada tipe tanpa OFF) setelah selesai mengukur.`
+        ]
+      },
+      earth: {
+        title: `SOP Pemeliharaan Earth Tester (Kyoritsu 4102A)`,
+        items: [
+          `Jangan pernah mengganti baterai ketika peralatan berada dalam kondisi basah.`,
+          `Selalu posisikan sakelar pemilih pada kondisi nol/OFF sebelum dan sesudah alat digunakan.`,
+          `Lepas baterai jika alat akan disimpan lama di lemari inventaris.`,
+          `Jika alat terkena basah saat pengukuran di lapangan, keringkan terlebih dahulu sebelum dimasukkan ke tas penyimpanan.`,
+          `Bersihkan permukaan alat atau pasak pentanahan yang kotor dengan kain lembap, lalu keringkan kembali.`
+        ]
+      },
+      opm: {
+        title: `SOP Pemeliharaan Optical Power Meter (OPM)`,
+        items: [
+          `Pastikan ujung konektor patch cord yang masuk ke lubang adapter selalu dalam kondisi bersih.`,
+          `Gunakan hanya jenis konektor (SC/FC/LC) yang sesuai dengan adapter OPM.`,
+          `Tutup kembali penutup pelindung adapter setelah selesai digunakan untuk melindunginya dari debu.`,
+          `Pasang dan lepas konektor optik secara perlahan dan berhati-hati agar ferul keramik tidak retak.`,
+          `Bersihkan konektor dan adapter secara berkala, gunakan sumber daya stabil, simpan pada suhu ruangan, dan lepas baterai jika disimpan lama.`
+        ]
+      },
+      otdr: {
+        title: `SOP Pemeliharaan OTDR (EXFO / Yokogawa / Joinwit)`,
+        items: [
+          `Gunakan konektor yang sesuai dengan port adapter OTDR dan hindari memaksa pemasangan.`,
+          `Selalu pasang kembali penutup debu adapter OTDR setelah pengujian selesai.`,
+          `Bersihkan konektor dan port adapter secara berkala menggunakan alat pembersih optik standar (one-click cleaner / tisu bebas serat).`,
+          `Gunakan pengisi daya dan baterai yang sesuai spesifikasi pabrikan.`,
+          `Bersihkan bodi alat dengan kain kering setelah digunakan di lapangan.`,
+          `Wajib lakukan kalibrasi OTDR minimal satu kali dalam setahun untuk menjaga presisi pembacaan jarak dan atenuasi.`
+        ]
+      }
+    };
+
+    const CHECKLIST_ITEMS = [
+      `Memeriksa posisi nol jarum (zero-adjust) sebelum pengukuran multimeter`,
+      `Memastikan penutup baterai terpasang dan kondisi sekring sesuai spesifikasi`,
+      `Menutup kembali pelindung debu adapter OPM dan OTDR setelah dipakai`,
+      `Memosisikan sakelar pemilih pada OFF / nol setelah selesai pengujian`,
+      `Melepas baterai alat ukur yang akan disimpan dalam jangka waktu lama`,
+      `Menyimpan alat ukur di suhu ruang yang kering dan bebas kelembapan berlebih`
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `1. Di antara daftar berikut, manakah kelompok alat ukur yang seluruhnya termasuk kategori perangkat lunak (software)?`,
+        options: [
+          `LAN Tester, Multimeter, dan Earth Tester`,
+          `Speed Test, Wi-Fi Analyzer, dan Ping Test`,
+          `OPM, OTDR, dan Speed Test`,
+          `Wi-Fi Analyzer, Noyafa NF-308, dan Ping Test`
+        ],
+        answer: 1,
+        explain: `Speed Test, Wi-Fi Analyzer, dan Ping Test bekerja sebagai aplikasi/utilitas perangkat lunak, sedangkan Multimeter, LAN Tester, Earth Tester, OPM, dan OTDR adalah perangkat keras.`
+      },
+      {
+        q: `2. Berdasarkan skala prioritas kompetensi esensial Fase E (Kelas X SMK), dua alat ukur perangkat keras yang paling mendesak dan wajib dikuasai pertama kali adalah…`,
+        options: [
+          `OTDR dan Earth Tester`,
+          `OPM dan Wi-Fi Analyzer`,
+          `LAN Tester dan Multimeter`,
+          `Speed Test dan OTDR`
+        ],
+        answer: 2,
+        explain: `Pada Fase E, kompetensi minimal yang bersifat mendesak dan esensial adalah pengukuran menggunakan LAN Tester dan Multimeter sebelum mendalami Earth Tester, OPM, dan OTDR.`
+      },
+      {
+        q: `3. Pada multimeter analog Sunwa YX-360TR, fungsi dari pengatur nol ohm (0 Ω ADJ) adalah…`,
+        options: [
+          `Mengubah mode pengukuran dari tegangan AC ke tegangan DC`,
+          `Memosisikan jarum tepat pada angka nol sebelah kanan sebelum mengukur hambatan/resistansi`,
+          `Menyalakan lampu latar layar ketika bekerja di ruangan gelap`,
+          `Mengukur nilai frekuensi listrik dalam satuan Hertz`
+        ],
+        answer: 1,
+        explain: `Pengatur nol ohm digunakan dengan cara menempelkan kedua probe lalu memutar kenop hingga jarum tepat di angka 0 sebelum melakukan pengukuran resistansi (Ω).`
+      },
+      {
+        q: `4. Seorang teknisi perlu melakukan pengukuran redaman saluran fiber optik secara live (saluran masih aktif melayani pelanggan). Panjang gelombang (λ) dan tipe OTDR dari materi yang tepat digunakan adalah…`,
+        options: [
+          `1.310 nm menggunakan EXFO Max 710B`,
+          `1.550 nm menggunakan Yokogawa AQ1000`,
+          `1.625 nm menggunakan Joinwit JW3302F`,
+          `850 nm menggunakan LAN Tester SY 468`
+        ],
+        answer: 2,
+        explain: `Pengukuran saluran fiber optik secara live wajib menggunakan panjang gelombang 1.625 nm, yang didukung oleh spesifikasi Joinwit JW3302F (1.310/1.550/1.625 nm).`
+      },
+      {
+        q: `5. Untuk melacak kabel UTP yang putus di tengah jalur bangunan, teknisi sebaiknya menggunakan LAN tester yang memiliki fitur tone checker seperti…`,
+        options: [
+          `Kyoritsu 4102A`,
+          `Noyafa NF-308 atau JW-360 Wire Tracker`,
+          `Joinwit JW3208`,
+          `Sunwa YX-360TR`
+        ],
+        answer: 1,
+        explain: `Noyafa NF-308 dan JW-360 Wire Tracker dilengkapi fitur tone checker / wire fault locator untuk mendeteksi kabel putus di tengah.`
+      },
+      {
+        q: `6. Pada Optical Power Meter (OPM), tombol bertanda λ (Lamda) berfungsi untuk…`,
+        options: [
+          `Menghapus riwayat penyimpanan pengukuran sebelumnya`,
+          `Mengubah panjang gelombang pengukuran sesuai sumber sinyal optik`,
+          `Mengukur indeks bias kaca (IOR) secara otomatis`,
+          `Menyalakan lampu latar LCD alat ukur`
+        ],
+        answer: 1,
+        explain: `Tombol λ (Lamda) pada OPM berfungsi mengganti panjang gelombang pengukuran (misalnya 1.310 nm, 1.490 nm, atau 1.550 nm).`
+      },
+      {
+        q: `7. Diketahui pengukuran arus DC menggunakan multimeter analog pada batas ukur 25 mA dan skala maksimal yang dibaca adalah 250. Jika jarum menunjuk angka 185, berapakah hasil pengukurannya?`,
+        options: [
+          `1,85 mA`,
+          `18,5 mA`,
+          `37,0 mA`,
+          `185 mA`
+        ],
+        answer: 1,
+        explain: `Hasil = (Batas Ukur / Skala Maksimal) × Penunjukan Jarum = (25 mA / 250) × 185 = 0,1 × 185 = 18,5 mA.`
+      },
+      {
+        q: `8. Teknisi mengukur tegangan DC pada batas ukur 250 VDC dan membaca skala maksimal 250. Jika jarum menunjuk tepat di angka 60, hasil tegangannya adalah…`,
+        options: [
+          `6 VDC`,
+          `24 VDC`,
+          `60 VDC`,
+          `150 VDC`
+        ],
+        answer: 2,
+        explain: `Hasil = (250 VDC / 250) × 60 = 1 × 60 = 60 VDC.`
+      },
+      {
+        q: `9. Pengukuran resistansi pada batas ukur × 10 kΩ menunjukkan jarum berhenti tepat pada angka 7,5 pada skala Ohm. Berapa nilai hambatan komponen tersebut?`,
+        options: [
+          `7,5 kΩ`,
+          `75 Ω`,
+          `75 kΩ`,
+          `750 kΩ`
+        ],
+        answer: 2,
+        explain: `Pada pengukuran resistansi: Penunjukan Jarum × Pengali = 7,5 × 10 kΩ = 75 kΩ.`
+      },
+      {
+        q: `10. Manakah prosedur pemeliharaan preventif yang wajib diterapkan pada perangkat OTDR menurut SOP laboratorium dan industri?`,
+        options: [
+          `Membiarkan adapter tetap terbuka agar udara mengalir ke dalam lubang optik`,
+          `Membersihkan konektor dengan air keran lalu langsung menyambungkan ke OTDR`,
+          `Menutup kembali adapter setelah dipakai, membersihkan konektor berkala, dan mengkalibrasi OTDR setahun sekali`,
+          `Membiarkan baterai tetap terpasang penuh saat disimpan di gudang lembap selama berbulan-bulan`
+        ],
+        answer: 2,
+        explain: `SOP pemeliharaan OTDR mewajibkan penutupan pelindung debu adapter, pembersihan konektor/adapter berkala, serta kalibrasi rutin 1 kali dalam setahun.`
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE (Persisted via window.notebookAppApi)
+    // =========================================================================
+    let appState = {
+      toolFilter: `all`,
+      selectedToolId: `multimeter`,
+      caseSelections: {},
+      meterMode: `DCA`,
+      meterRangeIdx: 0,
+      meterScaleMax: 250,
+      meterNeedle: 185,
+      practiceSolved: [],
+      lanScenario: `straight`,
+      sopTool: `lan`,
+      checkedSop: [],
+      quizAnswers: {},
+      quizSubmitted: false,
+      reflectionNote: ``
+    };
+
+    let lanAutoTimer = null;
+    let lanAutoRunning = true;
+    let lanCurrentStep = 1; // 1..9
+
+    // =========================================================================
+    // PERSISTENCE HELPERS (notebookAppApi)
+    // =========================================================================
+    async function persistState() {
+      updateProgressIndicators();
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Safe fallback if running outside host
+        }
+      }
+    }
+
+    function updateProgressIndicators() {
+      const solvedMultimeter = Array.isArray(appState.practiceSolved) ? appState.practiceSolved.length : 0;
+      const checkedCount = Array.isArray(appState.checkedSop) ? appState.checkedSop.length : 0;
+      const quizCount = appState.quizAnswers ? Object.keys(appState.quizAnswers).length : 0;
+      const caseCount = appState.caseSelections ? Object.keys(appState.caseSelections).length : 0;
+
+      // Total milestone weight: 5 cases + 6 meter presets + 6 checklist + 10 quiz = 27
+      const done = Math.min(5, caseCount) + Math.min(6, solvedMultimeter) + Math.min(6, checkedCount) + Math.min(10, quizCount);
+      const pct = Math.round((done / 27) * 100);
+
+      const headerTag = document.getElementById(`header-progress-tag`);
+      if (headerTag) headerTag.textContent = `PROGRES: ${pct}%`;
+
+      const heroScore = document.getElementById(`hero-quiz-score`);
+      if (heroScore) {
+        if (appState.quizSubmitted) {
+          const correct = computeQuizCorrectCount();
+          heroScore.textContent = `${correct}/10 Benar`;
+        } else if (quizCount > 0) {
+          heroScore.textContent = `${quizCount}/10 Terisi`;
+        } else {
+          heroScore.textContent = `Belum Diuji`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // SECTION 1: TOOL EXPLORER & CASE MATCHER
+    // =========================================================================
+    function setToolFilter(filter) {
+      appState.toolFilter = filter;
+      const btns = [
+        { id: `filter-all`, val: `all` },
+        { id: `filter-hw`, val: `hardware` },
+        { id: `filter-sw`, val: `software` }
+      ];
+      btns.forEach(function (b) {
+        const el = document.getElementById(b.id);
+        if (!el) return;
+        el.className = b.val === filter ? `button button--active` : `button button--secondary`;
+      });
+
+      const filtered = TOOLS_DATA.filter(function (t) {
+        return filter === `all` || t.category === filter;
+      });
+      if (filtered.length > 0 && !filtered.some(function (t) { return t.id === appState.selectedToolId; })) {
+        appState.selectedToolId = filtered[0].id;
+      }
+      renderToolExplorer();
+      persistState();
+    }
+
+    function selectTool(toolId) {
+      appState.selectedToolId = toolId;
+      renderToolExplorer();
+      persistState();
+    }
+
+    function renderToolExplorer() {
+      const listEl = document.getElementById(`tool-list-container`);
+      const detailEl = document.getElementById(`tool-detail-panel`);
+      if (!listEl || !detailEl) return;
+
+      const filtered = TOOLS_DATA.filter(function (t) {
+        return appState.toolFilter === `all` || t.category === appState.toolFilter;
+      });
+
+      let listHtml = ``;
+      filtered.forEach(function (tool) {
+        const activeClass = tool.id === appState.selectedToolId ? ` is-active` : ``;
+        const badgeClass = tool.category === `hardware` ? `status-tag` : `status-tag status-tag--positive`;
+        listHtml += `<button type="button" class="tool-row${activeClass}" role="option" aria-selected="${tool.id === appState.selectedToolId}" onclick="selectTool('${tool.id}')">
+          <span>
+            <span class="tool-row-title">${tool.name}</span>
+            <span class="tool-row-sub">${tool.priority}</span>
+          </span>
+          <span class="${badgeClass}">${tool.categoryLabel}</span>
+        </button>`;
+      });
+      listEl.innerHTML = listHtml;
+
+      const selected = TOOLS_DATA.find(function (t) { return t.id === appState.selectedToolId; }) || filtered[0];
+      if (!selected) return;
+
+      const fnItems = selected.functions.map(function (f) { return `<li>${f}</li>`; }).join(``);
+      const btnItems = selected.buttons.map(function (b) { return `<li>${b}</li>`; }).join(``);
+
+      detailEl.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+          <span class="status-tag">${selected.categoryLabel}</span>
+          <span class="caption" style="margin: 0;">${selected.priority}</span>
+        </div>
+        <h3>${selected.name}</h3>
+        <h4>Fungsi Utama</h4>
+        <ul>${fnItems}</ul>
+        <h4>Bagian, Tombol, atau Menu</h4>
+        <ul>${btnItems}</ul>
+        <h4>Contoh Merek, Tipe, &amp; Spesifikasi Kunci</h4>
+        <p style="margin-bottom: 0;">${selected.specs}</p>
+      `;
+    }
+
+    function onCaseSelectChange(caseId, value) {
+      const idx = parseInt(value, 10);
+      if (!isNaN(idx) && idx > 0) {
+        appState.caseSelections[caseId] = idx;
+      } else {
+        delete appState.caseSelections[caseId];
+      }
+      renderCaseMatcher();
+      persistState();
+    }
+
+    function renderCaseMatcher() {
+      const tbody = document.getElementById(`case-matcher-body`);
+      if (!tbody) return;
+
+      let html = ``;
+      CASE_MATCHER_DATA.forEach(function (c) {
+        const chosen = appState.caseSelections[c.id] || 0;
+        const optsHtml = c.options.map(function (opt, i) {
+          const sel = chosen === i ? ` selected` : ``;
+          return `<option value="${i}"${sel}>${opt}</option>`;
+        }).join(``);
+
+        let statusHtml = `<span class="caption">Pilih jawaban di kolom tengah</span>`;
+        if (chosen > 0) {
+          if (chosen === c.answer) {
+            statusHtml = `<span class="status-tag status-tag--positive">TEPAT</span><div class="caption" style="margin-top: 4px;">${c.explanation}</div>`;
+          } else {
+            statusHtml = `<span class="status-tag status-tag--error">KURANG TEPAT</span><div class="caption" style="margin-top: 4px;">Petunjuk: Cocokkan parameter teknis yang diminta kasus.</div>`;
+          }
+        }
+
+        html += `<tr>
+          <td>${c.problem}</td>
+          <td style="min-width: 240px;">
+            <select aria-label="Pilihan alat untuk ${c.problem}" onchange="onCaseSelectChange('${c.id}', this.value)">
+              ${optsHtml}
+            </select>
+          </td>
+          <td>${statusHtml}</td>
+        </tr>`;
+      });
+      tbody.innerHTML = html;
+    }
+
+    // =========================================================================
+    // SECTION 3A: ANALOG MULTIMETER SIMULATOR & CALCULATOR
+    // =========================================================================
+    function formatNumId(num) {
+      if (isNaN(num)) return `0`;
+      const rounded = Math.round(num * 10000) / 10000;
+      return String(rounded).replace(`.`, `,`);
+    }
+
+    function populateMeterRangeSelect() {
+      const selRange = document.getElementById(`select-meter-range`);
+      if (!selRange) return;
+      const list = METER_RANGES[appState.meterMode] || METER_RANGES.DCA;
+      if (appState.meterRangeIdx >= list.length) appState.meterRangeIdx = 0;
+
+      selRange.innerHTML = list.map(function (r, idx) {
+        const sel = idx === appState.meterRangeIdx ? ` selected` : ``;
+        return `<option value="${idx}"${sel}>${r.label}</option>`;
+      }).join(``);
+    }
+
+    function onMeterModeChange() {
+      const selMode = document.getElementById(`select-meter-mode`);
+      if (!selMode) return;
+      appState.meterMode = selMode.value;
+      appState.meterRangeIdx = 0;
+      populateMeterRangeSelect();
+
+      const list = METER_RANGES[appState.meterMode];
+      const rangeObj = list[0];
+      if (appState.meterMode === `OHM`) {
+        appState.meterScaleMax = 100;
+        if (appState.meterNeedle > 100) appState.meterNeedle = 10;
+      } else {
+        appState.meterScaleMax = rangeObj.defaultScale;
+        if (appState.meterNeedle > appState.meterScaleMax) {
+          appState.meterNeedle = Math.round(appState.meterScaleMax * 0.6);
+        }
+      }
+      syncMeterControlsToDOM();
+      updateMultimeter();
+    }
+
+    function onScaleMaxChange() {
+      const selScale = document.getElementById(`select-meter-scale`);
+      if (!selScale) return;
+      appState.meterScaleMax = parseFloat(selScale.value) || 250;
+      if (appState.meterNeedle > appState.meterScaleMax) {
+        appState.meterNeedle = appState.meterScaleMax;
+      }
+      syncMeterControlsToDOM();
+      updateMultimeter();
+    }
+
+    function syncFromNeedleSlider(val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+      appState.meterNeedle = num;
+      const inputEl = document.getElementById(`input-needle`);
+      if (inputEl) inputEl.value = num;
+      updateMultimeter();
+    }
+
+    function syncFromNeedleNumber(val) {
+      let num = parseFloat(val);
+      if (isNaN(num)) return;
+      const maxVal = appState.meterMode === `OHM` ? 1000 : appState.meterScaleMax;
+      if (num < 0) num = 0;
+      if (num > maxVal) num = maxVal;
+      appState.meterNeedle = num;
+      const sliderEl = document.getElementById(`slider-needle`);
+      if (sliderEl) sliderEl.value = num;
+      updateMultimeter();
+    }
+
+    function syncMeterControlsToDOM() {
+      const selMode = document.getElementById(`select-meter-mode`);
+      if (selMode) selMode.value = appState.meterMode;
+
+      populateMeterRangeSelect();
+
+      const selRange = document.getElementById(`select-meter-range`);
+      if (selRange) selRange.value = String(appState.meterRangeIdx);
+
+      const groupScale = document.getElementById(`group-skala-max`);
+      const selScale = document.getElementById(`select-meter-scale`);
+      if (groupScale) {
+        groupScale.style.display = appState.meterMode === `OHM` ? `none` : `block`;
+      }
+      if (selScale && appState.meterMode !== `OHM`) {
+        selScale.value = String(appState.meterScaleMax);
+      }
+
+      const sliderEl = document.getElementById(`slider-needle`);
+      const inputEl = document.getElementById(`input-needle`);
+      const hintEl = document.getElementById(`needle-hint`);
+
+      if (appState.meterMode === `OHM`) {
+        if (sliderEl) {
+          sliderEl.min = 0;
+          sliderEl.max = 100;
+          sliderEl.step = 0.5;
+          sliderEl.value = Math.min(100, appState.meterNeedle);
+        }
+        if (inputEl) {
+          inputEl.min = 0;
+          inputEl.max = 1000;
+          inputEl.step = 0.5;
+          inputEl.value = appState.meterNeedle;
+        }
+        if (hintEl) hintEl.textContent = `Skala Ohm dibaca dari kanan (0) ke kiri (∞). Rentang 0 – 100.`;
+      } else {
+        if (sliderEl) {
+          sliderEl.min = 0;
+          sliderEl.max = appState.meterScaleMax;
+          sliderEl.step = appState.meterScaleMax === 10 ? 0.2 : 1;
+          sliderEl.value = appState.meterNeedle;
+        }
+        if (inputEl) {
+          inputEl.min = 0;
+          inputEl.max = appState.meterScaleMax;
+          inputEl.step = appState.meterScaleMax === 10 ? 0.2 : 1;
+          inputEl.value = appState.meterNeedle;
+        }
+        if (hintEl) hintEl.textContent = `Geser pengatur atau ketik angka tepat di kotak kanan (0 – ${appState.meterScaleMax}).`;
+      }
+    }
+
+    function loadMeterPreset(presetKey) {
+      const p = METER_PRESETS[presetKey];
+      if (!p) return;
+      appState.meterMode = p.mode;
+      appState.meterRangeIdx = p.rangeIdx;
+      appState.meterScaleMax = p.scaleMax;
+      appState.meterNeedle = p.needle;
+
+      const calcInput = document.getElementById(`input-student-calc`);
+      const calcFeed = document.getElementById(`calc-check-feedback`);
+      if (calcInput) calcInput.value = ``;
+      if (calcFeed) calcFeed.innerHTML = ``;
+
+      syncMeterControlsToDOM();
+      updateMultimeter();
+    }
+
+    function drawMeterScaleTicks(scaleMax, mode) {
+      const g = document.getElementById(`svg-scale-ticks`);
+      if (!g) return;
+      const cx = 260;
+      const cy = 268;
+      let svg = ``;
+
+      // Draw DCV/DCA ticks along radius 168 from -45 deg (left) to +45 deg (right)
+      const steps = 5;
+      for (let i = 0; i <= steps; i++) {
+        const frac = i / steps;
+        const deg = -45 + frac * 90;
+        const rad = (deg - 90) * (Math.PI / 180);
+        const x1 = cx + 168 * Math.cos(rad);
+        const y1 = cy + 168 * Math.sin(rad);
+        const x2 = cx + 157 * Math.cos(rad);
+        const y2 = cy + 157 * Math.sin(rad);
+        const xt = cx + 144 * Math.cos(rad);
+        const yt = cy + 144 * Math.sin(rad);
+        const tickLabel = mode === `OHM` ? Math.round(frac * 250) : formatNumId((scaleMax * frac));
+        svg += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--outline)" stroke-width="2"></line>`;
+        svg += `<text x="${xt.toFixed(1)}" y="${yt.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="var(--on-surface)">${tickLabel}</text>`;
+      }
+
+      // Draw Ohm reversed ticks along radius 195 (left = ∞, right = 0)
+      const ohmMarks = [
+        { label: `∞`, val: 1000, frac: 0 },
+        { label: `50`, val: 50, frac: 0.2 },
+        { label: `20`, val: 20, frac: 0.38 },
+        { label: `10`, val: 10, frac: 0.55 },
+        { label: `5`, val: 5, frac: 0.72 },
+        { label: `2`, val: 2, frac: 0.87 },
+        { label: `0`, val: 0, frac: 1 }
+      ];
+      ohmMarks.forEach(function (m) {
+        const deg = -45 + m.frac * 90;
+        const rad = (deg - 90) * (Math.PI / 180);
+        const x1 = cx + 195 * Math.cos(rad);
+        const y1 = cy + 195 * Math.sin(rad);
+        const x2 = cx + 205 * Math.cos(rad);
+        const y2 = cy + 205 * Math.sin(rad);
+        const xt = cx + 217 * Math.cos(rad);
+        const yt = cy + 217 * Math.sin(rad);
+        svg += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--tertiary)" stroke-width="2"></line>`;
+        svg += `<text x="${xt.toFixed(1)}" y="${yt.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="var(--tertiary)">${m.label}</text>`;
+      });
+
+      g.innerHTML = svg;
+    }
+
+    function computeCurrentMeterValue() {
+      const list = METER_RANGES[appState.meterMode] || METER_RANGES.DCA;
+      const selRange = document.getElementById(`select-meter-range`);
+      if (selRange) {
+        const idx = parseInt(selRange.value, 10);
+        if (!isNaN(idx) && list[idx]) appState.meterRangeIdx = idx;
+      }
+      const rangeObj = list[appState.meterRangeIdx] || list[0];
+
+      if (appState.meterMode === `OHM`) {
+        const result = appState.meterNeedle * rangeObj.value;
+        return {
+          result: result,
+          unit: rangeObj.unit,
+          rangeLabel: rangeObj.label,
+          formulaText: `${formatNumId(appState.meterNeedle)} × ${rangeObj.value} ${rangeObj.unit} = ${formatNumId(result)} ${rangeObj.unit}`
+        };
+      } else {
+        const result = (rangeObj.value / appState.meterScaleMax) * appState.meterNeedle;
+        return {
+          result: result,
+          unit: rangeObj.unit,
+          rangeLabel: rangeObj.label,
+          formulaText: `(${formatNumId(rangeObj.value)} ${rangeObj.unit} / ${appState.meterScaleMax}) × ${formatNumId(appState.meterNeedle)} = ${formatNumId(result)} ${rangeObj.unit}`
+        };
+      }
+    }
+
+    function updateMultimeter() {
+      const calc = computeCurrentMeterValue();
+
+      const badge = document.getElementById(`meter-mode-badge`);
+      if (badge) {
+        const names = { DCA: `ARUS DC (DCA)`, DCV: `TEGANGAN DC (DCV)`, ACV: `TEGANGAN AC (ACV)`, OHM: `HAMBATAN (OHM)` };
+        badge.textContent = `MODE: ${names[appState.meterMode]} · ${calc.rangeLabel}`;
+      }
+
+      const resEl = document.getElementById(`meter-result-value`);
+      if (resEl) resEl.textContent = `${formatNumId(calc.result)} ${calc.unit}`;
+
+      const formEl = document.getElementById(`meter-formula-step`);
+      if (formEl) formEl.textContent = calc.formulaText;
+
+      const unitLbl = document.getElementById(`calc-unit-label`);
+      if (unitLbl) unitLbl.textContent = calc.unit;
+
+      drawMeterScaleTicks(appState.meterScaleMax, appState.meterMode);
+
+      // Update SVG needle angle (-45 deg to +45 deg)
+      let frac = 0;
+      if (appState.meterMode === `OHM`) {
+        // Non-linear visual mapping: 0 is far right (frac=1), 100+ approaches left (frac=0)
+        frac = 1 / (1 + appState.meterNeedle / 14);
+      } else {
+        frac = Math.max(0, Math.min(1, appState.meterNeedle / appState.meterScaleMax));
+      }
+      const deg = -45 + frac * 90;
+      const rad = (deg - 90) * (Math.PI / 180);
+      const nx = 260 + 194 * Math.cos(rad);
+      const ny = 268 + 194 * Math.sin(rad);
+
+      const needleEl = document.getElementById(`svg-meter-needle`);
+      if (needleEl) {
+        needleEl.setAttribute(`x2`, nx.toFixed(1));
+        needleEl.setAttribute(`y2`, ny.toFixed(1));
+      }
+
+      persistState();
+    }
+
+    function checkStudentCalculation() {
+      const inputEl = document.getElementById(`input-student-calc`);
+      const feedEl = document.getElementById(`calc-check-feedback`);
+      if (!inputEl || !feedEl) return;
+
+      const raw = inputEl.value.trim().replace(`,`, `.`);
+      const userNum = parseFloat(raw);
+      if (raw === `` || isNaN(userNum)) {
+        feedEl.innerHTML = `<div class="feedback-inline feedback-inline--err">Masukkan angka hasil perhitungan terlebih dahulu (gunakan tanda titik atau koma untuk desimal).</div>`;
+        return;
+      }
+
+      const calc = computeCurrentMeterValue();
+      const diff = Math.abs(userNum - calc.result);
+      if (diff <= 0.05) {
+        feedEl.innerHTML = `<div class="feedback-inline feedback-inline--ok">Benar! Hasil tepatnya adalah ${formatNumId(calc.result)} ${calc.unit}.</div>`;
+        const key = `${appState.meterMode}_${appState.meterRangeIdx}_${appState.meterNeedle}`;
+        if (!appState.practiceSolved.includes(key)) {
+          appState.practiceSolved.push(key);
+          persistState();
+        }
+      } else {
+        feedEl.innerHTML = `<div class="feedback-inline feedback-inline--err">Belum tepat. Cek kembali pembagian batas ukur dengan skala maksimal, atau lihat rumus di panel kiri.</div>`;
+      }
+    }
+
+    // =========================================================================
+    // SECTION 3B: LAN TESTER SIMULATOR
+    // =========================================================================
+    function setLanScenario(key) {
+      if (!LAN_SCENARIOS[key]) return;
+      appState.lanScenario = key;
+      lanCurrentStep = 1;
+
+      const keys = [`straight`, `cross`, `open`, `short`, `ping`];
+      keys.forEach(function (k) {
+        const btn = document.getElementById(`lan-btn-${k}`);
+        if (!btn) return;
+        btn.className = k === key ? `button button--active` : `button button--secondary`;
+      });
+
+      renderLanSimulator();
+      persistState();
+    }
+
+    function toggleLanAuto() {
+      lanAutoRunning = !lanAutoRunning;
+      const btn = document.getElementById(`btn-lan-toggle`);
+      if (btn) btn.textContent = lanAutoRunning ? `Jeda Scan` : `Lanjutkan Scan`;
+      if (lanAutoRunning) {
+        startLanTimer();
+      } else if (lanAutoTimer) {
+        clearInterval(lanAutoTimer);
+        lanAutoTimer = null;
+      }
+    }
+
+    function stepLanOnce() {
+      lanCurrentStep = (lanCurrentStep % 9) + 1;
+      renderLanLeds();
+    }
+
+    function startLanTimer() {
+      if (lanAutoTimer) clearInterval(lanAutoTimer);
+      lanAutoTimer = setInterval(function () {
+        if (!lanAutoRunning) return;
+        lanCurrentStep = (lanCurrentStep % 9) + 1;
+        renderLanLeds();
+      }, 950);
+    }
+
+    function renderLanLeds() {
+      const scenario = LAN_SCENARIOS[appState.lanScenario] || LAN_SCENARIOS.straight;
+      const masterEl = document.getElementById(`lan-leds-master`);
+      const remoteEl = document.getElementById(`lan-leds-remote`);
+      const stepLabelEl = document.getElementById(`lan-step-label`);
+      if (!masterEl || !remoteEl) return;
+
+      const pinLabels = [`1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `G`];
+      if (stepLabelEl) {
+        stepLabelEl.textContent = `PIN AKTIF: ${pinLabels[lanCurrentStep - 1]}`;
+      }
+
+      const mappedRemote = scenario.mapping[lanCurrentStep - 1];
+
+      let masterHtml = ``;
+      let remoteHtml = ``;
+
+      for (let i = 1; i <= 9; i++) {
+        const isMasterLit = i === lanCurrentStep;
+        let masterCls = `led-cell`;
+        if (isMasterLit) {
+          masterCls += scenario.faultPin === i ? ` is-fault` : ` is-lit`;
+        }
+        masterHtml += `<div class="${masterCls}"><span class="led-dot"></span><span>${pinLabels[i - 1]}</span></div>`;
+
+        let remoteCls = `led-cell`;
+        if (mappedRemote === 45 && (i === 4 || i === 5)) {
+          remoteCls += ` is-fault`;
+        } else if (mappedRemote === i && mappedRemote !== 0) {
+          if (i !== lanCurrentStep && mappedRemote < 9) {
+            remoteCls += ` is-cross`;
+          } else {
+            remoteCls += ` is-lit`;
+          }
+        }
+        remoteHtml += `<div class="${remoteCls}"><span class="led-dot"></span><span>${pinLabels[i - 1]}</span></div>`;
+      }
+
+      masterEl.innerHTML = masterHtml;
+      remoteEl.innerHTML = remoteHtml;
+    }
+
+    function renderLanSimulator() {
+      const scenario = LAN_SCENARIOS[appState.lanScenario] || LAN_SCENARIOS.straight;
+      renderLanLeds();
+
+      const cliEl = document.getElementById(`lan-cli-output`);
+      if (cliEl) cliEl.textContent = scenario.cli;
+
+      const diagEl = document.getElementById(`lan-diagnosis-panel`);
+      if (diagEl) {
+        diagEl.innerHTML = `
+          <div style="margin-bottom: var(--space-sm);">
+            <span class="status-tag ${scenario.tagClass}">${scenario.tag}</span>
+          </div>
+          <h3>${scenario.title}</h3>
+          <h4>Hasil Pengamatan Lampu Indikator / Alat</h4>
+          <p>${scenario.stepsNote}</p>
+          <h4>Tindakan Teknisi TJKT</h4>
+          <p style="margin-bottom: 0;">${scenario.action}</p>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // SECTION 4: SOP & CHECKLIST PEMELIHARAAN
+    // =========================================================================
+    function showSopTool(toolKey) {
+      if (!SOP_DATA[toolKey]) return;
+      appState.sopTool = toolKey;
+
+      const keys = [`lan`, `multi`, `earth`, `opm`, `otdr`];
+      keys.forEach(function (k) {
+        const btn = document.getElementById(`sop-btn-${k}`);
+        if (!btn) return;
+        btn.className = k === toolKey ? `button button--active` : `button button--secondary`;
+      });
+
+      const box = document.getElementById(`sop-detail-box`);
+      const data = SOP_DATA[toolKey];
+      if (box && data) {
+        const itemsHtml = data.items.map(function (it) { return `<li>${it}</li>`; }).join(``);
+        box.innerHTML = `
+          <span class="status-tag" style="margin-bottom: var(--space-sm);">STANDAR PROSEDUR</span>
+          <h3>${data.title}</h3>
+          <ul style="margin-bottom: 0;">${itemsHtml}</ul>
+        `;
+      }
+      persistState();
+    }
+
+    function toggleSopCheck(idx) {
+      if (!Array.isArray(appState.checkedSop)) appState.checkedSop = [];
+      const pos = appState.checkedSop.indexOf(idx);
+      if (pos >= 0) {
+        appState.checkedSop.splice(pos, 1);
+      } else {
+        appState.checkedSop.push(idx);
+      }
+      renderSopChecklist();
+      persistState();
+    }
+
+    function renderSopChecklist() {
+      const listEl = document.getElementById(`sop-checklist`);
+      const countEl = document.getElementById(`sop-check-count`);
+      if (!listEl) return;
+
+      let html = ``;
+      CHECKLIST_ITEMS.forEach(function (label, idx) {
+        const checked = Array.isArray(appState.checkedSop) && appState.checkedSop.includes(idx);
+        html += `<li class="check-item">
+          <label class="check-label">
+            <input type="checkbox" ${checked ? `checked` : ``} onchange="toggleSopCheck(${idx})">
+            <span>${label}</span>
+          </label>
+        </li>`;
+      });
+      listEl.innerHTML = html;
+
+      const totalDone = Array.isArray(appState.checkedSop) ? appState.checkedSop.length : 0;
+      if (countEl) {
+        countEl.textContent = `${totalDone} dari ${CHECKLIST_ITEMS.length} prosedur selesai dicentang.`;
+      }
+    }
+
+    // =========================================================================
+    // SECTION 5: UJI KOMPETENSI & REFLEKSI
+    // =========================================================================
+    function selectQuizAnswer(qIdx, optIdx) {
+      if (appState.quizSubmitted) return;
+      appState.quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function computeQuizCorrectCount() {
+      let correct = 0;
+      QUIZ_QUESTIONS.forEach(function (q, idx) {
+        if (appState.quizAnswers[idx] === q.answer) correct += 1;
+      });
+      return correct;
+    }
+
+    function submitQuiz() {
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      const summaryEl = document.getElementById(`quiz-summary-panel`);
+      if (answeredCount < QUIZ_QUESTIONS.length) {
+        if (summaryEl) {
+          summaryEl.innerHTML = `<div class="inset inset--error">
+            <strong>Belum semua soal dijawab.</strong> Kamu baru mengisi ${answeredCount} dari ${QUIZ_QUESTIONS.length} soal. Lengkapi semua pilihan jawaban sebelum memeriksa hasil akhir.
+          </div>`;
+        }
+        return;
+      }
+      appState.quizSubmitted = true;
+      renderQuiz();
+      renderQuizSummary();
+      persistState();
+    }
+
+    function handleResetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik lagi untuk mengulang kuis`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Ulangi Kuis`;
+      }
+      appState.quizAnswers = {};
+      appState.quizSubmitted = false;
+      const summaryEl = document.getElementById(`quiz-summary-panel`);
+      if (summaryEl) summaryEl.innerHTML = ``;
+      renderQuiz();
+      persistState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      const keys = [`A`, `B`, `C`, `D`];
+      let html = ``;
+
+      QUIZ_QUESTIONS.forEach(function (item, qIdx) {
+        const chosen = appState.quizAnswers[qIdx];
+        let optsHtml = ``;
+
+        item.options.forEach(function (optText, optIdx) {
+          let cls = `quiz-opt`;
+          if (appState.quizSubmitted) {
+            if (optIdx === item.answer) {
+              cls += ` is-correct`;
+            } else if (chosen === optIdx && chosen !== item.answer) {
+              cls += ` is-wrong`;
+            }
+          } else if (chosen === optIdx) {
+            cls += ` is-chosen`;
+          }
+
+          optsHtml += `<button type="button" class="${cls}" ${appState.quizSubmitted ? `disabled` : ``} onclick="selectQuizAnswer(${qIdx}, ${optIdx})">
+            <span class="quiz-opt-key">${keys[optIdx]}.</span>
+            <span>${optText}</span>
+          </button>`;
+        });
+
+        let feedbackHtml = ``;
+        if (appState.quizSubmitted) {
+          const isOk = chosen === item.answer;
+          feedbackHtml = `<div class="inset ${isOk ? `inset--positive` : `inset--error`}" style="margin-top: var(--space-sm); margin-bottom: 0;">
+            <strong>${isOk ? `Jawaban Tepat.` : `Jawaban Belum Tepat (Kunci: ${keys[item.answer]}).`}</strong> ${item.explain}
+          </div>`;
+        }
+
+        html += `<div class="quiz-card">
+          <div class="quiz-q-title">${item.q}</div>
+          <div class="quiz-options">${optsHtml}</div>
+          ${feedbackHtml}
+        </div>`;
+      });
+
+      container.innerHTML = html;
+      if (appState.quizSubmitted) {
+        renderQuizSummary();
+      }
+    }
+
+    function renderQuizSummary() {
+      const summaryEl = document.getElementById(`quiz-summary-panel`);
+      if (!summaryEl || !appState.quizSubmitted) return;
+
+      const correct = computeQuizCorrectCount();
+      const score = correct * 10;
+      let level = `Baru Berkembang`;
+      let advice = `Ulangi materi pada Bagian 1 dan Bagian 3, khususnya perbedaan fungsi tombol alat ukur dan rumus pembacaan multimeter.`;
+
+      if (score >= 90) {
+        level = `Mahir`;
+        advice = `Penguasaan teori dan perhitungan alat ukur sangat baik. Kamu siap melaksanakan praktik pengukuran langsung di laboratorium TJKT.`;
+      } else if (score >= 70) {
+        level = `Cakap`;
+        advice = `Pemahaman sudah memenuhi kriteria capaian. Perkuat ketelitian pada spesifikasi tipe alat dan SOP pemeliharaan berkala.`;
+      } else if (score >= 50) {
+        level = `Layak`;
+        advice = `Dasar-dasar alat ukur sudah mulai dipahami. Latih kembali perhitungan multimeter analog pada Simulator A.`;
+      }
+
+      summaryEl.innerHTML = `<div class="inset ${score >= 70 ? `inset--positive` : `inset--error`}">
+        <span class="status-tag" style="margin-bottom: var(--space-sm);">HASIL UJI KOMPETENSI</span>
+        <div class="result-readout" style="margin-bottom: var(--space-xs);">Nilai: ${score} / 100 (${correct} Benar)</div>
+        <p style="margin-bottom: var(--space-xs);"><strong>Predikat Kurikulum Merdeka:</strong> ${level}</p>
+        <p style="margin-bottom: 0;">${advice}</p>
+      </div>`;
+    }
+
+    function saveReflectionNote(val) {
+      appState.reflectionNote = val;
+      persistState();
+    }
+
+    function exportLearningReport() {
+      const correct = appState.quizSubmitted ? computeQuizCorrectCount() : 0;
+      const checkedCount = Array.isArray(appState.checkedSop) ? appState.checkedSop.length : 0;
+      const reportLines = [
+        `LAPORAN BELAJAR SISWA — DASAR-DASAR TJKT KELAS X FASE E`,
+        `Materi: BAB 6 - Alat Ukur Jaringan Komputer dan Telekomunikasi`,
+        `------------------------------------------------------------`,
+        `Studi Kasus Alat Terisi : ${Object.keys(appState.caseSelections || {}).length} dari ${CASE_MATCHER_DATA.length}`,
+        `Latihan Multimeter Selesai : ${(appState.practiceSolved || []).length} percobaan`,
+        `Checklist SOP Lab Selesai : ${checkedCount} dari ${CHECKLIST_ITEMS.length} prosedur`,
+        `Status Uji Kompetensi : ${appState.quizSubmitted ? `${correct * 10}/100 (${correct}/10 benar)` : `Belum diselesaikan`}`,
+        ``,
+        `Catatan Refleksi Peserta Didik:`,
+        appState.reflectionNote ? appState.reflectionNote : `(Belum diisi)`
+      ];
+      const textContent = reportLines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: textContent,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `laporan-belajar-bab6-alat-ukur-tjkt.txt`
+        });
+        const statusEl = document.getElementById(`export-status`);
+        if (statusEl) statusEl.textContent = `Berkas laporan belajar berhasil disiapkan untuk diunduh.`;
+      } else {
+        const statusEl = document.getElementById(`export-status`);
+        if (statusEl) statusEl.textContent = `Ringkasan tersimpan di sesi aktif.`;
+      }
+    }
+
+    function handleResetAll(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik sekali lagi untuk mengonfirmasi reset`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset Semua Progres`;
+      }
+      appState = {
+        toolFilter: `all`,
+        selectedToolId: `multimeter`,
+        caseSelections: {},
+        meterMode: `DCA`,
+        meterRangeIdx: 0,
+        meterScaleMax: 250,
+        meterNeedle: 185,
+        practiceSolved: [],
+        lanScenario: `straight`,
+        sopTool: `lan`,
+        checkedSop: [],
+        quizAnswers: {},
+        quizSubmitted: false,
+        reflectionNote: ``
+      };
+      const refInput = document.getElementById(`reflection-input`);
+      if (refInput) refInput.value = ``;
+      const calcInput = document.getElementById(`input-student-calc`);
+      if (calcInput) calcInput.value = ``;
+      const calcFeed = document.getElementById(`calc-check-feedback`);
+      if (calcFeed) calcFeed.innerHTML = ``;
+      const summaryEl = document.getElementById(`quiz-summary-panel`);
+      if (summaryEl) summaryEl.innerHTML = ``;
+
+      applyAllStateToUI();
+      persistState();
+    }
+
+    function applyAllStateToUI() {
+      setToolFilter(appState.toolFilter || `all`);
+      renderCaseMatcher();
+      syncMeterControlsToDOM();
+      updateMultimeter();
+      setLanScenario(appState.lanScenario || `straight`);
+      showSopTool(appState.sopTool || `lan`);
+      renderSopChecklist();
+      renderQuiz();
+
+      const refInput = document.getElementById(`reflection-input`);
+      if (refInput) refInput.value = appState.reflectionNote || ``;
+
+      updateProgressIndicators();
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (err) {
+          // Proceed with default state
+        }
+      }
+
+      applyAllStateToUI();
+      startLanTimer();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

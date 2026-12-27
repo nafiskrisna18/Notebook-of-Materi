@@ -1,0 +1,2559 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="carbon">
+  <title>Bab 2: Perkembangan Teknologi di Bidang TJKT — Kelas X SMK Fase E</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+      --primary-hover: color-mix(in srgb, var(--primary), var(--on-surface) 25%);
+
+      /* Semantic */
+      --positive: #198038;
+      --positive-container: #defbe6;
+      --warning: #b28600;
+      --warning-container: #fcf4d6;
+      --error-container: #fff1f1;
+
+      /* Focus */
+      --focus: #0f62fe;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.375rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page layout */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+      align-items: start;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero header band */
+    .hero-band {
+      border-bottom: var(--rule);
+      background: var(--background);
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-xl);
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule);
+    }
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--on-surface-variant);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      font-size: 0.75rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .tag-neutral {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      letter-spacing: 0;
+      line-height: 1.15;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .headline strong {
+      font-weight: 600;
+    }
+    .hero-title {
+      font-size: var(--display-size);
+      max-width: 24ch;
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      margin: 0 0 var(--space-lg) 0;
+      line-height: 1.48;
+    }
+
+    /* Key KPI strip in hero */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .layer {
+      background: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-md);
+    }
+    .layer .layer {
+      background: var(--surface-container-high);
+    }
+    .key-tile {
+      border-bottom: var(--indicator);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .key-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 1.875rem;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .helper-text {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Side navigation */
+    .side-rail {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      position: sticky;
+      top: var(--space-lg);
+    }
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-container);
+    }
+    .side-nav-head {
+      padding: var(--space-md);
+      border-bottom: var(--rule);
+    }
+    .nav-link {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: var(--space-sm) var(--space-md);
+      border: 0;
+      border-left: 2px solid transparent;
+      border-bottom: var(--rule);
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+      justify-content: center;
+    }
+    .nav-link:last-child { border-bottom: 0; }
+    .nav-link:hover { background: var(--surface-container-high); }
+    .nav-link.is-active {
+      border-left: var(--indicator);
+      background: var(--background);
+    }
+    .nav-link.is-active .nav-title {
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .nav-code {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .nav-title {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+
+    /* Progress box in side rail */
+    .progress-box {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Main narrative column */
+    .narrative-main {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+    .chapter-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule);
+    }
+    .chapter-section:last-child {
+      border-bottom: 0;
+    }
+    .section-head {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      margin: 0;
+    }
+    .sub-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+      line-height: 1.25;
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose + .prose {
+      margin-top: var(--space-sm);
+    }
+
+    /* Callout / notification strip */
+    .callout {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-left: 3px solid var(--primary);
+      display: flex;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+    .callout.is-positive {
+      border-left-color: var(--positive);
+      background: var(--positive-container);
+    }
+    .callout.is-error {
+      border-left-color: var(--error);
+      background: var(--error-container);
+    }
+    .callout.is-warning {
+      border-left-color: var(--warning);
+      background: var(--warning-container);
+    }
+    .callout-icon {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--primary);
+    }
+    .callout.is-positive .callout-icon { color: var(--positive); }
+    .callout.is-error .callout-icon { color: var(--error); }
+    .callout.is-warning .callout-icon { color: var(--warning); }
+
+    /* Buttons (Carbon: square, 40px-48px, left-aligned label, extra right padding) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      border-radius: 0;
+      border: 1px solid transparent;
+      font-weight: 400;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      padding-right: var(--space-md);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: var(--rule);
+      gap: 0;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-weight: 400;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tab-btn.is-active {
+      border-bottom: var(--indicator);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Inputs */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .field-input, .field-select {
+      height: 44px;
+      background: var(--background);
+      border: 0;
+      border-bottom: var(--field-rule);
+      border-radius: 0;
+      padding: 0 var(--space-md);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .field-select {
+      padding-right: var(--space-xl);
+    }
+    .field-input.is-mono {
+      font-family: var(--font-label);
+    }
+    .field-input.is-error {
+      border-bottom: 2px solid var(--error);
+    }
+    .field-error-msg {
+      font-size: 0.75rem;
+      color: var(--error);
+      min-height: 1.1em;
+    }
+
+    /* Interactive lab panels */
+    .lab-panel {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule);
+    }
+    .lab-split {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+    @container (max-width: 680px) {
+      .lab-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* SVG schematic container */
+    .diagram-box {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      width: 100%;
+    }
+    .diagram-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Card grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .info-card {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .info-card.is-bordered-top {
+      border-top: var(--indicator);
+    }
+
+    /* Tables (Carbon zebra + mono uppercase headers) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-bottom: var(--rule);
+    }
+    table.carbon-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.carbon-table thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+    }
+    table.carbon-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      vertical-align: top;
+    }
+    table.carbon-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+    table.carbon-table tbody tr.is-selected {
+      background: var(--primary-container);
+    }
+    .num-cell {
+      font-family: var(--font-label);
+      text-align: right;
+      white-space: nowrap;
+    }
+    .code-inline {
+      font-family: var(--font-label);
+      font-size: 0.875em;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    /* Chart container */
+    .chart-box {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      min-height: 320px;
+      position: relative;
+    }
+    .chart-canvas-wrap {
+      position: relative;
+      height: 270px;
+      min-height: 270px;
+      width: 100%;
+    }
+
+    /* Clickable prefix chips / list items */
+    .prefix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .prefix-btn {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-bottom: 2px solid transparent;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .prefix-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .prefix-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      border-bottom: var(--indicator);
+    }
+    .prefix-code {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    /* Packet inspector table */
+    .packet-row {
+      display: grid;
+      grid-template-columns: minmax(0, 90px) minmax(0, 120px) minmax(0, 1fr);
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      border-bottom: var(--rule);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      background: var(--background);
+    }
+    .packet-row.is-exposed {
+      background: var(--error-container);
+    }
+    .packet-row.is-encrypted {
+      background: var(--positive-container);
+    }
+
+    /* Quiz styles */
+    .quiz-card {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      border-top: var(--indicator);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .quiz-opt.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .quiz-opt.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+    .quiz-opt-key {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      min-width: 24px;
+      color: var(--on-surface-variant);
+    }
+
+    /* TP Checklist */
+    .tp-list {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-container);
+    }
+    .tp-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border-bottom: var(--rule);
+      cursor: pointer;
+      min-height: 48px;
+    }
+    .tp-item:last-child { border-bottom: 0; }
+    .tp-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Collapsible details */
+    details.carbon-details {
+      background: var(--surface-container);
+      border-top: var(--rule);
+      border-bottom: var(--rule);
+    }
+    details.carbon-details summary {
+      padding: var(--space-md);
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+    details.carbon-details summary::-webkit-details-marker { display: none; }
+    details.carbon-details .details-body {
+      padding: 0 var(--space-md) var(--space-md);
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+    }
+
+    /* Mobile nav bar (shown only on small viewports) */
+    .mobile-jump {
+      display: none;
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Footer */
+    .doc-footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      border-top: var(--rule);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 880px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+      }
+      .side-rail {
+        position: static;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      .hero-inner {
+        padding: var(--space-lg) var(--space-md);
+      }
+      aside.side-rail {
+        display: none;
+      }
+      .mobile-jump {
+        display: flex;
+      }
+      .lab-panel, .quiz-card {
+        padding: var(--space-md);
+      }
+      .packet-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero-band">
+    <div class="hero-inner">
+      <div class="meta-strip">
+        <span class="mono-label">KURIKULUM MERDEKA · FASE E · KELAS X SMK</span>
+        <span class="tag">Program Keahlian TJKT</span>
+        <span class="tag tag-neutral">Bab 2 · Alokasi 6 × 12 JP</span>
+      </div>
+      <h1 class="headline hero-title">
+        Perkembangan Teknologi di Bidang <strong>Teknik Jaringan Komputer &amp; Telekomunikasi</strong>
+      </h1>
+      <p class="hero-lede">
+        Dari jaringan terpisah era 1990-an menuju satu infrastruktur terkonvergensi berbasis IPv6, Cloud, IoT, dan media akses berkecepatan gigabit—beserta simulasi konsep dan evaluasi pemahaman Bab 2.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="layer key-tile">
+          <span class="mono-label">Peralihan Arsitektur</span>
+          <span class="key-value">3 &rarr; 1</span>
+          <p class="helper-text">Tiga jaringan terpisah (data, telepon, siaran) menyatu di atas protokol TCP/IP.</p>
+        </div>
+        <div class="layer key-tile">
+          <span class="mono-label">Panjang Alamat IPv6</span>
+          <span class="key-value">128-bit</span>
+          <p class="helper-text">Menggantikan IPv4 32-bit dalam format heksadesimal untuk miliaran perangkat IoT.</p>
+        </div>
+        <div class="layer key-tile">
+          <span class="mono-label">Kapasitas Seluler 5G</span>
+          <span class="key-value">&gt; 1–20 Gbps</span>
+          <p class="helper-text">Melampaui 3G (2 Mbps) dan 4G (200 Mbps–1 Gbps) dengan latensi rendah.</p>
+        </div>
+        <div class="layer key-tile">
+          <span class="mono-label">Backhaul Microwave Link</span>
+          <span class="key-value">6+ Gbps</span>
+          <p class="helper-text">Konektivitas nirkabel IP digital fleksibel tanpa galian kabel optik yang mahal.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-jump">
+    <div style="display: flex; flex-direction: column; gap: var(--space-xs);">
+      <span class="mono-label">Navigasi Cepat Bab 2</span>
+      <span id="mobile-progress-label" style="font-size: 0.875rem; font-weight: 600;">Skor Kuis: 0 / 8</span>
+    </div>
+    <select id="mobile-section-select" class="field-select" aria-label="Pilih Bagian Materi" onchange="jumpToSection(this.value)">
+      <option value="sec-1">01 · Dedicated ke Converged</option>
+      <option value="sec-2">02 · Teknologi Jaringan Komputer</option>
+      <option value="sec-3">03 · Teknologi Jaringan Telekomunikasi</option>
+      <option value="sec-4">04 · Implementasi &amp; Isu Terkini</option>
+      <option value="sec-5">05 · Kuis &amp; Refleksi TP</option>
+    </select>
+  </div>
+
+  <div class="page-grid">
+    <aside class="side-rail" aria-label="Daftar Isi Modul">
+      <nav class="side-nav">
+        <div class="side-nav-head">
+          <span class="mono-label">Peta Materi Bab 2</span>
+        </div>
+        <button type="button" class="nav-link is-active" data-target="sec-1" onclick="jumpToSection('sec-1')">
+          <span class="nav-code">BAGIAN 01 · SUBBAB A</span>
+          <span class="nav-title">Dedicated ke Converged Network</span>
+        </button>
+        <button type="button" class="nav-link" data-target="sec-2" onclick="jumpToSection('sec-2')">
+          <span class="nav-code">BAGIAN 02 · SUBBAB C–F</span>
+          <span class="nav-title">IPv6, Data Center, IoT, Cloud &amp; Keamanan</span>
+        </button>
+        <button type="button" class="nav-link" data-target="sec-3" onclick="jumpToSection('sec-3')">
+          <span class="nav-code">BAGIAN 03 · SUBBAB B</span>
+          <span class="nav-title">3G/4G/5G, Microwave, VSAT &amp; Serat Optik</span>
+        </button>
+        <button type="button" class="nav-link" data-target="sec-4" onclick="jumpToSection('sec-4')">
+          <span class="nav-code">BAGIAN 04 · KONTEKS NYATA</span>
+          <span class="nav-title">Implementasi &amp; Isu Terkini</span>
+        </button>
+        <button type="button" class="nav-link" data-target="sec-5" onclick="jumpToSection('sec-5')">
+          <span class="nav-code">BAGIAN 05 · EVALUASI</span>
+          <span class="nav-title">Kuis Pemahaman &amp; Checklist TP</span>
+        </button>
+      </nav>
+
+      <div class="progress-box">
+        <span class="mono-label">Progres Belajar Anda</span>
+        <div style="display: flex; justify-content: space-between; align-items: baseline;">
+          <span style="font-weight: 600; font-size: 0.9375rem;">Kuis Pemahaman</span>
+          <span id="sidebar-quiz-score" class="mono-label" style="color: var(--on-surface);">0 / 8 Benar</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="sidebar-quiz-bar" class="progress-fill"></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: var(--space-xs);">
+          <span style="font-weight: 600; font-size: 0.9375rem;">Checklist TP (2.1–2.6)</span>
+          <span id="sidebar-tp-count" class="mono-label" style="color: var(--on-surface);">0 / 6</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="sidebar-tp-bar" class="progress-fill"></div>
+        </div>
+        <p class="helper-text" id="save-status-text" style="margin-top: var(--space-xs);">Progres tersimpan otomatis.</p>
+      </div>
+    </aside>
+
+    <main class="narrative-main">
+      <!-- BAGIAN 1: DEDICATED KE CONVERGED -->
+      <section id="sec-1" class="chapter-section">
+        <div class="section-head">
+          <span class="mono-label">BAGIAN 01 · EVOLUSI ARSITEKTUR JARINGAN (TP 2.1)</span>
+          <h2 class="headline section-title">Satu protokol menyatukan suara, video, dan data yang <strong>dulunya terpisah</strong></h2>
+        </div>
+
+        <p class="prose">
+          Pada akhir tahun 1990-an, layanan telekomunikasi berjalan di atas infrastruktur yang berdiri sendiri. Era ini disebut <strong>Dedicated Network</strong>: telepon rumah memakai jaringan PSTN, siaran televisi memakai sinyal analog broadcast (PAL, NTSC, UHF/VHF), dan pertukaran data komputer memakai jalur TCP/IP terpisah. Masing-masing memiliki aturan (<em>protocol</em>), kabel, dan perangkat ujung yang tidak saling terhubung.
+        </p>
+        <p class="prose">
+          Saat ini, seluruh layanan tersebut bergabung ke dalam satu infrastruktur bernama <strong>Converged Network</strong> (jaringan terkonvergensi). Melalui standar tunggal protokol <strong>TCP/IP</strong>, pengguna dapat melakukan panggilan suara dari PC ke telepon seluler, menonton siaran video langsung dari ponsel, hingga terhubung ke jaringan kantor secara jarak jauh (<em>remote</em>) melalui koneksi yang sama.
+        </p>
+
+        <!-- Simulasi 1 -->
+        <div class="lab-panel" aria-labelledby="lab1-title">
+          <div class="lab-header">
+            <div>
+              <span class="mono-label">SIMULASI INTERAKTIF 1.1</span>
+              <h3 id="lab1-title" class="sub-heading" style="margin: 0;">Bandingkan Arsitektur Dedicated vs Converged Network</h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="Pilih Era Jaringan">
+              <button type="button" id="btn-era-dedicated" class="btn btn-secondary" onclick="setNetworkEra('dedicated')">Era 1990-an: Dedicated</button>
+              <button type="button" id="btn-era-converged" class="btn btn-primary" onclick="setNetworkEra('converged')">Era Kini: Converged</button>
+            </div>
+          </div>
+
+          <div class="lab-split">
+            <div class="diagram-box">
+              <svg id="era-svg" viewBox="0 0 600 300" role="img" aria-label="Diagram perbandingan arsitektur Dedicated dan Converged Network">
+                <rect x="0" y="0" width="600" height="300" fill="var(--background)"/>
+                <!-- Left nodes: Sumber -->
+                <g id="svg-sources">
+                  <rect x="20" y="30" width="130" height="58" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1"/>
+                  <text x="85" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Komputer / PC</text>
+                  <text x="85" y="72" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Device 1 (Data)</text>
+
+                  <rect x="20" y="121" width="130" height="58" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1"/>
+                  <text x="85" y="145" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Telepon / Suara</text>
+                  <text x="85" y="163" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Device 2 (Voice)</text>
+
+                  <rect x="20" y="212" width="130" height="58" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1"/>
+                  <text x="85" y="236" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Siaran Video / TV</text>
+                  <text x="85" y="254" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Device 3 (Broadcast)</text>
+                </g>
+
+                <!-- Dedicated middle lanes -->
+                <g id="svg-lane-dedicated" style="display:none;">
+                  <line x1="150" y1="59" x2="450" y2="59" stroke="var(--primary)" stroke-width="2"/>
+                  <rect x="215" y="39" width="170" height="40" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1"/>
+                  <text x="300" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">Jaringan Komputer</text>
+                  <text x="300" y="71" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface)">RULE: TCP/IP</text>
+
+                  <line x1="150" y1="150" x2="450" y2="150" stroke="var(--data-2)" stroke-width="2"/>
+                  <rect x="215" y="130" width="170" height="40" fill="var(--surface-container)" stroke="var(--data-2)" stroke-width="1"/>
+                  <text x="300" y="147" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">Jaringan Telepon</text>
+                  <text x="300" y="162" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface)">RULE: PSTN</text>
+
+                  <line x1="150" y1="241" x2="450" y2="241" stroke="var(--data-3)" stroke-width="2"/>
+                  <rect x="215" y="221" width="170" height="40" fill="var(--surface-container)" stroke="var(--data-3)" stroke-width="1"/>
+                  <text x="300" y="238" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">Jaringan Broadcast</text>
+                  <text x="300" y="253" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface)">PAL / NTSC / UHF / VHF</text>
+                </g>
+
+                <!-- Converged middle hub -->
+                <g id="svg-lane-converged">
+                  <line x1="150" y1="59" x2="225" y2="150" stroke="var(--primary)" stroke-width="2"/>
+                  <line x1="150" y1="150" x2="225" y2="150" stroke="var(--primary)" stroke-width="2"/>
+                  <line x1="150" y1="241" x2="225" y2="150" stroke="var(--primary)" stroke-width="2"/>
+
+                  <line x1="375" y1="150" x2="450" y2="59" stroke="var(--primary)" stroke-width="2"/>
+                  <line x1="375" y1="150" x2="450" y2="150" stroke="var(--primary)" stroke-width="2"/>
+                  <line x1="375" y1="150" x2="450" y2="241" stroke="var(--primary)" stroke-width="2"/>
+
+                  <rect x="225" y="88" width="150" height="124" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+                  <text x="300" y="130" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">CONVERGED</text>
+                  <text x="300" y="148" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="var(--on-surface)">NETWORK</text>
+                  <rect x="242" y="164" width="116" height="24" fill="var(--primary)"/>
+                  <text x="300" y="180" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--on-primary)">ATURAN: TCP/IP</text>
+                </g>
+
+                <!-- Right nodes: Tujuan -->
+                <g id="svg-targets">
+                  <rect x="450" y="30" width="130" height="58" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1"/>
+                  <text x="515" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Smartphone / Web</text>
+                  <text x="515" y="72" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Device 4</text>
+
+                  <rect x="450" y="121" width="130" height="58" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1"/>
+                  <text x="515" y="145" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Ponsel / VoIP</text>
+                  <text x="515" y="163" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Device 5</text>
+
+                  <rect x="450" y="212" width="130" height="58" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1"/>
+                  <text x="515" y="236" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Smart TV / Streaming</text>
+                  <text x="515" y="254" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Device 6</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="layer" style="background: var(--background); border: var(--rule); display: flex; flex-direction: column; gap: var(--space-sm);">
+              <span id="era-badge" class="tag">Era Kini · Terintegrasi</span>
+              <h4 id="era-heading" class="sub-heading" style="margin: 0;">Jaringan Terkonvergensi (Converged Network)</h4>
+              <p id="era-desc" class="helper-text" style="color: var(--on-surface); line-height: 1.5;">
+                Semua layanan—suara, video, dan data—berjalan dalam satu kanal komunikasi dan struktur jaringan yang sama menggunakan standar protokol TCP/IP.
+              </p>
+              <div style="border-top: var(--rule); padding-top: var(--space-sm); margin-top: var(--space-xs);">
+                <span class="mono-label">Contoh Komunikasi Lintas Perangkat</span>
+                <ul id="era-examples" style="margin: var(--space-xs) 0 0 0; padding-left: var(--space-md); font-size: 0.9rem;">
+                  <li><strong>Device 1 &rarr; Device 5:</strong> Mengirim pesan suara atau teks dari PC ke smartphone dan sebaliknya.</li>
+                  <li><strong>Device 3 &rarr; Device 4:</strong> Menonton siaran <em>video broadcast streaming</em> dari smartphone.</li>
+                  <li><strong>Small Home &amp; Remote:</strong> Komputer rumah terhubung aman ke sumber daya jaringan perusahaan.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAGIAN 2: PERKEMBANGAN TEKNOLOGI JARINGAN KOMPUTER -->
+      <section id="sec-2" class="chapter-section">
+        <div class="section-head">
+          <span class="mono-label">BAGIAN 02 · TEKNOLOGI JARINGAN KOMPUTER (TP 2.3 – 2.6)</span>
+          <h2 class="headline section-title">IPv6, Data Center, IoT, Cloud Computing, dan <strong>pertahanan terhadap Sniffing</strong></h2>
+        </div>
+
+        <p class="prose">
+          Konvergensi jaringan menuntut kapasitas pengalamatan yang lebih luas, pusat pengolahan data yang tahan gangguan, layanan otomatis antar-mesin, serta kesadaran keamanan data. Pada Bab 2, terdapat lima pilar teknologi jaringan komputer yang harus dikuasai siswa TJKT Fase E.
+        </p>
+
+        <!-- 2A: IPv6 Prefix Inspector -->
+        <div class="lab-panel" aria-labelledby="lab2a-title">
+          <div class="lab-header">
+            <div>
+              <span class="mono-label">EKSPLORASI 2.1 · PENGALAMATAN IPv6 (TABEL 2.5)</span>
+              <h3 id="lab2a-title" class="sub-heading" style="margin: 0;">Inspektur Prefix &amp; Format Alamat IPv6</h3>
+            </div>
+            <span class="tag">128-bit Heksadesimal</span>
+          </div>
+
+          <p class="helper-text" style="color: var(--on-surface);">
+            Pilih salah satu <em>prefix</em> resmi IPv6 di bawah atau ketik alamat IPv6 contoh untuk mengenali fungsi dan blok bit awalnya.
+          </p>
+
+          <div class="prefix-grid" role="group" aria-label="Pilih Prefix IPv6">
+            <button type="button" class="prefix-btn is-active" data-prefix="link-local" onclick="selectIpv6Prefix('link-local')">
+              <span class="prefix-code">FE80::/10</span>
+              <span class="helper-text">Link-Local Address</span>
+            </button>
+            <button type="button" class="prefix-btn" data-prefix="global" onclick="selectIpv6Prefix('global')">
+              <span class="prefix-code">2000::/3</span>
+              <span class="helper-text">Global Unicast</span>
+            </button>
+            <button type="button" class="prefix-btn" data-prefix="ula" onclick="selectIpv6Prefix('ula')">
+              <span class="prefix-code">FC00::/7</span>
+              <span class="helper-text">Unique Local Address</span>
+            </button>
+            <button type="button" class="prefix-btn" data-prefix="multicast" onclick="selectIpv6Prefix('multicast')">
+              <span class="prefix-code">FF00::/8</span>
+              <span class="helper-text">Multicast Address</span>
+            </button>
+            <button type="button" class="prefix-btn" data-prefix="loopback" onclick="selectIpv6Prefix('loopback')">
+              <span class="prefix-code">::1/128</span>
+              <span class="helper-text">Loopback</span>
+            </button>
+            <button type="button" class="prefix-btn" data-prefix="unspecified" onclick="selectIpv6Prefix('unspecified')">
+              <span class="prefix-code">::/128</span>
+              <span class="helper-text">Unspecified Address</span>
+            </button>
+          </div>
+
+          <div class="lab-split">
+            <div class="layer" style="background: var(--background); border: var(--rule); display: flex; flex-direction: column; gap: var(--space-sm);">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+                <span id="ipv6-detail-title" style="font-weight: 600; font-size: 1.0625rem;">Link-Local Address (FE80::/10)</span>
+                <span id="ipv6-detail-bits" class="code-inline">1111 1110 10</span>
+              </div>
+              <p id="ipv6-detail-desc" class="helper-text" style="color: var(--on-surface); line-height: 1.55;">
+                Digunakan untuk komunikasi antar-perangkat dalam satu segmen jaringan lokal yang sama (misalnya antara PC dengan <em>IPv6 Gateway</em> router). Tidak dirutekan ke internet publik.
+              </p>
+              <div style="border-top: var(--rule); padding-top: var(--space-sm);">
+                <span class="mono-label">Contoh Penerapan di Lab Simulasi</span>
+                <div id="ipv6-detail-example" class="code-inline" style="display: inline-block; margin-top: var(--space-xs);">FE80::1 (IPv6 Gateway) &harr; FE80::2A1B:FF:FE10:20 (Host)</div>
+              </div>
+            </div>
+
+            <div class="layer" style="background: var(--background); border: var(--rule); display: flex; flex-direction: column; gap: var(--space-sm);">
+              <div class="field-group">
+                <label for="ipv6-test-input" class="field-label">Uji Klasifikasi Alamat IPv6 (Ketik atau ubah alamat)</label>
+                <input type="text" id="ipv6-test-input" class="field-input is-mono" value="FE80::1" oninput="analyzeIpv6Input(this.value)">
+                <span id="ipv6-input-feedback" class="helper-text" style="color: var(--positive); font-weight: 500;">Terdeteksi: Link-Local Address (Prefix FE80::/10)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2B: Data Center, IoT & Cloud, Information Security Tabs -->
+        <div class="lab-panel" aria-labelledby="lab2b-title">
+          <div class="lab-header">
+            <div>
+              <span class="mono-label">SIMULASI INTERAKTIF 2.2 · INFRASTRUKTUR, LAYANAN &amp; KEAMANAN</span>
+              <h3 id="lab2b-title" class="sub-heading" style="margin: 0;">Jelajahi Data Center, IoT–Cloud, dan Sniffing Pasif</h3>
+            </div>
+          </div>
+
+          <div class="tab-bar" role="tablist" aria-label="Pilih Pilar Jaringan Komputer">
+            <button type="button" role="tab" id="tab-dc" class="tab-btn is-active" aria-selected="true" onclick="switchCompTab('dc')">Data Center &amp; Redundansi</button>
+            <button type="button" role="tab" id="tab-iot" class="tab-btn" aria-selected="false" onclick="switchCompTab('iot')">IoT &amp; Cloud Computing</button>
+            <button type="button" role="tab" id="tab-sec" class="tab-btn" aria-selected="false" onclick="switchCompTab('sec')">Keamanan &amp; Sniffing Pasif</button>
+          </div>
+
+          <!-- Panel 1: Data Center -->
+          <div id="panel-dc" class="lab-split">
+            <div class="layer" style="background: var(--background); border: var(--rule); display: flex; flex-direction: column; gap: var(--space-md);">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+                <span class="mono-label">Simulasi Redundansi ISP (MyTelco)</span>
+                <button type="button" id="btn-toggle-dc" class="btn btn-secondary" onclick="toggleDcFailover()">Simulasikan Gangguan Primary</button>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: var(--space-sm);">
+                <div id="dc-primary-card" class="layer" style="border-left: 3px solid var(--positive); background: var(--positive-container);">
+                  <span class="mono-label">Data Center Primary</span>
+                  <div id="dc-primary-status" style="font-weight: 600; margin-top: var(--space-xs);">AKTIF (Jalur Utama)</div>
+                  <p class="helper-text" style="color: var(--on-surface); margin-top: var(--space-xs);">Router, Switch, Firewall, Server, Patch Panel, UPS/Kelistrikan.</p>
+                </div>
+                <div id="dc-secondary-card" class="layer" style="border-left: 3px solid var(--outline);">
+                  <span class="mono-label">MyTelco Secondary</span>
+                  <div id="dc-secondary-status" style="font-weight: 600; margin-top: var(--space-xs);">SIAGA (Redundansi)</div>
+                  <p class="helper-text" style="color: var(--on-surface); margin-top: var(--space-xs);">Mengambil alih trafik otomatis saat jalur utama terputus.</p>
+                </div>
+              </div>
+              <div id="dc-callout" class="callout is-positive">
+                <i data-lucide="check-circle-2" class="callout-icon" width="18" height="18" aria-hidden="true"></i>
+                <div style="font-size: 0.9rem;">
+                  <strong>Status Layanan Stabil:</strong> Lalu lintas data ditangani oleh <em>Data Center Primary</em> dengan manajemen kabel terstruktur pada <em>Patch Panel</em>.
+                </div>
+              </div>
+            </div>
+
+            <div class="layer" style="background: var(--background); border: var(--rule); display: flex; flex-direction: column; gap: var(--space-xs);">
+              <span class="mono-label">Komponen Inti Data Center</span>
+              <p class="helper-text" style="color: var(--on-surface);">
+                <em>Data center</em> adalah fasilitas fisik organisasi untuk menampung aplikasi dan data penting. Di dalamnya terdapat:
+              </p>
+              <ul style="margin: var(--space-xs) 0 0 0; padding-left: var(--space-md); font-size: 0.9rem; display: flex; flex-direction: column; gap: var(--space-xs);">
+                <li><strong>Perangkat Jaringan:</strong> Router, Switch, dan Firewall.</li>
+                <li><strong>Komputasi &amp; Simpan:</strong> Server aplikasi dan sistem penyimpanan (<em>storage</em>).</li>
+                <li><strong>Manajemen Fisik:</strong> <em>Patch Panel</em>, pengelolaan kabel, dan pengelolaan kelistrikan.</li>
+                <li><strong>Redundansi:</strong> Pusat data cadangan (seperti <em>MyTelco Secondary</em>) agar layanan tidak mati total saat gangguan.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Panel 2: IoT & Cloud -->
+          <div id="panel-iot" class="lab-split" style="display: none;">
+            <div class="layer" style="background: var(--background); border: var(--rule); display: flex; flex-direction: column; gap: var(--space-md);">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+                <span class="mono-label">Simulasi Smart Home &amp; M2M Cloud</span>
+                <button type="button" id="btn-toggle-iot" class="btn btn-primary" onclick="toggleIotState()">Ubah Kondisi Sensor (M2M)</button>
+              </div>
+              <div class="diagram-box" style="border: 0; padding: var(--space-sm); background: var(--surface-container);">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: var(--space-sm); text-align: left;">
+                  <div class="layer" style="background: var(--background);">
+                    <span class="mono-label">1. Perangkat IoT</span>
+                    <div id="iot-device-state" style="font-weight: 600; margin-top: var(--space-xs);">Sensor Cahaya: Gelap</div>
+                  </div>
+                  <div class="layer" style="background: var(--background);">
+                    <span class="mono-label">2. Controller</span>
+                    <div id="iot-ctrl-state" style="font-weight: 600; margin-top: var(--space-xs);">Home Gateway: Kirim Perintah</div>
+                  </div>
+                  <div class="layer" style="background: var(--background); border-bottom: var(--indicator);">
+                    <span class="mono-label">3. Cloud &amp; Aksi</span>
+                    <div id="iot-cloud-state" style="font-weight: 600; margin-top: var(--space-xs);">MQTT / Azure: Lampu ON</div>
+                  </div>
+                </div>
+              </div>
+              <p class="helper-text" style="color: var(--on-surface);">
+                Pada komunikasi <strong>Machine-to-Machine (M2M)</strong>, perangkat mekanis dan digital bertukar data melalui jaringan tanpa memerlukan interaksi langsung manusia-ke-komputer.
+              </p>
+            </div>
+
+            <div class="layer" style="background: var(--background); border: var(--rule); display: flex; flex-direction: column; gap: var(--space-xs);">
+              <span class="mono-label">Peran Cloud Computing</span>
+              <p class="helper-text" style="color: var(--on-surface);">
+                Dengan <strong>Cloud Computing</strong>, perusahaan tidak perlu memiliki atau mengelola fisik server sendiri untuk mendapatkan layanan penuh:
+              </p>
+              <ul style="margin: var(--space-xs) 0 0 0; padding-left: var(--space-md); font-size: 0.9rem; display: flex; flex-direction: column; gap: var(--space-xs);">
+                <li><strong>Dukungan IoT:</strong> Platform seperti <em>Windows Azure</em> dan protokol <em>MQTT</em> menghubungkan ribuan sensor secara waktu nyata.</li>
+                <li><strong>Layanan Perkantoran:</strong> Aplikasi berbasis awan seperti <em>Google Docs</em>, <em>Google Sheets</em>, dan <em>Google Slides</em> dapat diakses lintas perangkat.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Panel 3: Keamanan & Sniffing -->
+          <div id="panel-sec" class="lab-split" style="display: none;">
+            <div class="layer" style="background: var(--background); border: var(--rule); display: flex; flex-direction: column; gap: var(--space-md);">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+                <span class="mono-label">Inspektor Paket Sniffing Pasif</span>
+                <button type="button" id="btn-toggle-sec" class="btn btn-secondary" onclick="toggleSniffMode()">Aktifkan Enkripsi TLS/HTTPS</button>
+              </div>
+              <div style="border: var(--rule);">
+                <div class="packet-row" style="background: var(--surface-container-high); font-weight: 600;">
+                  <span>PROTOKOL</span>
+                  <span>ARAH TRAFIK</span>
+                  <span>ISI PAKET TERBACA OLEH SNIFFER</span>
+                </div>
+                <div id="sniff-row-1" class="packet-row is-exposed">
+                  <span>HTTP (80)</span>
+                  <span>Klien &rarr; Server</span>
+                  <span id="sniff-payload-1">POST /login · user=siswa_tkj · pass=SmkHebat2026 [TERBACA JELAS]</span>
+                </div>
+                <div id="sniff-row-2" class="packet-row is-exposed">
+                  <span>HTTP (80)</span>
+                  <span>Server &rarr; Klien</span>
+                  <span id="sniff-payload-2">200 OK · token_sesi=8841-A90F-DATA-RAHASIA [TERBACA JELAS]</span>
+                </div>
+              </div>
+              <div id="sec-callout" class="callout is-error">
+                <i data-lucide="alert-triangle" class="callout-icon" width="18" height="18" aria-hidden="true"></i>
+                <div id="sec-callout-text" style="font-size: 0.9rem;">
+                  <strong>Risiko Kebocoran Data:</strong> Pada jalur tanpa enkripsi, teknik <em>sniffing pasif</em> dapat menyadap kredensial dan data rahasia saat paket melintas antara klien dan server.
+                </div>
+              </div>
+            </div>
+
+            <div class="layer" style="background: var(--background); border: var(--rule); display: flex; flex-direction: column; gap: var(--space-xs);">
+              <span class="mono-label">Tentang Information Security</span>
+              <p class="helper-text" style="color: var(--on-surface);">
+                Penggunaan jaringan yang masif membuka peluang kejahatan siber seperti pencurian data pribadi dan rahasia perusahaan.
+              </p>
+              <ul style="margin: var(--space-xs) 0 0 0; padding-left: var(--space-md); font-size: 0.9rem; display: flex; flex-direction: column; gap: var(--space-xs);">
+                <li><strong>Sniffing Pasif:</strong> Penyadapan lalu lintas paket yang melintas di jaringan tanpa mengubah isi paket, sehingga sulit disadari korban.</li>
+                <li><strong>Mitigasi Dasar:</strong> Menggunakan protokol terenkripsi (HTTPS/TLS, WPA2/WPA3 Enterprise) agar paket yang tertangkap tidak dapat dibaca.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAGIAN 3: PERKEMBANGAN TEKNOLOGI JARINGAN TELEKOMUNIKASI -->
+      <section id="sec-3" class="chapter-section">
+        <div class="section-head">
+          <span class="mono-label">BAGIAN 03 · MEDIA &amp; TEKNOLOGI TELEKOMUNIKASI (TP 2.2)</span>
+          <h2 class="headline section-title">Dari seluler 3G/4G/5G hingga <strong>VSAT satelit, Microwave Link, dan Serat Optik</strong></h2>
+        </div>
+
+        <p class="prose">
+          Jaringan terkonvergensi membutuhkan media transmisi berkapasitas besar. Media jaringan telekomunikasi terbagi menjadi <strong>media nirkabel</strong> (seluler 3G/4G/5G, VSAT satelit, dan <em>Microwave Link</em>) serta <strong>media kabel</strong> (serat optik/fiber optik). Masing-masing memiliki karakteristik kecepatan, jangkauan, serta perangkat keras yang khas.
+        </p>
+
+        <!-- Chart.js throughput chart + 3G/4G/5G Table -->
+        <div class="lab-panel" aria-labelledby="lab3a-title">
+          <div class="lab-header">
+            <div>
+              <span class="mono-label">PERBANDINGAN KAPASITAS MEDIA TELEKOMUNIKASI</span>
+              <h3 id="lab3a-title" class="sub-heading" style="margin: 0;">Lonjakan Bandwidth Generasi Seluler &amp; Microwave Link</h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="Mode Skala Grafik">
+              <button type="button" id="btn-scale-linear" class="btn btn-secondary" onclick="setChartScale('linear')">Skala Linear (Mbps)</button>
+              <button type="button" id="btn-scale-log" class="btn btn-primary" onclick="setChartScale('logarithmic')">Skala Logaritmik (Jelas untuk 3G)</button>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <div style="margin-bottom: var(--space-sm);">
+              <div style="font-weight: 600; font-size: 1rem;">Kecepatan Maksimum Teoretis per Teknologi (Mbps)</div>
+              <span class="mono-label">SUMBER: BUKU PANDUAN GURU TJKT KELAS X (TABEL 2.1 &amp; SUBBAB B)</span>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="telecomChart" aria-label="Grafik perbandingan bandwidth 3G, 4G, Microwave Link, dan 5G"></canvas>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="carbon-table">
+              <thead>
+                <tr>
+                  <th>Teknologi &amp; Fitur</th>
+                  <th>3G</th>
+                  <th>4G</th>
+                  <th>5G</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Tahun Dikembangkan</strong></td>
+                  <td class="num-cell" style="text-align:left;">1990 / 2002</td>
+                  <td class="num-cell" style="text-align:left;">2000 / 2010</td>
+                  <td class="num-cell" style="text-align:left;">2010 / 2015</td>
+                </tr>
+                <tr>
+                  <td><strong>Data Bandwidth</strong></td>
+                  <td class="num-cell" style="text-align:left;">2 Mbps</td>
+                  <td class="num-cell" style="text-align:left;">200 Mbps – 1 Gbps</td>
+                  <td class="num-cell" style="text-align:left;">&gt; 1 Gbps (hingga 20 Gbps)</td>
+                </tr>
+                <tr>
+                  <td><strong>Standar (ITU)</strong></td>
+                  <td>WCDMA–CDMA 2000</td>
+                  <td><em>Single unified standard</em> (suara, video, chat, berbagi konten)</td>
+                  <td><em>Single unified standard</em> (integrasi penuh multi-layanan)</td>
+                </tr>
+                <tr>
+                  <td><strong>Teknologi Inti</strong></td>
+                  <td>Broad bandwidth, CDMA, teknologi IP</td>
+                  <td>Unified IP &amp; seamless (LAN, WAN, WLAN)</td>
+                  <td>Unified IP &amp; seamless (LAN, WAN, WLAN, WWW)</td>
+                </tr>
+                <tr>
+                  <td><strong>Layanan Utama</strong></td>
+                  <td>Integrasi video &amp; audio kualitas tinggi</td>
+                  <td>Akses dinamis, perangkat cerdas (smartphone)</td>
+                  <td>Akses dinamis berkecepatan tinggi &amp; IoT masif</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Anatomi VSAT + Microwave + Fiber Optik -->
+        <div class="lab-panel" aria-labelledby="lab3b-title">
+          <div class="lab-header">
+            <div>
+              <span class="mono-label">SIMULASI INTERAKTIF 3.2 · PERANGKAT KERAS MEDIA TELEKOMUNIKASI</span>
+              <h3 id="lab3b-title" class="sub-heading" style="margin: 0;">Anatomi Jalur Sinyal VSAT, Microwave Link &amp; Serat Optik</h3>
+            </div>
+          </div>
+
+          <div class="tab-bar" role="tablist" aria-label="Pilih Media Transmisi">
+            <button type="button" role="tab" id="tab-vsat" class="tab-btn is-active" aria-selected="true" onclick="switchMediaTab('vsat')">VSAT Satelit (ODU &amp; IDU)</button>
+            <button type="button" role="tab" id="tab-mw" class="tab-btn" aria-selected="false" onclick="switchMediaTab('mw')">Microwave Link</button>
+            <button type="button" role="tab" id="tab-fo" class="tab-btn" aria-selected="false" onclick="switchMediaTab('fo')">Kabel Serat Optik (FO)</button>
+          </div>
+
+          <!-- VSAT Interactive -->
+          <div id="media-vsat" class="lab-split">
+            <div class="layer" style="background: var(--background); border: var(--rule); display: flex; flex-direction: column; gap: var(--space-md);">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+                <span class="mono-label">Arah Transmisi VSAT</span>
+                <div class="btn-row">
+                  <button type="button" id="btn-vsat-tx" class="btn btn-primary" onclick="setVsatDirection('tx')">Uplink / Kirim (TX)</button>
+                  <button type="button" id="btn-vsat-rx" class="btn btn-secondary" onclick="setVsatDirection('rx')">Downlink / Terima (RX)</button>
+                </div>
+              </div>
+
+              <div class="diagram-box" style="padding: var(--space-sm);">
+                <svg viewBox="0 0 560 190" role="img" aria-label="Diagram blok perangkat Indoor Unit dan Outdoor Unit VSAT">
+                  <rect x="0" y="0" width="560" height="190" fill="var(--background)"/>
+                  <!-- IDU -->
+                  <rect x="14" y="95" width="125" height="72" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1"/>
+                  <text x="76" y="118" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">INDOOR UNIT (IDU)</text>
+                  <text x="76" y="138" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Modem Satelit</text>
+                  <text x="76" y="155" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Baseband &harr; IF</text>
+
+                  <!-- IFL Coaxial -->
+                  <line x1="139" y1="131" x2="215" y2="131" stroke="var(--primary)" stroke-width="3"/>
+                  <text x="177" y="120" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--primary)">IFL Coaxial</text>
+
+                  <!-- ODU -->
+                  <rect x="215" y="75" width="175" height="100" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="1.5"/>
+                  <text x="302" y="94" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">OUTDOOR UNIT (ODU)</text>
+                  <rect id="svg-vsat-buc" x="227" y="104" width="72" height="32" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+                  <text x="263" y="124" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">BUC (TX)</text>
+
+                  <rect id="svg-vsat-lnb" x="306" y="104" width="72" height="32" fill="var(--background)" stroke="var(--outline)" stroke-width="1"/>
+                  <text x="342" y="124" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">LNB (RX)</text>
+
+                  <text x="302" y="160" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">Antena Parabola (Dish)</text>
+
+                  <!-- Satellite -->
+                  <rect x="425" y="16" width="120" height="58" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+                  <text x="485" y="39" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Satelit (Repeater)</text>
+                  <text x="485" y="57" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface)">Penguat Sinyal</text>
+
+                  <!-- Signal line -->
+                  <line id="svg-vsat-beam" x1="390" y1="90" x2="435" y2="68" stroke="var(--primary)" stroke-width="2.5" stroke-dasharray="5,3"/>
+                  <text id="svg-vsat-beam-label" x="412" y="110" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--primary)">TX Uplink &rarr;</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="layer" style="background: var(--background); border: var(--rule); display: flex; flex-direction: column; gap: var(--space-xs);">
+              <span id="vsat-role-badge" class="tag">Jalur TX · Pengiriman Data</span>
+              <h4 id="vsat-role-title" class="sub-heading" style="margin: var(--space-xs) 0 0 0;">Modem &rarr; IFL Coaxial &rarr; BUC &rarr; Dish &rarr; Satelit</h4>
+              <p id="vsat-role-desc" class="helper-text" style="color: var(--on-surface); line-height: 1.55;">
+                Modem (IDU) memodulasi data <em>baseband</em> menjadi sinyal <em>Intermediate Frequency</em> (IF), lalu disalurkan lewat kabel <em>coaxial Inter Facility Link</em> (IFL) ke <strong>BUC (Block Up Converter)</strong> sebagai pemancar (<em>Transmitter</em>) menuju antena <em>dish</em> dan satelit penguat (<em>repeater</em>).
+              </p>
+            </div>
+          </div>
+
+          <!-- Microwave Link -->
+          <div id="media-mw" class="card-grid" style="display: none;">
+            <div class="info-card is-bordered-top" style="background: var(--background);">
+              <span class="mono-label">KAPASITAS &amp; PERAN</span>
+              <h4 class="sub-heading" style="margin: 0;">Konektivitas IP Digital hingga 6+ Gbps</h4>
+              <p class="helper-text" style="color: var(--on-surface);">
+                <em>Microwave Link</em> banyak dipakai sebagai jalur penghubung utama jaringan IP digital modern karena mampu mengalirkan bandwidth 6 Gbps atau lebih antar-titik menara.
+              </p>
+            </div>
+            <div class="info-card is-bordered-top" style="background: var(--background);">
+              <span class="mono-label">KEUNGGULAN LAPANGAN</span>
+              <h4 class="sub-heading" style="margin: 0;">Hemat Biaya Tanpa Galian Optik</h4>
+              <p class="helper-text" style="color: var(--on-surface);">
+                Memberikan koneksi andal dan fleksibel tanpa penundaan maupun biaya tinggi akibat penggalian jalur kabel serat optik—sangat efektif melintasi sungai, jalan raya, atau perbukitan.
+              </p>
+            </div>
+          </div>
+
+          <!-- Fiber Optik -->
+          <div id="media-fo" class="card-grid" style="display: none;">
+            <div class="info-card is-bordered-top" style="background: var(--background);">
+              <span class="mono-label">JENIS KABEL (TABEL 2.2)</span>
+              <h4 class="sub-heading" style="margin: 0;">Single Mode vs Multimode</h4>
+              <p class="helper-text" style="color: var(--on-surface);">
+                Kabel serat optik menghantarkan data dalam bentuk pulsa cahaya sehingga kecepatannya sangat tinggi dan stabil terhadap interferensi elektromagnetik. Tersedia dalam tipe <em>Single Mode</em> (jarak jauh) dan <em>Multimode</em> (jarak dekat/gedung).
+              </p>
+            </div>
+            <div class="info-card is-bordered-top" style="background: var(--background);">
+              <span class="mono-label">IMPLEMENTASI &amp; LAYANAN</span>
+              <h4 class="sub-heading" style="margin: 0;">FTTH, FTTB &amp; Layanan Triple Play</h4>
+              <p class="helper-text" style="color: var(--on-surface);">
+                Diterapkan pada perumahan (<strong>FTTH</strong> – <em>Fiber to the Home</em>) dan antargedung (<strong>FTTB</strong> – <em>Fiber to the Building</em>) karena mampu membawa layanan <strong>Triple Play</strong>: video (TV), audio (telepon), dan internet dalam satu kabel.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAGIAN 4: IMPLEMENTASI & ISU TERKINI -->
+      <section id="sec-4" class="chapter-section">
+        <div class="section-head">
+          <span class="mono-label">BAGIAN 04 · IMPLEMENTASI &amp; ISU TERKINI (CP FASE E)</span>
+          <h2 class="headline section-title">Menjawab tantangan geografis, penetrasi internet, dan <strong>keamanan data</strong></h2>
+        </div>
+
+        <p class="prose">
+          Memahami teknologi saja tidak cukup—lulusan TJKT perlu menentukan media dan arsitektur yang tepat sesuai kondisi lapangan serta mengantisipasi dua isu implementasi utama dalam Capaian Pembelajaran Fase E: <strong>penetrasi internet</strong> (pemerataan akses antar-wilayah) dan <strong>keamanan informasi</strong>.
+        </p>
+
+        <!-- Simulasi 4: Konsultan Teknologi -->
+        <div class="lab-panel" aria-labelledby="lab4-title">
+          <div class="lab-header">
+            <div>
+              <span class="mono-label">SIMULASI INTERAKTIF 4.1 · PENENTUAN SOLUSI LAPANGAN</span>
+              <h3 id="lab4-title" class="sub-heading" style="margin: 0;">Rekomendasi Infrastruktur TJKT Berdasarkan Skenario</h3>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--space-md); align-items: end;">
+            <div class="field-group">
+              <label for="sim-lokasi" class="field-label">1. Kondisi Geografis &amp; Lokasi</label>
+              <select id="sim-lokasi" class="field-select" onchange="updateRecommendation()">
+                <option value="perkotaan">Perumahan Perkotaan (Jalur kabel tersedia)</option>
+                <option value="gedung">Kawasan Perkantoran / Antargedung</option>
+                <option value="lembah">Antar-bukit / Tanpa izin galian kabel</option>
+                <option value="terpencil">Wilayah Terpencil / Kepulauan (3T)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="sim-kebutuhan" class="field-label">2. Prioritas Layanan Utama</label>
+              <select id="sim-kebutuhan" class="field-select" onchange="updateRecommendation()">
+                <option value="tripleplay">Triple Play (Internet + TV + Telepon)</option>
+                <option value="cloud">Server Aplikasi &amp; Cloud Redundan</option>
+                <option value="mobile">Mobilitas Tinggi &amp; Smart Home IoT</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="layer" style="background: var(--background); border: var(--rule); border-left: 3px solid var(--primary); display: flex; flex-direction: column; gap: var(--space-sm);">
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+              <span class="mono-label">REKOMENDASI ARSITEKTUR:</span>
+              <span id="rec-tag" class="tag">Fiber Optik FTTH + Converged IPv6</span>
+            </div>
+            <p id="rec-rationale" class="prose" style="font-size: 0.95rem;">
+              Gunakan jaringan kabel <strong>Fiber Optik FTTH</strong> untuk mengantarkan layanan <em>Triple Play</em> berkecepatan tinggi dan stabil hingga ke rumah pelanggan.
+            </p>
+            <div id="rec-issue" class="callout is-warning" style="margin-top: var(--space-xs);">
+              <i data-lucide="shield-alert" class="callout-icon" width="18" height="18" aria-hidden="true"></i>
+              <div style="font-size: 0.875rem;">
+                <strong>Isu Implementasi Terkini:</strong> Pastikan perangkat router rumah memakai enkripsi WPA2/WPA3 serta protokol HTTPS untuk mencegah <em>sniffing</em> pasif pada jaringan lokal.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <details class="carbon-details">
+          <summary>
+            <span>Ringkasan Dua Isu Kritis Implementasi Teknologi TJKT Terkini</span>
+            <span class="mono-label">BUKA / TUTUP</span>
+          </summary>
+          <div class="details-body">
+            <div class="card-grid">
+              <div class="layer" style="background: var(--background); border: var(--rule);">
+                <span class="mono-label">ISU 01 · PEMERATAAN AKSES</span>
+                <h4 class="sub-heading" style="margin: var(--space-xs) 0;">Penetrasi Internet</h4>
+                <p class="helper-text" style="color: var(--on-surface);">
+                  Pembangunan infrastruktur kabel serat optik terpusat di kawasan padat penduduk. Untuk menjangkau wilayah kepulauan dan pedalaman (zona terpencil), integrasi teknologi nirkabel seperti <strong>4G/5G</strong>, <strong>Microwave Link</strong>, dan <strong>VSAT satelit</strong> menjadi kunci mempercepat penetrasi internet nasional.
+                </p>
+              </div>
+              <div class="layer" style="background: var(--background); border: var(--rule);">
+                <span class="mono-label">ISU 02 · PRIVASI &amp; INTEGRITAS</span>
+                <h4 class="sub-heading" style="margin: var(--space-xs) 0;">Keamanan Informasi</h4>
+                <p class="helper-text" style="color: var(--on-surface);">
+                  Semakin banyak perangkat IoT, transaksi <em>Cloud</em>, dan layanan publik yang terhubung ke satu jaringan <em>Converged</em>, semakin besar dampak kebocoran data akibat serangan seperti <em>sniffing</em> pasif maupun celah konfigurasi perangkat jaringan.
+                </p>
+              </div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- BAGIAN 5: KUIS PEMAHAMAN & CHECKLIST TP -->
+      <section id="sec-5" class="chapter-section">
+        <div class="section-head">
+          <span class="mono-label">BAGIAN 05 · ASESMEN FORMATIF &amp; REFLEKSI MANDIRI</span>
+          <h2 class="headline section-title">Kuis Pemahaman Bab 2 &amp; <strong>Checklist Penguasaan Materi</strong></h2>
+        </div>
+
+        <p class="prose">
+          Uji pemahaman Anda terhadap keempat topik Bab 2 melalui 8 soal latihan di bawah ini. Setiap jawaban langsung menampilkan umpan balik konsep, dan skor Anda tersimpan otomatis selama sesi belajar.
+        </p>
+
+        <div class="quiz-card">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); padding-bottom: var(--space-sm); border-bottom: var(--rule);">
+            <div>
+              <span id="quiz-q-counter" class="mono-label">SOAL 1 DARI 8</span>
+              <div id="quiz-topic-tag" class="tag" style="margin-left: var(--space-xs);">Topik: Dedicated vs Converged</div>
+            </div>
+            <span id="quiz-score-badge" class="mono-label" style="color: var(--on-surface); font-weight: 600;">SKOR: 0 / 8</span>
+          </div>
+
+          <h3 id="quiz-question-text" class="sub-heading" style="margin: 0; font-size: 1.125rem; line-height: 1.45;">
+            Memuat soal…
+          </h3>
+
+          <div id="quiz-options-wrap" class="quiz-options" role="radiogroup" aria-label="Pilihan Jawaban Kuis"></div>
+
+          <div id="quiz-feedback-box" class="callout" style="display: none;">
+            <i id="quiz-feedback-icon" data-lucide="info" class="callout-icon" width="18" height="18" aria-hidden="true"></i>
+            <div id="quiz-feedback-text" style="font-size: 0.9375rem;"></div>
+          </div>
+
+          <div class="btn-row" style="justify-content: space-between; padding-top: var(--space-sm); border-top: var(--rule);">
+            <div class="btn-row">
+              <button type="button" id="btn-quiz-prev" class="btn btn-secondary" onclick="prevQuestion()">Sebelumnya</button>
+              <button type="button" id="btn-quiz-next" class="btn btn-primary" onclick="nextQuestion()">Soal Berikutnya</button>
+            </div>
+            <button type="button" id="btn-quiz-reset" class="btn btn-ghost" onclick="resetQuiz(this)">Ulangi Kuis</button>
+          </div>
+        </div>
+
+        <!-- Ringkasan hasil jika selesai semua -->
+        <div id="quiz-summary-panel" class="layer" style="display: none; border-left: 3px solid var(--primary);">
+          <span class="mono-label">RINGKASAN HASIL KUIS BAB 2</span>
+          <h3 id="quiz-summary-title" class="sub-heading" style="margin: var(--space-xs) 0;">Hasil Evaluasi Anda</h3>
+          <p id="quiz-summary-desc" class="helper-text" style="color: var(--on-surface);"></p>
+        </div>
+
+        <!-- Checklist TP 2.1 - 2.6 -->
+        <div style="margin-top: var(--space-md);">
+          <h3 class="sub-heading">Checklist Pencapaian Tujuan Pembelajaran (TP 2.1 – 2.6)</h3>
+          <p class="helper-text" style="margin-bottom: var(--space-sm);">Tandai kompetensi yang sudah Anda pahami setelah mempelajari simulasi dan mengerjakan kuis:</p>
+          <div class="tp-list">
+            <label class="tp-item">
+              <input type="checkbox" data-tp="tp1" onchange="toggleTpCheck('tp1', this.checked)">
+              <span><strong>TP 2.1:</strong> Menganalisis perbedaan jaringan <em>Dedicated</em> (PSTN, broadcast, TCP/IP terpisah) menuju jaringan <em>Converged</em> berbasis TCP/IP.</span>
+            </label>
+            <label class="tp-item">
+              <input type="checkbox" data-tp="tp2" onchange="toggleTpCheck('tp2', this.checked)">
+              <span><strong>TP 2.2:</strong> Menganalisis media komunikasi telekomunikasi: seluler 3G/4G/5G, VSAT (BUC/LNB/Modem), <em>Microwave Link</em>, dan Serat Optik (FTTH/FTTB <em>Triple Play</em>).</span>
+            </label>
+            <label class="tp-item">
+              <input type="checkbox" data-tp="tp3" onchange="toggleTpCheck('tp3', this.checked)">
+              <span><strong>TP 2.3:</strong> Mengidentifikasi format pengalamatan IPv6 dan <em>prefix</em> utamanya seperti <span class="code-inline">FE80::/10</span> (<em>Link-Local</em>) dan <span class="code-inline">2000::/3</span>.</span>
+            </label>
+            <label class="tp-item">
+              <input type="checkbox" data-tp="tp4" onchange="toggleTpCheck('tp4', this.checked)">
+              <span><strong>TP 2.4:</strong> Mengidentifikasi perangkat keras utama dalam <em>Data Center</em> (router, switch, firewall, server, <em>patch panel</em>) dan konsep redundansi.</span>
+            </label>
+            <label class="tp-item">
+              <input type="checkbox" data-tp="tp5" onchange="toggleTpCheck('tp5', this.checked)">
+              <span><strong>TP 2.5:</strong> Menjelaskan prinsip kerja layanan <em>Internet of Things</em> (M2M / <em>smart home</em>) dan dukungan <em>Cloud Computing</em>.</span>
+            </label>
+            <label class="tp-item">
+              <input type="checkbox" data-tp="tp6" onchange="toggleTpCheck('tp6', this.checked)">
+              <span><strong>TP 2.6:</strong> Menjelaskan konsep ancaman <em>sniffing</em> pasif terhadap keamanan informasi serta isu penetrasi internet terkini.</span>
+            </label>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="doc-footer">
+    <span class="mono-label">SUMBER RUJUKAN MATERI</span>
+    <p style="margin: var(--space-xs) 0 0 0;">
+      Disusun berdasarkan Capaian Pembelajaran Dasar-dasar Teknik Jaringan Komputer dan Telekomunikasi Fase E (Keputusan Kepala BSKAP Kemendikbudristek No. 033/H/KR/2022 &amp; pembaruan No. 032/H/KR/2024) serta Buku Panduan Guru Dasar-Dasar TJKT Kelas X SMK/MAK (Kemendikbudristek, 2023; penulis Ibnu Indarwati, Arif Muttakin, Agung Puspita Bantala).
+    </p>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    /* ===========================
+       1. DATA & STATE DEFINITIONS
+       =========================== */
+    const IPV6_PREFIXES = {
+      'link-local': {
+        title: `Link-Local Address (FE80::/10)`,
+        bits: `1111 1110 10`,
+        desc: `Digunakan untuk komunikasi antar-perangkat dalam satu segmen jaringan lokal yang sama (misalnya antara PC dengan IPv6 Gateway router). Alamat ini tidak dirutekan ke internet publik.`,
+        example: `FE80::1 (IPv6 Gateway) ↔ FE80::2A1B:FF:FE10:20 (Host)`
+      },
+      'global': {
+        title: `Global Unicast Address (2000::/3)`,
+        bits: `0010`,
+        desc: `Alamat IPv6 publik yang unik secara global dan dapat dirutekan di seluruh jaringan internet, setara dengan IPv4 publik.`,
+        example: `2001:0DB8:85A3::8A2E:0370:7334`
+      },
+      'ula': {
+        title: `Unique Local Address (FC00::/7)`,
+        bits: `1111 110`,
+        desc: `Alamat IPv6 privat untuk komunikasi internal dalam organisasi atau antarsitus internal tanpa dirutekan di internet publik (serupa IP privat pada IPv4).`,
+        example: `FD12:3456:789A:1::1`
+      },
+      'multicast': {
+        title: `Multicast Address (FF00::/8)`,
+        bits: `1111 1111`,
+        desc: `Digunakan untuk mengirim satu paket data dari satu pengirim ke sekelompok perangkat tujuan sekaligus secara efisien (menggantikan fungsi broadcast pada IPv4).`,
+        example: `FF02::1 (Semua node di segmen lokal)`
+      },
+      'loopback': {
+        title: `Loopback Address (::1/128)`,
+        bits: `0000…0001`,
+        desc: `Alamat internal perangkat itu sendiri (setara 127.0.0.1 pada IPv4) untuk menguji tumpukan protokol TCP/IP lokal.`,
+        example: `::1`
+      },
+      'unspecified': {
+        title: `Unspecified Address (::/128)`,
+        bits: `0000…0000`,
+        desc: `Menunjukkan belum adanya alamat IPv6 yang ditetapkan pada antarmuka, biasanya dipakai saat perangkat baru memulai proses inisialisasi.`,
+        example: `::`
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        topic: `Dedicated vs Converged`,
+        question: `Pada era Dedicated Network tahun 1990-an, layanan telepon dan siaran televisi menggunakan infrastruktur terpisah dengan protokol berbeda. Pada era Converged Network saat ini, ketiga layanan (suara, video, dan data) disatukan di atas protokol apa?`,
+        options: [
+          `Protokol PSTN dan PAL/NTSC secara paralel`,
+          `Satu protokol terintegrasi TCP/IP`,
+          `Protokol WCDMA–CDMA 2000 khusus kabel`,
+          `Protokol analog UHF/VHF digital`
+        ],
+        correct: 1,
+        explanation: `Pada Converged Network, seluruh layanan suara, video, dan data berbagi kanal komunikasi dan struktur jaringan yang sama dengan protokol TCP/IP.`
+      },
+      {
+        topic: `Pengalamatan IPv6`,
+        question: `Dalam tabel prefix IPv6, alamat dengan prefix FE80::/10 berfungsi sebagai…`,
+        options: [
+          `Global Unicast Address untuk routing internet publik`,
+          `Multicast Address untuk pengiriman paket massal`,
+          `Link-Local Address untuk komunikasi pada satu segmen jaringan lokal`,
+          `Loopback Address untuk pengujian kartu jaringan internal`
+        ],
+        correct: 2,
+        explanation: `Prefix FE80::/10 (bit awal 1111 1110 10) adalah Link-Local Address yang digunakan komunikasi lokal antar-perangkat dan IPv6 Gateway dalam satu segmen.`
+      },
+      {
+        topic: `Media Seluler 3G/4G/5G`,
+        question: `Manakah pernyataan yang paling tepat mengenai perbandingan kapasitas data bandwidth antara teknologi seluler 3G, 4G, dan 5G menurut standar ITU?`,
+        options: [
+          `3G mencapai 200 Mbps, sedangkan 5G maksimal 1 Gbps`,
+          `3G sekitar 2 Mbps, 4G mendukung 200 Mbps hingga 1 Gbps, dan 5G melampaui 1 Gbps (hingga 20 Gbps)`,
+          `4G dan 5G sama-sama dibatasi pada 2 Mbps dengan standar WCDMA`,
+          `5G menggunakan metode akses WCDMA–CDMA 2000 seperti 3G`
+        ],
+        correct: 1,
+        explanation: `Sesuai Tabel 2.1, 3G memiliki data bandwidth 2 Mbps (WCDMA–CDMA 2000), 4G sebesar 200 Mbps hingga 1 Gbps, dan 5G lebih dari 1 Gbps hingga 20 Gbps dengan teknologi Unified IP and seamless.`
+      },
+      {
+        topic: `Perangkat VSAT`,
+        question: `Pada sistem komunikasi satelit VSAT, komponen Outdoor Unit (ODU) yang bertugas memancarkan (Transmitter / TX) sinyal data menuju satelit adalah…`,
+        options: [
+          `Modem Satelit`,
+          `Low Noise Block (LNB)`,
+          `Block Up Converter (BUC)`,
+          `Kabel Coaxial IFL`
+        ],
+        correct: 2,
+        explanation: `Outdoor Unit VSAT terdiri atas dish, BUC sebagai Transmitter (TX) pengirim sinyal ke satelit, dan LNB sebagai Receiver (RX) penerima sinyal dari satelit. Modem berada di Indoor Unit.`
+      },
+      {
+        topic: `Microwave & Fiber Optik`,
+        question: `Mengapa kabel serat optik sangat cocok digunakan pada instalasi perumahan (FTTH) maupun gedung (FTTB) dibandingkan kabel tembaga biasa?`,
+        options: [
+          `Karena serat optik tidak memerlukan perangkat terminasi khusus`,
+          `Karena mampu membawa layanan Triple Play (video, audio, internet) dengan kecepatan tinggi dan sangat stabil`,
+          `Karena menggunakan satelit sebagai repeater penguat sinyal`,
+          `Karena hanya bekerja pada jaringan Dedicated PSTN`
+        ],
+        correct: 1,
+        explanation: `Kabel fiber optik unggul dalam kecepatan transfer data tinggi dan kestabilan sinyal, sehingga ideal untuk FTTH/FTTB yang menyalurkan layanan Triple Play dalam satu jalur kabel.`
+      },
+      {
+        topic: `Data Center`,
+        question: `Dalam simulasi Data Center ISP (seperti MyTelco Primary dan MyTelco Secondary), tujuan utama disediakannya Data Center Secondary adalah…`,
+        options: [
+          `Menggantikan fungsi Switch di ruang kelas`,
+          `Menyediakan redundansi jaringan agar layanan tetap berjalan saat Data Center utama bermasalah`,
+          `Menghapus kebutuhan firewall dan manajemen kelistrikan`,
+          `Mengubah sinyal baseband menjadi Intermediate Frequency`
+        ],
+        correct: 1,
+        explanation: `Redundansi Data Center memastikan ketersediaan layanan tetap terjaga apabila terjadi gangguan pada fasilitas utama (Primary).`
+      },
+      {
+        topic: `IoT & Cloud Computing`,
+        question: `Ciri utama komunikasi Internet of Things (IoT) yang membedakannya dari sekadar pengendalian jarak jauh biasa adalah…`,
+        options: [
+          `Setiap perangkat harus selalu dioperasikan secara manual oleh manusia`,
+          `Perangkat mekanis dan digital dapat mentransfer data lewat jaringan secara otomatis antar-mesin (M2M) tanpa interaksi manusia-ke-komputer`,
+          `Perusahaan wajib membangun ruang server fisik sendiri di setiap rumah`,
+          `Hanya dapat berjalan menggunakan protokol siaran analog PAL/NTSC`
+        ],
+        correct: 1,
+        explanation: `IoT memungkinkan objek dan perangkat digital berkomunikasi dan mengirim data melalui jaringan (sering terhubung ke Cloud seperti MQTT/Azure) tanpa interaksi manusia-ke-komputer.`
+      },
+      {
+        topic: `Keamanan & Isu Terkini`,
+        question: `Apa ancaman yang terjadi jika pertukaran data antara klien dan server dikirim melalui jaringan tanpa enkripsi sehingga pihak ketiga dapat membaca isi paket secara diam-diam?`,
+        options: [
+          `Redundansi Data Center`,
+          `Sniffing Pasif`,
+          `Konvergensi TCP/IP`,
+          `Triple Play FTTH`
+        ],
+        correct: 1,
+        explanation: `Sniffing pasif adalah penyadapan lalu lintas paket data yang melintas di jaringan menggunakan sniffing tools untuk mengambil data sensitif saat pengiriman tidak terenkripsi.`
+      }
+    ];
+
+    let appState = {
+      era: 'converged',
+      ipv6Key: 'link-local',
+      compTab: 'dc',
+      dcFailover: false,
+      iotActive: false,
+      secEncrypted: false,
+      mediaTab: 'vsat',
+      vsatDir: 'tx',
+      chartScale: 'logarithmic',
+      recLokasi: 'perkotaan',
+      recKebutuhan: 'tripleplay',
+      currentQ: 0,
+      answers: {}, // { questionIndex: selectedOptionIndex }
+      tpChecks: {} // { tp1: true, ... }
+    };
+
+    let telecomChartInstance = null;
+
+    /* ===========================
+       2. STATE PERSISTENCE SHIM
+       =========================== */
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          const statusEl = document.getElementById('save-status-text');
+          if (statusEl) statusEl.textContent = `Progres tersimpan otomatis.`;
+        } catch (err) {
+          const statusEl = document.getElementById('save-status-text');
+          if (statusEl) statusEl.textContent = `Mode sesi lokal aktif.`;
+        }
+      }
+    }
+
+    async function loadSavedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, appState, saved);
+            if (!appState.answers || typeof appState.answers !== 'object') appState.answers = {};
+            if (!appState.tpChecks || typeof appState.tpChecks !== 'object') appState.tpChecks = {};
+          }
+        } catch (err) {
+          // Use defaults
+        }
+      }
+    }
+
+    /* ===========================
+       3. NAVIGATION & SCROLL
+       =========================== */
+    function jumpToSection(sectionId) {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      const navLinks = document.querySelectorAll('.nav-link');
+      navLinks.forEach(function (btn) {
+        if (btn.dataset.target === sectionId) {
+          btn.classList.add('is-active');
+        } else {
+          btn.classList.remove('is-active');
+        }
+      });
+      const mobSelect = document.getElementById('mobile-section-select');
+      if (mobSelect) mobSelect.value = sectionId;
+    }
+
+    /* ===========================
+       4. SIMULASI 1: ERA JARINGAN
+       =========================== */
+    function setNetworkEra(era) {
+      appState.era = era === 'dedicated' ? 'dedicated' : 'converged';
+      renderNetworkEra();
+      persistState();
+    }
+
+    function renderNetworkEra() {
+      const isDed = appState.era === 'dedicated';
+      const btnDed = document.getElementById('btn-era-dedicated');
+      const btnConv = document.getElementById('btn-era-converged');
+      const laneDed = document.getElementById('svg-lane-dedicated');
+      const laneConv = document.getElementById('svg-lane-converged');
+      const badge = document.getElementById('era-badge');
+      const heading = document.getElementById('era-heading');
+      const desc = document.getElementById('era-desc');
+      const examples = document.getElementById('era-examples');
+
+      if (btnDed && btnConv) {
+        btnDed.className = isDed ? `btn btn-primary` : `btn btn-secondary`;
+        btnConv.className = isDed ? `btn btn-secondary` : `btn btn-primary`;
+      }
+      if (laneDed) laneDed.style.display = isDed ? `block` : `none`;
+      if (laneConv) laneConv.style.display = isDed ? `none` : `block`;
+
+      if (isDed) {
+        if (badge) {
+          badge.textContent = `Era 1990-an · Terpisah`;
+          badge.className = `tag tag-neutral`;
+        }
+        if (heading) heading.textContent = `Jaringan Khusus (Dedicated Network)`;
+        if (desc) desc.textContent = `Setiap layanan menggunakan jaringan fisik, perangkat, dan protokol yang berdiri sendiri serta tidak saling terhubung.`;
+        if (examples) {
+          examples.innerHTML = `
+            <li><strong>Jaringan Komputer:</strong> Menggunakan protokol TCP/IP hanya untuk pertukaran data komputer.</li>
+            <li><strong>Jaringan Telepon:</strong> Menggunakan jalur PSTN khusus komunikasi suara.</li>
+            <li><strong>Jaringan Broadcast:</strong> Memakai standar analog PAL, NTSC, UHF, dan VHF untuk siaran televisi.</li>
+          `;
+        }
+      } else {
+        if (badge) {
+          badge.textContent = `Era Kini · Terintegrasi`;
+          badge.className = `tag`;
+        }
+        if (heading) heading.textContent = `Jaringan Terkonvergensi (Converged Network)`;
+        if (desc) desc.textContent = `Semua layanan—suara, video, dan data—berjalan dalam satu kanal komunikasi dan struktur jaringan yang sama menggunakan standar protokol TCP/IP.`;
+        if (examples) {
+          examples.innerHTML = `
+            <li><strong>Device 1 &rarr; Device 5:</strong> Mengirim pesan suara atau teks dari PC ke smartphone dan sebaliknya.</li>
+            <li><strong>Device 3 &rarr; Device 4:</strong> Menonton siaran <em>video broadcast streaming</em> dari smartphone.</li>
+            <li><strong>Small Home &amp; Remote:</strong> Komputer rumah terhubung aman ke sumber daya jaringan perusahaan.</li>
+          `;
+        }
+      }
+    }
+
+    /* ===========================
+       5. SIMULASI 2A: IPv6 PREFIX
+       =========================== */
+    function selectIpv6Prefix(key) {
+      if (!IPV6_PREFIXES[key]) return;
+      appState.ipv6Key = key;
+      renderIpv6Prefix();
+      persistState();
+    }
+
+    function renderIpv6Prefix() {
+      const info = IPV6_PREFIXES[appState.ipv6Key] || IPV6_PREFIXES['link-local'];
+      const buttons = document.querySelectorAll('.prefix-btn');
+      buttons.forEach(function (btn) {
+        if (btn.dataset.prefix === appState.ipv6Key) {
+          btn.classList.add('is-active');
+        } else {
+          btn.classList.remove('is-active');
+        }
+      });
+
+      const titleEl = document.getElementById('ipv6-detail-title');
+      const bitsEl = document.getElementById('ipv6-detail-bits');
+      const descEl = document.getElementById('ipv6-detail-desc');
+      const exEl = document.getElementById('ipv6-detail-example');
+
+      if (titleEl) titleEl.textContent = info.title;
+      if (bitsEl) bitsEl.textContent = `Bit Awal: ${info.bits}`;
+      if (descEl) descEl.textContent = info.desc;
+      if (exEl) exEl.textContent = info.example;
+    }
+
+    function analyzeIpv6Input(rawVal) {
+      const inputEl = document.getElementById('ipv6-test-input');
+      const fbEl = document.getElementById('ipv6-input-feedback');
+      if (!inputEl || !fbEl) return;
+
+      const val = String(rawVal || ``).trim().toUpperCase();
+      inputEl.classList.remove('is-error');
+
+      if (!val) {
+        fbEl.textContent = `Ketik alamat IPv6 (misal: FE80::1, 2001:DB8::1, FF02::1).`;
+        fbEl.style.color = `var(--on-surface-variant)`;
+        return;
+      }
+
+      if (!/^[0-9A-F:]+(\/\d{1,3})?$/.test(val) || !val.includes(`:`)) {
+        inputEl.classList.add('is-error');
+        fbEl.textContent = `Format belum valid: IPv6 memakai karakter heksadesimal (0–9, A–F) dan pemisah titik dua (:).`;
+        fbEl.style.color = `var(--error)`;
+        return;
+      }
+
+      fbEl.style.color = `var(--positive)`;
+      if (val === `::` || val === `::/128`) {
+        fbEl.textContent = `Terdeteksi: Unspecified Address (::/128)`;
+      } else if (val === `::1` || val === `::1/128`) {
+        fbEl.textContent = `Terdeteksi: Loopback Address (::1/128)`;
+      } else if (val.startsWith(`FE8`) || val.startsWith(`FE9`) || val.startsWith(`FEA`) || val.startsWith(`FEB`)) {
+        fbEl.textContent = `Terdeteksi: Link-Local Address (Prefix FE80::/10)`;
+      } else if (val.startsWith(`FC`) || val.startsWith(`FD`)) {
+        fbEl.textContent = `Terdeteksi: Unique Local Address (Prefix FC00::/7)`;
+      } else if (val.startsWith(`FF`)) {
+        fbEl.textContent = `Terdeteksi: Multicast Address (Prefix FF00::/8)`;
+      } else if (val.startsWith(`2`) || val.startsWith(`3`)) {
+        fbEl.textContent = `Terdeteksi: Global Unicast Address (Prefix 2000::/3)`;
+      } else {
+        fbEl.textContent = `Format heksadesimal IPv6 valid (cek prefix: 2000::/3, FC00::/7, FE80::/10, atau FF00::/8).`;
+      }
+    }
+
+    /* ===========================
+       6. SIMULASI 2B: DC, IOT, SEC
+       =========================== */
+    function switchCompTab(tabKey) {
+      appState.compTab = tabKey;
+      renderCompTabs();
+      persistState();
+    }
+
+    function renderCompTabs() {
+      const keys = ['dc', 'iot', 'sec'];
+      keys.forEach(function (k) {
+        const btn = document.getElementById(`tab-${k}`);
+        const panel = document.getElementById(`panel-${k}`);
+        const active = appState.compTab === k;
+        if (btn) {
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? `true` : `false`);
+        }
+        if (panel) {
+          panel.style.display = active ? `grid` : `none`;
+        }
+      });
+    }
+
+    function toggleDcFailover() {
+      appState.dcFailover = !appState.dcFailover;
+      renderDcFailover();
+      persistState();
+    }
+
+    function renderDcFailover() {
+      const pCard = document.getElementById('dc-primary-card');
+      const sCard = document.getElementById('dc-secondary-card');
+      const pStatus = document.getElementById('dc-primary-status');
+      const sStatus = document.getElementById('dc-secondary-status');
+      const callout = document.getElementById('dc-callout');
+      const btn = document.getElementById('btn-toggle-dc');
+
+      if (!pCard || !sCard || !pStatus || !sStatus || !callout || !btn) return;
+
+      if (appState.dcFailover) {
+        pCard.style.borderLeftColor = `var(--error)`;
+        pCard.style.background = `var(--error-container)`;
+        pStatus.textContent = `GANGGUAN (Putus)`;
+
+        sCard.style.borderLeftColor = `var(--positive)`;
+        sCard.style.background = `var(--positive-container)`;
+        sStatus.textContent = `AKTIF (Mengambil Alih)`;
+
+        callout.className = `callout is-warning`;
+        callout.innerHTML = `<i data-lucide="refresh-cw" class="callout-icon" width="18" height="18" aria-hidden="true"></i><div style="font-size: 0.9rem;"><strong>Failover Redundansi Aktif:</strong> Karena <em>Primary</em> terputus, trafik ISP dialihkan otomatis ke <em>Data Center MyTelco Secondary</em> sehingga pelanggan tetap terhubung.</div>`;
+        btn.textContent = `Pulihkan Jalur Primary`;
+      } else {
+        pCard.style.borderLeftColor = `var(--positive)`;
+        pCard.style.background = `var(--positive-container)`;
+        pStatus.textContent = `AKTIF (Jalur Utama)`;
+
+        sCard.style.borderLeftColor = `var(--outline)`;
+        sCard.style.background = `var(--surface-container)`;
+        sStatus.textContent = `SIAGA (Redundansi)`;
+
+        callout.className = `callout is-positive`;
+        callout.innerHTML = `<i data-lucide="check-circle-2" class="callout-icon" width="18" height="18" aria-hidden="true"></i><div style="font-size: 0.9rem;"><strong>Status Layanan Stabil:</strong> Lalu lintas data ditangani oleh <em>Data Center Primary</em> dengan manajemen kabel terstruktur pada <em>Patch Panel</em>.</div>`;
+        btn.textContent = `Simulasikan Gangguan Primary`;
+      }
+      refreshIcons();
+    }
+
+    function toggleIotState() {
+      appState.iotActive = !appState.iotActive;
+      renderIotState();
+      persistState();
+    }
+
+    function renderIotState() {
+      const dev = document.getElementById('iot-device-state');
+      const ctrl = document.getElementById('iot-ctrl-state');
+      const cld = document.getElementById('iot-cloud-state');
+      if (!dev || !ctrl || !cld) return;
+
+      if (appState.iotActive) {
+        dev.textContent = `Sensor Cahaya: Terang (Siang)`;
+        ctrl.textContent = `Home Gateway: Mode Hemat`;
+        cld.textContent = `MQTT / Azure: Lampu OFF (Otomatis)`;
+      } else {
+        dev.textContent = `Sensor Cahaya: Gelap (Malam)`;
+        ctrl.textContent = `Home Gateway: Kirim Perintah`;
+        cld.textContent = `MQTT / Azure: Lampu ON (Otomatis)`;
+      }
+    }
+
+    function toggleSniffMode() {
+      appState.secEncrypted = !appState.secEncrypted;
+      renderSniffMode();
+      persistState();
+    }
+
+    function renderSniffMode() {
+      const row1 = document.getElementById('sniff-row-1');
+      const row2 = document.getElementById('sniff-row-2');
+      const pay1 = document.getElementById('sniff-payload-1');
+      const pay2 = document.getElementById('sniff-payload-2');
+      const callout = document.getElementById('sec-callout');
+      const btn = document.getElementById('btn-toggle-sec');
+
+      if (!row1 || !row2 || !pay1 || !pay2 || !callout || !btn) return;
+
+      if (appState.secEncrypted) {
+        row1.className = `packet-row is-encrypted`;
+        row2.className = `packet-row is-encrypted`;
+        row1.children[0].textContent = `HTTPS (443)`;
+        row2.children[0].textContent = `HTTPS (443)`;
+        pay1.textContent = `TLSv1.3 Ciphertext: 0x9F4A7C2E118B… [TERENKRIPSI AMAN]`;
+        pay2.textContent = `TLSv1.3 Ciphertext: 0x3D81E049AA12… [TERENKRIPSI AMAN]`;
+        callout.className = `callout is-positive`;
+        callout.innerHTML = `<i data-lucide="lock" class="callout-icon" width="18" height="18" aria-hidden="true"></i><div style="font-size: 0.9rem;"><strong>Jalur Terlindungi:</strong> Meski pelaku melakukan <em>sniffing pasif</em> pada jaringan, isi paket terenkripsi TLS tidak dapat dibaca secara langsung.</div>`;
+        btn.textContent = `Uji Jalur Tanpa Enkripsi (HTTP)`;
+      } else {
+        row1.className = `packet-row is-exposed`;
+        row2.className = `packet-row is-exposed`;
+        row1.children[0].textContent = `HTTP (80)`;
+        row2.children[0].textContent = `HTTP (80)`;
+        pay1.textContent = `POST /login · user=siswa_tkj · pass=SmkHebat2026 [TERBACA JELAS]`;
+        pay2.textContent = `200 OK · token_sesi=8841-A90F-DATA-RAHASIA [TERBACA JELAS]`;
+        callout.className = `callout is-error`;
+        callout.innerHTML = `<i data-lucide="alert-triangle" class="callout-icon" width="18" height="18" aria-hidden="true"></i><div style="font-size: 0.9rem;"><strong>Risiko Kebocoran Data:</strong> Pada jalur tanpa enkripsi, teknik <em>sniffing pasif</em> dapat menyadap kredensial dan data rahasia saat paket melintas antara klien dan server.</div>`;
+        btn.textContent = `Aktifkan Enkripsi TLS/HTTPS`;
+      }
+      refreshIcons();
+    }
+
+    /* ===========================
+       7. SIMULASI 3: CHART & MEDIA
+       =========================== */
+    function initTelecomChart() {
+      const canvas = document.getElementById('telecomChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const cPrimary = styles.getPropertyValue('--data-1').trim();
+      const cPurple = styles.getPropertyValue('--data-2').trim();
+      const cTeal = styles.getPropertyValue('--data-3').trim();
+      const cContext = styles.getPropertyValue('--data-context').trim();
+      const cGrid = styles.getPropertyValue('--outline-variant').trim();
+      const cText = styles.getPropertyValue('--on-surface-variant').trim();
+      const cInk = styles.getPropertyValue('--on-surface').trim();
+
+      if (telecomChartInstance) {
+        telecomChartInstance.destroy();
+      }
+
+      telecomChartInstance = new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: ['Seluler 3G', 'Seluler 4G (Maks)', 'Microwave Link', 'Seluler 5G (Maks)'],
+          datasets: [{
+            label: 'Kapasitas Bandwidth Maksimum (Mbps)',
+            data: [2, 1000, 6000, 20000],
+            backgroundColor: [cContext, cTeal, cPurple, cPrimary],
+            borderWidth: 0,
+            borderRadius: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: cInk,
+              cornerRadius: 0,
+              callbacks: {
+                label: function (ctx) {
+                  const val = ctx.parsed.y;
+                  if (val >= 1000) {
+                    return ` ${val.toLocaleString('id-ID')} Mbps (${val / 1000} Gbps)`;
+                  }
+                  return ` ${val} Mbps`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: {
+                color: cText,
+                font: { family: "'IBM Plex Mono', monospace", size: 11 }
+              }
+            },
+            y: {
+              type: appState.chartScale,
+              min: appState.chartScale === 'logarithmic' ? 1 : 0,
+              grid: { color: cGrid },
+              ticks: {
+                color: cText,
+                font: { family: "'IBM Plex Mono', monospace", size: 11 },
+                callback: function (value) {
+                  if (appState.chartScale === 'logarithmic') {
+                    if ([1, 2, 10, 100, 1000, 10000, 20000].includes(value)) {
+                      return `${value.toLocaleString('id-ID')} Mbps`;
+                    }
+                    return null;
+                  }
+                  return `${value.toLocaleString('id-ID')} Mbps`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function setChartScale(scaleType) {
+      appState.chartScale = scaleType === 'linear' ? 'linear' : 'logarithmic';
+      const btnLin = document.getElementById('btn-scale-linear');
+      const btnLog = document.getElementById('btn-scale-log');
+      if (btnLin && btnLog) {
+        btnLin.className = appState.chartScale === 'linear' ? `btn btn-primary` : `btn btn-secondary`;
+        btnLog.className = appState.chartScale === 'logarithmic' ? `btn btn-primary` : `btn btn-secondary`;
+      }
+      initTelecomChart();
+      persistState();
+    }
+
+    function switchMediaTab(tabKey) {
+      appState.mediaTab = tabKey;
+      renderMediaTabs();
+      persistState();
+    }
+
+    function renderMediaTabs() {
+      const keys = ['vsat', 'mw', 'fo'];
+      keys.forEach(function (k) {
+        const btn = document.getElementById(`tab-${k}`);
+        const panel = document.getElementById(`media-${k}`);
+        const active = appState.mediaTab === k;
+        if (btn) {
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? `true` : `false`);
+        }
+        if (panel) {
+          panel.style.display = active ? `grid` : `none`;
+        }
+      });
+    }
+
+    function setVsatDirection(dir) {
+      appState.vsatDir = dir === 'rx' ? 'rx' : 'tx';
+      renderVsatDirection();
+      persistState();
+    }
+
+    function renderVsatDirection() {
+      const isTx = appState.vsatDir === 'tx';
+      const btnTx = document.getElementById('btn-vsat-tx');
+      const btnRx = document.getElementById('btn-vsat-rx');
+      const buc = document.getElementById('svg-vsat-buc');
+      const lnb = document.getElementById('svg-vsat-lnb');
+      const beamLabel = document.getElementById('svg-vsat-beam-label');
+      const badge = document.getElementById('vsat-role-badge');
+      const title = document.getElementById('vsat-role-title');
+      const desc = document.getElementById('vsat-role-desc');
+
+      if (btnTx && btnRx) {
+        btnTx.className = isTx ? `btn btn-primary` : `btn btn-secondary`;
+        btnRx.className = isTx ? `btn btn-secondary` : `btn btn-primary`;
+      }
+      if (buc && lnb) {
+        buc.setAttribute('fill', isTx ? 'var(--primary-container)' : 'var(--background)');
+        buc.setAttribute('stroke', isTx ? 'var(--primary)' : 'var(--outline)');
+        lnb.setAttribute('fill', isTx ? 'var(--background)' : 'var(--primary-container)');
+        lnb.setAttribute('stroke', isTx ? 'var(--outline)' : 'var(--primary)');
+      }
+      if (beamLabel) {
+        beamLabel.textContent = isTx ? `TX Uplink →` : `← RX Downlink`;
+      }
+      if (isTx) {
+        if (badge) badge.textContent = `Jalur TX · Pengiriman Data`;
+        if (title) title.textContent = `Modem → IFL Coaxial → BUC → Dish → Satelit`;
+        if (desc) desc.innerHTML = `Modem (IDU) memodulasi data <em>baseband</em> menjadi sinyal <em>Intermediate Frequency</em> (IF), lalu disalurkan lewat kabel <em>coaxial Inter Facility Link</em> (IFL) ke <strong>BUC (Block Up Converter)</strong> sebagai pemancar (<em>Transmitter</em>) menuju antena <em>dish</em> dan satelit penguat (<em>repeater</em>).`;
+      } else {
+        if (badge) badge.textContent = `Jalur RX · Penerimaan Data`;
+        if (title) title.textContent = `Satelit → Dish → LNB → IFL Coaxial → Modem`;
+        if (desc) desc.innerHTML = `Sinyal yang diperkuat oleh satelit (<em>repeater</em>) dipantulkan oleh antena <em>dish</em> ke <strong>LNB (Low Noise Block)</strong> sebagai penerima (<em>Receiver</em>), dikirim lewat kabel <em>coaxial IFL</em>, lalu didemodulasi oleh <strong>Modem</strong> (IDU) dari sinyal IF kembali menjadi data <em>baseband</em>.`;
+      }
+    }
+
+    /* ===========================
+       8. SIMULASI 4: REKOMENDASI
+       =========================== */
+    function updateRecommendation() {
+      const lokEl = document.getElementById('sim-lokasi');
+      const kebEl = document.getElementById('sim-kebutuhan');
+      if (lokEl) appState.recLokasi = lokEl.value;
+      if (kebEl) appState.recKebutuhan = kebEl.value;
+      renderRecommendation();
+      persistState();
+    }
+
+    function renderRecommendation() {
+      const lokEl = document.getElementById('sim-lokasi');
+      const kebEl = document.getElementById('sim-kebutuhan');
+      if (lokEl) lokEl.value = appState.recLokasi;
+      if (kebEl) kebEl.value = appState.recKebutuhan;
+
+      const tagEl = document.getElementById('rec-tag');
+      const ratEl = document.getElementById('rec-rationale');
+      const issueEl = document.getElementById('rec-issue');
+      if (!tagEl || !ratEl || !issueEl) return;
+
+      const lok = appState.recLokasi;
+      const keb = appState.recKebutuhan;
+
+      let tag = ``;
+      let rationale = ``;
+      let issue = ``;
+
+      if (lok === 'terpencil') {
+        tag = `VSAT Satelit (ODU + IDU) + 4G Lokal`;
+        rationale = `Untuk wilayah terpencil atau kepulauan (3T) yang belum terjangkau kabel serat optik, <strong>VSAT</strong> memanfaatkan satelit sebagai <em>repeater</em> penguat sinyal guna menghubungkan jaringan lokal dengan internet.`;
+        issue = `<strong>Isu Penetrasi Internet:</strong> VSAT menjadi solusi pemerataan akses di zona geografis sulit, namun tetap memerlukan enkripsi lalu lintas data dan pemilihan modem yang andal terhadap cuaca.`;
+      } else if (lok === 'lembah') {
+        tag = `Microwave Link (6+ Gbps Point-to-Point)`;
+        rationale = `Jika jalur galian kabel optik terhalang sungai, jalan raya, atau perbukitan, <strong>Microwave Link</strong> memberikan bandwidth IP digital hingga 6 Gbps lebih secara cepat dan hemat biaya.`;
+        issue = `<strong>Isu Implementasi:</strong> Komunikasi nirkabel jarak jauh wajib memastikan garis pandang bersih (<em>Line-of-Sight</em>) serta pengamanan enkripsi agar sinyal udara tidak disadap.`;
+      } else if (lok === 'gedung' && keb === 'cloud') {
+        tag = `Fiber Optik FTTB + Data Center Redundan (IPv6)`;
+        rationale = `Kombinasi kabel <strong>FTTB (Fiber to the Building)</strong> dengan arsitektur <strong>Data Center</strong> terstruktur (Router, Switch, Firewall, Patch Panel, dan redundansi Secondary) menjamin aplikasi Cloud dan server perusahaan tetap aktif tanpa henti.`;
+        issue = `<strong>Isu Keamanan Informasi:</strong> Server terpusat dan akses Cloud wajib dilindungi firewall serta koneksi terenkripsi (TLS/HTTPS) untuk mencegah kebocoran data akibat <em>sniffing</em> pasif.`;
+      } else if (keb === 'mobile') {
+        tag = `Jaringan Seluler 4G/5G + IPv6 + IoT Cloud (MQTT)`;
+        rationale = `Kebutuhan mobilitas dan <em>Smart Home IoT</em> membutuhkan standar <strong>4G/5G</strong> yang mendukung <em>Unified IP and seamless</em> (LAN, WAN, WLAN, WWW) serta pengalamatan <strong>IPv6</strong> untuk ribuan sensor.`;
+        issue = `<strong>Isu Keamanan IoT:</strong> Banyak perangkat sensor dan <em>Home Gateway</em> berkomunikasi otomatis M2M ke Cloud—pastikan autentikasi perangkat dan enkripsi aktif agar tidak menjadi celah <em>sniffing</em>.`;
+      } else {
+        tag = `Fiber Optik FTTH/FTTB + Layanan Triple Play`;
+        rationale = `Di kawasan perkotaan atau gedung yang siap jalur kabel, instalasi <strong>FTTH (Fiber to the Home)</strong> atau <strong>FTTB</strong> ideal untuk menyalurkan layanan <em>Triple Play</em> (video TV, suara telepon, dan internet) berkecepatan tinggi dalam satu kabel.`;
+        issue = `<strong>Isu Implementasi Terkini:</strong> Meski penetrasi serat optik tinggi di kota, keamanan pada router Wi-Fi pelanggan tetap krusial untuk mencegah penyadapan data lokal.`;
+      }
+
+      tagEl.textContent = tag;
+      ratEl.innerHTML = rationale;
+      issueEl.innerHTML = `<i data-lucide="shield-alert" class="callout-icon" width="18" height="18" aria-hidden="true"></i><div style="font-size: 0.875rem;">${issue}</div>`;
+      refreshIcons();
+    }
+
+    /* ===========================
+       9. KUIS & CHECKLIST TP
+       =========================== */
+    function renderQuiz() {
+      const idx = Math.max(0, Math.min(QUIZ_QUESTIONS.length - 1, appState.currentQ));
+      appState.currentQ = idx;
+      const q = QUIZ_QUESTIONS[idx];
+
+      const counterEl = document.getElementById('quiz-q-counter');
+      const topicEl = document.getElementById('quiz-topic-tag');
+      const qTextEl = document.getElementById('quiz-question-text');
+      const optsWrap = document.getElementById('quiz-options-wrap');
+      const fbBox = document.getElementById('quiz-feedback-box');
+      const fbText = document.getElementById('quiz-feedback-text');
+      const prevBtn = document.getElementById('btn-quiz-prev');
+      const nextBtn = document.getElementById('btn-quiz-next');
+
+      if (counterEl) counterEl.textContent = `SOAL ${idx + 1} DARI ${QUIZ_QUESTIONS.length}`;
+      if (topicEl) topicEl.textContent = `Topik: ${q.topic}`;
+      if (qTextEl) qTextEl.textContent = q.question;
+
+      const userAns = appState.answers[idx];
+      const hasAnswered = typeof userAns === 'number';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      if (optsWrap) {
+        optsWrap.innerHTML = ``;
+        q.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement('button');
+          btn.type = `button`;
+          btn.className = `quiz-opt`;
+          if (hasAnswered) {
+            if (optIdx === q.correct) {
+              btn.classList.add('is-correct');
+            } else if (optIdx === userAns && userAns !== q.correct) {
+              btn.classList.add('is-wrong');
+            }
+          }
+          btn.onclick = function () { selectQuizAnswer(idx, optIdx); };
+
+          const keySpan = document.createElement('span');
+          keySpan.className = `quiz-opt-key`;
+          keySpan.textContent = `${letters[optIdx]}.`;
+
+          const textSpan = document.createElement('span');
+          textSpan.textContent = optText;
+
+          btn.appendChild(keySpan);
+          btn.appendChild(textSpan);
+          optsWrap.appendChild(btn);
+        });
+      }
+
+      if (fbBox && fbText) {
+        if (hasAnswered) {
+          const isRight = userAns === q.correct;
+          fbBox.style.display = `flex`;
+          fbBox.className = isRight ? `callout is-positive` : `callout is-error`;
+          fbText.innerHTML = `<strong>${isRight ? 'Jawaban Tepat!' : 'Kurang Tepat.'}</strong> ${q.explanation}`;
+        } else {
+          fbBox.style.display = `none`;
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) {
+        nextBtn.disabled = idx === QUIZ_QUESTIONS.length - 1;
+        nextBtn.textContent = idx === QUIZ_QUESTIONS.length - 1 ? `Soal Terakhir` : `Soal Berikutnya`;
+      }
+
+      updateProgressUI();
+      refreshIcons();
+    }
+
+    function selectQuizAnswer(qIdx, optIdx) {
+      appState.answers[qIdx] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function prevQuestion() {
+      if (appState.currentQ > 0) {
+        appState.currentQ -= 1;
+        renderQuiz();
+        persistState();
+      }
+    }
+
+    function nextQuestion() {
+      if (appState.currentQ < QUIZ_QUESTIONS.length - 1) {
+        appState.currentQ += 1;
+        renderQuiz();
+        persistState();
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Klik lagi untuk mengulang`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Ulangi Kuis`;
+      appState.answers = {};
+      appState.currentQ = 0;
+      renderQuiz();
+      persistState();
+    }
+
+    function toggleTpCheck(tpKey, checked) {
+      appState.tpChecks[tpKey] = Boolean(checked);
+      updateProgressUI();
+      persistState();
+    }
+
+    function renderTpChecks() {
+      const inputs = document.querySelectorAll('input[data-tp]');
+      inputs.forEach(function (inp) {
+        const key = inp.dataset.tp;
+        inp.checked = Boolean(appState.tpChecks[key]);
+      });
+    }
+
+    function updateProgressUI() {
+      let correctCount = 0;
+      let answeredCount = 0;
+      QUIZ_QUESTIONS.forEach(function (q, idx) {
+        if (typeof appState.answers[idx] === 'number') {
+          answeredCount += 1;
+          if (appState.answers[idx] === q.correct) correctCount += 1;
+        }
+      });
+
+      const totalQ = QUIZ_QUESTIONS.length;
+      const quizPct = Math.round((correctCount / totalQ) * 100);
+
+      const badge = document.getElementById('quiz-score-badge');
+      const sideScore = document.getElementById('sidebar-quiz-score');
+      const sideBar = document.getElementById('sidebar-quiz-bar');
+      const mobLabel = document.getElementById('mobile-progress-label');
+
+      if (badge) badge.textContent = `SKOR: ${correctCount} / ${totalQ}`;
+      if (sideScore) sideScore.textContent = `${correctCount} / ${totalQ} Benar`;
+      if (sideBar) sideBar.style.width = `${quizPct}%`;
+      if (mobLabel) mobLabel.textContent = `Skor Kuis: ${correctCount} / ${totalQ}`;
+
+      const sumPanel = document.getElementById('quiz-summary-panel');
+      const sumTitle = document.getElementById('quiz-summary-title');
+      const sumDesc = document.getElementById('quiz-summary-desc');
+      if (sumPanel && sumTitle && sumDesc) {
+        if (answeredCount === totalQ) {
+          sumPanel.style.display = `block`;
+          sumTitle.textContent = `Anda Menjawab ${correctCount} dari ${totalQ} Soal dengan Benar (${quizPct}%)`;
+          sumDesc.textContent = correctCount >= 6
+            ? `Pemahaman Anda terhadap perkembangan teknologi TJKT (Dedicated–Converged, IPv6, Media Telekomunikasi, Data Center, IoT, dan Keamanan) sudah sangat baik. Lanjutkan menandai Checklist TP di bawah.`
+            : `Tinjau kembali simulasi pada bagian materi yang belum tepat, lalu ulangi kuis untuk memperdalam penguasaan konsep Bab 2.`;
+        } else {
+          sumPanel.style.display = `none`;
+        }
+      }
+
+      const tpTotal = 6;
+      let tpDone = 0;
+      for (let i = 1; i <= tpTotal; i++) {
+        if (appState.tpChecks[`tp${i}`]) tpDone += 1;
+      }
+      const tpPct = Math.round((tpDone / tpTotal) * 100);
+      const sideTp = document.getElementById('sidebar-tp-count');
+      const sideTpBar = document.getElementById('sidebar-tp-bar');
+      if (sideTp) sideTp.textContent = `${tpDone} / ${tpTotal}`;
+      if (sideTpBar) sideTpBar.style.width = `${tpPct}%`;
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    /* ===========================
+       10. INITIALIZATION
+       =========================== */
+    async function initApp() {
+      await loadSavedState();
+
+      renderNetworkEra();
+      renderIpv6Prefix();
+      renderCompTabs();
+      renderDcFailover();
+      renderIotState();
+      renderSniffMode();
+      renderMediaTabs();
+      renderVsatDirection();
+      renderRecommendation();
+      renderTpChecks();
+      renderQuiz();
+
+      // Sync chart scale buttons & draw Chart.js
+      setChartScale(appState.chartScale);
+
+      // Observe sections for active side-nav indicator on scroll
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              document.querySelectorAll('.nav-link').forEach(function (btn) {
+                btn.classList.toggle('is-active', btn.dataset.target === id);
+              });
+              const mobSelect = document.getElementById('mobile-section-select');
+              if (mobSelect) mobSelect.value = id;
+            }
+          });
+        }, { threshold: 0.25 });
+
+        document.querySelectorAll('.chapter-section').forEach(function (sec) {
+          observer.observe(sec);
+        });
+      }
+
+      refreshIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

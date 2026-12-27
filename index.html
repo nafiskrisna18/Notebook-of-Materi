@@ -1,0 +1,2422 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notebook-of-Materi — Portal Pembelajaran</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M9 10.5C9 9.67 9.67 9 10.5 9h5c1.1 0 2 .9 2 2v12c0-.55-.45-1-1-1h-6c-.83 0-1.5-.67-1.5-1.5v-10Z' fill='white' fill-opacity='.92'/%3E%3Cpath d='M23 10.5c0-.83-.67-1.5-1.5-1.5h-4v13h4c.83 0 1.5-.67 1.5-1.5v-10Z' fill='white' fill-opacity='.65'/%3E%3C/svg%3E" />
+
+  <!-- Tipografi Google Fonts (aman jika offline karena ada fallback system-ui) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Inisialisasi tema sebelum CSS dirender agar tidak berkedip (anti-FOUC) -->
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem("nom-theme");
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS & TEMA TERANG / GELAP
+       ============================================================ */
+    :root {
+      --bg: #f6f7f9;
+      --bg-gradient: radial-gradient(circle at 12% 0%, rgba(37, 99, 235, 0.055), transparent 40%),
+                     radial-gradient(circle at 88% 4%, rgba(13, 148, 136, 0.05), transparent 36%);
+      --surface: #ffffff;
+      --surface-subtle: #f1f3f6;
+      --surface-hover: #fbfcfd;
+      --header-bg: rgba(246, 247, 249, 0.82);
+
+      --text: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 14px 34px rgba(15, 23, 42, 0.09);
+
+      /* Warna aksen mata pelajaran */
+      --accent-info: #2563eb;
+      --accent-info-soft: rgba(37, 99, 235, 0.1);
+      --accent-info-border: rgba(37, 99, 235, 0.25);
+
+      --accent-kka: #6366f1;
+      --accent-kka-soft: rgba(99, 102, 241, 0.11);
+      --accent-kka-border: rgba(99, 102, 241, 0.26);
+
+      --accent-tjkt: #0d9488;
+      --accent-tjkt-soft: rgba(13, 148, 136, 0.1);
+      --accent-tjkt-border: rgba(13, 148, 136, 0.26);
+
+      /* Warna badge format file */
+      --fmt-docx: #2563eb;
+      --fmt-docx-soft: rgba(37, 99, 235, 0.1);
+      --fmt-pptx: #d97706;
+      --fmt-pptx-soft: rgba(217, 119, 6, 0.11);
+      --fmt-html: #0d9488;
+      --fmt-html-soft: rgba(13, 148, 136, 0.11);
+
+      --live: #10b981;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --max-w: 1120px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #10141b;
+      --bg-gradient: radial-gradient(circle at 12% 0%, rgba(59, 130, 246, 0.11), transparent 42%),
+                     radial-gradient(circle at 88% 6%, rgba(20, 184, 166, 0.09), transparent 36%);
+      --surface: #171c26;
+      --surface-subtle: #1f2633;
+      --surface-hover: #1c222e;
+      --header-bg: rgba(16, 20, 27, 0.8);
+
+      --text: #f3f4f6;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --border: #262f3f;
+      --border-strong: #374357;
+
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+      --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.26);
+      --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.44);
+
+      --accent-info: #60a5fa;
+      --accent-info-soft: rgba(96, 165, 250, 0.14);
+      --accent-info-border: rgba(96, 165, 250, 0.32);
+
+      --accent-kka: #818cf8;
+      --accent-kka-soft: rgba(129, 140, 248, 0.14);
+      --accent-kka-border: rgba(129, 140, 248, 0.32);
+
+      --accent-tjkt: #2dd4bf;
+      --accent-tjkt-soft: rgba(45, 212, 191, 0.13);
+      --accent-tjkt-border: rgba(45, 212, 191, 0.3);
+
+      --fmt-docx: #60a5fa;
+      --fmt-docx-soft: rgba(96, 165, 250, 0.14);
+      --fmt-pptx: #fbbf24;
+      --fmt-pptx-soft: rgba(251, 191, 36, 0.13);
+      --fmt-html: #2dd4bf;
+      --fmt-html-soft: rgba(45, 212, 191, 0.13);
+
+      --live: #34d399;
+    }
+
+    /* ============================================================
+       RESET & BASE
+       ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.35s var(--ease), color 0.35s var(--ease);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+       HEADER
+       ============================================================ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 6px 8px 6px 0;
+      text-align: left;
+      border-radius: var(--radius-sm);
+    }
+
+    .brand:focus-visible {
+      outline: 2px solid var(--accent-info);
+      outline-offset: 2px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #2563eb, #0d9488);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24);
+      flex-shrink: 0;
+      transition: transform 0.3s var(--ease);
+    }
+
+    .brand:hover .brand-mark {
+      transform: scale(1.05) rotate(-3deg);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Pill jam real-time */
+    .clock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-xs);
+      font-size: 0.84rem;
+      white-space: nowrap;
+      transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--live);
+      flex-shrink: 0;
+      animation: livePulse 2s ease-in-out infinite;
+    }
+
+    @keyframes livePulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+        opacity: 1;
+      }
+      50% {
+        box-shadow: 0 0 0 5px rgba(16, 185, 129, 0);
+        opacity: 0.75;
+      }
+    }
+
+    .clock-time {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
+    .clock-sep {
+      width: 1px;
+      height: 12px;
+      background: var(--border-strong);
+      display: none;
+    }
+
+    .clock-date-compact {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 500;
+      display: none;
+    }
+
+    @media (min-width: 760px) {
+      .clock-sep,
+      .clock-date-compact {
+        display: inline-block;
+      }
+    }
+
+    /* Tombol toggle tema */
+    .theme-toggle {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow-xs);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.2s var(--ease);
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.95);
+    }
+
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent-info);
+      outline-offset: 2px;
+    }
+
+    .theme-icon {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      transition: transform 0.45s var(--ease), opacity 0.3s var(--ease);
+    }
+
+    .icon-sun {
+      color: #f59e0b;
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+
+    .icon-moon {
+      color: #93c5fd;
+      opacity: 0;
+      transform: rotate(-90deg) scale(0.5);
+    }
+
+    [data-theme="dark"] .icon-sun {
+      opacity: 0;
+      transform: rotate(90deg) scale(0.5);
+    }
+
+    [data-theme="dark"] .icon-moon {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+
+    /* ============================================================
+       MAIN CONTENT & VIEW TRANSITIONS
+       ============================================================ */
+    main {
+      flex: 1;
+      padding: 36px 0 64px;
+    }
+
+    .view-section {
+      animation: viewEnter 0.42s var(--ease) both;
+    }
+
+    @keyframes viewEnter {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes cardFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ============================================================
+       HOME HERO
+       ============================================================ */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 780px) {
+      .hero {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .greeting-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-info);
+      background: var(--accent-info-soft);
+      border: 1px solid var(--accent-info-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      margin-bottom: 6px;
+    }
+
+    .hero-date {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Search Input */
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .hero .search-box {
+      max-width: 380px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 17px;
+      height: 17px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 42px 0 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.9rem;
+      box-shadow: var(--shadow-xs);
+      outline: none;
+      transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), background-color 0.35s var(--ease);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-info);
+      box-shadow: 0 0 0 3px var(--accent-info-soft);
+    }
+
+    .search-shortcut {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 6px;
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 8px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .search-clear:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    /* ============================================================
+       BENTO STATS BAR
+       ============================================================ */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    @media (min-width: 640px) {
+      .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .stats-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      opacity: 0;
+      animation: cardFadeUp 0.55s var(--ease) forwards;
+      transition: transform 0.28s var(--ease), border-color 0.28s var(--ease), background-color 0.35s var(--ease);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .stat-card.is-highlight {
+      grid-column: span 2;
+      background: linear-gradient(135deg, var(--surface) 0%, var(--accent-info-soft) 100%);
+      border-color: var(--accent-info-border);
+    }
+
+    @media (min-width: 640px) {
+      .stat-card.is-highlight {
+        grid-column: span 1;
+      }
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    /* ============================================================
+       SECTION LABEL
+       ============================================================ */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .section-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* ============================================================
+       SUBJECT BENTO CARDS
+       ============================================================ */
+    .subject-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 780px) {
+      .subject-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .subject-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      overflow: hidden;
+      opacity: 0;
+      animation: cardFadeUp 0.6s var(--ease) forwards;
+      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease), background-color 0.35s var(--ease);
+    }
+
+    .subject-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: var(--card-accent, var(--accent-info));
+      opacity: 0.85;
+      transition: height 0.25s var(--ease);
+    }
+
+    .subject-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--card-accent-border, var(--border-strong));
+    }
+
+    .subject-card:focus-visible {
+      outline: 2px solid var(--card-accent, var(--accent-info));
+      outline-offset: 2px;
+    }
+
+    .subject-card[data-accent="info"] {
+      --card-accent: var(--accent-info);
+      --card-accent-soft: var(--accent-info-soft);
+      --card-accent-border: var(--accent-info-border);
+    }
+
+    .subject-card[data-accent="kka"] {
+      --card-accent: var(--accent-kka);
+      --card-accent-soft: var(--accent-kka-soft);
+      --card-accent-border: var(--accent-kka-border);
+    }
+
+    .subject-card[data-accent="tjkt"] {
+      --card-accent: var(--accent-tjkt);
+      --card-accent-soft: var(--accent-tjkt-soft);
+      --card-accent-border: var(--accent-tjkt-border);
+    }
+
+    .subject-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .subject-icon-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--card-accent-soft);
+      color: var(--card-accent);
+      transition: transform 0.3s var(--ease);
+    }
+
+    .subject-card:hover .subject-icon-wrap {
+      transform: scale(1.06);
+    }
+
+    .subject-total-badge {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .subject-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .subject-full {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      line-height: 1.45;
+      flex: 1;
+    }
+
+    .subject-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+    }
+
+    .chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .subject-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--card-accent);
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .subject-cta svg {
+      transition: transform 0.25s var(--ease);
+    }
+
+    .subject-card:hover .subject-cta svg {
+      transform: translateX(4px);
+    }
+
+    /* ============================================================
+       DETAIL VIEW (BREADCRUMB, BANNER, TABS)
+       ============================================================ */
+    .detail-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.2s var(--ease), border-color 0.2s, background-color 0.3s;
+    }
+
+    .btn-back:hover {
+      border-color: var(--border-strong);
+      transform: translateX(-2px);
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-weight: 500;
+      padding: 2px 4px;
+      border-radius: 6px;
+    }
+
+    .breadcrumb button:hover {
+      color: var(--text);
+      text-decoration: underline;
+    }
+
+    .breadcrumb-current {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .detail-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-left: 4px solid var(--banner-accent, var(--accent-info));
+    }
+
+    .detail-banner[data-accent="info"] {
+      --banner-accent: var(--accent-info);
+      --banner-accent-soft: var(--accent-info-soft);
+    }
+
+    .detail-banner[data-accent="kka"] {
+      --banner-accent: var(--accent-kka);
+      --banner-accent-soft: var(--accent-kka-soft);
+    }
+
+    .detail-banner[data-accent="tjkt"] {
+      --banner-accent: var(--accent-tjkt);
+      --banner-accent-soft: var(--accent-tjkt-soft);
+    }
+
+    .detail-banner-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .detail-banner-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: var(--banner-accent-soft);
+      color: var(--banner-accent);
+      flex-shrink: 0;
+    }
+
+    .detail-banner-title {
+      font-size: clamp(1.3rem, 2.5vw, 1.6rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .detail-banner-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .folder-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 9px;
+    }
+
+    /* Toolbar Filter + Search */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 820px) {
+      .toolbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .filter-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.22s var(--ease);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .tab-btn.is-active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .tab-count {
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tab-btn.is-active .tab-count {
+      background: rgba(128, 128, 128, 0.26);
+      color: inherit;
+    }
+
+    .toolbar .search-box {
+      max-width: 100%;
+    }
+
+    @media (min-width: 820px) {
+      .toolbar .search-box {
+        max-width: 290px;
+      }
+    }
+
+    /* ============================================================
+       MATERIAL CARDS GRID
+       ============================================================ */
+    .material-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .material-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1000px) {
+      .material-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .material-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      opacity: 0;
+      animation: cardFadeUp 0.42s var(--ease) forwards;
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), background-color 0.35s var(--ease);
+    }
+
+    .material-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .material-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .fmt-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .fmt-docx {
+      background: var(--fmt-docx-soft);
+      color: var(--fmt-docx);
+    }
+
+    .fmt-pptx {
+      background: var(--fmt-pptx-soft);
+      color: var(--fmt-pptx);
+    }
+
+    .fmt-html {
+      background: var(--fmt-html-soft);
+      color: var(--fmt-html);
+    }
+
+    .badges-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .fmt-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .subject-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .material-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .material-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.38;
+      margin-bottom: 5px;
+    }
+
+    .material-file {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      word-break: break-word;
+    }
+
+    .material-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-action {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.18s var(--ease), background-color 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .btn-action:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .btn-action.is-primary {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .btn-action.is-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-action.is-icon-only {
+      flex: 0 0 auto;
+      padding: 8px 11px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 54px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+    }
+
+    .empty-state-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 12px;
+      border-radius: 14px;
+      background: var(--surface-subtle);
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .empty-state p {
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
+    .btn-reset {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-reset:hover {
+      border-color: var(--border-strong);
+    }
+
+    /* ============================================================
+       PREVIEW MODAL (IFRAME)
+       ============================================================ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s var(--ease), visibility 0.25s var(--ease);
+    }
+
+    .modal-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 1120px;
+      height: min(84vh, 780px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(16px) scale(0.97);
+      transition: transform 0.3s var(--ease), width 0.25s var(--ease), height 0.25s var(--ease), border-radius 0.25s var(--ease);
+    }
+
+    .modal-overlay.is-open .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-overlay.is-fullscreen {
+      padding: 0;
+    }
+
+    .modal-overlay.is-fullscreen .modal-dialog {
+      max-width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+      border: none;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .modal-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .modal-title-group {
+      min-width: 0;
+    }
+
+    .modal-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .modal-subtitle {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .modal-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .modal-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .modal-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .modal-btn.is-close:hover {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #ef4444;
+    }
+
+    .modal-btn-label {
+      display: none;
+    }
+
+    @media (min-width: 600px) {
+      .modal-btn-label {
+        display: inline;
+      }
+    }
+
+    .modal-frame-wrap {
+      flex: 1;
+      background: #ffffff;
+      position: relative;
+    }
+
+    .modal-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .modal-footer-tip {
+      padding: 7px 16px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ============================================================
+       SCROLL TO TOP & FOOTER
+       ============================================================ */
+    .scroll-top-btn {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 30;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: opacity 0.25s var(--ease), visibility 0.25s var(--ease), transform 0.25s var(--ease), border-color 0.2s;
+    }
+
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .scroll-top-btn:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 26px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Aksesibilitas: kurangi animasi jika pengguna mengaktifkannya */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button type="button" class="brand" id="brand-home-btn" aria-label="Kembali ke beranda Notebook-of-Materi">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Notebook-of-Materi</span>
+          <span class="brand-sub">Portal Materi Pembelajaran</span>
+        </span>
+      </button>
+
+      <div class="header-actions">
+        <div class="clock-pill" aria-label="Waktu saat ini">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="clock-time" id="live-clock">--:--:--</span>
+          <span class="clock-sep" aria-hidden="true"></span>
+          <span class="clock-date-compact" id="compact-date">Memuat...</span>
+        </div>
+
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Ganti tema terang atau gelap" title="Ganti Tema">
+          <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="container">
+    <!-- HALAMAN BERANDA -->
+    <section id="home-view" class="view-section" aria-label="Menu Utama">
+      <div class="hero">
+        <div>
+          <div class="greeting-badge" id="greeting-badge">Selamat Datang</div>
+          <h1 class="hero-title">Ruang Materi Terpadu</h1>
+          <p class="hero-date" id="full-date">Memuat tanggal...</p>
+        </div>
+
+        <div class="search-box">
+          <label for="global-search" class="sr-only">Cari seluruh materi</label>
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="text" id="global-search" class="search-input" placeholder="Cari judul atau nama file..." autocomplete="off" />
+          <span class="search-shortcut" id="global-shortcut">/</span>
+          <button type="button" class="search-clear hidden" id="global-clear" aria-label="Hapus pencarian">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Statistik Global -->
+      <div class="stats-grid" id="stats-grid" aria-label="Ringkasan jumlah materi"></div>
+
+      <!-- Daftar 3 Kartu Mata Pelajaran -->
+      <div id="subjects-wrapper">
+        <div class="section-head">
+          <h2 class="section-title">Pilih Mata Pelajaran</h2>
+          <span class="section-meta">Klik kartu untuk membuka daftar file</span>
+        </div>
+        <div class="subject-grid" id="subject-grid"></div>
+      </div>
+
+      <!-- Hasil Pencarian Global -->
+      <div id="global-search-wrapper" class="hidden">
+        <div class="section-head">
+          <h2 class="section-title">Hasil Pencarian Global</h2>
+          <span class="section-meta" id="global-search-count"></span>
+        </div>
+        <div class="material-grid" id="global-search-grid"></div>
+        <div class="empty-state hidden" id="global-empty"></div>
+      </div>
+    </section>
+
+    <!-- HALAMAN DETAIL MATA PELAJARAN -->
+    <section id="detail-view" class="view-section hidden" aria-label="Daftar Materi Mata Pelajaran">
+      <div class="detail-nav">
+        <button type="button" class="btn-back" id="back-home-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"/>
+          </svg>
+          <span>Menu Utama</span>
+        </button>
+
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <button type="button" id="breadcrumb-home">Beranda</button>
+          <span aria-hidden="true">/</span>
+          <span class="breadcrumb-current" id="breadcrumb-current">Mata Pelajaran</span>
+        </nav>
+      </div>
+
+      <div class="detail-banner" id="detail-banner">
+        <div class="detail-banner-info">
+          <div class="detail-banner-icon" id="detail-icon" aria-hidden="true"></div>
+          <div>
+            <h1 class="detail-banner-title" id="detail-title"></h1>
+            <p class="detail-banner-sub" id="detail-sub"></p>
+          </div>
+        </div>
+        <span class="folder-pill" id="detail-folder"></span>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="Filter kategori materi"></div>
+
+        <div class="search-box">
+          <label for="detail-search" class="sr-only">Cari materi di mata pelajaran ini</label>
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="text" id="detail-search" class="search-input" placeholder="Filter di folder ini..." autocomplete="off" />
+          <button type="button" class="search-clear hidden" id="detail-clear" aria-label="Hapus pencarian">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="material-grid" id="material-grid"></div>
+      <div class="empty-state hidden" id="detail-empty"></div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Notebook-of-Materi</span>
+      <span id="footer-summary"></span>
+    </div>
+  </footer>
+
+  <!-- TOMBOL SCROLL TO TOP -->
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Kembali ke atas" title="Kembali ke atas">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"/>
+    </svg>
+  </button>
+
+  <!-- MODAL PRATINJAU WEB HTML -->
+  <div class="modal-overlay" id="preview-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-meta">
+          <div class="fmt-icon-box fmt-html" aria-hidden="true" style="width: 34px; height: 34px; border-radius: 9px;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"/>
+              <polyline points="8 6 2 12 8 18"/>
+            </svg>
+          </div>
+          <div class="modal-title-group">
+            <div class="modal-title" id="modal-title">Pratinjau Web</div>
+            <div class="modal-subtitle" id="modal-subtitle"></div>
+          </div>
+        </div>
+
+        <div class="modal-controls">
+          <a class="modal-btn" id="modal-open-tab" href="#" target="_blank" rel="noopener" title="Buka di Tab Baru">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 3h6v6"/>
+              <path d="M10 14 21 3"/>
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            </svg>
+            <span class="modal-btn-label">Tab Baru</span>
+          </a>
+
+          <button type="button" class="modal-btn" id="modal-fullscreen-btn" title="Layar Penuh" aria-label="Beralih layar penuh">
+            <svg id="fullscreen-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>
+            </svg>
+            <span class="modal-btn-label" id="fullscreen-label">Layar Penuh</span>
+          </button>
+
+          <button type="button" class="modal-btn is-close" id="modal-close-btn" title="Tutup (Esc)" aria-label="Tutup pratinjau">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+            <span class="modal-btn-label">Tutup</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-frame-wrap">
+        <iframe id="modal-iframe" class="modal-iframe" title="Pratinjau materi HTML"></iframe>
+      </div>
+
+      <div class="modal-footer-tip">
+        <span id="modal-subject-label"></span>
+        <span>Jika halaman tidak tampil saat dibuka lokal, gunakan tombol <strong>Tab Baru</strong> atau Live Server.</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       KONFIGURASI TERPUSAT: MATERI_DATA (Total: 53 file)
+       ------------------------------------------------------------
+       Cara mengganti file asli:
+       1. Pastikan "folder" sama persis dengan nama folder lokal.
+       2. Ubah properti "title" untuk judul tampilan di kartu.
+       3. Ubah properti "file" sesuai path di dalam folder mapel
+          (contoh: "modul-utama.docx", "pptx/bab-1.pptx", "web/game-1.html").
+          Perhatikan huruf besar/kecil (case-sensitive).
+       ============================================================ */
+    const MATERI_DATA = [
+      {
+        id: "informatika",
+        name: "Informatika",
+        fullName: "Ilmu Komputer, Algoritma, dan Teknologi Informasi",
+        folder: "Informatika",
+        accent: "info",
+        icon: "cpu",
+        items: [
+          // 1 File DOCX (./Informatika/dokumen-informatika.docx)
+          { type: "docx", title: "RPP / Modul Ajar Informatika", file: "dokumen-informatika.docx" },
+
+          // 10 File PPTX (./Informatika/pptx/...)
+          { type: "pptx", title: "Presentasi Utama Informatika", file: "pptx/materi-00.pptx" },
+          { type: "pptx", title: "Presentasi Informatika BAB 1", file: "pptx/materi-01.pptx" },
+          { type: "pptx", title: "Presentasi Informatika BAB 2", file: "pptx/materi-02.pptx" },
+          { type: "pptx", title: "Presentasi Informatika BAB 3", file: "pptx/materi-03.pptx" },
+          { type: "pptx", title: "Presentasi Informatika BAB 4", file: "pptx/materi-04.pptx" },
+          { type: "pptx", title: "Presentasi Informatika BAB 5", file: "pptx/materi-05.pptx" },
+          { type: "pptx", title: "Presentasi Informatika BAB 6", file: "pptx/materi-06.pptx" },
+          { type: "pptx", title: "Presentasi Informatika BAB 7", file: "pptx/materi-07.pptx" },
+          { type: "pptx", title: "Presentasi Informatika BAB 8", file: "pptx/materi-08.pptx" },
+          { type: "pptx", title: "Presentasi Informatika BAB 9", file: "pptx/materi-09.pptx" },
+
+          // 10 File Web HTML (./Informatika/web/...)
+          { type: "html", title: "Informatika Utama", file: "web/umum.html" },
+          { type: "html", title: "BAB 1 (Informatika dan Keterampilan Generik)", file: "web/bab1.html" },
+          { type: "html", title: "BAB 2 (Berpikir Komputasional)", file: "web/bab2.html" },
+          { type: "html", title: "BAB 3 (Teknologi Informasi dan Komunikasi)", file: "web/bab3.html" },
+          { type: "html", title: "BAB 4 (Sistem Komputer)", file: "web/bab4.html" },
+          { type: "html", title: "BAB 5 (Jaringan Komputer dan Internet)", file: "web/bab5.html" },
+          { type: "html", title: "BAB 6 (Analisis Data)", file: "web/bab6.html" },
+          { type: "html", title: "BAB 7 (Algoritma dan Pemrograman dalam Bahasa C++)", file: "web/bab7.html" },
+          { type: "html", title: "BAB 8 (Dampak Sosial Informatika)", file: "web/bab8.html" },
+          { type: "html", title: "BAB 9 (Praktik Lintas Bidang)", file: "web/bab9.html" }
+        ]
+      },
+      {
+        id: "kka",
+        name: "KKA",
+        fullName: "Koding dan Kecerdasan Artifisial",
+        folder: "KKA",
+        accent: "kka",
+        icon: "sparkles",
+        items: [
+          // 1 File DOCX (./KKA/dokumen-kka.docx)
+          { type: "docx", title: "RPP / Modul Ajar KKA", file: "dokumen-kka.docx" },
+
+          // 7 File PPTX (./KKA/pptx/...)
+          { type: "pptx", title: "Presentasi Utama KKA", file: "pptx/materi-00.pptx" },
+          { type: "pptx", title: "Presentasi KKA BAB 1", file: "pptx/materi-01.pptx" },
+          { type: "pptx", title: "Presentasi KKA BAB 2", file: "pptx/materi-02.pptx" },
+          { type: "pptx", title: "Presentasi KKA BAB 3", file: "pptx/materi-03.pptx" },
+          { type: "pptx", title: "Presentasi KKA BAB 4", file: "pptx/materi-04.pptx" },
+          { type: "pptx", title: "Presentasi KKA BAB 5", file: "pptx/materi-05.pptx" },
+          { type: "pptx", title: "Presentasi KKA BAB 6", file: "pptx/materi-06.pptx" },
+
+          // 7 File Web HTML (./KKA/web/...)
+          { type: "html", title: "Koding dan Kecerdasan Artifisial", file: "web/umum.html" },
+          { type: "html", title: "BAB 1 (Berpikir Komputasional)", file: "web/bab1.html" },
+          { type: "html", title: "BAB 2 (Literasi Digital)", file: "web/bab2.html" },
+          { type: "html", title: "BAB 3 (Algoritma Pemrograman)", file: "web/bab3.html" },
+          { type: "html", title: "BAB 4 (Analisis Data)", file: "web/bab4.html" },
+          { type: "html", title: "BAB 5 (Literasi dan Etika Kecerdasan Artifisial)", file: "web/bab5.html" },
+          { type: "html", title: "BAB 6 (Pemanfaatan dan Pengembangan Kecerdasan Artifisial)", file: "web/bab6.html" }
+        ]
+      },
+      {
+        id: "ddpk-tjkt",
+        name: "DDPK-TJKT",
+        fullName: "Dasar-dasar Program Keahlian Teknik Jaringan Komputer dan Telekomunikasi",
+        folder: "DDPK-TJKT",
+        accent: "tjkt",
+        icon: "network",
+        items: [
+          // 1 File DOCX (./DDPK-TJKT/dokumen-ddpk-tjkt.docx)
+          { type: "docx", title: "RPP / Modul Ajar DDPK-TJKT", file: "dokumen-ddpk-tjkt.docx" },
+
+          // 8 File PPTX (./DDPK-TJKT/pptx/...)
+          { type: "pptx", title: "Presentasi DDPK-TJKT Utama", file: "pptx/materi-00.pptx" },
+          { type: "pptx", title: "Presentasi DDPK-TJKT BAB 1", file: "pptx/materi-01.pptx" },
+          { type: "pptx", title: "Presentasi DDPK-TJKT BAB 2", file: "pptx/materi-02.pptx" },
+          { type: "pptx", title: "Presentasi DDPK-TJKT BAB 3", file: "pptx/materi-03.pptx" },
+          { type: "pptx", title: "Presentasi DDPK-TJKT BAB 4", file: "pptx/materi-04.pptx" },
+          { type: "pptx", title: "Presentasi DDPK-TJKT BAB 5", file: "pptx/materi-05.pptx" },
+          { type: "pptx", title: "Presentasi DDPK-TJKT BAB 6", file: "pptx/materi-06.pptx" },
+          { type: "pptx", title: "Presentasi DDPK-TJKT BAB 7", file: "pptx/materi-07.pptx" },
+
+          // 8 File Web HTML (./DDPK-TJKT/web/...)
+          { type: "html", title: "DDPK-TJKT", file: "web/umum.html" },
+          { type: "html", title: "BAB 1 (Proses Bisnis di Bidang Teknik Jaringan Komputer dan Telekomunikasi)", file: "web/bab1.html" },
+          { type: "html", title: "BAB 2 (Perkembangan Teknologi di Bidang Teknik Jaringan Komputer dan Telekomunikasi)", file: "web/bab2.html" },
+          { type: "html", title: "BAB 3 (Profesi dan Kewirausahaan di Bidang Teknik Jaringan Komputer dan Telekomunikasi)", file: "web/bab3.html" },
+          { type: "html", title: "BAB 4 (Dasar-dasar Teknik Jaringan Komputer dan Telekomunikasi)", file: "web/bab4.html" },
+          { type: "html", title: "BAB 5 (Media dan Jaringan Telekomunikasi)", file: "web/bab5.html" },
+          { type: "html", title: "BAB 6 (Alat Ukur)", file: "web/bab6.html" },
+          { type: "html", title: "BAB 7 (WEB Development)", file: "web/bab7.html" }
+        ]
+      }
+    ];
+
+    /* ============================================================
+       IKON SVG INLINE (TANPA CDN EKSTERNAL)
+       ============================================================ */
+    const ICONS = {
+      cpu: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg>`,
+      sparkles: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4M19 17v4M3 5h4M17 19h4"/></svg>`,
+      network: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3M12 12V8"/></svg>`,
+      docx: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>`,
+      pptx: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg>`,
+      html: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+      download: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
+      eye: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`,
+      external: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`,
+      arrowRight: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`,
+      searchEmpty: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>`,
+      expand: `<path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>`,
+      shrink: `<path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/>`
+    };
+
+    const TYPE_LABELS = {
+      docx: "DOCX",
+      pptx: "PPTX",
+      html: "HTML"
+    };
+
+    /* ============================================================
+       STATE APLIKASI
+       ============================================================ */
+    const state = {
+      subjectId: null,
+      filter: "all",
+      globalQuery: "",
+      detailQuery: "",
+      isFullscreen: false,
+      lastFocused: null
+    };
+
+    /* ============================================================
+       REFERENSI DOM
+       ============================================================ */
+    const els = {
+      html: document.documentElement,
+      themeToggle: document.getElementById("theme-toggle"),
+      liveClock: document.getElementById("live-clock"),
+      compactDate: document.getElementById("compact-date"),
+      fullDate: document.getElementById("full-date"),
+      greetingBadge: document.getElementById("greeting-badge"),
+      brandHomeBtn: document.getElementById("brand-home-btn"),
+      homeView: document.getElementById("home-view"),
+      detailView: document.getElementById("detail-view"),
+      statsGrid: document.getElementById("stats-grid"),
+      subjectsWrapper: document.getElementById("subjects-wrapper"),
+      subjectGrid: document.getElementById("subject-grid"),
+      globalSearch: document.getElementById("global-search"),
+      globalShortcut: document.getElementById("global-shortcut"),
+      globalClear: document.getElementById("global-clear"),
+      globalSearchWrapper: document.getElementById("global-search-wrapper"),
+      globalSearchCount: document.getElementById("global-search-count"),
+      globalSearchGrid: document.getElementById("global-search-grid"),
+      globalEmpty: document.getElementById("global-empty"),
+      backHomeBtn: document.getElementById("back-home-btn"),
+      breadcrumbHome: document.getElementById("breadcrumb-home"),
+      breadcrumbCurrent: document.getElementById("breadcrumb-current"),
+      detailBanner: document.getElementById("detail-banner"),
+      detailIcon: document.getElementById("detail-icon"),
+      detailTitle: document.getElementById("detail-title"),
+      detailSub: document.getElementById("detail-sub"),
+      detailFolder: document.getElementById("detail-folder"),
+      filterTabs: document.getElementById("filter-tabs"),
+      detailSearch: document.getElementById("detail-search"),
+      detailClear: document.getElementById("detail-clear"),
+      materialGrid: document.getElementById("material-grid"),
+      detailEmpty: document.getElementById("detail-empty"),
+      footerSummary: document.getElementById("footer-summary"),
+      scrollTopBtn: document.getElementById("scroll-top-btn"),
+      previewModal: document.getElementById("preview-modal"),
+      modalTitle: document.getElementById("modal-title"),
+      modalSubtitle: document.getElementById("modal-subtitle"),
+      modalSubjectLabel: document.getElementById("modal-subject-label"),
+      modalOpenTab: document.getElementById("modal-open-tab"),
+      modalFullscreenBtn: document.getElementById("modal-fullscreen-btn"),
+      fullscreenIcon: document.getElementById("fullscreen-icon"),
+      fullscreenLabel: document.getElementById("fullscreen-label"),
+      modalCloseBtn: document.getElementById("modal-close-btn"),
+      modalIframe: document.getElementById("modal-iframe")
+    };
+
+    /* ============================================================
+       UTILITAS
+       ============================================================ */
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
+    function buildRelativePath(folder, file) {
+      const cleanFolder = String(folder).replace(/^\/+|\/+$/g, "");
+      const cleanFile = String(file).replace(/^\.?\//, "");
+      const segments = [cleanFolder, ...cleanFile.split("/")].filter(Boolean);
+      return "./" + segments.map((s) => encodeURIComponent(s)).join("/");
+    }
+
+    function displayPath(folder, file) {
+      return `./${folder}/${file.replace(/^\.?\//, "")}`;
+    }
+
+    function getFileName(file) {
+      const parts = file.split("/");
+      return parts[parts.length - 1] || file;
+    }
+
+    function countByType(items) {
+      const counts = { all: items.length, docx: 0, pptx: 0, html: 0 };
+      for (const item of items) {
+        if (counts[item.type] !== undefined) counts[item.type]++;
+      }
+      return counts;
+    }
+
+    function getGlobalCounts() {
+      const total = { subjects: MATERI_DATA.length, docx: 0, pptx: 0, html: 0, all: 0 };
+      for (const subject of MATERI_DATA) {
+        const c = countByType(subject.items);
+        total.docx += c.docx;
+        total.pptx += c.pptx;
+        total.html += c.html;
+        total.all += c.all;
+      }
+      return total;
+    }
+
+    /* ============================================================
+       WAKTU & TANGGAL REAL-TIME
+       ============================================================ */
+    const FALLBACK_DAYS = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+    const FALLBACK_MONTHS = [
+      "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+      "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+    ];
+    const FALLBACK_MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+
+    function formatIndonesianDate(date, compact = false) {
+      try {
+        const options = compact
+          ? { day: "numeric", month: "short", year: "numeric" }
+          : { weekday: "long", day: "numeric", month: "long", year: "numeric" };
+        return new Intl.DateTimeFormat("id-ID", options).format(date);
+      } catch (e) {
+        if (compact) {
+          return `${date.getDate()} ${FALLBACK_MONTHS_SHORT[date.getMonth()]} ${date.getFullYear()}`;
+        }
+        return `${FALLBACK_DAYS[date.getDay()]}, ${date.getDate()} ${FALLBACK_MONTHS[date.getMonth()]} ${date.getFullYear()}`;
+      }
+    }
+
+    function getGreeting(hour) {
+      if (hour >= 4 && hour < 11) return "Selamat Pagi";
+      if (hour >= 11 && hour < 15) return "Selamat Siang";
+      if (hour >= 15 && hour < 18) return "Selamat Sore";
+      return "Selamat Malam";
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const ss = String(now.getSeconds()).padStart(2, "0");
+
+      els.liveClock.textContent = `${hh}:${mm}:${ss}`;
+      els.compactDate.textContent = formatIndonesianDate(now, true);
+      els.fullDate.textContent = formatIndonesianDate(now, false);
+      els.greetingBadge.textContent = getGreeting(now.getHours());
+    }
+
+    /* ============================================================
+       TEMA TERANG / GELAP
+       ============================================================ */
+    function applyTheme(theme, persist = false) {
+      els.html.setAttribute("data-theme", theme);
+      const isDark = theme === "dark";
+      els.themeToggle.setAttribute("aria-pressed", String(isDark));
+      els.themeToggle.title = isDark ? "Beralih ke Mode Terang" : "Beralih ke Mode Gelap";
+      if (persist) {
+        try {
+          localStorage.setItem("nom-theme", theme);
+        } catch (e) { /* abaikan jika storage dibatasi */ }
+      }
+    }
+
+    function toggleTheme() {
+      const current = els.html.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      applyTheme(current === "dark" ? "light" : "dark", true);
+    }
+
+    /* ============================================================
+       RENDER STATISTIK & KARTU BERANDA
+       ============================================================ */
+    function renderStats() {
+      const g = getGlobalCounts();
+      const stats = [
+        { label: "Mata Pelajaran", value: g.subjects },
+        { label: "DOCX", value: g.docx },
+        { label: "PPTX", value: g.pptx },
+        { label: "Web HTML", value: g.html },
+        { label: "Total Materi", value: g.all, highlight: true }
+      ];
+
+      els.statsGrid.innerHTML = stats.map((s, idx) => `
+        <div class="stat-card${s.highlight ? " is-highlight" : ""}" style="animation-delay:${idx * 55}ms">
+          <span class="stat-label">${escapeHtml(s.label)}</span>
+          <span class="stat-value">${s.value}</span>
+        </div>
+      `).join("");
+
+      els.footerSummary.textContent = `${g.subjects} Mata Pelajaran • ${g.docx} DOCX • ${g.pptx} PPTX • ${g.html} HTML (${g.all} Total File)`;
+    }
+
+    function renderSubjectCards() {
+      els.subjectGrid.innerHTML = MATERI_DATA.map((subject, idx) => {
+        const c = countByType(subject.items);
+        return `
+          <button type="button" class="subject-card" data-accent="${escapeHtml(subject.accent)}" data-subject-id="${escapeHtml(subject.id)}" style="animation-delay:${120 + idx * 75}ms">
+            <div class="subject-card-top">
+              <div class="subject-icon-wrap" aria-hidden="true">${ICONS[subject.icon] || ICONS.cpu}</div>
+              <span class="subject-total-badge">${c.all} file</span>
+            </div>
+            <h3 class="subject-name">${escapeHtml(subject.name)}</h3>
+            <p class="subject-full">${escapeHtml(subject.fullName)}</p>
+            <div class="subject-chips">
+              <span class="chip"><span class="chip-dot" style="background:var(--fmt-docx)"></span>${c.docx} DOCX</span>
+              <span class="chip"><span class="chip-dot" style="background:var(--fmt-pptx)"></span>${c.pptx} PPTX</span>
+              <span class="chip"><span class="chip-dot" style="background:var(--fmt-html)"></span>${c.html} HTML</span>
+            </div>
+            <span class="subject-cta">
+              Buka Materi
+              ${ICONS.arrowRight}
+            </span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    /* ============================================================
+       RENDER KARTU MATERI
+       ============================================================ */
+    function renderMaterialCard(subject, item, index, showSubjectTag = false) {
+      const href = buildRelativePath(subject.folder, item.file);
+      const rawPath = displayPath(subject.folder, item.file);
+      const fmtClass = `fmt-${item.type}`;
+      const fmtLabel = TYPE_LABELS[item.type] || item.type.toUpperCase();
+      const delay = Math.min(index * 32, 320);
+
+      let actionsHtml = "";
+      if (item.type === "html") {
+        actionsHtml = `
+          <button type="button" class="btn-action is-primary"
+            data-preview-url="${escapeHtml(href)}"
+            data-preview-title="${escapeHtml(item.title)}"
+            data-preview-path="${escapeHtml(rawPath)}"
+            data-preview-subject="${escapeHtml(subject.name)}">
+            ${ICONS.eye}
+            <span>Pratinjau</span>
+          </button>
+          <a class="btn-action is-icon-only" href="${escapeHtml(href)}" target="_blank" rel="noopener" title="Buka di Tab Baru" aria-label="Buka ${escapeHtml(item.title)} di tab baru">
+            ${ICONS.external}
+          </a>
+        `;
+      } else {
+        actionsHtml = `
+          <a class="btn-action is-primary" href="${escapeHtml(href)}" download="${escapeHtml(getFileName(item.file))}">
+            ${ICONS.download}
+            <span>Buka / Unduh</span>
+          </a>
+        `;
+      }
+
+      return `
+        <article class="material-card" style="animation-delay:${delay}ms">
+          <div class="material-head">
+            <div class="fmt-icon-box ${fmtClass}" aria-hidden="true">${ICONS[item.type] || ICONS.docx}</div>
+            <div class="badges-right">
+              ${showSubjectTag ? `<span class="subject-tag">${escapeHtml(subject.name)}</span>` : ""}
+              <span class="fmt-badge ${fmtClass}">${escapeHtml(fmtLabel)}</span>
+            </div>
+          </div>
+          <div class="material-body">
+            <h3 class="material-title">${escapeHtml(item.title)}</h3>
+            <p class="material-file" title="${escapeHtml(rawPath)}">${escapeHtml(item.file)}</p>
+          </div>
+          <div class="material-actions">
+            ${actionsHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderEmptyState(container, query, resetActionId, message) {
+      container.innerHTML = `
+        <div class="empty-state-icon" aria-hidden="true">${ICONS.searchEmpty}</div>
+        <h3>Materi tidak ditemukan</h3>
+        <p>${message ? escapeHtml(message) : `Tidak ada file yang cocok dengan kata kunci "<strong>${escapeHtml(query)}</strong>".`}</p>
+        <button type="button" class="btn-reset" id="${escapeHtml(resetActionId)}">Reset Pencarian</button>
+      `;
+    }
+
+    /* ============================================================
+       PENCARIAN GLOBAL DI BERANDA
+       ============================================================ */
+    function renderGlobalSearch() {
+      const q = state.globalQuery.trim();
+      const hasQuery = q.length > 0;
+
+      els.globalClear.classList.toggle("hidden", !hasQuery);
+      els.globalShortcut.classList.toggle("hidden", hasQuery);
+
+      if (!hasQuery) {
+        els.subjectsWrapper.classList.remove("hidden");
+        els.globalSearchWrapper.classList.add("hidden");
+        return;
+      }
+
+      els.subjectsWrapper.classList.add("hidden");
+      els.globalSearchWrapper.classList.remove("hidden");
+
+      const needle = q.toLowerCase();
+      const results = [];
+      for (const subject of MATERI_DATA) {
+        for (const item of subject.items) {
+          const hay = `${subject.name} ${subject.fullName} ${item.title} ${item.file} ${item.type}`.toLowerCase();
+          if (hay.includes(needle)) {
+            results.push({ subject, item });
+          }
+        }
+      }
+
+      els.globalSearchCount.textContent = `${results.length} hasil ditemukan`;
+
+      if (results.length === 0) {
+        els.globalSearchGrid.innerHTML = "";
+        els.globalSearchGrid.classList.add("hidden");
+        renderEmptyState(els.globalEmpty, q, "reset-global-btn");
+        els.globalEmpty.classList.remove("hidden");
+        document.getElementById("reset-global-btn").addEventListener("click", () => {
+          state.globalQuery = "";
+          els.globalSearch.value = "";
+          renderGlobalSearch();
+          els.globalSearch.focus();
+        });
+      } else {
+        els.globalEmpty.classList.add("hidden");
+        els.globalSearchGrid.classList.remove("hidden");
+        els.globalSearchGrid.innerHTML = results
+          .map((r, idx) => renderMaterialCard(r.subject, r.item, idx, true))
+          .join("");
+      }
+    }
+
+    /* ============================================================
+       HALAMAN DETAIL MATA PELAJARAN
+       ============================================================ */
+    function getActiveSubject() {
+      return MATERI_DATA.find((s) => s.id === state.subjectId) || null;
+    }
+
+    function renderFilterTabs(subject) {
+      const counts = countByType(subject.items);
+      const tabs = [
+        { id: "all", label: "Semua", count: counts.all },
+        { id: "docx", label: "Dokumen (DOCX)", count: counts.docx },
+        { id: "pptx", label: "Presentasi (PPTX)", count: counts.pptx },
+        { id: "html", label: "Web Interaktif (HTML)", count: counts.html }
+      ];
+
+      els.filterTabs.innerHTML = tabs.map((t) => `
+        <button type="button" role="tab" aria-selected="${state.filter === t.id}"
+          class="tab-btn${state.filter === t.id ? " is-active" : ""}" data-filter="${t.id}">
+          <span>${escapeHtml(t.label)}</span>
+          <span class="tab-count">${t.count}</span>
+        </button>
+      `).join("");
+    }
+
+    function renderDetailMaterials() {
+      const subject = getActiveSubject();
+      if (!subject) return;
+
+      const q = state.detailQuery.trim().toLowerCase();
+      els.detailClear.classList.toggle("hidden", q.length === 0);
+
+      const filtered = subject.items.filter((item) => {
+        const matchType = state.filter === "all" || item.type === state.filter;
+        const matchText = !q || `${item.title} ${item.file} ${item.type}`.toLowerCase().includes(q);
+        return matchType && matchText;
+      });
+
+      if (filtered.length === 0) {
+        els.materialGrid.innerHTML = "";
+        els.materialGrid.classList.add("hidden");
+        const msg = q
+          ? `Tidak ada file yang cocok dengan "${state.detailQuery.trim()}" pada kategori ini.`
+          : "Belum ada file pada kategori ini.";
+        renderEmptyState(els.detailEmpty, state.detailQuery, "reset-detail-btn", msg);
+        els.detailEmpty.classList.remove("hidden");
+        document.getElementById("reset-detail-btn").addEventListener("click", () => {
+          state.detailQuery = "";
+          state.filter = "all";
+          els.detailSearch.value = "";
+          renderFilterTabs(subject);
+          renderDetailMaterials();
+        });
+      } else {
+        els.detailEmpty.classList.add("hidden");
+        els.materialGrid.classList.remove("hidden");
+        els.materialGrid.innerHTML = filtered
+          .map((item, idx) => renderMaterialCard(subject, item, idx, false))
+          .join("");
+      }
+    }
+
+    function openSubject(subjectId, updateHash = true) {
+      const subject = MATERI_DATA.find((s) => s.id === subjectId);
+      if (!subject) return;
+
+      state.subjectId = subject.id;
+      state.filter = "all";
+      state.detailQuery = "";
+      els.detailSearch.value = "";
+
+      els.breadcrumbCurrent.textContent = subject.name;
+      els.detailBanner.setAttribute("data-accent", subject.accent);
+      els.detailIcon.innerHTML = ICONS[subject.icon] || ICONS.cpu;
+      els.detailTitle.textContent = subject.name;
+      els.detailSub.textContent = subject.fullName;
+      els.detailFolder.textContent = `/${subject.folder}/ (${subject.items.length} file)`;
+
+      renderFilterTabs(subject);
+      renderDetailMaterials();
+
+      els.homeView.classList.add("hidden");
+      els.detailView.classList.remove("hidden");
+      // Trigger ulang animasi masuk halus
+      els.detailView.style.animation = "none";
+      void els.detailView.offsetWidth;
+      els.detailView.style.animation = "";
+
+      if (updateHash && window.location.hash !== `#${subject.id}`) {
+        history.pushState(null, "", `#${subject.id}`);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome(updateHash = true) {
+      state.subjectId = null;
+      els.detailView.classList.add("hidden");
+      els.homeView.classList.remove("hidden");
+      els.homeView.style.animation = "none";
+      void els.homeView.offsetWidth;
+      els.homeView.style.animation = "";
+
+      if (updateHash && window.location.hash) {
+        history.pushState(null, "", window.location.pathname + window.location.search);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ============================================================
+       MODAL PRATINJAU HTML
+       ============================================================ */
+    function setFullscreen(enabled) {
+      state.isFullscreen = enabled;
+      els.previewModal.classList.toggle("is-fullscreen", enabled);
+      els.fullscreenIcon.innerHTML = enabled ? ICONS.shrink : ICONS.expand;
+      els.fullscreenLabel.textContent = enabled ? "Perkecil" : "Layar Penuh";
+    }
+
+    function openPreview({ url, title, path, subject }) {
+      state.lastFocused = document.activeElement;
+      setFullscreen(false);
+
+      els.modalTitle.textContent = title;
+      els.modalSubtitle.textContent = path;
+      els.modalSubjectLabel.textContent = `Mata Pelajaran: ${subject}`;
+      els.modalOpenTab.href = url;
+      els.modalIframe.src = url;
+
+      els.previewModal.classList.add("is-open");
+      els.previewModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      els.modalCloseBtn.focus();
+    }
+
+    function closePreview() {
+      if (!els.previewModal.classList.contains("is-open")) return;
+      els.previewModal.classList.remove("is-open");
+      els.previewModal.setAttribute("aria-hidden", "true");
+      setFullscreen(false);
+      document.body.style.overflow = "";
+      // Kosongkan src agar audio/script di iframe berhenti
+      setTimeout(() => {
+        if (!els.previewModal.classList.contains("is-open")) {
+          els.modalIframe.src = "about:blank";
+        }
+      }, 220);
+
+      if (state.lastFocused && typeof state.lastFocused.focus === "function") {
+        state.lastFocused.focus();
+      }
+    }
+
+    /* ============================================================
+       EVENT LISTENERS
+       ============================================================ */
+    function bindEvents() {
+      els.themeToggle.addEventListener("click", toggleTheme);
+
+      // Ikuti perubahan tema sistem bila pengguna belum memilih manual
+      if (window.matchMedia) {
+        const media = window.matchMedia("(prefers-color-scheme: dark)");
+        const onMediaChange = (e) => {
+          try {
+            if (!localStorage.getItem("nom-theme")) {
+              applyTheme(e.matches ? "dark" : "light", false);
+            }
+          } catch (err) { /* abaikan */ }
+        };
+        if (media.addEventListener) media.addEventListener("change", onMediaChange);
+      }
+
+      // Navigasi Beranda / Mapel
+      els.brandHomeBtn.addEventListener("click", () => goHome(true));
+      els.backHomeBtn.addEventListener("click", () => goHome(true));
+      els.breadcrumbHome.addEventListener("click", () => goHome(true));
+
+      els.subjectGrid.addEventListener("click", (e) => {
+        const card = e.target.closest("[data-subject-id]");
+        if (card) openSubject(card.dataset.subjectId, true);
+      });
+
+      // Delegasi klik tombol Pratinjau HTML (di halaman detail & pencarian global)
+      document.body.addEventListener("click", (e) => {
+        const previewBtn = e.target.closest("[data-preview-url]");
+        if (previewBtn) {
+          openPreview({
+            url: previewBtn.dataset.previewUrl,
+            title: previewBtn.dataset.previewTitle,
+            path: previewBtn.dataset.previewPath,
+            subject: previewBtn.dataset.previewSubject
+          });
+        }
+      });
+
+      // Pencarian global
+      els.globalSearch.addEventListener("input", (e) => {
+        state.globalQuery = e.target.value;
+        renderGlobalSearch();
+      });
+
+      els.globalClear.addEventListener("click", () => {
+        state.globalQuery = "";
+        els.globalSearch.value = "";
+        renderGlobalSearch();
+        els.globalSearch.focus();
+      });
+
+      // Tab filter kategori
+      els.filterTabs.addEventListener("click", (e) => {
+        const tab = e.target.closest("[data-filter]");
+        if (!tab) return;
+        const subject = getActiveSubject();
+        if (!subject) return;
+        state.filter = tab.dataset.filter;
+        renderFilterTabs(subject);
+        renderDetailMaterials();
+      });
+
+      // Pencarian dalam mapel
+      els.detailSearch.addEventListener("input", (e) => {
+        state.detailQuery = e.target.value;
+        renderDetailMaterials();
+      });
+
+      els.detailClear.addEventListener("click", () => {
+        state.detailQuery = "";
+        els.detailSearch.value = "";
+        renderDetailMaterials();
+        els.detailSearch.focus();
+      });
+
+      // Modal pratinjau
+      els.modalCloseBtn.addEventListener("click", closePreview);
+      els.modalFullscreenBtn.addEventListener("click", () => setFullscreen(!state.isFullscreen));
+      els.previewModal.addEventListener("click", (e) => {
+        if (e.target === els.previewModal) closePreview();
+      });
+
+      // Shortcut keyboard (Esc & '/')
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (els.previewModal.classList.contains("is-open")) {
+            if (state.isFullscreen) setFullscreen(false);
+            else closePreview();
+          }
+          return;
+        }
+        if (e.key === "/" && !els.previewModal.classList.contains("is-open")) {
+          const tag = (document.activeElement && document.activeElement.tagName) || "";
+          if (tag !== "INPUT" && tag !== "TEXTAREA") {
+            e.preventDefault();
+            if (state.subjectId) els.detailSearch.focus();
+            else els.globalSearch.focus();
+          }
+        }
+      });
+
+      // Tombol Scroll to Top
+      window.addEventListener("scroll", () => {
+        els.scrollTopBtn.classList.toggle("is-visible", window.scrollY > 260);
+      }, { passive: true });
+
+      els.scrollTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // Sinkronisasi tombol Back/Forward browser
+      window.addEventListener("hashchange", syncRouteFromHash);
+    }
+
+    function syncRouteFromHash() {
+      const hashId = window.location.hash.replace(/^#/, "");
+      const valid = MATERI_DATA.some((s) => s.id === hashId);
+      if (valid) {
+        if (state.subjectId !== hashId) openSubject(hashId, false);
+      } else if (state.subjectId !== null) {
+        goHome(false);
+      }
+    }
+
+    /* ============================================================
+       INISIALISASI
+       ============================================================ */
+    function init() {
+      applyTheme(els.html.getAttribute("data-theme") === "dark" ? "dark" : "light", false);
+      updateClock();
+      setInterval(updateClock, 1000);
+      renderStats();
+      renderSubjectCards();
+      bindEvents();
+      syncRouteFromHash();
+    }
+
+    init();
+  </script>
+</body>
+</html>

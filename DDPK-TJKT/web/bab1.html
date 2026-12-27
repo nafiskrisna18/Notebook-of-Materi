@@ -1,0 +1,2782 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>Bab 1: Proses Bisnis di Bidang TJKT — Kelas X SMK Fase E</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-error-rule: 5px solid var(--error);
+      --inset-positive-rule: 5px solid var(--positive);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Shared semantic tokens */
+      --positive: #00703c;
+      --positive-container: #e6f4ed;
+      --warning: #944000;
+      --warning-container: #fef4e6;
+      --error-container: #fdf2f0;
+      --focus: var(--focus-yellow);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.375rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.22vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: 0;
+      max-width: 1200px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top index bar (Handbook defining treatment 1) */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+
+    .hero-block {
+      padding: var(--space-xl) 0 var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-xl);
+    }
+
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+    }
+
+    .status-tag--positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    .status-tag--warning {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+
+    .status-tag--error {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: var(--space-lg) 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--body-size);
+      line-height: 1.3;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+    }
+
+    .lede {
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      margin-bottom: var(--space-lg);
+    }
+
+    .caption {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+
+    .mono-code {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      background: var(--surface-container-low);
+      padding: 0.1em 0.35em;
+    }
+
+    /* Step badge (Handbook defining treatment 1) */
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.9375rem;
+      transform: translateY(-2px);
+    }
+
+    .step-badge--sm {
+      width: 24px;
+      height: 24px;
+      font-size: 0.8125rem;
+      transform: none;
+    }
+
+    /* Inset callout (Handbook defining treatment 2) */
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+
+    .inset--plain {
+      background: var(--background);
+    }
+
+    .inset--positive {
+      border-left: var(--inset-positive-rule);
+      background: var(--surface-container-low);
+    }
+
+    .inset--error {
+      border-left: var(--inset-error-rule);
+      background: var(--background);
+    }
+
+    .inset-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    /* Key figures row */
+    .key-figures {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+
+    .key-figure {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+
+    .key-figure .kf-value {
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+
+    .key-figure .kf-desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Sections */
+    .chapter-section {
+      padding: var(--space-xl) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .chapter-section:last-of-type {
+      border-bottom: none;
+    }
+
+    /* Grounded buttons (Handbook defining treatment 3) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      font: 600 1rem/1.2 var(--font-label);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--tertiary);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .btn--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+    }
+
+    .btn--secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn--active-tab {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--button-ground);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+      align-items: center;
+    }
+
+    /* Links */
+    a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+    a:hover {
+      text-decoration-thickness: 3px;
+    }
+    a:visited {
+      color: var(--secondary);
+    }
+
+    /* Yellow focus (Handbook defining treatment 4) */
+    .btn:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+    a:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    /* Ruled tables (Handbook component) */
+    .table-wrap {
+      overflow-x: auto;
+      margin: var(--space-md) 0 var(--space-lg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    thead th {
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 2px solid var(--on-surface);
+      color: var(--on-surface);
+      vertical-align: bottom;
+    }
+
+    tbody td {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Summary list */
+    .summary-list {
+      margin: var(--space-md) 0;
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .summary-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      align-items: baseline;
+    }
+
+    .summary-key {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .summary-val {
+      color: var(--on-surface);
+    }
+
+    /* Inputs */
+    .field-group {
+      margin-bottom: var(--space-md);
+    }
+
+    .field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .field-hint {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .field-input,
+    .field-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      font-size: 1rem;
+    }
+
+    .field-select {
+      padding-right: var(--space-xl);
+    }
+
+    .checkbox-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      cursor: pointer;
+    }
+
+    .checkbox-item input[type="checkbox"],
+    .checkbox-item input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      margin: 0;
+    }
+
+    /* Interactive Workspace Panels */
+    .lab-panel {
+      border-top: 3px solid var(--primary);
+      border-bottom: 1px solid var(--on-surface);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+
+    .lab-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .lab-box {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+    }
+
+    /* ISP SVG Flow */
+    .svg-container {
+      width: 100%;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      overflow-x: auto;
+    }
+
+    .isp-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .isp-node rect {
+      fill: var(--background);
+      stroke: var(--on-surface);
+      stroke-width: 1.5;
+    }
+
+    .isp-node.is-selected rect {
+      fill: var(--primary);
+      stroke: var(--primary);
+      stroke-width: 2;
+    }
+
+    .isp-node text {
+      fill: var(--on-surface);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 12px;
+      pointer-events: none;
+    }
+
+    .isp-node.is-selected text {
+      fill: var(--on-primary);
+    }
+
+    .isp-node .node-sub {
+      font-weight: 400;
+      font-size: 10.5px;
+      fill: var(--on-surface-variant);
+    }
+
+    .isp-node.is-selected .node-sub {
+      fill: var(--primary-container);
+    }
+
+    .step-selector-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .step-selector-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 0;
+      border-bottom: 1px solid var(--outline-variant);
+      border-left: 4px solid transparent;
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+
+    .step-selector-btn:hover {
+      background: var(--surface-container-low);
+    }
+
+    .step-selector-btn.is-selected {
+      border-left-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+
+    /* CLI / Terminal diagnostic readout */
+    .cli-readout {
+      background: var(--on-surface);
+      color: var(--background);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      line-height: 1.5;
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+
+    /* Quiz & Option Buttons */
+    .quiz-card {
+      border-top: 2px solid var(--on-surface);
+      padding: var(--space-lg) 0;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+
+    .quiz-option.is-picked {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    .quiz-option.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+
+    .quiz-option.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .option-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.875rem;
+    }
+
+    .quiz-option.is-picked .option-key {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .quiz-option.is-correct .option-key {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .quiz-option.is-wrong .option-key {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Sidebar (Handbook index column) */
+    .sidebar {
+      position: sticky;
+      top: var(--space-lg);
+      border-top: var(--top-index-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+
+    .sidebar-title {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      margin: var(--space-xs) 0 var(--space-sm);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0;
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .toc-item {
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .toc-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      text-decoration: none;
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+
+    .toc-link:hover {
+      color: var(--tertiary);
+      text-decoration: underline;
+    }
+
+    .toc-status {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+
+    .toc-status--done {
+      color: var(--positive);
+    }
+
+    /* Accordion / details */
+    details {
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      margin: var(--space-md) 0;
+    }
+
+    summary {
+      padding: var(--space-sm) 0;
+      font-weight: 700;
+      color: var(--tertiary);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+
+    details[open] summary {
+      color: var(--on-surface);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Packet pulse animation */
+    @keyframes packetMove {
+      0% { opacity: 0.3; }
+      50% { opacity: 1; }
+      100% { opacity: 0.3; }
+    }
+
+    .packet-active {
+      animation: packetMove 0.9s var(--ease-in-out) infinite;
+    }
+
+    /* Responsive rules */
+    @media (max-width: 900px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+      }
+      .sidebar {
+        position: static;
+        order: -1;
+      }
+      .lab-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-md);
+      }
+      .summary-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+      .lab-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header>
+      <div class="index-header">
+        <span>SMK Kelas X · Fase E · Dasar-Dasar TJKT</span>
+        <span>Bab 1 · Modul Pembelajaran Interaktif</span>
+      </div>
+
+      <div class="hero-block">
+        <span class="status-tag">Kurikulum Merdeka · Alokasi 6 × 12 JP</span>
+        <h1>Proses Bisnis di Bidang Teknik Jaringan Komputer dan Telekomunikasi</h1>
+        <p class="lede">
+          Sebelum memasang kabel UTP, mengonfigurasi <em>switch</em>, atau mengatur <em>routing</em>, seorang teknisi TJKT harus memahami mengapa sebuah jaringan dibangun. Bab ini membahas cara kerja perusahaan layanan jaringan, perencanaan survei kebutuhan pelanggan, strategi implementasi teknis, hingga budaya mutu dalam pelayanan pelanggan.
+        </p>
+
+        <div class="key-figures">
+          <div class="key-figure">
+            <span class="inset-label">Tujuan Pembelajaran</span>
+            <div class="kf-value">6 TP</div>
+            <p class="kf-desc">Dari definisi proses bisnis hingga simulasi komponen fisik &amp; logik jaringan.</p>
+          </div>
+          <div class="key-figure">
+            <span class="inset-label">Grup Kerja ISP</span>
+            <div class="kf-value">7 Divisi</div>
+            <p class="kf-desc">Alur kolaborasi terstruktur dari NOC &amp; Marketing sampai Accounting.</p>
+          </div>
+          <div class="key-figure">
+            <span class="inset-label">Poin Survei Utama</span>
+            <div class="kf-value">7 Aspek</div>
+            <p class="kf-desc">Data kebutuhan pelanggan sebagai dasar rancangan segmen &amp; layanan.</p>
+          </div>
+        </div>
+
+        <div class="inset">
+          <span class="inset-label">Capaian Pembelajaran (Fase E — Elemen 1)</span>
+          <p style="margin-bottom: 0;">
+            Pada akhir fase E, peserta didik mampu memahami proses bisnis pada bidang teknik jaringan komputer dan telekomunikasi, meliputi <strong>penanganan pelanggan (<em>customer handling</em>)</strong>, <strong>perencanaan</strong>, <strong>analisis kebutuhan pelanggan</strong>, <strong>strategi implementasi (instalasi, konfigurasi, monitoring)</strong>, serta <strong>pelayanan pada pelanggan</strong> sebagai wujud penerapan <strong>budaya mutu</strong>.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-grid">
+      <main>
+        <!-- BAGIAN 1 -->
+        <section class="chapter-section" id="bagian-1">
+          <h2><span class="step-badge">1</span> Konsep Proses Bisnis di Bidang TJKT</h2>
+          <p>
+            Setiap kegiatan usaha—baik toko kue rumahan maupun penyedia layanan internet berskala nasional—berjalan di atas sebuah alur kerja yang terencana. Tanpa alur yang jelas, teknisi tidak tahu perangkat apa yang harus dipasang, dan bagian keuangan tidak tahu layanan apa yang harus ditagihkan.
+          </p>
+
+          <div class="inset">
+            <span class="inset-label">Definisi Kunci (Buku Panduan Guru TJKT Kelas X)</span>
+            <p style="margin-bottom: 0;">
+              <strong>Proses bisnis</strong> adalah <em>serangkaian tahapan atau langkah terstruktur</em> yang digunakan <em>individu atau organisasi</em> untuk memenuhi kebutuhan atau mencapai tujuan ekonominya dengan cara <em>memproduksi, membeli, dan menjual barang atau jasa</em>.
+            </p>
+          </div>
+
+          <h3>1.1 Pelaku Usaha Tunggal vs Organisasi Perusahaan</h3>
+          <p>
+            Pada <strong>pelaku usaha tunggal</strong>, satu orang dapat merangkap sebagai perencana, pembuat produk, pemasar, hingga pengelola keuangan. Sebaliknya, pada <strong>organisasi atau perusahaan besar</strong>, pekerjaan dibagi ke dalam grup kerja khusus agar kualitas produk dan kecepatan layanan tetap terjaga:
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Grup Kerja Umum</th>
+                  <th>Peran dalam Perusahaan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Produksi &amp; Pengadaan (<em>Purchasing</em>)</strong></td>
+                  <td>Menyediakan bahan baku atau perangkat dan menghasilkan barang/jasa utama perusahaan.</td>
+                </tr>
+                <tr>
+                  <td><strong><em>Quality Control</em> (QC) &amp; <em>Quality Assurance</em> (QA)</strong></td>
+                  <td>QC memeriksa kualitas hasil produksi secara langsung; QA mengontrol keseluruhan standar mutu proses agar konsisten.</td>
+                </tr>
+                <tr>
+                  <td><strong><em>Marketing / Sales</em></strong></td>
+                  <td>Memasarkan produk atau layanan kepada calon pelanggan sesuai target pasar.</td>
+                </tr>
+                <tr>
+                  <td><strong><em>Accounting &amp; Payroll</em></strong></td>
+                  <td>Mengelola pemasukan penjualan, pembayaran gaji karyawan, anggaran pembelian (<em>purchasing</em>), dan perhitungan keuntungan.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>1.2 Studi Kasus: Proses Bisnis <em>Internet Service Provider</em> (ISP)</h3>
+          <p>
+            Perusahaan di bidang TJKT seperti <strong><em>Internet Service Provider</em> (ISP)</strong> memiliki <strong>aktivitas utama</strong> berupa penyediaan <strong>layanan jasa koneksi internet</strong>. Untuk mendukung layanan tersebut dan meningkatkan nilai bisnis, ISP juga menyediakan empat <strong>aktivitas penunjang</strong>: <em>web hosting</em>, pendaftaran nama domain, layanan <em>cloud computing</em>, serta jasa konsultan desain dan implementasi jaringan lokal (LAN).
+          </p>
+
+          <!-- Interactive 1: ISP Process Flow -->
+          <div class="lab-panel" id="lab-isp">
+            <span class="status-tag">Eksplorasi Interaktif 1 · Alur 7 Tahap Proses Bisnis ISP</span>
+            <h3 style="margin-top: 0;">Klik Tahapan atau Grup Kerja untuk Melihat Tugas &amp; Kolaborasinya</h3>
+            <p class="caption">
+              Alur kerja ISP bergerak berurutan dari penyediaan infrastruktur pusat hingga aktivasi layanan dan pengelolaan keuangan pelanggan.
+            </p>
+
+            <div class="svg-container">
+              <svg viewBox="0 0 760 190" width="100%" height="auto" role="img" aria-label="Diagram alur 7 tahapan proses bisnis Internet Service Provider">
+                <defs>
+                  <marker id="arrow-isp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--on-surface)" />
+                  </marker>
+                </defs>
+                <!-- Connector lines -->
+                <line x1="165" y1="45" x2="196" y2="45" stroke="var(--on-surface)" stroke-width="1.5" marker-end="url(#arrow-isp)" />
+                <line x1="355" y1="45" x2="386" y2="45" stroke="var(--on-surface)" stroke-width="1.5" marker-end="url(#arrow-isp)" />
+                <line x1="545" y1="45" x2="576" y2="45" stroke="var(--on-surface)" stroke-width="1.5" marker-end="url(#arrow-isp)" />
+                <!-- Transition from Node 4 (row 1) to Node 5 (row 2) -->
+                <path d="M 662 80 L 662 97 L 107 97 L 107 111" fill="none" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-isp)" />
+                <!-- Row 2 connectors: Node 5 -> Node 6 -> Node 7 -->
+                <line x1="205" y1="147" x2="241" y2="147" stroke="var(--on-surface)" stroke-width="1.5" marker-end="url(#arrow-isp)" />
+                <line x1="460" y1="147" x2="496" y2="147" stroke="var(--on-surface)" stroke-width="1.5" marker-end="url(#arrow-isp)" />
+
+                <!-- Node 1 -->
+                <g class="isp-node is-selected" id="svg-isp-0" tabindex="0" role="button" aria-label="Tahap 1: CEO dan Management" onclick="selectIspStep(0)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectIspStep(0);}">
+                  <rect x="10" y="10" width="155" height="70" />
+                  <text x="20" y="34">1. CEO &amp; Management</text>
+                  <text x="20" y="54" class="node-sub">Kontrak peering &amp; NOC</text>
+                </g>
+                <!-- Node 2 -->
+                <g class="isp-node" id="svg-isp-1" tabindex="0" role="button" aria-label="Tahap 2: Marketing dan Sales" onclick="selectIspStep(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectIspStep(1);}">
+                  <rect x="200" y="10" width="155" height="70" />
+                  <text x="210" y="34">2. Marketing / Sales</text>
+                  <text x="210" y="54" class="node-sub">Survei pasar &amp; promosi</text>
+                </g>
+                <!-- Node 3 -->
+                <g class="isp-node" id="svg-isp-2" tabindex="0" role="button" aria-label="Tahap 3: Customer Service" onclick="selectIspStep(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectIspStep(2);}">
+                  <rect x="390" y="10" width="155" height="70" />
+                  <text x="400" y="34">3. Customer Service</text>
+                  <text x="400" y="54" class="node-sub">Syarat, komplain &amp; jadwal</text>
+                </g>
+                <!-- Node 4 -->
+                <g class="isp-node" id="svg-isp-3" tabindex="0" role="button" aria-label="Tahap 4: Teknisi" onclick="selectIspStep(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectIspStep(3);}">
+                  <rect x="580" y="10" width="165" height="70" />
+                  <text x="590" y="34">4. Teknisi Lapangan</text>
+                  <text x="590" y="54" class="node-sub">Instalasi media &amp; kabel</text>
+                </g>
+                <!-- Node 5 -->
+                <g class="isp-node" id="svg-isp-4" tabindex="0" role="button" aria-label="Tahap 5: Networking Design" onclick="selectIspStep(4)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectIspStep(4);}">
+                  <rect x="10" y="115" width="195" height="65" />
+                  <text x="20" y="138">5. Networking Design</text>
+                  <text x="20" y="158" class="node-sub">Desain LAN korporasi</text>
+                </g>
+                <!-- Node 6 -->
+                <g class="isp-node" id="svg-isp-5" tabindex="0" role="button" aria-label="Tahap 6: Administrator" onclick="selectIspStep(5)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectIspStep(5);}">
+                  <rect x="245" y="115" width="215" height="65" />
+                  <text x="255" y="138">6. Administrator</text>
+                  <text x="255" y="158" class="node-sub">Bandwidth, hosting &amp; cloud</text>
+                </g>
+                <!-- Node 7 -->
+                <g class="isp-node" id="svg-isp-6" tabindex="0" role="button" aria-label="Tahap 7: Accounting" onclick="selectIspStep(6)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectIspStep(6);}">
+                  <rect x="500" y="115" width="245" height="65" />
+                  <text x="510" y="138">7. Accounting</text>
+                  <text x="510" y="158" class="node-sub">Payment, purchasing &amp; profit</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="lab-split">
+              <div class="step-selector-list" role="tablist" aria-label="Pilih tahapan proses bisnis ISP">
+                <button type="button" class="step-selector-btn is-selected" id="btn-isp-0" onclick="selectIspStep(0)">
+                  <span class="step-badge step-badge--sm">1</span> CEO &amp; Management
+                </button>
+                <button type="button" class="step-selector-btn" id="btn-isp-1" onclick="selectIspStep(1)">
+                  <span class="step-badge step-badge--sm">2</span> Marketing / Sales
+                </button>
+                <button type="button" class="step-selector-btn" id="btn-isp-2" onclick="selectIspStep(2)">
+                  <span class="step-badge step-badge--sm">3</span> Customer Service
+                </button>
+                <button type="button" class="step-selector-btn" id="btn-isp-3" onclick="selectIspStep(3)">
+                  <span class="step-badge step-badge--sm">4</span> Teknisi
+                </button>
+                <button type="button" class="step-selector-btn" id="btn-isp-4" onclick="selectIspStep(4)">
+                  <span class="step-badge step-badge--sm">5</span> Networking Design
+                </button>
+                <button type="button" class="step-selector-btn" id="btn-isp-5" onclick="selectIspStep(5)">
+                  <span class="step-badge step-badge--sm">6</span> Administrator
+                </button>
+                <button type="button" class="step-selector-btn" id="btn-isp-6" onclick="selectIspStep(6)">
+                  <span class="step-badge step-badge--sm">7</span> Accounting
+                </button>
+              </div>
+
+              <div class="lab-box" id="isp-detail-panel" aria-live="polite">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div style="margin-top: var(--space-lg); padding-top: var(--space-md); border-top: 1px solid var(--outline-variant);">
+              <h4>Latihan Cepat: Tentukan Grup Kerja yang Bertugas</h4>
+              <p class="caption" id="isp-drill-prompt">Skenario 1 dari 3: Calon pelanggan perusahaan ingin mengetahui prosedur pelaporan gangguan koneksi dan hak-hak mereka dalam kontrak kerja sama.</p>
+              <div class="btn-row" id="isp-drill-choices">
+                <button type="button" class="btn btn--secondary" onclick="answerIspDrill('Marketing / Sales')">Marketing / Sales</button>
+                <button type="button" class="btn btn--secondary" onclick="answerIspDrill('Customer Service')">Customer Service</button>
+                <button type="button" class="btn btn--secondary" onclick="answerIspDrill('Administrator')">Administrator</button>
+                <button type="button" class="btn btn--secondary" onclick="answerIspDrill('Networking Design')">Networking Design</button>
+              </div>
+              <div id="isp-drill-feedback" class="inset inset--plain" style="display: none; margin-bottom: 0;"></div>
+              <div class="btn-row" style="margin-bottom: 0;">
+                <button type="button" class="btn" id="isp-drill-next" onclick="nextIspDrill()">Skenario Berikutnya</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BAGIAN 2 -->
+        <section class="chapter-section" id="bagian-2">
+          <h2><span class="step-badge">2</span> Perencanaan &amp; Analisis Kebutuhan Pelanggan</h2>
+          <p>
+            Sebelum tim teknisi menarik kabel atau membeli <em>router</em>, grup <strong>Networking Design</strong> harus memahami proses bisnis perusahaan klien. Jaringan komputer yang dibangun harus mempercepat dan mendukung alur kerja perusahaan, bukan sekadar menghubungkan komputer tanpa arah.
+          </p>
+
+          <div class="inset">
+            <span class="inset-label">Konsep Analisis Kebutuhan Pengguna</span>
+            <p style="margin-bottom: 0;">
+              <strong>Analisis kebutuhan</strong> adalah suatu <em>proses untuk mendapatkan informasi keinginan pengguna</em> meliputi <strong>mode</strong> (cara penggunaan atau topologi akses) dan <strong>spesifikasi</strong> perangkat atau layanan yang diinginkan pengguna.
+            </p>
+          </div>
+
+          <h3>2.1 Tujuh Informasi Wajib dalam Survei Kebutuhan Pelanggan</h3>
+          <p>
+            Mengacu pada rubrik dokumen survei kebutuhan pelanggan di bidang TJKT, penyurvei mengumpulkan data melalui wawancara maupun pengisian formulir yang mencakup tujuh elemen berikut:
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Informasi Survei</th>
+                  <th>Implikasi Teknis pada Perancangan Jaringan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="num-col">1</td>
+                  <td><strong>Identitas &amp; Proses Bisnis Perusahaan</strong></td>
+                  <td>Menentukan prioritas keandalan layanan (misalnya transaksi kasir atau sistem produksi otomatis).</td>
+                </tr>
+                <tr>
+                  <td class="num-col">2</td>
+                  <td><strong>Jumlah Grup Kerja / Divisi</strong></td>
+                  <td>Menjadi acuan penentuan <strong>segmen jaringan</strong> atau pembagian VLAN antar-bagian.</td>
+                </tr>
+                <tr>
+                  <td class="num-col">3</td>
+                  <td><strong>Jumlah Pengguna Jaringan</strong></td>
+                  <td>Menentukan kapasitas <em>bandwidth</em>, jumlah <em>port switch</em>, dan rentang alamat IP (<em>subnet</em>).</td>
+                </tr>
+                <tr>
+                  <td class="num-col">4</td>
+                  <td><strong>Alur Kerja Perusahaan</strong></td>
+                  <td>Menentukan arah akses jaringan searah atau dua arah yang diterapkan pada aturan <strong><em>firewall</em></strong>.</td>
+                </tr>
+                <tr>
+                  <td class="num-col">5</td>
+                  <td><strong>Cabang / Anak Perusahaan</strong></td>
+                  <td>Menentukan kebutuhan interkoneksi antar-lokasi (<em>router-to-router</em> atau VPN/WAN).</td>
+                </tr>
+                <tr>
+                  <td class="num-col">6</td>
+                  <td><strong><em>Layout</em> Gedung / Bangunan</strong></td>
+                  <td>Menentukan panjang jalur kabel, penempatan rak <em>switch</em>, dan jangkauan sinyal <em>Access Point</em>.</td>
+                </tr>
+                <tr>
+                  <td class="num-col">7</td>
+                  <td><strong>Layanan Internal &amp; Eksternal</strong></td>
+                  <td>Menentukan kebutuhan server lokal, <em>web hosting</em>, nama domain, hingga <em>cloud computing</em>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Interactive 2: Customer Survey Simulator -->
+          <div class="lab-panel" id="lab-survey">
+            <span class="status-tag">Simulasi Interaktif 2 · Penyusunan Dokumen Survei (Aktivitas 2.1)</span>
+            <h3 style="margin-top: 0;">Perancang Survei Kebutuhan Pelanggan (Kasus <em>MyTelco</em>)</h3>
+            <p class="caption">
+              Pilih skenario perusahaan klien atau ubah parameternya untuk melihat bagaimana data survei langsung menentukan desain segmen, perangkat keras, dan kebijakan keamanan jaringan.
+            </p>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn--secondary" onclick="loadSurveyPreset('mycakes')">Muat Kasus: Perusahaan MyCakes</button>
+              <button type="button" class="btn btn--secondary" onclick="loadSurveyPreset('klinik')">Muat Kasus: Klinik Sehat 2 Lantai</button>
+              <button type="button" class="btn btn--secondary" onclick="loadSurveyPreset('studio')">Muat Kasus: Studio Kreatif</button>
+            </div>
+
+            <div class="lab-split">
+              <div class="lab-box">
+                <h4>Formulir Survei Lapangan</h4>
+
+                <div class="field-group">
+                  <label class="field-label" for="srv-company">1. Nama Perusahaan &amp; Bidang Usaha</label>
+                  <span class="field-hint">Contoh: PT MyCakes Bakery (Produksi &amp; Penjualan Kue)</span>
+                  <input type="text" id="srv-company" class="field-input" value="Perusahaan MyCakes (Produksi &amp; Gerai Kue)" oninput="updateSurveyOutput()">
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="srv-divisions">2. Jumlah Grup Kerja / Divisi</label>
+                  <span class="field-hint">Menentukan jumlah segmen jaringan (VLAN)</span>
+                  <input type="number" id="srv-divisions" class="field-input" min="1" max="12" value="3" oninput="updateSurveyOutput()">
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="srv-users">3. Jumlah Total Pengguna Jaringan</label>
+                  <span class="field-hint">Termasuk staf kantor, kasir, dan komputer administrasi</span>
+                  <input type="number" id="srv-users" class="field-input" min="2" max="250" value="28" oninput="updateSurveyOutput()">
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="srv-access">4. Arah Alur Kerja &amp; Kebijakan <em>Firewall</em></label>
+                  <select id="srv-access" class="field-select" onchange="updateSurveyOutput()">
+                    <option value="searah">Searah (Kasir/Produksi hanya mengirim data ke Server Pusat)</option>
+                    <option value="dua_arah" selected>Dua Arah Terbatas (Divisi saling bertukar data lewat aturan Firewall)</option>
+                    <option value="terbuka">Terbuka Internal (Semua divisi terhubung langsung dalam satu domain kerja)</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="srv-branches">5. Jumlah Cabang / Gerai Terpisah</label>
+                  <input type="number" id="srv-branches" class="field-input" min="0" max="20" value="2" oninput="updateSurveyOutput()">
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="srv-floors">6. Jumlah Lantai Gedung Kantor Utama</label>
+                  <input type="number" id="srv-floors" class="field-input" min="1" max="10" value="2" oninput="updateSurveyOutput()">
+                </div>
+
+                <div class="field-group" style="margin-bottom: 0;">
+                  <span class="field-label">7. Layanan yang Dibutuhkan Perusahaan</span>
+                  <div class="checkbox-list">
+                    <label class="checkbox-item">
+                      <input type="checkbox" id="srv-svc-wifi" checked onchange="updateSurveyOutput()">
+                      <span>Jaringan Nirkabel (WLAN)</span>
+                    </label>
+                    <label class="checkbox-item">
+                      <input type="checkbox" id="srv-svc-host" checked onchange="updateSurveyOutput()">
+                      <span>Web Hosting &amp; Domain</span>
+                    </label>
+                    <label class="checkbox-item">
+                      <input type="checkbox" id="srv-svc-cloud" onchange="updateSurveyOutput()">
+                      <span>Cloud Computing</span>
+                    </label>
+                    <label class="checkbox-item">
+                      <input type="checkbox" id="srv-svc-server" checked onchange="updateSurveyOutput()">
+                      <span>Server Lokal / Database</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lab-box" id="survey-recommendation" aria-live="polite">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <div class="btn-row" style="margin-bottom: 0;">
+              <button type="button" class="btn" onclick="exportSurveyDocument()">Unduh Ringkasan Dokumen Survei (.txt)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- BAGIAN 3 -->
+        <section class="chapter-section" id="bagian-3">
+          <h2><span class="step-badge">3</span> Strategi Implementasi: Instalasi, Konfigurasi &amp; Monitoring</h2>
+          <p>
+            Setelah dokumen survei disetujui, tim <strong>Networking Design</strong> dan <strong>Teknisi</strong> menerjemahkan kebutuhan bisnis tersebut menjadi infrastruktur jaringan nyata. Strategi implementasi terdiri atas tiga tahap berkesinambungan: <strong>Instalasi</strong> perangkat fisik, <strong>Konfigurasi</strong> logika pengalamatan serta perutean, dan <strong>Monitoring</strong> pengujian keandalan koneksi.
+          </p>
+
+          <h3>3.1 Komponen Fisik dan Logik Jaringan Komputer</h3>
+          <p>
+            Pada tingkat dasar (<em>LabActivity 3.1 dan 3.2</em>), peserta didik SMK Kelas X wajib memilih perangkat keras dan fungsi logiknya secara tepat:
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Komponen</th>
+                  <th>Kategori</th>
+                  <th>Fungsi Teknis Utama</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>NIC (<em>Network Interface Card</em>)</strong></td>
+                  <td>Fisik (<em>End Device</em>)</td>
+                  <td>Menghubungkan komputer ke <em>switch</em> atau perangkat lain; mengubah aliran data paralel dalam bus komputer menjadi data serial sesuai media transmisi (kabel, <em>wireless</em>, atau optik).</td>
+                </tr>
+                <tr>
+                  <td><strong><em>Switch</em></strong></td>
+                  <td>Fisik &amp; Logik (Layer 2)</td>
+                  <td>Menghubungkan beberapa komputer pada <strong>segmen jaringan yang sama</strong> dan mendistribusikan paket data. Dapat memisahkan grup kerja lewat fitur <strong>VLAN Port Member</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong><em>Access Point</em> (WLAN)</strong></td>
+                  <td>Fisik (Nirkabel)</td>
+                  <td>Menghubungkan perangkat tanpa kabel menggunakan standar IEEE 802.11 B (2,4 GHz; 11 Mbps), 802.11 G (2,4 GHz; 54 Mbps), atau 802.11 N (2,4 GHz; 300 Mbps). Penggunaan pita 5 GHz memerlukan izin khusus.</td>
+                </tr>
+                <tr>
+                  <td><strong><em>Router</em> (<em>Gateway</em>)</strong></td>
+                  <td>Fisik &amp; Logik (Layer 3)</td>
+                  <td>Berfungsi sebagai pintu gerbang yang menghubungkan <strong>beberapa segmen jaringan berbeda</strong> (misalnya LAN 1 ke LAN 2, atau jaringan lokal ke internet) melalui <em>static routing</em> maupun dinamis.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>3.2 Alur Tiga Tahap Strategi Implementasi</h3>
+          <div class="summary-list">
+            <div class="summary-row">
+              <div class="summary-key">1. Tahap Instalasi</div>
+              <div class="summary-val">Pemasangan fisik NIC pada perangkat pengguna, penarikan kabel UTP/serat optik sesuai <em>layout</em> gedung, pemasangan <em>Access Point</em>, <em>Switch</em>, dan <em>Router</em> oleh grup <strong>Teknisi</strong>.</div>
+            </div>
+            <div class="summary-row">
+              <div class="summary-key">2. Tahap Konfigurasi</div>
+              <div class="summary-val">Pengaturan alamat IP pada setiap <em>end device</em>, pengelompokan <em>port</em> VLAN pada <em>Switch</em> sesuai grup kerja, pengaturan <em>Static Routing</em> antar-router, dan penerapan aturan <em>firewall</em>.</div>
+            </div>
+            <div class="summary-row">
+              <div class="summary-key">3. Tahap Monitoring &amp; Pengujian</div>
+              <div class="summary-val">Pengujian jaringan secara internal (uji koneksi <em>peer-to-peer</em>, 3 <em>end device</em>, VLAN, dan lintas router), serta pemantauan kestabilan <em>bandwidth</em> oleh <strong>Administrator</strong> dibantu <strong>Teknisi</strong>.</div>
+            </div>
+          </div>
+
+          <!-- Interactive 3: Topology & Static Routing Lab -->
+          <div class="lab-panel" id="lab-topology">
+            <span class="status-tag">Simulasi Interaktif 3 · Laboratorium Topologi (LabActivity 3.1 &amp; 3.2)</span>
+            <h3 style="margin-top: 0;">Uji Peran <em>Switch</em>, VLAN, dan <em>Router Static Routing</em></h3>
+            <p class="caption">
+              Pilih skenario praktikum, atur status konfigurasi perangkat, lalu jalankan perintah uji konektivitas (<em>ping</em>) untuk mengamati bagaimana paket data berpindah.
+            </p>
+
+            <div class="btn-row" role="tablist" aria-label="Pilih mode simulasi jaringan">
+              <button type="button" class="btn btn--active-tab" id="topo-tab-lan" onclick="setTopologyMode('lan')">Lab 1: 3 End Device (1 Segmen Switch)</button>
+              <button type="button" class="btn btn--secondary" id="topo-tab-vlan" onclick="setTopologyMode('vlan')">Lab 2: Uji Switch VLAN Port Member</button>
+              <button type="button" class="btn btn--secondary" id="topo-tab-router" onclick="setTopologyMode('router')">Lab 3: Router-to-Router Static Routing</button>
+            </div>
+
+            <div class="svg-container" id="topo-svg-wrap">
+              <!-- Dynamic SVG rendered by JS -->
+            </div>
+
+            <div class="lab-split">
+              <div class="lab-box">
+                <h4>Panel Konfigurasi &amp; Uji Koneksi</h4>
+                <div class="field-group">
+                  <label class="field-label" for="topo-src">Perangkat Pengirim (Source)</label>
+                  <select id="topo-src" class="field-select" onchange="updateTopologyInfo()"></select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="topo-dst">Perangkat Tujuan (Destination)</label>
+                  <select id="topo-dst" class="field-select" onchange="updateTopologyInfo()"></select>
+                </div>
+                <div class="field-group" id="topo-config-toggle-wrap">
+                  <label class="checkbox-item">
+                    <input type="checkbox" id="topo-config-active" checked onchange="updateTopologyInfo()">
+                    <span id="topo-config-label">Aktifkan Konfigurasi Jalur / Static Routing</span>
+                  </label>
+                </div>
+                <div class="btn-row" style="margin-bottom: 0;">
+                  <button type="button" class="btn" onclick="runPingSimulation()">Jalankan Uji Ping &amp; Lacak Paket</button>
+                </div>
+              </div>
+
+              <div class="lab-box">
+                <h4>Analisis Perangkat &amp; Log Monitoring</h4>
+                <p id="topo-mode-desc" style="margin-bottom: var(--space-sm);"></p>
+                <div class="cli-readout" id="topo-cli-output">Siap melakukan pengujian konektivitas. Tekan tombol "Jalankan Uji Ping &amp; Lacak Paket".</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BAGIAN 4 -->
+        <section class="chapter-section" id="bagian-4">
+          <h2><span class="step-badge">4</span> Pelayanan Pelanggan (<em>Customer Handling</em>) &amp; Budaya Mutu</h2>
+          <p>
+            Keahlian teknis tidak akan bernilai di mata pelanggan jika tidak dibarengi kemampuan melayani dengan baik. Dalam kurikulum TJKT, <em>soft skills</em> seperti komunikasi, berpikir kritis, kolaborasi, dan penerapan <strong>budaya mutu</strong> menjadi fondasi utama sebelum teknisi terjun ke lapangan.
+          </p>
+
+          <h3>4.1 Empat Pilar <em>Customer Handling</em> saat Survei &amp; Layanan</h3>
+          <p>
+            Berdasarkan aktivitas bermain peran penyurvei (<em>MyTelco</em>) dan pelanggan (<em>MyCakes</em>), terdapat empat aspek perilaku yang wajib dikuasai setiap calon teknisi dan petugas <em>Customer Service</em>:
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Aspek Penilaian</th>
+                  <th>Standar Perilaku Profesional TJKT</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Komunikasi Verbal</strong></td>
+                  <td>Menyapa dengan ramah, menggunakan bahasa yang santun dan mudah dipahami orang awam (menghindari istilah teknis yang membingungkan tanpa penjelasan), serta aktif mendengarkan keluhan pelanggan.</td>
+                </tr>
+                <tr>
+                  <td><strong>Bahasa Tubuh</strong></td>
+                  <td>Menjaga kontak mata yang sopan, postur tubuh terbuka, mengangguk saat menyimak kebutuhan klien, dan berpakaian rapi sesuai standar kerja lapangan.</td>
+                </tr>
+                <tr>
+                  <td><strong>Sikap Kerja</strong></td>
+                  <td>Sabar, jujur dalam menyampaikan estimasi waktu atau biaya, tidak menyalahkan pelanggan saat terjadi gangguan, dan menghargai privasi data perusahaan klien.</td>
+                </tr>
+                <tr>
+                  <td><strong>Tindakan &amp; Prosedur</strong></td>
+                  <td>Menjelaskan hak dan kewajiban kedua pihak, menyampaikan alur pengaduan komplain secara transparan, serta mencatat hasil survei atau tiket gangguan dengan akurat.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>4.2 Penerapan Budaya Mutu (<em>Quality Control &amp; Quality Assurance</em>)</h3>
+          <div class="inset">
+            <span class="inset-label">Mengapa Budaya Mutu Penting?</span>
+            <p style="margin-bottom: 0;">
+              Budaya mutu memastikan bahwa kepuasan pelanggan dijaga sejak tahap awal (survei kebutuhan yang tepat), selama proses instalasi (kabel rapi, label jelas, keamanan teruji), hingga layanan purnajual (penjadwalan teknisi yang cepat saat ada gangguan). Pengecekan berkala oleh grup Administrator dan Teknisi mencegah masalah sebelum pelanggan melapor.
+            </p>
+          </div>
+
+          <!-- Interactive 4: Roleplay Customer Handling -->
+          <div class="lab-panel" id="lab-roleplay">
+            <span class="status-tag">Simulasi Interaktif 4 · Bermain Peran Customer Handling (Aktivitas 2.2)</span>
+            <h3 style="margin-top: 0;">Bagaimana Respon Anda sebagai Tim <em>MyTelco</em>?</h3>
+            <p class="caption">
+              Uji keterampilan komunikasi dan penerapan budaya mutu Anda pada empat situasi lapangan bersama pelanggan <em>MyCakes</em>.
+            </p>
+
+            <div class="btn-row" id="roleplay-nav">
+              <button type="button" class="btn btn--active-tab" id="rp-btn-0" onclick="selectRoleplay(0)">Situasi 1: Pembukaan Survei</button>
+              <button type="button" class="btn btn--secondary" id="rp-btn-1" onclick="selectRoleplay(1)">Situasi 2: Istilah Teknis</button>
+              <button type="button" class="btn btn--secondary" id="rp-btn-2" onclick="selectRoleplay(2)">Situasi 3: Komplain Gangguan</button>
+              <button type="button" class="btn btn--secondary" id="rp-btn-3" onclick="selectRoleplay(3)">Situasi 4: Budaya Mutu QA</button>
+            </div>
+
+            <div class="lab-box" id="roleplay-stage" aria-live="polite">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- BAGIAN 5: KUIS & REFLEKSI -->
+        <section class="chapter-section" id="bagian-5">
+          <h2><span class="step-badge">5</span> Asesmen Pemahaman &amp; Refleksi Bab 1</h2>
+          <p>
+            Jawab delapan soal evaluasi berikut untuk mengukur penguasaan Anda terhadap Tujuan Pembelajaran 1.1 hingga 1.6. Tingkat pencapaian Anda akan dikategorikan sesuai rubrik Kurikulum Merdeka: <strong>Baru Berkembang</strong>, <strong>Layak</strong>, <strong>Cakap</strong>, atau <strong>Mahir</strong>.
+          </p>
+
+          <div class="lab-panel" id="lab-quiz">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-md);">
+              <div>
+                <span class="status-tag">Asesmen Sumatif Bab 1 · 8 Soal Pilihan Ganda</span>
+                <h3 style="margin: var(--space-xs) 0 0;">Uji Kompetensi Proses Bisnis TJKT</h3>
+              </div>
+              <div id="quiz-score-badge" class="status-tag status-tag--positive" style="display: none;">Skor: 0 / 8</div>
+            </div>
+
+            <div id="quiz-container">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn" id="quiz-submit-btn" onclick="gradeFullQuiz()">Periksa Semua Jawaban</button>
+              <button type="button" class="btn btn--secondary" id="quiz-reset-btn" onclick="resetQuiz(this)">Ulangi Kuis</button>
+            </div>
+
+            <div id="quiz-summary-panel" class="inset inset--positive" style="display: none; margin-bottom: 0;">
+              <!-- Populated after grading -->
+            </div>
+          </div>
+
+          <h3>5.1 Refleksi Diri Peserta Didik</h3>
+          <p>
+            Centang kompetensi di bawah ini jika Anda sudah memahami dan mempraktikkannya pada simulasi di atas:
+          </p>
+          <div class="checkbox-list" style="grid-template-columns: 1fr;">
+            <label class="checkbox-item">
+              <input type="checkbox" id="ref-1" onchange="toggleReflection('ref-1', this.checked)">
+              <span>Saya mampu menjelaskan definisi proses bisnis dan membedakan pelaku usaha tunggal dengan organisasi.</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" id="ref-2" onchange="toggleReflection('ref-2', this.checked)">
+              <span>Saya mampu mengidentifikasi 7 grup kerja ISP beserta aktivitas utama dan aktivitas penunjangnya.</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" id="ref-3" onchange="toggleReflection('ref-3', this.checked)">
+              <span>Saya mampu menyusun 7 komponen dokumen survei kebutuhan pelanggan serta mempraktikkan <em>customer handling</em>.</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" id="ref-4" onchange="toggleReflection('ref-4', this.checked)">
+              <span>Saya mampu membedakan fungsi fisik &amp; logik NIC, <em>Switch</em> (VLAN), <em>Access Point</em>, dan <em>Router</em> (<em>Static Routing</em>).</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- SUMBER -->
+        <section class="chapter-section" id="sumber-materi" style="border-bottom: none;">
+          <h3>Sumber Materi Pembelajaran</h3>
+          <p class="caption">
+            Disusun mengacu pada: (1) <em>Buku Panduan Guru Dasar-Dasar Teknik Jaringan Komputer dan Telekomunikasi untuk SMK/MAK Kelas X</em> (Penulis: Ibnu Indarwati, Arif Muttakin, Agung Puspita Bantala — Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi RI, 2023); (2) <em>Capaian Pembelajaran Dasar-Dasar TJKT Fase E</em> berdasarkan Keputusan Kepala Badan Standar, Kurikulum, dan Asesmen Pendidikan Kemendikbudristek Nomor 033/H/KR/2022.
+          </p>
+        </section>
+      </main>
+
+      <!-- SIDEBAR: Progress & Chapter Navigation -->
+      <aside class="sidebar" aria-label="Navigasi Bab dan Progres Belajar">
+        <div class="sidebar-title">Progres Belajar Bab 1</div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline;">
+          <strong id="sidebar-pct-text">0% Selesai</strong>
+          <span class="caption" id="sidebar-level-text" style="margin: 0;">Belum Dinilai</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sidebar-progress-bar">
+          <div class="progress-fill" id="sidebar-progress-fill"></div>
+        </div>
+        <p class="caption" style="margin-bottom: var(--space-sm);">
+          Progres latihan, simulasi survei, kuis, dan refleksi tersimpan otomatis.
+        </p>
+
+        <ul class="toc-list">
+          <li class="toc-item">
+            <a href="#bagian-1" class="toc-link">
+              <span>1. Konsep Proses Bisnis ISP</span>
+              <span class="toc-status" id="status-b1">Aktif</span>
+            </a>
+          </li>
+          <li class="toc-item">
+            <a href="#bagian-2" class="toc-link">
+              <span>2. Survei Kebutuhan</span>
+              <span class="toc-status" id="status-b2">Aktif</span>
+            </a>
+          </li>
+          <li class="toc-item">
+            <a href="#bagian-3" class="toc-link">
+              <span>3. Implementasi &amp; Lab</span>
+              <span class="toc-status" id="status-b3">Aktif</span>
+            </a>
+          </li>
+          <li class="toc-item">
+            <a href="#bagian-4" class="toc-link">
+              <span>4. Customer Handling</span>
+              <span class="toc-status" id="status-b4">Aktif</span>
+            </a>
+          </li>
+          <li class="toc-item">
+            <a href="#bagian-5" class="toc-link">
+              <span>5. Kuis &amp; Refleksi</span>
+              <span class="toc-status" id="status-b5">0/8</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="btn-row" style="flex-direction: column; align-items: stretch; margin-bottom: 0;">
+          <button type="button" class="btn" onclick="exportLearningReport()">Ekspor Laporan Belajar (.txt)</button>
+          <button type="button" class="btn btn--secondary" id="reset-all-btn" onclick="resetAllProgress(this)">Reset Semua Progres</button>
+        </div>
+        <p class="caption" id="sidebar-feedback" style="margin-top: var(--space-sm); margin-bottom: 0;"></p>
+      </aside>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (Using backtick literals for safe string escaping)
+    // =========================================================================
+
+    const ispSteps = [
+      {
+        id: 0,
+        title: `1. CEO & Management`,
+        role: `Pemegang kontrak peering dan penyedia infrastruktur utama`,
+        summary: `Menyediakan fondasi bisnis ISP, menjalin kontrak interkoneksi (peering) dengan penyedia jaringan hulu, serta membangun dan memelihara pusat kendali jaringan atau Network Operation Center (NOC).`,
+        deliverables: `Kontrak peering bandwidth internasional/domestik dan operasional NOC 24/7.`,
+        collab: `Bekerja sama dengan tim Administrator dan Accounting dalam perencanaan kapasitas infrastruktur.`
+      },
+      {
+        id: 1,
+        title: `2. Marketing / Sales`,
+        role: `Survei pasar dan pemasaran layanan`,
+        summary: `Melakukan survei pemasaran pada wilayah tertentu dan menawarkan layanan jasa koneksi internet serta layanan penunjang (hosting, domain, cloud) kepada calon pelanggan perumahan maupun korporasi.`,
+        deliverables: `Daftar calon pelanggan potensial dan kesepakatan awal penawaran paket layanan.`,
+        collab: `Menyerahkan data calon pelanggan yang menerima tawaran kepada grup Customer Service.`
+      },
+      {
+        id: 2,
+        title: `3. Customer Service`,
+        role: `Komunikator resmi antara perusahaan dan pelanggan`,
+        summary: `Menjelaskan persyaratan calon pelanggan meliputi hak dan kewajiban pelanggan serta perusahaan, tata cara pengaduan/komplain gangguan, perjanjian kerja sama (kontrak layanan), serta menjadwalkan kunjungan teknisi.`,
+        deliverables: `Kontrak berlangganan aktif, jadwal instalasi, dan tiket penanganan pengaduan gangguan.`,
+        collab: `Berkoordinasi dengan Marketing saat registrasi dan menugaskan Teknisi untuk instalasi maupun perbaikan.`
+      },
+      {
+        id: 3,
+        title: `4. Teknisi`,
+        role: `Pemasangan infrastruktur media koneksi hingga perangkat akhir`,
+        summary: `Memasang media transmisi (kabel UTP/fiber optik/nirkabel) sampai perangkat akhir di lokasi pelanggan pribadi maupun korporasi. Juga membantu Administrator menjaga kestabilan koneksi saat terjadi gangguan fisik.`,
+        deliverables: `Kabel, Access Point, Switch, dan Router terpasang rapi sesuai standar keselamatan dan mutu.`,
+        collab: `Menerima jadwal dari Customer Service, membantu implementasi rancangan Networking Design, dan mendukung Administrator.`
+      },
+      {
+        id: 4,
+        title: `5. Networking Design`,
+        role: `Perencana desain jaringan lokal (LAN) pelanggan korporasi`,
+        summary: `Khusus pelanggan korporasi yang memiliki banyak divisi, tim ini melakukan survei kebutuhan pengguna dan merancang topologi LAN, segmentasi IP/VLAN, serta aturan akses agar kinerja perusahaan pelanggan meningkat.`,
+        deliverables: `Dokumen survei kebutuhan pelanggan, skema topologi jaringan, dan daftar kebutuhan perangkat keras.`,
+        collab: `Menganalisis proses bisnis klien bersama pelanggan, lalu dibantu grup Teknisi saat eksekusi pemasangan.`
+      },
+      {
+        id: 5,
+        title: `6. Administrator`,
+        role: `Pengelola layanan bandwidth, hosting, domain, dan cloud`,
+        summary: `Setelah infrastruktur fisik terpasang dan terhubung, Administrator mengalokasikan bandwidth internet sesuai paket pelanggan serta mengaktifkan layanan web hosting, nama domain, dan cloud computing bagi korporasi.`,
+        deliverables: `Koneksi internet aktif sesuai SLA, konfigurasi server hosting, DNS domain, dan monitoring trafik.`,
+        collab: `Dibantu oleh grup Teknisi dalam memastikan kestabilan konektivitas jaringan hingga titik pelanggan.`
+      },
+      {
+        id: 6,
+        title: `7. Accounting`,
+        role: `Pengelola pembiayaan, gaji (payroll), dan pembelian (purchasing)`,
+        summary: `Mengelola pembayaran tagihan dari para pelanggan untuk mendanai gaji karyawan (payment), pembelian dan pemeliharaan perangkat jaringan (purchasing), serta menghitung keuntungan perusahaan.`,
+        deliverables: `Faktur pelanggan (invoice), laporan keuangan, anggaran pemeliharaan, dan pembayaran gaji tim.`,
+        collab: `Berkolaborasi dengan CEO & Management serta divisi pengadaan untuk menjaga keberlanjutan operasional.`
+      }
+    ];
+
+    const ispDrills = [
+      {
+        prompt: `Skenario 1 dari 3: Calon pelanggan perusahaan ingin mengetahui prosedur pelaporan gangguan koneksi dan hak-hak mereka dalam kontrak kerja sama.`,
+        answer: `Customer Service`,
+        explanation: `Tepat! Grup Customer Service bertugas sebagai komunikator perusahaan dan pelanggan, termasuk menjelaskan hak/kewajiban, perjanjian kerja sama, dan prosedur komplain.`
+      },
+      {
+        prompt: `Skenario 2 dari 3: Sebuah perusahaan roti memiliki 4 divisi yang membutuhkan rancangan jaringan lokal (LAN) terstruktur agar arus data antar-bagian efisien.`,
+        answer: `Networking Design`,
+        explanation: `Benar! Untuk pelanggan korporasi, grup Networking Design diutus merencanakan desain jaringan lokal agar berjalan efektif meningkatkan kinerja perusahaan.`
+      },
+      {
+        prompt: `Skenario 3 dari 3: Kabel optik dan router sudah terpasang di kantor klien. Sekarang layanan bandwidth internet, web hosting, dan domain perusahaan harus diaktifkan.`,
+        answer: `Administrator`,
+        explanation: `Tepat! Grup Administrator bertanggung jawab memberikan layanan bandwidth untuk semua pelanggan serta layanan hosting, domain, dan cloud computing bagi korporasi.`
+      }
+    ];
+
+    const roleplayScenarios = [
+      {
+        title: `Situasi 1: Membuka Survei Kebutuhan Pelanggan`,
+        context: `Anda berperan sebagai penyurvei dari MyTelco yang baru tiba di kantor Perusahaan MyCakes untuk melakukan wawancara kebutuhan jaringan.`,
+        options: [
+          {
+            label: `Langsung membuka laptop dan meminta denah gedung tanpa memperkenalkan diri atau menjelaskan tujuan survei.`,
+            score: 1,
+            feedback: `Kurang tepat. Sikap terburu-buru tanpa perkenalan melanggar etika komunikasi dan membuat pelanggan kurang nyaman berbagi informasi bisnis.`
+          },
+          {
+            label: `Menyapa dengan ramah, menjaga kontak mata, memperkenalkan diri dari MyTelco, lalu menjelaskan bahwa survei ini bertujuan menyesuaikan desain jaringan dengan alur kerja MyCakes.`,
+            score: 3,
+            feedback: `Sangat baik! Komunikasi santun, bahasa tubuh terbuka, dan kejelasan tujuan survei membangun kepercayaan sejak menit pertama.`
+          },
+          {
+            label: `Menyerahkan formulir kertas yang penuh istilah teknis lalu menyuruh pemilik MyCakes mengisinya sendiri sambil Anda menunggu.`,
+            score: 1,
+            feedback: `Kurang tepat. Pelanggan non-teknis berisiko salah mengisi kebutuhan segmen dan firewall jika tidak dipandu melalui wawancara aktif.`
+          }
+        ]
+      },
+      {
+        title: `Situasi 2: Menjelaskan Kebutuhan Segmentasi & Firewall`,
+        context: `Pemilik MyCakes bertanya: “Kenapa bagian kasir dan bagian dapur produksi tidak digabung saja kabelnya biar murah, apa bedanya?”`,
+        options: [
+          {
+            label: `Menjelaskan dengan bahasa sederhana bahwa pemisahan segmen (VLAN) dan aturan firewall menjaga agar trafik padat atau gangguan di area lain tidak mengganggu transaksi kasir.`,
+            score: 3,
+            feedback: `Tepat sekali! Anda menerjemahkan konsep teknis (segmen jaringan & firewall) menjadi manfaat bisnis nyata bagi pelanggan.`
+          },
+          {
+            label: `Menjawab singkat: “Memang sudah standar dari Router Layer 3 dan IEEE 802.11n-nya harus pakai VLAN trunking, Bu.”`,
+            score: 1,
+            feedback: `Kurang tepat. Menggunakan jargon teknis tanpa penjelasan membuat pelanggan bingung dan merasa tidak dilibatkan dalam keputusan.`
+          },
+          {
+            label: `Mengiyakan saja permintaan digabung agar wawancara cepat selesai dan pelanggan langsung setuju pasang.`,
+            score: 0,
+            feedback: `Berbahaya bagi budaya mutu! Mengabaikan analisis kebutuhan alur kerja akan menimbulkan masalah keamanan dan kepuasan pelanggan di kemudian hari.`
+          }
+        ]
+      },
+      {
+        title: `Situasi 3: Menangani Komplain Koneksi Lambat`,
+        context: `Dua minggu setelah instalasi, pelanggan MyCakes menghubungi Customer Service karena koneksi internet di gerai utama terasa lambat saat jam ramai.`,
+        options: [
+          {
+            label: `Meminta maaf atas ketidaknyamanan, mencatat detail keluhan, meneruskan pengecekan kestabilan bandwidth ke Administrator, dan menjadwalkan kunjungan Teknisi sesuai SLA.`,
+            score: 3,
+            feedback: `Sempurna! Anda menunjukkan empati, tidak menyalahkan pelanggan, serta menjalankan prosedur komplain dan koordinasi tim ISP dengan benar.`
+          },
+          {
+            label: `Langsung menyalahkan pelanggan bahwa komputer mereka pasti terkena virus atau terlalu banyak dipakai menonton video.`,
+            score: 0,
+            feedback: `Melanggar standar customer handling. Menyalahkan pelanggan tanpa pemeriksaan data merusak kepercayaan dan citra mutu perusahaan.`
+          },
+          {
+            label: `Menyuruh pelanggan menunggu tanpa kepastian kapan teknisi akan datang atau memeriksa.`,
+            score: 1,
+            feedback: `Kurang tepat. Ketidakjelasan jadwal melanggar hak pelanggan untuk mendapatkan kepastian penanganan gangguan.`
+          }
+        ]
+      },
+      {
+        title: `Situasi 4: Penerapan Budaya Mutu Pasca-Instalasi`,
+        context: `Pemasangan kabel dan konfigurasi router di kantor MyCakes baru saja selesai dilakukan oleh teknisi lapangan. Langkah budaya mutu apa yang wajib dijalankan sebelum serah terima?`,
+        options: [
+          {
+            label: `Melakukan Quality Control: menguji konektivitas internal seluruh end device, memeriksa kerapian pelabelan kabel, memverifikasi akses firewall, dan meminta umpan balik kepuasan pelanggan.`,
+            score: 3,
+            feedback: `Tepat! Pengujian internal sebelum serah terima adalah inti dari budaya mutu QC/QA untuk memastikan jaringan benar-benar siap pakai.`
+          },
+          {
+            label: `Langsung pulang begitu lampu indikator router menyala hijau tanpa mengetes komputer kasir dan gudang.`,
+            score: 0,
+            feedback: `Tidak memenuhi budaya mutu. Lampu indikator menyala belum menjamin pengalamatan IP dan static routing antar-divisi berjalan.`
+          },
+          {
+            label: `Menyerahkan kunci konfigurasi router kepada pelanggan tanpa dokumentasi topologi dan prosedur pengaduan.`,
+            score: 1,
+            feedback: `Kurang lengkap. Serah terima layanan profesional harus disertai pengujian hasil dan informasi prosedur bantuan teknis.`
+          }
+        ]
+      }
+    ];
+
+    const quizQuestions = [
+      {
+        id: `q1`,
+        tp: `TP 1.1`,
+        question: `Manakah pernyataan yang paling tepat mendefinisikan proses bisnis?`,
+        options: [
+          `Kegiatan promosi produk di media sosial agar mendapatkan pelanggan sebanyak mungkin.`,
+          `Serangkaian tahapan terstruktur yang digunakan individu atau organisasi untuk memenuhi kebutuhan atau mencapai tujuan ekonomi dengan memproduksi, membeli, dan menjual barang atau jasa.`,
+          `Proses perakitan perangkat keras komputer dan pengkabelan UTP di laboratorium sekolah.`,
+          `Kegiatan pencatatan gaji karyawan dan pembayaran tagihan listrik perusahaan.`
+        ],
+        answerIndex: 1,
+        explanation: `Proses bisnis mencakup serangkaian tahapan terstruktur oleh individu atau organisasi untuk mencapai tujuan ekonominya melalui produksi, pembelian, dan penjualan barang atau jasa.`
+      },
+      {
+        id: `q2`,
+        tp: `TP 1.2`,
+        question: `Dalam proses bisnis sebuah Internet Service Provider (ISP), manakah yang merupakan aktivitas UTAMA perusahaan tersebut?`,
+        options: [
+          `Menyediakan layanan jasa koneksi internet.`,
+          `Menjual perangkat keras komputer rakitan.`,
+          `Menyediakan jasa desain grafis dan percetakan.`,
+          `Mengelola gaji karyawan melalui grup Accounting.`
+        ],
+        answerIndex: 0,
+        explanation: `Aktivitas utama ISP adalah menyediakan jasa koneksi internet, sedangkan web hosting, nama domain, cloud computing, dan jasa konsultan desain jaringan lokal merupakan aktivitas penunjang.`
+      },
+      {
+        id: `q3`,
+        tp: `TP 1.2`,
+        question: `Jika sebuah ISP mendapatkan calon pelanggan korporasi yang membutuhkan rancangan jaringan lokal (LAN) terstruktur agar kinerja perusahaannya efektif, grup kerja mana yang diutus untuk merencanakannya?`,
+        options: [
+          `Grup Accounting`,
+          `Grup Marketing / Sales`,
+          `Grup Networking Design`,
+          `Grup CEO & Management`
+        ],
+        answerIndex: 2,
+        explanation: `Grup Networking Design bertugas merencanakan desain jaringan lokal pada pelanggan korporasi agar berjalan efektif, dan dalam implementasinya dibantu oleh grup Teknisi.`
+      },
+      {
+        id: `q4`,
+        tp: `TP 1.3`,
+        question: `Pada survei kebutuhan pelanggan, informasi mengenai “alur kerja perusahaan” sangat penting dikumpulkan karena menjadi acuan untuk menentukan…`,
+        options: [
+          `Warna kabel UTP yang disukai pemilik perusahaan.`,
+          `Arah akses jaringan searah atau dua arah yang akan diterapkan dalam sebuah firewall.`,
+          `Besarnya gaji bulanan bagi tim Customer Service ISP.`,
+          `Jenis merek printer yang digunakan oleh bagian akuntansi.`
+        ],
+        answerIndex: 1,
+        explanation: `Informasi alur kerja perusahaan menentukan arah komunikasi antar-divisi (searah atau dua arah) yang diimplementasikan ke dalam aturan keamanan firewall.`
+      },
+      {
+        id: `q5`,
+        tp: `TP 1.3`,
+        question: `Informasi jumlah grup kerja atau divisi di dalam perusahaan pelanggan digunakan perancang jaringan sebagai acuan untuk menentukan…`,
+        options: [
+          `Segmen jaringan (VLAN) yang dibutuhkan.`,
+          `Kontrak peering dengan penyedia jaringan luar negeri.`,
+          `Tarif pajak penghasilan karyawan teknisi.`,
+          `Jenis baterai cadangan pada laptop karyawan.`
+        ],
+        answerIndex: 0,
+        explanation: `Jumlah grup kerja perusahaan menjadi acuan penentuan segmen jaringan (misalnya pemisahan VLAN untuk bagian produksi, administrasi, dan pemasaran).`
+      },
+      {
+        id: `q6`,
+        tp: `TP 1.5`,
+        question: `Perbedaan mendasar antara fungsi perangkat Switch dan Router dalam implementasi jaringan adalah…`,
+        options: [
+          `Switch mengubah data paralel menjadi serial, sedangkan Router hanya memperkuat sinyal nirkabel.`,
+          `Switch menghubungkan perangkat pada segmen jaringan (network) yang sama, sedangkan Router menghubungkan beberapa segmen atau jaringan yang berbeda.`,
+          `Switch hanya digunakan untuk kabel fiber optik, sedangkan Router hanya untuk kabel UTP.`,
+          `Switch bekerja tanpa alamat MAC, sedangkan Router tidak memerlukan pengalamatan IP.`
+        ],
+        answerIndex: 1,
+        explanation: `Switch menghubungkan komputer dalam alamat network/segmen yang sama, sedangkan Router berperan sebagai gateway yang menghubungkan beberapa jaringan dengan segmen berbeda.`
+      },
+      {
+        id: `q7`,
+        tp: `TP 1.5`,
+        question: `Apa fungsi utama Network Interface Card (NIC / network adapter) pada sebuah perangkat komputer?`,
+        options: [
+          `Menyimpan seluruh cadangan database perusahaan secara otomatis.`,
+          `Mengubah aliran data paralel dalam bus komputer menjadi bentuk data serial agar dapat ditransmisikan melalui media jaringan.`,
+          `Menentukan rute terbaik antar-kota menggunakan protokol static routing.`,
+          `Menggantikan peran grup Administrator dalam membagi bandwidth.`
+        ],
+        answerIndex: 1,
+        explanation: `NIC berfungsi menghubungkan end device ke jaringan dengan mengubah aliran data paralel pada bus komputer menjadi data serial untuk media kabel, wireless, maupun optik.`
+      },
+      {
+        id: `q8`,
+        tp: `TP 1.4`,
+        question: `Manakah tindakan berikut yang mencerminkan penerapan Customer Handling dan Budaya Mutu yang baik setelah pemasangan jaringan selesai?`,
+        options: [
+          `Langsung meninggalkan lokasi pelanggan setelah kabel terpasang tanpa melakukan pengujian koneksi.`,
+          `Meminta pelanggan mempelajari sendiri cara melaporkan gangguan tanpa penjelasan kontrak.`,
+          `Melakukan pengujian jaringan internal secara menyeluruh, menjelaskan hak/kewajiban serta prosedur komplain, dan memastikan pelanggan puas terhadap hasil layanan.`,
+          `Menolak keluhan pelanggan apabila gangguan terjadi di luar jam makan siang.`
+        ],
+        answerIndex: 2,
+        explanation: `Budaya mutu menuntut verifikasi kualitas instalasi (pengujian internal), keterbukaan prosedur layanan/komplain, serta orientasi pada kepuasan pelanggan.`
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE (Persisted via window.notebookAppApi)
+    // =========================================================================
+
+    let appState = {
+      selectedIspStep: 0,
+      ispDrillIndex: 0,
+      ispDrillDone: false,
+      survey: {
+        company: `Perusahaan MyCakes (Produksi & Gerai Kue)`,
+        divisions: 3,
+        users: 28,
+        access: `dua_arah`,
+        branches: 2,
+        floors: 2,
+        wifi: true,
+        host: true,
+        cloud: false,
+        server: true
+      },
+      topoMode: `lan`,
+      topoConfigActive: true,
+      roleplayIndex: 0,
+      roleplayAnswers: {},
+      quizAnswers: {},
+      quizSubmitted: false,
+      reflections: {
+        'ref-1': false,
+        'ref-2': false,
+        'ref-3': false,
+        'ref-4': false
+      },
+      visitedSections: {
+        b1: true,
+        b2: false,
+        b3: false,
+        b4: false
+      }
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful fallback if host rejects transient write
+        }
+      }
+      updateSidebarProgress();
+    }
+
+    // =========================================================================
+    // INTERACTIVE 1: ISP FLOW & DRILL
+    // =========================================================================
+
+    function selectIspStep(idx) {
+      appState.selectedIspStep = idx;
+      appState.visitedSections.b1 = true;
+
+      for (let i = 0; i < ispSteps.length; i++) {
+        const svgNode = document.getElementById(`svg-isp-${i}`);
+        const listBtn = document.getElementById(`btn-isp-${i}`);
+        if (svgNode) {
+          svgNode.classList.toggle(`is-selected`, i === idx);
+        }
+        if (listBtn) {
+          listBtn.classList.toggle(`is-selected`, i === idx);
+        }
+      }
+
+      const panel = document.getElementById(`isp-detail-panel`);
+      const item = ispSteps[idx];
+      if (panel && item) {
+        panel.innerHTML = `
+          <span class="status-tag">Grup Kerja ${idx + 1} dari 7</span>
+          <h4 style="font-size: 1.1875rem; margin-bottom: var(--space-xs);">${item.title}</h4>
+          <p class="caption" style="font-weight: 600; color: var(--on-surface);">${item.role}</p>
+          <p>${item.summary}</p>
+          <div class="summary-list" style="margin-bottom: 0;">
+            <div class="summary-row">
+              <div class="summary-key">Hasil Kerja</div>
+              <div class="summary-val">${item.deliverables}</div>
+            </div>
+            <div class="summary-row" style="border-bottom: 0;">
+              <div class="summary-key">Kolaborasi</div>
+              <div class="summary-val">${item.collab}</div>
+            </div>
+          </div>
+        `;
+      }
+      persistState();
+    }
+
+    function renderIspDrill() {
+      const promptEl = document.getElementById(`isp-drill-prompt`);
+      const fbEl = document.getElementById(`isp-drill-feedback`);
+      const item = ispDrills[appState.ispDrillIndex];
+      if (promptEl && item) {
+        promptEl.textContent = item.prompt;
+      }
+      if (fbEl) {
+        fbEl.style.display = `none`;
+        fbEl.innerHTML = ``;
+      }
+    }
+
+    function answerIspDrill(choice) {
+      const item = ispDrills[appState.ispDrillIndex];
+      const fbEl = document.getElementById(`isp-drill-feedback`);
+      if (!item || !fbEl) return;
+
+      const isCorrect = choice === item.answer;
+      fbEl.style.display = `block`;
+      fbEl.className = isCorrect ? `inset inset--positive` : `inset inset--error`;
+      fbEl.innerHTML = `
+        <span class="inset-label">${isCorrect ? `Jawaban Benar` : `Perlu Diperbaiki`}</span>
+        <p style="margin-bottom: 0;">${isCorrect ? item.explanation : `Pilihan <strong>${choice}</strong> belum tepat. Tugas ini merupakan tanggung jawab grup <strong>${item.answer}</strong>.`}</p>
+      `;
+      if (isCorrect && appState.ispDrillIndex === ispDrills.length - 1) {
+        appState.ispDrillDone = true;
+      }
+      persistState();
+    }
+
+    function nextIspDrill() {
+      appState.ispDrillIndex = (appState.ispDrillIndex + 1) % ispDrills.length;
+      renderIspDrill();
+      persistState();
+    }
+
+    // =========================================================================
+    // INTERACTIVE 2: SURVEY FORM & RECOMMENDATION ENGINE
+    // =========================================================================
+
+    function loadSurveyPreset(preset) {
+      const comp = document.getElementById(`srv-company`);
+      const div = document.getElementById(`srv-divisions`);
+      const usr = document.getElementById(`srv-users`);
+      const acc = document.getElementById(`srv-access`);
+      const br = document.getElementById(`srv-branches`);
+      const flr = document.getElementById(`srv-floors`);
+      const wifi = document.getElementById(`srv-svc-wifi`);
+      const host = document.getElementById(`srv-svc-host`);
+      const cloud = document.getElementById(`srv-svc-cloud`);
+      const srv = document.getElementById(`srv-svc-server`);
+
+      if (!comp || !div || !usr || !acc || !br || !flr) return;
+
+      if (preset === `mycakes`) {
+        comp.value = `Perusahaan MyCakes (Produksi & Gerai Kue)`;
+        div.value = 3;
+        usr.value = 28;
+        acc.value = `dua_arah`;
+        br.value = 2;
+        flr.value = 2;
+        if (wifi) wifi.checked = true;
+        if (host) host.checked = true;
+        if (cloud) cloud.checked = false;
+        if (srv) srv.checked = true;
+      } else if (preset === `klinik`) {
+        comp.value = `Klinik Sehat Medika (Layanan Kesehatan)`;
+        div.value = 4;
+        usr.value = 42;
+        acc.value = `searah`;
+        br.value = 1;
+        flr.value = 2;
+        if (wifi) wifi.checked = true;
+        if (host) host.checked = true;
+        if (cloud) cloud.checked = true;
+        if (srv) srv.checked = true;
+      } else if (preset === `studio`) {
+        comp.value = `Studio Desain Nusantara`;
+        div.value = 2;
+        usr.value = 14;
+        acc.value = `terbuka`;
+        br.value = 0;
+        flr.value = 1;
+        if (wifi) wifi.checked = true;
+        if (host) host.checked = false;
+        if (cloud) cloud.checked = true;
+        if (srv) srv.checked = false;
+      }
+      updateSurveyOutput();
+    }
+
+    function updateSurveyOutput() {
+      const compEl = document.getElementById(`srv-company`);
+      const divEl = document.getElementById(`srv-divisions`);
+      const usrEl = document.getElementById(`srv-users`);
+      const accEl = document.getElementById(`srv-access`);
+      const brEl = document.getElementById(`srv-branches`);
+      const flrEl = document.getElementById(`srv-floors`);
+      const wifiEl = document.getElementById(`srv-svc-wifi`);
+      const hostEl = document.getElementById(`srv-svc-host`);
+      const cloudEl = document.getElementById(`srv-svc-cloud`);
+      const srvEl = document.getElementById(`srv-svc-server`);
+      const outEl = document.getElementById(`survey-recommendation`);
+
+      if (!compEl || !divEl || !usrEl || !accEl || !brEl || !flrEl || !outEl) return;
+
+      const company = compEl.value.trim() || `Pelanggan Tanpa Nama`;
+      const divisions = Math.max(1, Math.min(20, parseInt(divEl.value, 10) || 1));
+      const users = Math.max(2, Math.min(500, parseInt(usrEl.value, 10) || 2));
+      const access = accEl.value;
+      const branches = Math.max(0, Math.min(30, parseInt(brEl.value, 10) || 0));
+      const floors = Math.max(1, Math.min(20, parseInt(flrEl.value, 10) || 1));
+      const wifi = wifiEl ? wifiEl.checked : false;
+      const host = hostEl ? hostEl.checked : false;
+      const cloud = cloudEl ? cloudEl.checked : false;
+      const server = srvEl ? srvEl.checked : false;
+
+      appState.survey = { company, divisions, users, access, branches, floors, wifi, host, cloud, server };
+      appState.visitedSections.b2 = true;
+
+      const switchesNeeded = Math.max(floors, Math.ceil(users / 24));
+      const apsNeeded = wifi ? floors * (users > 25 ? 2 : 1) : 0;
+      const routersNeeded = 1 + branches;
+      const subnetPrefix = users <= 30 ? `/26 (maks 62 host)` : (users <= 120 ? `/25 (maks 126 host)` : `/24 (maks 254 host)`);
+
+      let firewallRule = `Akses searah (klien hanya mengirim laporan ke server pusat; divisi terisolasi).`;
+      if (access === `dua_arah`) {
+        firewallRule = `Akses dua arah terbatas (hanya port layanan kerja yang dibuka antar-VLAN melalui firewall).`;
+      } else if (access === `terbuka`) {
+        firewallRule = `Akses terbuka internal (komunikasi dua arah antar-perangkat kerja dalam jaringan lokal).`;
+      }
+
+      const servicesList = [];
+      servicesList.push(`Koneksi Internet Utama (ISP)`);
+      if (wifi) servicesList.push(`WLAN IEEE 802.11n (2,4 GHz, 300 Mbps)`);
+      if (host) servicesList.push(`Web Hosting & Nama Domain`);
+      if (cloud) servicesList.push(`Cloud Computing`);
+      if (server) servicesList.push(`Server Aplikasi / Database Lokal`);
+
+      outEl.innerHTML = `
+        <span class="status-tag">Rekomendasi Desain Jaringan (Tim Networking Design)</span>
+        <h4 style="font-size: 1.125rem; margin-bottom: var(--space-xs);">${company}</h4>
+        <p class="caption">Kalkulasi otomatis berdasarkan 7 elemen survei kebutuhan pelanggan.</p>
+        <div class="summary-list">
+          <div class="summary-row">
+            <div class="summary-key">Segmen Jaringan</div>
+            <div class="summary-val"><strong>${divisions} VLAN</strong> terpisah (1 VLAN per grup kerja) · Subnet ${subnetPrefix}</div>
+          </div>
+          <div class="summary-row">
+            <div class="summary-key">Perangkat Keras Inti</div>
+            <div class="summary-val">
+              ${routersNeeded} Router Gateway${branches > 0 ? ` (1 Pusat + ${branches} Cabang Static/VPN)` : ``}<br>
+              ${switchesNeeded} Managed Switch (24-port) · ${users} unit NIC aktif
+              ${wifi ? `<br>${apsNeeded} Access Point (Standar IEEE 802.11n)` : ``}
+            </div>
+          </div>
+          <div class="summary-row">
+            <div class="summary-key">Kebijakan Firewall</div>
+            <div class="summary-val">${firewallRule}</div>
+          </div>
+          <div class="summary-row" style="border-bottom: 0;">
+            <div class="summary-key">Layanan ISP Aktif</div>
+            <div class="summary-val">${servicesList.join(`, `)}</div>
+          </div>
+        </div>
+      `;
+
+      persistState();
+    }
+
+    function exportSurveyDocument() {
+      const s = appState.survey;
+      const lines = [
+        `DOKUMEN SURVEI KEBUTUHAN PELANGGAN JARINGAN (MODUL TJKT BAB 1)`,
+        `=================================================================`,
+        `1. Nama Perusahaan      : ${s.company}`,
+        `2. Jumlah Grup Kerja    : ${s.divisions} divisi (rekomendasi ${s.divisions} segmen VLAN)`,
+        `3. Jumlah Pengguna      : ${s.users} pengguna aktif`,
+        `4. Kebijakan Akses      : ${s.access}`,
+        `5. Cabang / Anak Usaha  : ${s.branches} lokasi`,
+        `6. Layout Gedung        : ${s.floors} lantai`,
+        `7. Layanan Dibutuhkan   : Internet ISP${s.wifi ? `, WLAN` : ``}${s.host ? `, Hosting & Domain` : ``}${s.cloud ? `, Cloud Computing` : ``}${s.server ? `, Server Lokal` : ``}`,
+        `=================================================================`,
+        `Disusun menggunakan Simulator Pembelajaran TJKT Kelas X Fase E.`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `dokumen-survei-kebutuhan-pelanggan.txt`
+        });
+      }
+    }
+
+    // =========================================================================
+    // INTERACTIVE 3: TOPOLOGY & PACKET PING SIMULATOR (LabActivity 3.1 & 3.2)
+    // =========================================================================
+
+    const topoConfigs = {
+      lan: {
+        desc: `<strong>Lab 1 (Satu Segmen Switch):</strong> Tiga perangkat pengguna (<em>End Device</em>) terhubung ke satu <em>Switch</em> pada alamat <em>network</em> yang sama (<span class="mono-code">192.168.10.0/24</span>). <em>Switch</em> meneruskan frame data tanpa memerlukan <em>Router</em>.`,
+        toggleLabel: `Pastikan Kabel & Link NIC Switch Aktif`,
+        nodes: [
+          { id: `PC-1`, ip: `192.168.10.11`, vlan: `Segmen 1` },
+          { id: `PC-2`, ip: `192.168.10.12`, vlan: `Segmen 1` },
+          { id: `PC-3`, ip: `192.168.10.13`, vlan: `Segmen 1` }
+        ]
+      },
+      vlan: {
+        desc: `<strong>Lab 2 (Switch VLAN Port Member):</strong> <em>Switch</em> dibagi menjadi <strong>VLAN 10 (Kasir)</strong> dan <strong>VLAN 20 (Produksi)</strong>. Perangkat di VLAN berbeda tidak dapat berkomunikasi langsung lewat <em>Switch</em> saja sebelum dihubungkan oleh <em>Router</em>.`,
+        toggleLabel: `Hubungkan Trunk ke Router (Inter-VLAN Gateway)`,
+        nodes: [
+          { id: `PC-Kasir-1`, ip: `192.168.10.10`, vlan: `VLAN 10` },
+          { id: `PC-Kasir-2`, ip: `192.168.10.11`, vlan: `VLAN 10` },
+          { id: `PC-Produksi`, ip: `192.168.20.10`, vlan: `VLAN 20` }
+        ]
+      },
+      router: {
+        desc: `<strong>Lab 3 (Router-to-Router Static Routing):</strong> Dua segmen jaringan berbeda—<strong>LAN 1 Pusat</strong> (<span class="mono-code">192.168.10.0/24</span>) dan <strong>LAN 2 Cabang</strong> (<span class="mono-code">192.168.20.0/24</span>)—dihubungkan oleh dua <em>Router</em> menggunakan tabel <em>Static Routing</em>.`,
+        toggleLabel: `Aktifkan Tabel Static Routing Antar-Router`,
+        nodes: [
+          { id: `PC-Pusat`, ip: `192.168.10.10`, vlan: `LAN 1 (Pusat)` },
+          { id: `Server-Pusat`, ip: `192.168.10.2`, vlan: `LAN 1 (Pusat)` },
+          { id: `PC-Cabang`, ip: `192.168.20.15`, vlan: `LAN 2 (Cabang)` }
+        ]
+      }
+    };
+
+    function setTopologyMode(mode) {
+      appState.topoMode = mode;
+      appState.visitedSections.b3 = true;
+
+      const tabs = [`lan`, `vlan`, `router`];
+      tabs.forEach(function (t) {
+        const btn = document.getElementById(`topo-tab-${t}`);
+        if (btn) {
+          btn.className = t === mode ? `btn btn--active-tab` : `btn btn--secondary`;
+        }
+      });
+
+      const cfg = topoConfigs[mode];
+      const srcSel = document.getElementById(`topo-src`);
+      const dstSel = document.getElementById(`topo-dst`);
+      const descEl = document.getElementById(`topo-mode-desc`);
+      const lblEl = document.getElementById(`topo-config-label`);
+      const chkEl = document.getElementById(`topo-config-active`);
+
+      if (descEl && cfg) descEl.innerHTML = cfg.desc;
+      if (lblEl && cfg) lblEl.textContent = cfg.toggleLabel;
+      if (chkEl) chkEl.checked = appState.topoConfigActive;
+
+      if (srcSel && dstSel && cfg) {
+        srcSel.innerHTML = cfg.nodes.map(function (n, idx) {
+          return `<option value="${idx}">${n.id} (${n.ip} — ${n.vlan})</option>`;
+        }).join(``);
+        dstSel.innerHTML = cfg.nodes.map(function (n, idx) {
+          return `<option value="${idx}" ${idx === cfg.nodes.length - 1 ? `selected` : ``}>${n.id} (${n.ip} — ${n.vlan})</option>`;
+        }).join(``);
+      }
+
+      renderTopologySvg(false, true);
+      updateTopologyInfo();
+    }
+
+    function updateTopologyInfo() {
+      const chkEl = document.getElementById(`topo-config-active`);
+      if (chkEl) {
+        appState.topoConfigActive = chkEl.checked;
+      }
+      renderTopologySvg(false, appState.topoConfigActive);
+      persistState();
+    }
+
+    function renderTopologySvg(animating, configOk) {
+      const wrap = document.getElementById(`topo-svg-wrap`);
+      if (!wrap) return;
+
+      const mode = appState.topoMode;
+      const lineStroke = configOk ? `var(--primary)` : `var(--error)`;
+      const dashAttr = configOk ? `` : `stroke-dasharray="5 4"`;
+      const pulseClass = animating ? `packet-active` : ``;
+
+      if (mode === `lan`) {
+        wrap.innerHTML = `
+          <svg viewBox="0 0 680 185" width="100%" height="auto" role="img" aria-label="Topologi 3 End Device terhubung ke satu Switch">
+            <line x1="120" y1="120" x2="340" y2="55" stroke="${lineStroke}" stroke-width="2" ${dashAttr} class="${pulseClass}" />
+            <line x1="340" y1="120" x2="340" y2="55" stroke="${lineStroke}" stroke-width="2" ${dashAttr} class="${pulseClass}" />
+            <line x1="560" y1="120" x2="340" y2="55" stroke="${lineStroke}" stroke-width="2" ${dashAttr} class="${pulseClass}" />
+
+            <rect x="260" y="18" width="160" height="42" fill="var(--primary)" />
+            <text x="340" y="43" text-anchor="middle" fill="var(--on-primary)" font-weight="700" font-size="13">SWITCH (Segmen 1)</text>
+
+            <rect x="45" y="115" width="150" height="54" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5" />
+            <text x="120" y="138" text-anchor="middle" fill="var(--on-surface)" font-weight="700" font-size="12">PC-1 (NIC 1000Mbps)</text>
+            <text x="120" y="156" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">192.168.10.11/24</text>
+
+            <rect x="265" y="115" width="150" height="54" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5" />
+            <text x="340" y="138" text-anchor="middle" fill="var(--on-surface)" font-weight="700" font-size="12">PC-2 (NIC 1000Mbps)</text>
+            <text x="340" y="156" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">192.168.10.12/24</text>
+
+            <rect x="485" y="115" width="150" height="54" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5" />
+            <text x="560" y="138" text-anchor="middle" fill="var(--on-surface)" font-weight="700" font-size="12">PC-3 (NIC 1000Mbps)</text>
+            <text x="560" y="156" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">192.168.10.13/24</text>
+          </svg>
+        `;
+      } else if (mode === `vlan`) {
+        wrap.innerHTML = `
+          <svg viewBox="0 0 680 200" width="100%" height="auto" role="img" aria-label="Topologi Switch VLAN 10 dan VLAN 20 dengan Router Gateway">
+            <line x1="340" y1="60" x2="340" y2="95" stroke="${lineStroke}" stroke-width="2.5" ${dashAttr} class="${pulseClass}" />
+            <line x1="120" y1="138" x2="340" y2="112" stroke="var(--tertiary)" stroke-width="2" />
+            <line x1="340" y1="138" x2="340" y2="112" stroke="var(--tertiary)" stroke-width="2" />
+            <line x1="560" y1="138" x2="340" y2="112" stroke="var(--data-2)" stroke-width="2" />
+
+            <rect x="240" y="14" width="200" height="44" fill="${configOk ? `var(--primary)` : `var(--surface-container-high)`}" stroke="var(--on-surface)" stroke-width="1.5" />
+            <text x="340" y="34" text-anchor="middle" fill="${configOk ? `var(--on-primary)` : `var(--on-surface)`}" font-weight="700" font-size="12">ROUTER GATEWAY</text>
+            <text x="340" y="50" text-anchor="middle" fill="${configOk ? `var(--primary-container)` : `var(--on-surface-variant)`}" font-size="10.5">${configOk ? `Inter-VLAN Trunk AKTIF` : `Trunk Gateway MATI`}</text>
+
+            <rect x="240" y="88" width="200" height="34" fill="var(--on-surface)" />
+            <text x="340" y="109" text-anchor="middle" fill="var(--background)" font-weight="700" font-size="12">MANAGED SWITCH (VLAN 10 &amp; 20)</text>
+
+            <rect x="40" y="138" width="160" height="50" fill="var(--primary-container)" stroke="var(--tertiary)" stroke-width="1.5" />
+            <text x="120" y="159" text-anchor="middle" fill="var(--on-primary-container)" font-weight="700" font-size="12">PC-Kasir-1 (VLAN 10)</text>
+            <text x="120" y="177" text-anchor="middle" fill="var(--on-primary-container)" font-size="11">192.168.10.10</text>
+
+            <rect x="260" y="138" width="160" height="50" fill="var(--primary-container)" stroke="var(--tertiary)" stroke-width="1.5" />
+            <text x="340" y="159" text-anchor="middle" fill="var(--on-primary-container)" font-weight="700" font-size="12">PC-Kasir-2 (VLAN 10)</text>
+            <text x="340" y="177" text-anchor="middle" fill="var(--on-primary-container)" font-size="11">192.168.10.11</text>
+
+            <rect x="480" y="138" width="160" height="50" fill="var(--warning-container)" stroke="var(--data-2)" stroke-width="1.5" />
+            <text x="560" y="159" text-anchor="middle" fill="var(--on-surface)" font-weight="700" font-size="12">PC-Produksi (VLAN 20)</text>
+            <text x="560" y="177" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">192.168.20.10</text>
+          </svg>
+        `;
+      } else {
+        wrap.innerHTML = `
+          <svg viewBox="0 0 680 190" width="100%" height="auto" role="img" aria-label="Topologi Router-to-Router Static Routing antara LAN 1 Pusat dan LAN 2 Cabang">
+            <line x1="255" y1="48" x2="425" y2="48" stroke="${lineStroke}" stroke-width="2.5" ${dashAttr} class="${pulseClass}" />
+            <line x1="175" y1="70" x2="105" y2="115" stroke="var(--on-surface)" stroke-width="1.5" />
+            <line x1="175" y1="70" x2="255" y2="115" stroke="var(--on-surface)" stroke-width="1.5" />
+            <line x1="505" y1="70" x2="505" y2="115" stroke="var(--on-surface)" stroke-width="1.5" />
+
+            <rect x="95" y="24" width="160" height="46" fill="var(--primary)" />
+            <text x="175" y="45" text-anchor="middle" fill="var(--on-primary)" font-weight="700" font-size="12">ROUTER 1 (Pusat)</text>
+            <text x="175" y="61" text-anchor="middle" fill="var(--primary-container)" font-size="10.5">10.0.0.1/30</text>
+
+            <rect x="425" y="24" width="160" height="46" fill="var(--primary)" />
+            <text x="505" y="45" text-anchor="middle" fill="var(--on-primary)" font-weight="700" font-size="12">ROUTER 2 (Cabang)</text>
+            <text x="505" y="61" text-anchor="middle" fill="var(--primary-container)" font-size="10.5">10.0.0.2/30</text>
+
+            <text x="340" y="38" text-anchor="middle" fill="${lineStroke}" font-weight="700" font-size="11">${configOk ? `Static Route AKTIF` : `Static Route BELUM ADA`}</text>
+
+            <rect x="25" y="115" width="150" height="54" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5" />
+            <text x="100" y="138" text-anchor="middle" fill="var(--on-surface)" font-weight="700" font-size="12">PC-Pusat (LAN 1)</text>
+            <text x="100" y="156" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">192.168.10.10</text>
+
+            <rect x="195" y="115" width="150" height="54" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5" />
+            <text x="270" y="138" text-anchor="middle" fill="var(--on-surface)" font-weight="700" font-size="12">Server-Pusat (LAN 1)</text>
+            <text x="270" y="156" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">192.168.10.2</text>
+
+            <rect x="425" y="115" width="160" height="54" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5" />
+            <text x="505" y="138" text-anchor="middle" fill="var(--on-surface)" font-weight="700" font-size="12">PC-Cabang (LAN 2)</text>
+            <text x="505" y="156" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">192.168.20.15</text>
+          </svg>
+        `;
+      }
+    }
+
+    function runPingSimulation() {
+      const mode = appState.topoMode;
+      const cfg = topoConfigs[mode];
+      const srcSel = document.getElementById(`topo-src`);
+      const dstSel = document.getElementById(`topo-dst`);
+      const chkEl = document.getElementById(`topo-config-active`);
+      const cliEl = document.getElementById(`topo-cli-output`);
+
+      if (!cfg || !srcSel || !dstSel || !chkEl || !cliEl) return;
+
+      const src = cfg.nodes[parseInt(srcSel.value, 10) || 0];
+      const dst = cfg.nodes[parseInt(dstSel.value, 10) || 0];
+      const configOk = chkEl.checked;
+      const sameSegment = src.vlan === dst.vlan;
+
+      renderTopologySvg(true, configOk);
+
+      let success = false;
+      let reason = ``;
+
+      if (mode === `lan`) {
+        success = configOk;
+        reason = success
+          ? `Sukses! ${src.id} dan ${dst.id} berada di segmen jaringan yang sama. Switch meneruskan paket langsung berdasarkan alamat MAC.`
+          : `Gagal! Link fisik/NIC pada Switch dalam kondisi terputus. Periksa kabel UTP dan status NIC pada tahap Instalasi.`;
+      } else if (mode === `vlan`) {
+        if (sameSegment) {
+          success = true;
+          reason = `Sukses! ${src.id} dan ${dst.id} berada di ${src.vlan} yang sama, sehingga Switch meneruskannya secara lokal.`;
+        } else {
+          success = configOk;
+          reason = success
+            ? `Sukses! Karena berbeda VLAN (${src.vlan} -> ${dst.vlan}), paket diteruskan melalui Trunk ke Router Gateway terlebih dahulu.`
+            : `Request Timed Out! Switch memisahkan port VLAN 10 dan VLAN 20. Tanpa Router Gateway yang aktif, segmen berbeda tidak bisa terhubung.`;
+        }
+      } else {
+        if (sameSegment) {
+          success = true;
+          reason = `Sukses! Kedua perangkat berada di LAN 1 yang sama, sehingga paket tidak perlu melompat ke Router 2.`;
+        } else {
+          success = configOk;
+          reason = success
+            ? `Sukses! Router 1 meneruskan paket LAN 1 menuju Router 2 (10.0.0.2) melalui tabel Static Routing ke LAN 2.`
+            : `Destination Host Unreachable! Router 1 tidak memiliki rute statis menuju jaringan 192.168.20.0/24 di Router 2.`;
+        }
+      }
+
+      if (success) {
+        cliEl.textContent = `${src.id}> ping ${dst.ip}\n`
+          + `Pinging ${dst.ip} with 32 bytes of data:\n`
+          + `Reply from ${dst.ip}: bytes=32 time=2ms TTL=${sameSegment ? `128` : `126`}\n`
+          + `Reply from ${dst.ip}: bytes=32 time=1ms TTL=${sameSegment ? `128` : `126`}\n`
+          + `Packets: Sent = 2, Received = 2, Lost = 0 (0% loss)\n\n`
+          + `[DIAGNOSIS MONITORING]: ${reason}`;
+      } else {
+        cliEl.textContent = `${src.id}> ping ${dst.ip}\n`
+          + `Pinging ${dst.ip} with 32 bytes of data:\n`
+          + `Request timed out.\n`
+          + `Request timed out.\n`
+          + `Packets: Sent = 2, Received = 0, Lost = 2 (100% loss)\n\n`
+          + `[DIAGNOSIS MONITORING]: ${reason}`;
+      }
+
+      persistState();
+    }
+
+    // =========================================================================
+    // INTERACTIVE 4: CUSTOMER HANDLING ROLEPLAY
+    // =========================================================================
+
+    function selectRoleplay(idx) {
+      appState.roleplayIndex = idx;
+      appState.visitedSections.b4 = true;
+
+      for (let i = 0; i < roleplayScenarios.length; i++) {
+        const btn = document.getElementById(`rp-btn-${i}`);
+        if (btn) {
+          btn.className = i === idx ? `btn btn--active-tab` : `btn btn--secondary`;
+        }
+      }
+
+      const stage = document.getElementById(`roleplay-stage`);
+      const sc = roleplayScenarios[idx];
+      if (!stage || !sc) return;
+
+      const chosenIdx = appState.roleplayAnswers[idx];
+      const keys = [`A`, `B`, `C`];
+
+      const optionsHtml = sc.options.map(function (opt, oIdx) {
+        let cls = `quiz-option`;
+        if (chosenIdx !== undefined) {
+          if (chosenIdx === oIdx) {
+            cls += opt.score === 3 ? ` is-correct` : ` is-wrong`;
+          } else if (opt.score === 3) {
+            cls += ` is-correct`;
+          }
+        }
+        return `
+          <button type="button" class="${cls}" onclick="chooseRoleplayOption(${idx}, ${oIdx})">
+            <span class="option-key">${keys[oIdx]}</span>
+            <span>${opt.label}</span>
+          </button>
+        `;
+      }).join(``);
+
+      let fbHtml = ``;
+      if (chosenIdx !== undefined) {
+        const picked = sc.options[chosenIdx];
+        const isGood = picked.score === 3;
+        fbHtml = `
+          <div class="inset ${isGood ? `inset--positive` : `inset--error`}" style="margin-bottom: 0;">
+            <span class="inset-label">${isGood ? `Standar Budaya Mutu Terpenuhi` : `Perlu Perbaikan Sikap/Prosedur`}</span>
+            <p style="margin-bottom: 0;">${picked.feedback}</p>
+          </div>
+        `;
+      }
+
+      stage.innerHTML = `
+        <h4>${sc.title}</h4>
+        <p>${sc.context}</p>
+        <div class="quiz-options">${optionsHtml}</div>
+        ${fbHtml}
+      `;
+
+      persistState();
+    }
+
+    function chooseRoleplayOption(scIdx, optIdx) {
+      appState.roleplayAnswers[scIdx] = optIdx;
+      selectRoleplay(scIdx);
+    }
+
+    // =========================================================================
+    // INTERACTIVE 5: SUMMATIVE QUIZ & RUBRIC EVALUATION
+    // =========================================================================
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      const letters = [`A`, `B`, `C`, `D`];
+      container.innerHTML = quizQuestions.map(function (q, qIdx) {
+        const picked = appState.quizAnswers[q.id];
+        const optsHtml = q.options.map(function (optText, oIdx) {
+          let cls = `quiz-option`;
+          if (appState.quizSubmitted) {
+            if (oIdx === q.answerIndex) {
+              cls += ` is-correct`;
+            } else if (picked === oIdx && oIdx !== q.answerIndex) {
+              cls += ` is-wrong`;
+            }
+          } else if (picked === oIdx) {
+            cls += ` is-picked`;
+          }
+          return `
+            <button type="button" class="${cls}" ${appState.quizSubmitted ? `disabled` : ``} onclick="pickQuizAnswer('${q.id}', ${oIdx})">
+              <span class="option-key">${letters[oIdx]}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join(``);
+
+        let explainHtml = ``;
+        if (appState.quizSubmitted) {
+          const isRight = picked === q.answerIndex;
+          explainHtml = `
+            <div class="inset ${isRight ? `inset--positive` : `inset--error`}" style="margin-top: var(--space-sm); margin-bottom: 0;">
+              <span class="inset-label">${isRight ? `Benar` : (picked === undefined ? `Belum Dijawab` : `Kurang Tepat`)} · ${q.tp}</span>
+              <p style="margin-bottom: 0;">${q.explanation}</p>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="quiz-card">
+            <span class="inset-label">Soal ${qIdx + 1} · ${q.tp}</span>
+            <p style="font-weight: 700; margin-bottom: var(--space-sm);">${q.question}</p>
+            <div class="quiz-options">${optsHtml}</div>
+            ${explainHtml}
+          </div>
+        `;
+      }).join(``);
+
+      updateQuizBanner();
+    }
+
+    function pickQuizAnswer(qId, optIdx) {
+      if (appState.quizSubmitted) return;
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function gradeFullQuiz() {
+      appState.quizSubmitted = true;
+      renderQuiz();
+      persistState();
+    }
+
+    function updateQuizBanner() {
+      const badge = document.getElementById(`quiz-score-badge`);
+      const summary = document.getElementById(`quiz-summary-panel`);
+      const submitBtn = document.getElementById(`quiz-submit-btn`);
+
+      if (!badge || !summary) return;
+
+      if (!appState.quizSubmitted) {
+        badge.style.display = `none`;
+        summary.style.display = `none`;
+        if (submitBtn) submitBtn.disabled = false;
+        return;
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+
+      let score = 0;
+      quizQuestions.forEach(function (q) {
+        if (appState.quizAnswers[q.id] === q.answerIndex) score++;
+      });
+
+      let tier = `Baru Berkembang`;
+      let advice = `Pelajari kembali peta alur 7 grup kerja ISP dan tabel fungsi perangkat keras pada Bagian 1–3.`;
+      if (score >= 7) {
+        tier = `Mahir`;
+        advice = `Luar biasa! Anda siap merancang survei kebutuhan pelanggan dan mempraktikkan topologi jaringan di Cisco Packet Tracer.`;
+      } else if (score >= 5) {
+        tier = `Cakap`;
+        advice = `Bagus! Anda sudah memahami alur proses bisnis dan komponen jaringan. Tinjau kembali pembahasan soal yang belum tepat.`;
+      } else if (score >= 3) {
+        tier = `Layak`;
+        advice = `Cukup baik, tetapi perlu penguatan pada perbedaan peran Switch vs Router dan poin analisis kebutuhan.`;
+      }
+
+      badge.style.display = `inline-block`;
+      badge.textContent = `Skor: ${score} / ${quizQuestions.length}`;
+
+      summary.style.display = `block`;
+      summary.className = score >= 5 ? `inset inset--positive` : `inset inset--error`;
+      summary.innerHTML = `
+        <span class="inset-label">Hasil Evaluasi · Kategori Rubrik: ${tier}</span>
+        <p style="margin-bottom: 0;">Anda menjawab benar <strong>${score} dari ${quizQuestions.length} soal</strong> (${Math.round((score / quizQuestions.length) * 100)}%). ${advice}</p>
+      `;
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik sekali lagi untuk mengulang kuis`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Ulangi Kuis`;
+      }
+      appState.quizAnswers = {};
+      appState.quizSubmitted = false;
+      renderQuiz();
+      persistState();
+    }
+
+    function toggleReflection(id, checked) {
+      appState.reflections[id] = checked;
+      persistState();
+    }
+
+    // =========================================================================
+    // SIDEBAR PROGRESS, EXPORT & RESET
+    // =========================================================================
+
+    function updateSidebarProgress() {
+      let points = 0;
+      const totalPoints = 10;
+
+      if (appState.visitedSections.b1) points += 1;
+      if (appState.visitedSections.b2) points += 1;
+      if (appState.visitedSections.b3) points += 1;
+      if (appState.visitedSections.b4) points += 1;
+
+      const rpCount = Object.keys(appState.roleplayAnswers).length;
+      if (rpCount >= 2) points += 1;
+
+      let quizDone = Object.keys(appState.quizAnswers).length;
+      if (appState.quizSubmitted) points += 2;
+
+      const refCount = Object.values(appState.reflections).filter(Boolean).length;
+      if (refCount >= 3) points += 2;
+      else if (refCount >= 1) points += 1;
+
+      if (appState.ispDrillDone) points += 1;
+
+      const pct = Math.min(100, Math.round((points / totalPoints) * 100));
+
+      const pctEl = document.getElementById(`sidebar-pct-text`);
+      const fillEl = document.getElementById(`sidebar-progress-fill`);
+      const barEl = document.getElementById(`sidebar-progress-bar`);
+      const lvlEl = document.getElementById(`sidebar-level-text`);
+
+      if (pctEl) pctEl.textContent = `${pct}% Selesai`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (barEl) barEl.setAttribute(`aria-valuenow`, String(pct));
+
+      let quizScore = 0;
+      quizQuestions.forEach(function (q) {
+        if (appState.quizAnswers[q.id] === q.answerIndex) quizScore++;
+      });
+
+      if (lvlEl) {
+        if (!appState.quizSubmitted) {
+          lvlEl.textContent = `${quizDone}/8 Terjawab`;
+        } else {
+          lvlEl.textContent = `Skor Kuis ${quizScore}/8`;
+        }
+      }
+
+      const b5Status = document.getElementById(`status-b5`);
+      if (b5Status) {
+        b5Status.textContent = appState.quizSubmitted ? `${quizScore}/8` : `${quizDone}/8`;
+        b5Status.className = appState.quizSubmitted ? `toc-status toc-status--done` : `toc-status`;
+      }
+
+      [`b1`, `b2`, `b3`, `b4`].forEach(function (k) {
+        const el = document.getElementById(`status-${k}`);
+        if (el) {
+          const done = Boolean(appState.visitedSections[k]);
+          el.textContent = done ? `Dibuka` : `Aktif`;
+          el.className = done ? `toc-status toc-status--done` : `toc-status`;
+        }
+      });
+    }
+
+    function exportLearningReport() {
+      let quizScore = 0;
+      quizQuestions.forEach(function (q) {
+        if (appState.quizAnswers[q.id] === q.answerIndex) quizScore++;
+      });
+      const refCount = Object.values(appState.reflections).filter(Boolean).length;
+      const report = [
+        `LAPORAN BELAJAR MANDIRI — DASAR-DASAR TJKT KELAS X (FASE E)`,
+        `BAB 1: PROSES BISNIS DI BIDANG TJKT`,
+        `------------------------------------------------------------`,
+        `Status Kuis Sumatif      : ${appState.quizSubmitted ? `Selesai (${quizScore}/8 benar)` : `Belum dikumpulkan (${Object.keys(appState.quizAnswers).length}/8 terisi)`}`,
+        `Skenario Roleplay Selesai: ${Object.keys(appState.roleplayAnswers).length} dari 4 situasi`,
+        `Survei Pelanggan Terakhir: ${appState.survey.company} (${appState.survey.divisions} VLAN, ${appState.survey.users} pengguna)`,
+        `Refleksi Kompetensi      : ${refCount} dari 4 poin dikuasai`,
+        `------------------------------------------------------------`,
+        `Dihasilkan dari Modul Pembelajaran Interaktif TJKT Fase E.`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: report,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `laporan-belajar-tjkt-bab1.txt`
+        });
+      }
+      const fb = document.getElementById(`sidebar-feedback`);
+      if (fb) fb.textContent = `Laporan belajar diunduh (.txt).`;
+    }
+
+    function resetAllProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik lagi untuk konfirmasi reset`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset Semua Progres`;
+      }
+      appState = {
+        selectedIspStep: 0,
+        ispDrillIndex: 0,
+        ispDrillDone: false,
+        survey: {
+          company: `Perusahaan MyCakes (Produksi & Gerai Kue)`,
+          divisions: 3,
+          users: 28,
+          access: `dua_arah`,
+          branches: 2,
+          floors: 2,
+          wifi: true,
+          host: true,
+          cloud: false,
+          server: true
+        },
+        topoMode: `lan`,
+        topoConfigActive: true,
+        roleplayIndex: 0,
+        roleplayAnswers: {},
+        quizAnswers: {},
+        quizSubmitted: false,
+        reflections: {
+          'ref-1': false,
+          'ref-2': false,
+          'ref-3': false,
+          'ref-4': false
+        },
+        visitedSections: {
+          b1: true,
+          b2: false,
+          b3: false,
+          b4: false
+        }
+      };
+
+      applyStateToUI();
+      persistState();
+      const fb = document.getElementById(`sidebar-feedback`);
+      if (fb) fb.textContent = `Semua progres telah dikembalikan ke awal.`;
+    }
+
+    function applyStateToUI() {
+      selectIspStep(appState.selectedIspStep || 0);
+      renderIspDrill();
+
+      // Restore survey inputs
+      const s = appState.survey || {};
+      const compEl = document.getElementById(`srv-company`);
+      const divEl = document.getElementById(`srv-divisions`);
+      const usrEl = document.getElementById(`srv-users`);
+      const accEl = document.getElementById(`srv-access`);
+      const brEl = document.getElementById(`srv-branches`);
+      const flrEl = document.getElementById(`srv-floors`);
+      const wifiEl = document.getElementById(`srv-svc-wifi`);
+      const hostEl = document.getElementById(`srv-svc-host`);
+      const cloudEl = document.getElementById(`srv-svc-cloud`);
+      const srvEl = document.getElementById(`srv-svc-server`);
+
+      if (compEl && s.company !== undefined) compEl.value = s.company;
+      if (divEl && s.divisions !== undefined) divEl.value = s.divisions;
+      if (usrEl && s.users !== undefined) usrEl.value = s.users;
+      if (accEl && s.access !== undefined) accEl.value = s.access;
+      if (brEl && s.branches !== undefined) brEl.value = s.branches;
+      if (flrEl && s.floors !== undefined) flrEl.value = s.floors;
+      if (wifiEl && s.wifi !== undefined) wifiEl.checked = s.wifi;
+      if (hostEl && s.host !== undefined) hostEl.checked = s.host;
+      if (cloudEl && s.cloud !== undefined) cloudEl.checked = s.cloud;
+      if (srvEl && s.server !== undefined) srvEl.checked = s.server;
+
+      updateSurveyOutput();
+      setTopologyMode(appState.topoMode || `lan`);
+      selectRoleplay(appState.roleplayIndex || 0);
+      renderQuiz();
+
+      // Restore reflection checkboxes
+      [`ref-1`, `ref-2`, `ref-3`, `ref-4`].forEach(function (rId) {
+        const el = document.getElementById(rId);
+        if (el) el.checked = Boolean(appState.reflections && appState.reflections[rId]);
+      });
+
+      updateSidebarProgress();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (err) {
+          // Proceed with default state
+        }
+      }
+
+      applyStateToUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

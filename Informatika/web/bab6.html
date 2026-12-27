@@ -1,0 +1,2585 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="figure">
+  <title>Bab 6: Analisis Data — Teknik Informatika Fase E Kelas 10 SMK</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Roboto+Mono:wght@100..700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Figure style tokens */
+      --background: #ffffff;
+      --surface-container-low: #f7f7f7;
+      --surface-container: #f2f2f2;
+      --surface-container-high: #ececec;
+
+      --on-surface: #121212;
+      --on-surface-variant: #5f5f5f;
+
+      --outline: #8a8a8a;
+      --outline-variant: #e3e3e3;
+
+      --primary: #121212;
+      --on-primary: #ffffff;
+      --primary-container: #e8e8e8;
+      --on-primary-container: #121212;
+      --secondary: #1f5fa8;
+      --tertiary: #b43c0b;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #e8590c;
+      --data-2: #2f6db5;
+      --data-3: #156f54;
+      --data-4: #7b4ca0;
+      --data-context: #c4c4c4;
+
+      --font-headline: 'Schibsted Grotesk', sans-serif;
+      --font-body: 'Newsreader', serif;
+      --font-label: 'Roboto Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0;
+      --rounded-full: 0.25rem;
+
+      --ink-rule: 1px solid var(--on-surface);
+      --ink-rule-heavy: 2px solid var(--on-surface);
+      --hairline: 1px solid var(--outline-variant);
+      --outline-border: 1px solid var(--outline);
+      --grid-dash: 2 3;
+      --story-stroke: 3px;
+      --compare-stroke: 2px;
+      --context-stroke: 1.4px;
+      --bar-height: 6px;
+      --highlight-1: linear-gradient(transparent 58%, color-mix(in srgb, var(--data-1) 16%, var(--background)) 58%);
+      --highlight-2: linear-gradient(transparent 58%, color-mix(in srgb, var(--data-2) 16%, var(--background)) 58%);
+      --positive-bg: color-mix(in srgb, var(--data-3) 10%, var(--background));
+      --error-bg: color-mix(in srgb, var(--error) 8%, var(--background));
+      --warning-bg: color-mix(in srgb, var(--data-1) 10%, var(--background));
+
+      /* 3. Shared tokens */
+      --positive: #156f54;
+      --warning: #9a5200;
+      --focus: #1f5fa8;
+
+      --display-size: clamp(2.35rem, 1.4rem + 3.6vw, 4rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.2rem, 1.08rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.22vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.14vw, 0.8125rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    .prose-col {
+      max-width: 65ch;
+    }
+
+    /* Editorial masthead & opening */
+    .masthead {
+      border-top: var(--ink-rule-heavy);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+    }
+
+    .meta-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 22ch;
+    }
+
+    .deck {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.125rem, 1.04rem + 0.4vw, 1.325rem);
+      line-height: 1.48;
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 60ch;
+    }
+
+    /* Chapter quick index (scroll links, not tabs) */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+    }
+
+    .nav-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      text-decoration: none;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-jump:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .nav-jump .nav-num {
+      color: var(--tertiary);
+      font-weight: 500;
+    }
+
+    /* Stat row (ink-ruled stat blocks) */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .stat {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      border-radius: var(--rounded-lg);
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .figure-value {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--on-surface);
+      display: block;
+      margin-top: var(--space-xs);
+    }
+
+    .stat-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      display: block;
+      margin-top: var(--space-xs);
+    }
+
+    .stat-delta--blue {
+      color: var(--secondary);
+    }
+
+    .stat-delta--green {
+      color: var(--positive);
+    }
+
+    .stat-bar {
+      height: var(--bar-height);
+      background: var(--surface-container-high);
+      margin-top: var(--space-sm);
+      overflow: hidden;
+    }
+
+    .stat-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .stat-bar--blue > span { background: var(--data-2); }
+    .stat-bar--green > span { background: var(--data-3); }
+
+    /* Sections */
+    .chapter-section {
+      padding-top: var(--space-2xl);
+      border-top: var(--ink-rule);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      max-width: 65ch;
+    }
+
+    .section-kicker-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .prose-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      max-width: 65ch;
+    }
+
+    /* Color-keyed text highlights matching chart series */
+    .hl-1 {
+      background: var(--highlight-1);
+      color: var(--tertiary);
+      font-weight: 500;
+      padding: 0 var(--space-xs);
+    }
+
+    .hl-2 {
+      background: var(--highlight-2);
+      color: var(--secondary);
+      font-weight: 500;
+      padding: 0 var(--space-xs);
+    }
+
+    /* Read completion toggle */
+    .read-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--outline-border);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--label-size);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .read-toggle:hover {
+      background: var(--surface-container-low);
+    }
+
+    .read-toggle.is-done {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Editorial two-column split for prose + aside/table */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Tables (Figure rules: no vertical lines, no zebra fills, ink rule under header, hairlines between rows) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+
+    table.data-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+      border-bottom: var(--ink-rule);
+    }
+
+    table.data-table td {
+      padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+
+    table.data-table td.mono-cell,
+    table.data-table th.num-col,
+    table.data-table td.num-col {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.data-table th.num-col,
+    table.data-table td.num-col {
+      text-align: right;
+      padding-right: 0;
+    }
+
+    .code-chip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: 0.125rem var(--space-xs);
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+
+    /* Method / callout panel */
+    .method-box {
+      background: var(--surface-container-low);
+      border-top: var(--ink-rule);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .method-box .kicker {
+      color: var(--secondary);
+    }
+
+    /* Interactive lab workbench */
+    .lab-panel {
+      container-type: inline-size;
+      background: var(--surface-container-low);
+      border-top: var(--ink-rule-heavy);
+      border-bottom: var(--ink-rule);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .lab-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    .lab-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    .lab-grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    @container (min-width: 720px) {
+      .lab-grid-2 {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      }
+    }
+
+    /* Controls & Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: var(--ink-rule);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-surface-variant);
+      border-color: var(--on-surface-variant);
+    }
+
+    .btn-secondary {
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--outline-border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--on-surface);
+    }
+
+    .btn-secondary.is-selected {
+      background: var(--primary-container);
+      border-color: var(--on-surface);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Form controls with always-visible label above */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    select.field-select,
+    input.field-input {
+      min-height: 44px;
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--outline-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-lg) var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    input.field-input {
+      padding-right: var(--space-sm);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .range-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    input[type="range"].studio-slider {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Lab 1: Field inspector cards */
+    .record-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .field-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-top: var(--ink-rule);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .field-card-name {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .field-card-val {
+      font-family: var(--font-label);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      word-break: break-word;
+    }
+
+    .feedback-inline {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      line-height: 1.45;
+    }
+
+    .feedback-inline.is-ok {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    .feedback-inline.is-err {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .feedback-inline.is-warn {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    /* Lab 2: Dirty table & Python log */
+    .row-dirty {
+      background: var(--warning-bg);
+    }
+    .row-err {
+      background: var(--error-bg);
+    }
+    .cell-flag {
+      color: var(--error);
+      font-weight: 500;
+    }
+
+    .code-console {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 3px solid var(--on-surface);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.55;
+      color: var(--on-surface);
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+
+    .code-console .cm {
+      color: var(--on-surface-variant);
+    }
+
+    /* Newsroom Figure / Chart furniture */
+    .chart-figure {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .chart-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .chart-canvas-wrap {
+      width: 100%;
+      min-height: 290px;
+      margin-top: var(--space-sm);
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .gridline {
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      stroke-dasharray: var(--grid-dash);
+    }
+
+    .baseline {
+      stroke: var(--on-surface);
+      stroke-width: 1;
+    }
+
+    .axis-tick {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+    }
+
+    .series-context {
+      stroke: var(--data-context);
+      stroke-width: var(--context-stroke);
+      fill: none;
+    }
+
+    .series-compare {
+      stroke: var(--data-2);
+      stroke-width: var(--compare-stroke);
+      fill: none;
+      stroke-linejoin: round;
+    }
+
+    .series-story {
+      stroke: var(--data-1);
+      stroke-width: var(--story-stroke);
+      fill: none;
+      stroke-linejoin: round;
+    }
+
+    .series-story-end {
+      fill: var(--data-1);
+    }
+
+    .series-compare-end {
+      fill: var(--data-2);
+    }
+
+    .label-story {
+      fill: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .label-compare {
+      fill: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .label-context {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 11px;
+    }
+
+    .annotation-line {
+      stroke: var(--on-surface);
+      stroke-width: 1;
+    }
+
+    .annotation-text {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface);
+    }
+
+    .source-line {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Interactive point inspect bar */
+    .inspect-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--data-1);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    /* Lab 4: Viz chooser cards */
+    .viz-case-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .viz-case-btn {
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-top: var(--ink-rule);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .viz-case-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .viz-case-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--on-surface);
+    }
+
+    .viz-case-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+
+    .viz-case-desc {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    /* Quiz section */
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    .quiz-item {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      max-width: 70ch;
+    }
+
+    .quiz-q-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .quiz-q-text {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background: var(--background);
+      border: var(--outline-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.45;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+
+    .quiz-opt .opt-key {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      min-width: 1.5rem;
+      padding-top: 0.15rem;
+    }
+
+    .quiz-opt.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+    }
+
+    .quiz-opt.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+    }
+
+    /* Footer */
+    .doc-footer {
+      border-top: var(--ink-rule-heavy);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Draw-in animation for story path */
+    .draw-path {
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 0;
+    }
+
+    .reveal-ready {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal-ready.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .editorial-split {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
+      }
+      .lab-panel {
+        padding: var(--space-md);
+      }
+      .chart-canvas-wrap {
+        min-height: 240px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="kicker-row">
+        <span class="kicker">Bab 6 &middot; Informatika Fase E &middot; Kelas 10 SMK</span>
+        <span class="meta-tag">Kurikulum Merdeka &middot; Pembelajaran Mandiri</span>
+      </div>
+      <h1>Analisis Data: Dari Fakta Mentah Menjadi Keputusan</h1>
+      <p class="deck">
+        Panduan interaktif mengolah data di lingkungan kejuruan SMK—mulai dari memahami tipe dan privasi data, membersihkan catatan lapangan, menghitung statistik, hingga memublikasikan visualisasi yang jujur.
+      </p>
+
+      <nav class="chapter-nav" aria-label="Navigasi Sub-bab">
+        <a class="nav-jump" href="#subbab-1"><span class="nav-num">01</span> Pengertian Data</a>
+        <a class="nav-jump" href="#subbab-2"><span class="nav-num">02</span> Teknik Analisis Data</a>
+        <a class="nav-jump" href="#subbab-3"><span class="nav-num">03</span> Analisis &amp; Interpretasi</a>
+        <a class="nav-jump" href="#subbab-4"><span class="nav-num">04</span> Visualisasi &amp; Publikasi</a>
+        <a class="nav-jump" href="#latihan"><span class="nav-num">05</span> Latihan Pemahaman</a>
+      </nav>
+
+      <!-- Progress overview (ink-ruled stat blocks) -->
+      <section aria-label="Ringkasan Progres Belajar">
+        <div class="stat-row">
+          <div class="stat">
+            <span class="stat-label">Sub-bab Dipelajari</span>
+            <span class="figure-value" id="prog-chapters-val">0 / 4</span>
+            <span class="stat-delta" id="prog-chapters-note">Tandai selesai di tiap sub-bab</span>
+            <div class="stat-bar"><span id="prog-chapters-bar" style="width: 0%;"></span></div>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Aktivitas Lab Interaktif</span>
+            <span class="figure-value" id="prog-labs-val">0 / 4</span>
+            <span class="stat-delta stat-delta--blue" id="prog-labs-note">Uji coba keempat laboratorium</span>
+            <div class="stat-bar stat-bar--blue"><span id="prog-labs-bar" style="width: 0%;"></span></div>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Skor Latihan Pemahaman</span>
+            <span class="figure-value" id="prog-quiz-val">0 / 8</span>
+            <span class="stat-delta stat-delta--green" id="prog-quiz-note">Target kompeten: 75% (6 benar)</span>
+            <div class="stat-bar stat-bar--green"><span id="prog-quiz-bar" style="width: 0%;"></span></div>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <!-- SUB-BAB 1: PENGERTIAN DATA -->
+    <section id="subbab-1" class="chapter-section reveal-ready">
+      <div class="section-header">
+        <div class="section-kicker-wrap">
+          <span class="kicker">Sub-bab 01 &middot; Pengertian, Tipe &amp; Privasi Data</span>
+          <button type="button" class="read-toggle" id="btn-read-1" onclick="toggleChapterRead(1)">
+            <i data-lucide="check-circle-2" aria-hidden="true"></i>
+            <span>Tandai Selesai</span>
+          </button>
+        </div>
+        <h2>Data adalah fakta mentah yang baru bermakna setelah diberi konteks</h2>
+      </div>
+
+      <div class="editorial-split">
+        <div class="prose-stack">
+          <p>
+            Di bengkel atau laboratorium praktik SMK, kita berhadapan dengan catatan setiap hari: jumlah komponen yang terpakai, durasi pengerjaan servis, suhu mesin, hingga daftar pesanan pelanggan di Unit Produksi. Selama angka atau teks tersebut berdiri sendiri—misalnya <span class="code-chip">125000</span> atau <span class="code-chip">2026-12-14</span>—ia disebut <strong>data</strong>: sekumpulan fakta mentah yang belum memberi tahu tindakan apa yang harus diambil.
+          </p>
+          <p>
+            Ketika data tersebut dikelompokkan, dihitung, dan dikaitkan dengan konteks waktu maupun kategori, barulah ia berubah menjadi <strong>informasi</strong>—misalnya: <em>&ldquo;Pendapatan servis komputer di Unit Produksi TKJ naik 18% pada minggu ujian praktik.&rdquo;</em> Dari informasi inilah siswa dan guru pengelola unit usaha dapat mengambil keputusan yang tepat, seperti menambah stok suku cadang atau menjadwalkan petugas piket tambahan.
+          </p>
+          <p>
+            Dalam komputer, setiap potongan data memiliki <strong>tipe data</strong> agar sistem dapat memproses dan memvalidasinya dengan benar. Angka tanpa pecahan tidak boleh diperlakukan sama dengan teks biasa, sebab kita tidak bisa menjumlahkan kata atau mengurutkan tanggal secara alfabetis jika formatnya salah.
+          </p>
+        </div>
+
+        <aside class="method-box">
+          <span class="kicker">Keamanan &amp; Privasi Data (Fase E)</span>
+          <h3>Data Publik vs Data Pribadi</h3>
+          <p>
+            Tidak semua data boleh langsung dibuka atau dibagikan. Sebelum mengolah dataset pelanggan, siswa SMK wajib memisahkan <strong>data umum/operasional</strong> (jenis produk, harga, jumlah unit) dari <strong>data pribadi sensitif</strong> (nomor telepon, NIK, alamat rumah, kata sandi).
+          </p>
+          <p>
+            Praktik aman yang wajib diterapkan adalah <strong>anonimisasi</strong> atau <em>data masking</em>: menyembunyikan identitas personal sebelum file dataset dianalisis bersama tim atau dipublikasikan.
+          </p>
+        </aside>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Tipe Data</th>
+              <th>Karakteristik &amp; Fungsi</th>
+              <th>Contoh di Lingkungan SMK</th>
+              <th>Operasi yang Valid</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono-cell">Integer (int)</td>
+              <td>Bilangan bulat positif, nol, atau negatif tanpa koma desimal.</td>
+              <td class="mono-cell">12, 1042, -5</td>
+              <td>Penjumlahan, rata-rata, urutan numerik</td>
+            </tr>
+            <tr>
+              <td class="mono-cell">Floating Point (float)</td>
+              <td>Bilangan numerik yang memuat angka desimal atau pecahan.</td>
+              <td class="mono-cell">3.14, 125000.50, 0.85</td>
+              <td>Presisi pengukuran, persentase, rasio</td>
+            </tr>
+            <tr>
+              <td class="mono-cell">String (str / text)</td>
+              <td>Urutan karakter huruf, angka, dan simbol yang diperlakukan sebagai teks.</td>
+              <td class="mono-cell">"Servis Laptop", "0812-XXXX"</td>
+              <td>Pencarian pola, pengelompokan kategori</td>
+            </tr>
+            <tr>
+              <td class="mono-cell">Boolean (bool)</td>
+              <td>Nilai logika biner yang hanya memiliki dua kondisi: benar atau salah.</td>
+              <td class="mono-cell">true (Lunas), false (Belum)</td>
+              <td>Filter status, percabangan kondisi</td>
+            </tr>
+            <tr>
+              <td class="mono-cell">Date / Datetime</td>
+              <td>Penanda tanggal dan waktu standar ISO 8601 (<span class="code-chip">YYYY-MM-DD</span>).</td>
+              <td class="mono-cell">2026-12-14 09:30:00</td>
+              <td>Analisis tren harian, hitung durasi</td>
+            </tr>
+            <tr>
+              <td class="mono-cell">Array / Daftar</td>
+              <td>Kumpulan beberapa elemen berurutan dalam satu variabel.</td>
+              <td class="mono-cell">["RAM", "SSD", "Pasta"]</td>
+              <td>Menghitung item, iterasi perulangan</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INTERACTIVE LAB 1 -->
+      <div class="lab-panel" id="lab-1">
+        <div class="lab-head">
+          <div>
+            <span class="kicker">Aktivitas Interaktif 01</span>
+            <h3>Inspeksi Tipe Data &amp; Filter Privasi Unit Produksi</h3>
+            <p class="lab-subtitle">Pilih tipe data dan status privasi yang tepat untuk setiap kolom catatan transaksi Bengkel &amp; Studio SMK berikut.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="checkLab1()">Periksa Klasifikasi</button>
+            <button type="button" class="btn btn-secondary" onclick="toggleMaskLab1()" id="btn-mask-1">Pratinjau Anonimisasi</button>
+          </div>
+        </div>
+
+        <div class="record-strip" id="lab1-cards"></div>
+        <div id="lab1-summary" class="feedback-inline is-warn" role="status">
+          Pilih tipe data dan status privasi pada keenam kolom di atas, lalu klik <strong>Periksa Klasifikasi</strong>.
+        </div>
+      </div>
+    </section>
+
+    <!-- SUB-BAB 2: TEKNIK ANALISIS DATA -->
+    <section id="subbab-2" class="chapter-section reveal-ready">
+      <div class="section-header">
+        <div class="section-kicker-wrap">
+          <span class="kicker">Sub-bab 02 &middot; Siklus &amp; Teknik Pengolahan Data</span>
+          <button type="button" class="read-toggle" id="btn-read-2" onclick="toggleChapterRead(2)">
+            <i data-lucide="check-circle-2" aria-hidden="true"></i>
+            <span>Tandai Selesai</span>
+          </button>
+        </div>
+        <h2>Enam tahap siklus pengolahan data mengubah catatan berantakan menjadi siap analisis</h2>
+      </div>
+
+      <div class="prose-stack">
+        <p>
+          Sesuai Capaian Pembelajaran Fase E, pengolahan data bukanlah kegiatan sekali klik, melainkan sebuah <strong>siklus sistematis</strong>: dimulai dari (1) <em>pengumpulan data</em> (baik secara manual lewat observasi dan kuesioner maupun otomatis lewat formulir digital atau <em>web scraping</em>), (2) <em>pemodelan dan penyimpanan</em>, (3) <em>pembersihan data (data cleaning)</em>, (4) <em>transformasi dan analisis</em>, (5) <em>visualisasi dan interpretasi</em>, hingga (6) <em>publikasi</em>.
+        </p>
+        <p>
+          Di dunia kerja nyata, data mentah hampir selalu &ldquo;kotor&rdquo;. Saat siswa SMK memindahkan catatan manual dari buku pesanan ke spreadsheet atau lingkungan pemrograman seperti Google Colab dan Python, sering ditemukan baris ganda (duplikasi), kolom harga yang kosong (<em>missing value</em>), penulisan kategori yang tidak seragam (<span class="code-chip">"lunas"</span> vs <span class="code-chip">"LUNAS "</span>), hingga kesalahan ketik angka negatif. Tanpa pembersihan, hasil rata-rata atau total penjualan pasti meleset.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Teknik Pengumpulan</th>
+              <th>Cara Kerja</th>
+              <th>Contoh Penerapan di SMK</th>
+              <th>Kelebihan Utama</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Observasi Lapangan</strong></td>
+              <td>Mengamati langsung alur kerja dan mencatat temuan pada lembar kerja.</td>
+              <td>Mencatat antrean pelanggan dan proses pemesanan di Unit Produksi.</td>
+              <td>Menangkap konteks nyata yang tidak tertulis di sistem.</td>
+            </tr>
+            <tr>
+              <td><strong>Survei / Formulir Digital</strong></td>
+              <td>Mengumpulkan jawaban terstruktur dari responden via formulir daring.</td>
+              <td>Survei kepuasan alumni dan pelanggan hasil produk <em>Teaching Factory</em>.</td>
+              <td>Data langsung tersimpan terstruktur ke tabel CSV/Spreadsheet.</td>
+            </tr>
+            <tr>
+              <td><strong>Otomatisasi &amp; Web Scraping</strong></td>
+              <td>Mengambil data publik secara otomatis memakai skrip (misal Python).</td>
+              <td>Memantau daftar harga komponen hardware dari katalog marketplace.</td>
+              <td>Cepat untuk volume data besar dan dapat diulang berkala.</td>
+            </tr>
+            <tr>
+              <td><strong>Sensor / Log Sistem</strong></td>
+              <td>Perangkat mencatat aktivitas atau besaran fisik secara kontinu.</td>
+              <td>Log suhu ruang server TKJ atau catatan kunjungan web sekolah.</td>
+              <td>Objektif, real-time, dan meminimalkan salah ketik manusia.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INTERACTIVE LAB 2 -->
+      <div class="lab-panel" id="lab-2">
+        <div class="lab-head">
+          <div>
+            <span class="kicker">Aktivitas Interaktif 02</span>
+            <h3>Meja Pembersihan Data (<em>Data Cleaning Workbench</em>)</h3>
+            <p class="lab-subtitle">Dataset pesanan Unit Produksi di bawah ini memiliki 4 jenis kecacatan. Jalankan langkah pembersihan satu per satu dan amati perubahan kualitas data serta perintah Python/Pandas-nya.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="resetLab2()">Reset Data Kotor</button>
+          </div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat">
+            <span class="stat-label">Skor Kebersihan Dataset</span>
+            <span class="figure-value" id="lab2-quality-val">40%</span>
+            <span class="stat-delta" id="lab2-quality-note">4 masalah terdeteksi</span>
+            <div class="stat-bar"><span id="lab2-quality-bar" style="width: 40%;"></span></div>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Jumlah Baris Valid</span>
+            <span class="figure-value" id="lab2-rows-val">6 baris</span>
+            <span class="stat-delta stat-delta--blue" id="lab2-total-note">Total omzet: belum valid</span>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="clean-step-dup" onclick="applyCleanStep('dup')">1. Hapus Duplikat</button>
+          <button type="button" class="btn btn-secondary" id="clean-step-case" onclick="applyCleanStep('case')">2. Seragamkan Status Teks</button>
+          <button type="button" class="btn btn-secondary" id="clean-step-neg" onclick="applyCleanStep('neg')">3. Koreksi Anomali Negatif</button>
+          <button type="button" class="btn btn-secondary" id="clean-step-null" onclick="applyCleanStep('null')">4. Isi Nilai Kosong (Median)</button>
+        </div>
+
+        <div class="lab-grid-2">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Layanan</th>
+                  <th class="num-col">Biaya (Rp)</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="lab2-tbody"></tbody>
+            </table>
+          </div>
+          <div class="field-group">
+            <span class="field-label">Ekivalen Skrip Pembersihan (Python / Pandas di Google Colab)</span>
+            <pre class="code-console" id="lab2-code"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUB-BAB 3: ANALISIS DAN INTERPRETASI DATA -->
+    <section id="subbab-3" class="chapter-section reveal-ready">
+      <div class="section-header">
+        <div class="section-kicker-wrap">
+          <span class="kicker">Sub-bab 03 &middot; Analisis Statistik &amp; Interpretasi</span>
+          <button type="button" class="read-toggle" id="btn-read-3" onclick="toggleChapterRead(3)">
+            <i data-lucide="check-circle-2" aria-hidden="true"></i>
+            <span>Tandai Selesai</span>
+          </button>
+        </div>
+        <h2>Angka statistik hanya berguna jika kita mampu menafsirkan maknanya</h2>
+      </div>
+
+      <div class="prose-stack">
+        <p>
+          Setelah data bersih, tahap berikutnya adalah <strong>analisis deskriptif</strong> untuk meringkas pola dari ratusan baris catatan menjadi beberapa ukuran utama: <strong>Mean</strong> (rata-rata hitung), <strong>Median</strong> (nilai tengah setelah data diurutkan), <strong>Modus</strong> (nilai atau kategori yang paling sering muncul), dan <strong>Range</strong> (selisih nilai terbesar dengan terkecil).
+        </p>
+        <p>
+          Namun, menghitung rumus saja tidak cukup. Perhatikan grafik catatan omzet harian dua unit usaha SMK selama 10 hari kerja di bawah ini: pendapatan <span class="hl-1">Unit Cetak &amp; Desain (DKV)</span> melonjak tajam pada Hari ke-8 karena adanya pesanan borongan spanduk acara sekolah, sedangkan <span class="hl-2">Jasa Servis Hardware (TKJ)</span> bergerak lebih stabil di kisaran Rp180 ribu hingga Rp310 ribu per hari, jauh di atas rata-rata unit lain yang masih merintis.
+        </p>
+        <p>
+          Di sinilah kemampuan <strong>interpretasi data</strong> berperan: apabila pengelola DKV memakai <em>Mean</em> untuk memprediksi omzet harian normal minggu depan, hasilnya akan terlalu tinggi karena tertarik oleh satu hari borongan tersebut (<em>outlier</em> atau pencilan). Sebaliknya, <em>Median</em> memberi gambaran omzet hari biasa yang jauh lebih realistis.
+        </p>
+      </div>
+
+      <!-- NEWSROOM FIGURE: LINE COMPARISON CHART -->
+      <figure class="chart-figure">
+        <h3 class="chart-title">Omzet Harian Unit Produksi SMK Selama 10 Hari Kerja</h3>
+        <p class="chart-sub">Dalam ribuan rupiah (Rp 000) &middot; Hari ke-1 s.d. Hari ke-10 &middot; Garis abu-abu = rata-rata unit lain</p>
+
+        <div class="chart-canvas-wrap">
+          <svg id="trend-chart-svg" class="chart-svg" viewBox="0 0 760 310" role="img" aria-label="Grafik garis perbandingan omzet harian Unit Cetak DKV, Jasa Servis TKJ, dan unit lainnya"></svg>
+        </div>
+
+        <div class="inspect-strip" id="trend-inspect">
+          <span>Klik titik hari pada grafik atau pilih hari untuk inspeksi angka:</span>
+          <div class="btn-row" id="trend-day-buttons"></div>
+        </div>
+        <figcaption class="source-line">Sumber: Simulasi Data Unit Produksi SMK (adaptasi studi kasus Bab 3 Buku Siswa Informatika SMK Kelas X)</figcaption>
+      </figure>
+
+      <!-- INTERACTIVE LAB 3: OUTLIER & STATISTIC INTERPRETER -->
+      <div class="lab-panel" id="lab-3">
+        <div class="lab-head">
+          <div>
+            <span class="kicker">Aktivitas Interaktif 03</span>
+            <h3>Simulator Dampak Outlier terhadap Mean &amp; Median</h3>
+            <p class="lab-subtitle">Ubah besarnya pesanan borongan di Hari ke-8 pada Unit Cetak DKV dan amati bagaimana Mean bergeser drastis sementara Median tetap kokoh.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="setOutlierPreset(240)">Skenario Normal (240 rb)</button>
+            <button type="button" class="btn btn-secondary" onclick="setOutlierPreset(1150)">Pesanan Acara (1.150 rb)</button>
+            <button type="button" class="btn btn-secondary" onclick="setOutlierPreset(1800)">Borongan Ekstrem (1.800 rb)</button>
+          </div>
+        </div>
+
+        <div class="lab-grid-2">
+          <div class="field-group">
+            <label class="field-label" for="slider-h8">Nilai Omzet Hari ke-8 (Ribu Rupiah): <span id="h8-readout" class="code-chip">1150</span></label>
+            <input type="range" id="slider-h8" class="studio-slider" min="100" max="2000" step="10" value="1150" oninput="syncOutlierFromSlider(this.value)">
+            <label class="field-label" for="input-h8">Atau ketik angka langsung (100&ndash;2000):</label>
+            <input type="number" id="input-h8" class="field-input" min="100" max="2000" step="10" value="1150" oninput="syncOutlierFromNumber(this.value)">
+            <div id="lab3-interpretation" class="feedback-inline is-warn" role="status"></div>
+          </div>
+
+          <div class="stat-row">
+            <div class="stat">
+              <span class="stat-label">Mean (Rata-rata)</span>
+              <span class="figure-value" id="stat-mean-val">Rp321 rb</span>
+              <span class="stat-delta" id="stat-mean-delta">Sensitif terhadap outlier</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Median (Nilai Tengah)</span>
+              <span class="figure-value" id="stat-median-val">Rp225 rb</span>
+              <span class="stat-delta stat-delta--blue" id="stat-median-delta">Stabil mewakili hari normal</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Selisih Mean &minus; Median</span>
+              <span class="figure-value" id="stat-gap-val">+Rp96 rb</span>
+              <span class="stat-delta stat-delta--green" id="stat-range-val">Rentang: Rp980 rb</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUB-BAB 4: VISUALISASI DATA DAN PUBLIKASI -->
+    <section id="subbab-4" class="chapter-section reveal-ready">
+      <div class="section-header">
+        <div class="section-kicker-wrap">
+          <span class="kicker">Sub-bab 04 &middot; Visualisasi Data &amp; Publikasi Etis</span>
+          <button type="button" class="read-toggle" id="btn-read-4" onclick="toggleChapterRead(4)">
+            <i data-lucide="check-circle-2" aria-hidden="true"></i>
+            <span>Tandai Selesai</span>
+          </button>
+        </div>
+        <h2>Memilih grafik yang jujur dan memublikasikan temuan secara bertanggung jawab</h2>
+      </div>
+
+      <div class="editorial-split">
+        <div class="prose-stack">
+          <p>
+            Visualisasi data adalah jembatan terakhir agar hasil analisis mudah dicerna oleh guru, kepala jurusan, klien industri, maupun masyarakat. Pemilihan grafik tidak boleh asal terlihat menarik; ia harus mengikuti <strong>jenis pertanyaan analisisnya</strong>.
+          </p>
+          <p>
+            Gunakan <strong>diagram batang</strong> saat membandingkan jumlah antar kategori produk; gunakan <strong>diagram garis</strong> untuk memperlihatkan perubahan atau tren dari waktu ke waktu; gunakan <strong>diagram donat/lingkaran</strong> hanya jika ingin menunjukkan proporsi dari total 100% dengan sedikit kategori (maksimal 4&ndash;5 bagian); dan gunakan <strong>diagram pencar (scatter plot)</strong> untuk menguji keterkaitan dua variabel angka.
+          </p>
+          <p>
+            Saat memasuki tahap <strong>publikasi</strong>—baik melalui laporan PDF, slide presentasi, maupun papan informasi digital sekolah—ada dua etika utama yang wajib dijaga: <strong>kejujuran skala visual</strong> (jangan memotong sumbu Y pada diagram batang untuk membesar-besarkan perbedaan) dan <strong>perlindungan privasi</strong> (pastikan nama asli atau nomor kontak responden sudah disamarkan).
+          </p>
+        </div>
+
+        <aside class="method-box">
+          <span class="kicker">Daftar Periksa Publikasi Data</span>
+          <h3>4 Syarat Grafik Layak Terbit</h3>
+          <p>1. Judul menyatakan temuan utama, bukan sekadar &ldquo;Grafik Data&rdquo;.</p>
+          <p>2. Satuan ukuran dan rentang waktu tertulis jelas di subjudul atau sumbu.</p>
+          <p>3. Sumbu Y diagram batang dimulai dari angka nol (<span class="code-chip">0</span>).</p>
+          <p>4. Sumber data tercantum dan identitas pribadi telah dianonimkan.</p>
+        </aside>
+      </div>
+
+      <!-- INTERACTIVE LAB 4: VIZ STUDIO & AXIS INTEGRITY -->
+      <div class="lab-panel" id="lab-4">
+        <div class="lab-head">
+          <div>
+            <span class="kicker">Aktivitas Interaktif 04</span>
+            <h3>Studio Pemilihan Grafik &amp; Uji Kejujuran Skala</h3>
+            <p class="lab-subtitle">Pilih kasus data SMK di bawah, tentukan jenis grafik yang paling tepat, lalu uji efek pemotongan sumbu Y pada publikasi laporan.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="exportLab4Csv()">
+              <i data-lucide="download" aria-hidden="true"></i>
+              <span>Ekspor Dataset Kasus (.CSV)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="viz-case-list" id="viz-case-selector"></div>
+
+        <div class="lab-grid-2">
+          <div class="prose-stack">
+            <div class="field-group">
+              <span class="field-label">Pilih Jenis Grafik Terbaik untuk Kasus Ini:</span>
+              <div class="btn-row">
+                <button type="button" class="btn btn-secondary" id="viz-type-bar" onclick="selectVizType('bar')">Diagram Batang</button>
+                <button type="button" class="btn btn-secondary" id="viz-type-line" onclick="selectVizType('line')">Diagram Garis</button>
+                <button type="button" class="btn btn-secondary" id="viz-type-donut" onclick="selectVizType('donut')">Diagram Proporsi</button>
+              </div>
+            </div>
+
+            <div id="viz-feedback" class="feedback-inline is-warn" role="status">
+              Pilih jenis grafik di atas untuk melihat evaluasi kesesuaiannya.
+            </div>
+
+            <div class="field-group" id="axis-integrity-box">
+              <span class="field-label">Simulasi Etika Publikasi (Uji Kejujuran Sumbu Y):</span>
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary" id="btn-axis-honest" onclick="setAxisMode('honest')">Skala Jujur (Mulai dari 0)</button>
+                <button type="button" class="btn btn-secondary" id="btn-axis-truncated" onclick="setAxisMode('truncated')">Skala Terpotong (Menyesatkan)</button>
+              </div>
+              <p class="lab-subtitle" id="axis-note"></p>
+            </div>
+          </div>
+
+          <figure class="chart-figure">
+            <h4 class="chart-title" id="viz-chart-title">Pratinjau Grafik Kasus</h4>
+            <p class="chart-sub" id="viz-chart-sub"></p>
+            <div class="chart-canvas-wrap">
+              <svg id="viz-studio-svg" class="chart-svg" viewBox="0 0 460 270" role="img" aria-label="Pratinjau visualisasi data kasus SMK"></svg>
+            </div>
+            <figcaption class="source-line" id="viz-chart-source"></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 5: LATIHAN PEMAHAMAN -->
+    <section id="latihan" class="chapter-section reveal-ready">
+      <div class="section-header">
+        <div class="section-kicker-wrap">
+          <span class="kicker">Evaluasi &middot; Latihan Pemahaman Siswa SMK</span>
+          <button type="button" class="btn btn-secondary" id="btn-reset-quiz" onclick="resetQuiz(this)">Ulangi Latihan</button>
+        </div>
+        <h2>Uji pemahaman analisis data melalui 8 studi kasus kejuruan</h2>
+        <p class="deck">Pilih satu jawaban terbaik untuk setiap soal. Umpan balik konsep langsung muncul dan progres nilai Anda tersimpan otomatis.</p>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat">
+          <span class="stat-label">Soal Terjawab</span>
+          <span class="figure-value" id="quiz-answered-val">0 / 8</span>
+          <span class="stat-delta" id="quiz-status-note">Belum dimulai</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Jawaban Benar</span>
+          <span class="figure-value" id="quiz-score-val">0%</span>
+          <span class="stat-delta stat-delta--green" id="quiz-pass-note">Minimal 75% untuk tuntas</span>
+          <div class="stat-bar stat-bar--green"><span id="quiz-score-bar" style="width: 0%;"></span></div>
+        </div>
+      </div>
+
+      <div class="quiz-list" id="quiz-container"></div>
+    </section>
+
+    <!-- FOOTER / SOURCES -->
+    <footer class="doc-footer">
+      <strong>Sumber Materi &amp; Rujukan Kurikulum (ditulis ulang untuk pembelajaran interaktif):</strong>
+      <span>Buku Siswa Informatika untuk SMK/MAK Kelas X Semester 2 (Kemendikbudristek, 2023) &middot; Capaian Pembelajaran Informatika Fase E (BSKAP Nomor 046/H/KR/2025) &middot; Alur Tujuan Pembelajaran (ATP) Elemen Analisis Data Fase E.</span>
+      <span>Seluruh data studi kasus Unit Produksi SMK pada modul ini merupakan simulasi edukatif untuk latihan analisis.</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // STATE MANAGEMENT (notebookAppApi + safe fallback)
+    // =========================================================================
+    const appState = {
+      chaptersRead: [],
+      labsCompleted: [],
+      lab1Selections: {},
+      lab2Cleaned: { dup: false, case: false, neg: false, null: false },
+      lab3H8: 1150,
+      lab4CaseIdx: 0,
+      lab4VizType: 'bar',
+      lab4AxisMode: 'honest',
+      quizAnswers: {}
+    };
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    function markLabDone(labId) {
+      if (appState.labsCompleted.indexOf(labId) === -1) {
+        appState.labsCompleted.push(labId);
+        updateProgressHeader();
+        persistState();
+      }
+    }
+
+    function toggleChapterRead(num) {
+      const idx = appState.chaptersRead.indexOf(num);
+      if (idx === -1) {
+        appState.chaptersRead.push(num);
+      } else {
+        appState.chaptersRead.splice(idx, 1);
+      }
+      renderChapterReadButtons();
+      updateProgressHeader();
+      persistState();
+    }
+
+    function renderChapterReadButtons() {
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById('btn-read-' + i);
+        if (!btn) continue;
+        const done = appState.chaptersRead.indexOf(i) !== -1;
+        btn.classList.toggle('is-done', done);
+        const span = btn.querySelector('span');
+        if (span) span.textContent = done ? `Selesai Dipelajari` : `Tandai Selesai`;
+      }
+    }
+
+    function updateProgressHeader() {
+      const chapCount = appState.chaptersRead.length;
+      const labCount = appState.labsCompleted.length;
+      const quizCorrect = computeQuizCorrect();
+
+      const cVal = document.getElementById('prog-chapters-val');
+      const cBar = document.getElementById('prog-chapters-bar');
+      const cNote = document.getElementById('prog-chapters-note');
+      if (cVal) cVal.textContent = `${chapCount} / 4`;
+      if (cBar) cBar.style.width = `${(chapCount / 4) * 100}%`;
+      if (cNote) cNote.textContent = chapCount === 4 ? `Semua sub-bab telah dipelajari` : `Tandai selesai di tiap sub-bab`;
+
+      const lVal = document.getElementById('prog-labs-val');
+      const lBar = document.getElementById('prog-labs-bar');
+      const lNote = document.getElementById('prog-labs-note');
+      if (lVal) lVal.textContent = `${labCount} / 4`;
+      if (lBar) lBar.style.width = `${(labCount / 4) * 100}%`;
+      if (lNote) lNote.textContent = labCount === 4 ? `Keempat laboratorium telah diselesaikan` : `Uji coba keempat laboratorium`;
+
+      const qVal = document.getElementById('prog-quiz-val');
+      const qBar = document.getElementById('prog-quiz-bar');
+      const qNote = document.getElementById('prog-quiz-note');
+      if (qVal) qVal.textContent = `${quizCorrect} / ${quizData.length}`;
+      if (qBar) qBar.style.width = `${(quizCorrect / quizData.length) * 100}%`;
+      if (qNote) {
+        const pct = Math.round((quizCorrect / quizData.length) * 100);
+        qNote.textContent = pct >= 75 ? `Tuntas (${pct}%) — Kompeten` : `Target kompeten: 75% (6 benar)`;
+      }
+    }
+
+    // =========================================================================
+    // LAB 1: DATA TYPES & PRIVACY MASKING
+    // =========================================================================
+    const lab1Fields = [
+      {
+        id: `id_nota`,
+        label: `id_nota`,
+        raw: `1042`,
+        masked: `1042`,
+        correctType: `int`,
+        correctPrivacy: `publik`,
+        hint: `Nomor urut bilangan bulat tanpa desimal, tidak mengandung identitas pribadi.`
+      },
+      {
+        id: `nama_pelanggan`,
+        label: `nama_pelanggan`,
+        raw: `"Raka Pratama"`,
+        masked: `"R*** P******"`,
+        correctType: `string`,
+        correctPrivacy: `pribadi`,
+        hint: `Teks nama lengkap seseorang termasuk data pribadi yang perlu disamarkan saat publikasi.`
+      },
+      {
+        id: `no_whatsapp`,
+        label: `no_whatsapp`,
+        raw: `"0812-3456-7890"`,
+        masked: `"0812-XXXX-7890"`,
+        correctType: `string`,
+        correctPrivacy: `pribadi`,
+        hint: `Nomor telepon disimpan sebagai string (agar angka 0 di depan dan tanda hubung tidak hilang) dan bersifat pribadi.`
+      },
+      {
+        id: `biaya_servis`,
+        label: `biaya_servis`,
+        raw: `125000.50`,
+        masked: `125000.50`,
+        correctType: `float`,
+        correctPrivacy: `publik`,
+        hint: `Mengandung angka desimal (.50) sehingga bertipe float dan aman dianalisis secara agregat.`
+      },
+      {
+        id: `status_lunas`,
+        label: `status_lunas`,
+        raw: `true`,
+        masked: `true`,
+        correctType: `bool`,
+        correctPrivacy: `publik`,
+        hint: `Hanya bernilai benar/salah (true/false) untuk menandai status pembayaran.`
+      },
+      {
+        id: `tanggal_masuk`,
+        label: `tanggal_masuk`,
+        raw: `"2026-12-14"`,
+        masked: `"2026-12-14"`,
+        correctType: `date`,
+        correctPrivacy: `publik`,
+        hint: `Format ISO 8601 YYYY-MM-DD dipakai untuk tipe data tanggal (date).`
+      }
+    ];
+
+    let lab1MaskPreview = false;
+
+    function renderLab1() {
+      const wrap = document.getElementById('lab1-cards');
+      if (!wrap) return;
+      wrap.innerHTML = lab1Fields.map(function(f) {
+        const sel = appState.lab1Selections[f.id] || { type: '', privacy: '' };
+        const displayVal = lab1MaskPreview ? f.masked : f.raw;
+        return `
+          <div class="field-card" id="card-${f.id}">
+            <span class="field-card-name">Kolom: ${f.label}</span>
+            <span class="field-card-val">${displayVal}</span>
+            <div class="field-group">
+              <label class="field-label" for="type-${f.id}">Tipe Data</label>
+              <select class="field-select" id="type-${f.id}" onchange="updateLab1Sel('${f.id}', 'type', this.value)">
+                <option value="">-- Pilih Tipe --</option>
+                <option value="int" ${sel.type === 'int' ? 'selected' : ''}>Integer (int)</option>
+                <option value="float" ${sel.type === 'float' ? 'selected' : ''}>Floating Point (float)</option>
+                <option value="string" ${sel.type === 'string' ? 'selected' : ''}>String (str)</option>
+                <option value="bool" ${sel.type === 'bool' ? 'selected' : ''}>Boolean (bool)</option>
+                <option value="date" ${sel.type === 'date' ? 'selected' : ''}>Date (tanggal)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="priv-${f.id}">Klasifikasi Privasi</label>
+              <select class="field-select" id="priv-${f.id}" onchange="updateLab1Sel('${f.id}', 'privacy', this.value)">
+                <option value="">-- Pilih Status --</option>
+                <option value="publik" ${sel.privacy === 'publik' ? 'selected' : ''}>Operasional / Aman</option>
+                <option value="pribadi" ${sel.privacy === 'pribadi' ? 'selected' : ''}>Pribadi / Perlu Masking</option>
+              </select>
+            </div>
+            <div id="fb-${f.id}" class="feedback-inline" style="display:none;"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateLab1Sel(id, key, val) {
+      if (!appState.lab1Selections[id]) {
+        appState.lab1Selections[id] = { type: '', privacy: '' };
+      }
+      appState.lab1Selections[id][key] = val;
+      persistState();
+    }
+
+    function toggleMaskLab1() {
+      lab1MaskPreview = !lab1MaskPreview;
+      const btn = document.getElementById('btn-mask-1');
+      if (btn) btn.textContent = lab1MaskPreview ? `Tampilkan Data Asli` : `Pratinjau Anonimisasi`;
+      renderLab1();
+    }
+
+    function checkLab1() {
+      let correctCount = 0;
+      let filledCount = 0;
+      lab1Fields.forEach(function(f) {
+        const sel = appState.lab1Selections[f.id] || { type: '', privacy: '' };
+        const fb = document.getElementById('fb-' + f.id);
+        if (!fb) return;
+        if (!sel.type || !sel.privacy) {
+          fb.style.display = 'block';
+          fb.className = 'feedback-inline is-warn';
+          fb.textContent = `Lengkapi tipe data dan status privasi.`;
+          return;
+        }
+        filledCount++;
+        if (sel.type === f.correctType && sel.privacy === f.correctPrivacy) {
+          correctCount++;
+          fb.style.display = 'block';
+          fb.className = 'feedback-inline is-ok';
+          fb.textContent = `Tepat. ${f.hint}`;
+        } else {
+          fb.style.display = 'block';
+          fb.className = 'feedback-inline is-err';
+          fb.textContent = `Perlu diperbaiki: tipe seharusnya ${f.correctType}, status ${f.correctPrivacy === 'pribadi' ? 'Pribadi/Masking' : 'Operasional'}.`;
+        }
+      });
+
+      const sum = document.getElementById('lab1-summary');
+      if (!sum) return;
+      if (filledCount < lab1Fields.length) {
+        sum.className = 'feedback-inline is-warn';
+        sum.textContent = `Baru ${filledCount} dari ${lab1Fields.length} kolom yang diisi lengkap.`;
+      } else if (correctCount === lab1Fields.length) {
+        sum.className = 'feedback-inline is-ok';
+        sum.textContent = `Sempurna! Semua 6 kolom berhasil diklasifikasikan dengan tepat dan siap dianonimisasi.`;
+        markLabDone('lab1');
+      } else {
+        sum.className = 'feedback-inline is-err';
+        sum.textContent = `${correctCount} dari ${lab1Fields.length} kolom sudah benar. Periksa catatan pada kartu yang bertanda merah.`;
+      }
+    }
+
+    // =========================================================================
+    // LAB 2: DATA CLEANING WORKBENCH
+    // =========================================================================
+    const rawDirtyRows = [
+      { id: `UP-01`, layanan: `Cetak Banner 2x1m`, biaya: 85000, status: `Lunas`, isDup: false },
+      { id: `UP-02`, layanan: `Instal Ulang OS`, biaya: 100000, status: `lunas `, isDup: false },
+      { id: `UP-02`, layanan: `Instal Ulang OS`, biaya: 100000, status: `lunas `, isDup: true },
+      { id: `UP-03`, layanan: `Ganti Pasta Termal`, biaya: -50000, status: `LUNAS`, isDup: false },
+      { id: `UP-04`, layanan: `Desain Kemasan Produk`, biaya: null, status: `Pending`, isDup: false },
+      { id: `UP-05`, layanan: `Krimping Kabel LAN`, biaya: 60000, status: `Lunas`, isDup: false }
+    ];
+
+    function applyCleanStep(stepKey) {
+      appState.lab2Cleaned[stepKey] = !appState.lab2Cleaned[stepKey];
+      renderLab2();
+      const c = appState.lab2Cleaned;
+      if (c.dup && c.case && c.neg && c.null) {
+        markLabDone('lab2');
+      }
+      persistState();
+    }
+
+    function resetLab2() {
+      appState.lab2Cleaned = { dup: false, case: false, neg: false, null: false };
+      renderLab2();
+      persistState();
+    }
+
+    function renderLab2() {
+      const c = appState.lab2Cleaned;
+      let rows = rawDirtyRows.map(function(r) {
+        return { id: r.id, layanan: r.layanan, biaya: r.biaya, status: r.status, isDup: r.isDup };
+      });
+
+      if (c.dup) {
+        rows = rows.filter(function(r) { return !r.isDup; });
+      }
+      if (c.case) {
+        rows.forEach(function(r) {
+          const clean = r.status.trim().toLowerCase();
+          r.status = clean.charAt(0).toUpperCase() + clean.slice(1);
+        });
+      }
+      if (c.neg) {
+        rows.forEach(function(r) {
+          if (r.biaya !== null && r.biaya < 0) r.biaya = Math.abs(r.biaya);
+        });
+      }
+      if (c.null) {
+        // Median of valid positive rows [60000, 85000, 100000] or with 50000 = 85000
+        rows.forEach(function(r) {
+          if (r.biaya === null) r.biaya = 85000;
+        });
+      }
+
+      const tbody = document.getElementById('lab2-tbody');
+      if (tbody) {
+        tbody.innerHTML = rows.map(function(r) {
+          const hasDup = r.isDup && !c.dup;
+          const hasNeg = r.biaya !== null && r.biaya < 0;
+          const hasNull = r.biaya === null;
+          const hasCase = r.status !== r.status.trim() || (r.status !== `Lunas` && r.status !== `Pending`);
+          const rowCls = (hasNeg || hasNull) ? `row-err` : (hasDup || hasCase ? `row-dirty` : ``);
+
+          const biayaText = hasNull
+            ? `<span class="cell-flag">NULL (kosong)</span>`
+            : (hasNeg ? `<span class="cell-flag">${r.biaya.toLocaleString('id-ID')}</span>` : r.biaya.toLocaleString('id-ID'));
+
+          const statusText = hasCase
+            ? `<span class="cell-flag">"${r.status}"</span>`
+            : r.status;
+
+          return `
+            <tr class="${rowCls}">
+              <td class="mono-cell">${r.id}${hasDup ? ' (duplikat)' : ''}</td>
+              <td>${r.layanan}</td>
+              <td class="num-col">${biayaText}</td>
+              <td class="mono-cell">${statusText}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // Button states
+      const mapBtn = {
+        dup: document.getElementById('clean-step-dup'),
+        case: document.getElementById('clean-step-case'),
+        neg: document.getElementById('clean-step-neg'),
+        null: document.getElementById('clean-step-null')
+      };
+      Object.keys(mapBtn).forEach(function(k) {
+        if (mapBtn[k]) mapBtn[k].classList.toggle('is-selected', c[k]);
+      });
+
+      const doneCount = [c.dup, c.case, c.neg, c.null].filter(Boolean).length;
+      const pct = 40 + doneCount * 15;
+      const qVal = document.getElementById('lab2-quality-val');
+      const qBar = document.getElementById('lab2-quality-bar');
+      const qNote = document.getElementById('lab2-quality-note');
+      const rVal = document.getElementById('lab2-rows-val');
+      const tNote = document.getElementById('lab2-total-note');
+
+      if (qVal) qVal.textContent = `${pct}%`;
+      if (qBar) qBar.style.width = `${pct}%`;
+      if (qNote) {
+        const rem = 4 - doneCount;
+        qNote.textContent = rem === 0 ? `Dataset bersih — siap dianalisis` : `${rem} masalah masih tersisa`;
+      }
+      if (rVal) rVal.textContent = `${rows.length} baris`;
+      if (tNote) {
+        if (doneCount === 4) {
+          const sum = rows.reduce(function(acc, cur) { return acc + (cur.biaya || 0); }, 0);
+          tNote.textContent = `Total omzet valid: Rp${sum.toLocaleString('id-ID')}`;
+        } else {
+          tNote.textContent = `Total omzet: belum valid`;
+        }
+      }
+
+      const codeEl = document.getElementById('lab2-code');
+      if (codeEl) {
+        const lines = [
+          `import pandas as pd`,
+          `df = pd.read_csv('pesanan_unit_produksi.csv')`,
+          ``,
+          c.dup
+            ? `df = df.drop_duplicates(subset=['id'])   # Duplikat UP-02 dihapus`
+            : `# [1] Belum hapus baris duplikat`,
+          c.case
+            ? `df['status'] = df['status'].str.strip().str.title()   # Teks seragam`
+            : `# [2] Belum seragamkan huruf & spasi status`,
+          c.neg
+            ? `df['biaya'] = df['biaya'].abs()   # Koreksi nilai negatif -50000`
+            : `# [3] Masih terdapat nilai negatif (-50000)`,
+          c.null
+            ? `df['biaya'] = df['biaya'].fillna(df['biaya'].median())   # Imputasi median`
+            : `# [4] Masih terdapat nilai kosong (NaN)`
+        ];
+        codeEl.textContent = lines.join('\n');
+      }
+    }
+
+    // =========================================================================
+    // SUB-BAB 3: TREND CHART + LAB 3 OUTLIER SIMULATOR
+    // =========================================================================
+    const days = [`H1`, `H2`, `H3`, `H4`, `H5`, `H6`, `H7`, `H8`, `H9`, `H10`];
+    const baseDkv = [190, 210, 230, 170, 240, 260, 220, 1150, 230, 250];
+    const tkjSeries = [210, 240, 255, 230, 280, 270, 290, 310, 285, 300];
+    const contextSeries1 = [110, 125, 130, 120, 145, 150, 140, 155, 145, 160];
+    const contextSeries2 = [95, 100, 115, 105, 110, 120, 115, 125, 130, 125];
+    let selectedTrendDay = 7; // index 7 = H8
+
+    function buildTrendChart() {
+      const svg = document.getElementById('trend-chart-svg');
+      if (!svg) return;
+
+      const dkv = baseDkv.slice();
+      dkv[7] = appState.lab3H8;
+
+      const W = 760, H = 310;
+      const padL = 54, padR = 138, padT = 26, padB = 36;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const maxVal = Math.max(1400, Math.ceil(Math.max.apply(null, dkv) / 200) * 200);
+
+      function xPos(i) {
+        return padL + (i / (days.length - 1)) * plotW;
+      }
+      function yPos(v) {
+        return padT + plotH - (v / maxVal) * plotH;
+      }
+
+      const gridSteps = [0, Math.round(maxVal * 0.25), Math.round(maxVal * 0.5), Math.round(maxVal * 0.75), maxVal];
+      let out = '';
+
+      // Gridlines & Y ticks
+      gridSteps.forEach(function(val) {
+        const y = yPos(val);
+        out += `<line x1="${padL}" y1="${y}" x2="${padL + plotW}" y2="${y}" class="${val === 0 ? 'baseline' : 'gridline'}" />`;
+        out += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" class="axis-tick">${val}</text>`;
+      });
+
+      // X ticks
+      days.forEach(function(d, i) {
+        const x = xPos(i);
+        out += `<text x="${x}" y="${padT + plotH + 20}" text-anchor="middle" class="axis-tick">${d}</text>`;
+      });
+
+      function makePath(arr) {
+        return arr.map(function(v, i) {
+          return (i === 0 ? 'M' : 'L') + xPos(i).toFixed(1) + ',' + yPos(v).toFixed(1);
+        }).join(' ');
+      }
+
+      // Gray context series
+      out += `<path d="${makePath(contextSeries1)}" class="series-context" />`;
+      out += `<path d="${makePath(contextSeries2)}" class="series-context" />`;
+      out += `<text x="${xPos(9) + 8}" y="${yPos(contextSeries1[9]) + 4}" class="label-context">Unit lain (rata-rata)</text>`;
+
+      // Comparison blue (TKJ)
+      out += `<path d="${makePath(tkjSeries)}" class="series-compare" />`;
+      out += `<circle cx="${xPos(9)}" cy="${yPos(tkjSeries[9])}" r="4" class="series-compare-end" />`;
+      out += `<text x="${xPos(9) + 8}" y="${yPos(tkjSeries[9]) + 4}" class="label-compare">Servis TKJ</text>`;
+
+      // Story orange (DKV)
+      out += `<path d="${makePath(dkv)}" class="series-story draw-path" />`;
+      out += `<circle cx="${xPos(9)}" cy="${yPos(dkv[9])}" r="4.5" class="series-story-end" />`;
+      out += `<text x="${xPos(9) + 8}" y="${yPos(dkv[9]) + 4}" class="label-story">Cetak DKV</text>`;
+
+      // Annotation on H8 spike if > 500
+      if (dkv[7] >= 500) {
+        const ax = xPos(7), ay = yPos(dkv[7]);
+        const labelX = ax - 24;
+        const labelY = Math.max(14, ay - 12);
+        out += `<line x1="${ax}" y1="${ay}" x2="${labelX}" y2="${labelY + 3}" class="annotation-line" />`;
+        out += `<text x="${labelX - 4}" y="${labelY}" text-anchor="end" class="annotation-text">Outlier H8: Rp${dkv[7]} rb</text>`;
+      }
+
+      // Interactive focus vertical marker & clickable circles
+      const sx = xPos(selectedTrendDay);
+      out += `<line x1="${sx}" y1="${padT}" x2="${sx}" y2="${padT + plotH}" class="annotation-line" stroke-dasharray="3 3" />`;
+
+      days.forEach(function(d, i) {
+        const cx = xPos(i);
+        const cyDkv = yPos(dkv[i]);
+        const cyTkj = yPos(tkjSeries[i]);
+        const isSel = i === selectedTrendDay;
+        out += `<circle cx="${cx}" cy="${cyDkv}" r="${isSel ? 6 : 4}" fill="var(--data-1)" stroke="var(--background)" stroke-width="1.5" style="cursor:pointer;" onclick="selectTrendDay(${i})" />`;
+        out += `<circle cx="${cx}" cy="${cyTkj}" r="${isSel ? 5.5 : 3.5}" fill="var(--data-2)" stroke="var(--background)" stroke-width="1.5" style="cursor:pointer;" onclick="selectTrendDay(${i})" />`;
+      });
+
+      svg.innerHTML = out;
+      renderTrendInspect(dkv);
+    }
+
+    function selectTrendDay(idx) {
+      selectedTrendDay = idx;
+      buildTrendChart();
+    }
+
+    function renderTrendInspect(dkv) {
+      const strip = document.getElementById('trend-inspect');
+      if (!strip) return;
+      const d = days[selectedTrendDay];
+      const vDkv = dkv[selectedTrendDay];
+      const vTkj = tkjSeries[selectedTrendDay];
+      const btns = days.map(function(day, idx) {
+        const active = idx === selectedTrendDay ? 'is-selected' : '';
+        return `<button type="button" class="btn btn-secondary ${active}" style="min-height:44px;padding:var(--space-xs) var(--space-sm);font-size:var(--label-size);" onclick="selectTrendDay(${idx})">${day}</button>`;
+      }).join('');
+
+      strip.innerHTML = `
+        <span><strong>${d}</strong> &mdash; Cetak DKV: <strong>Rp${vDkv} rb</strong> &middot; Servis TKJ: <strong>Rp${vTkj} rb</strong></span>
+        <div class="btn-row">${btns}</div>
+      `;
+    }
+
+    function updateLab3Stats() {
+      const arr = baseDkv.slice();
+      arr[7] = appState.lab3H8;
+
+      const n = arr.length;
+      const sum = arr.reduce(function(a, b) { return a + b; }, 0);
+      const mean = Math.round(sum / n);
+
+      const sorted = arr.slice().sort(function(a, b) { return a - b; });
+      const median = Math.round((sorted[4] + sorted[5]) / 2);
+      const range = sorted[n - 1] - sorted[0];
+      const gap = mean - median;
+
+      const rOut = document.getElementById('h8-readout');
+      const mVal = document.getElementById('stat-mean-val');
+      const medVal = document.getElementById('stat-median-val');
+      const gVal = document.getElementById('stat-gap-val');
+      const rVal = document.getElementById('stat-range-val');
+      const interp = document.getElementById('lab3-interpretation');
+
+      if (rOut) rOut.textContent = `${appState.lab3H8}`;
+      if (mVal) mVal.textContent = `Rp${mean} rb`;
+      if (medVal) medVal.textContent = `Rp${median} rb`;
+      if (gVal) gVal.textContent = `${gap >= 0 ? '+' : ''}Rp${gap} rb`;
+      if (rVal) rVal.textContent = `Rentang: Rp${range} rb`;
+
+      if (interp) {
+        if (Math.abs(gap) >= 40) {
+          interp.className = 'feedback-inline is-warn';
+          interp.textContent = `Interpretasi: Terdapat selisih Rp${Math.abs(gap)} rb antara Mean dan Median akibat outlier Hari ke-8. Gunakan Median (Rp${median} rb) untuk memperkirakan omzet hari normal.`;
+        } else {
+          interp.className = 'feedback-inline is-ok';
+          interp.textContent = `Interpretasi: Mean (Rp${mean} rb) dan Median (Rp${median} rb) berdekatan karena distribusi omzet seragam tanpa outlier ekstrem.`;
+        }
+      }
+      buildTrendChart();
+    }
+
+    function syncOutlierFromSlider(val) {
+      const num = Math.max(100, Math.min(2000, Number(val) || 100));
+      appState.lab3H8 = num;
+      const inp = document.getElementById('input-h8');
+      if (inp) inp.value = num;
+      updateLab3Stats();
+      markLabDone('lab3');
+      persistState();
+    }
+
+    function syncOutlierFromNumber(val) {
+      const num = Math.max(100, Math.min(2000, Number(val) || 100));
+      appState.lab3H8 = num;
+      const sld = document.getElementById('slider-h8');
+      if (sld) sld.value = num;
+      updateLab3Stats();
+      markLabDone('lab3');
+      persistState();
+    }
+
+    function setOutlierPreset(val) {
+      appState.lab3H8 = val;
+      const sld = document.getElementById('slider-h8');
+      const inp = document.getElementById('input-h8');
+      if (sld) sld.value = val;
+      if (inp) inp.value = val;
+      updateLab3Stats();
+      markLabDone('lab3');
+      persistState();
+    }
+
+    // =========================================================================
+    // LAB 4: VIZ STUDIO & Y-AXIS HONESTY
+    // =========================================================================
+    const vizCases = [
+      {
+        title: `Perbandingan Nilai Uji Kompetensi 4 Kelas`,
+        desc: `Membandingkan rata-rata skor praktik antar kelas kejuruan.`,
+        bestType: `bar`,
+        unit: `Skor rata-rata (skala 0–100)`,
+        source: `Simulasi Nilai Uji Kompetensi Kejuruan SMK`,
+        labels: [`X TKJ 1`, `X TKJ 2`, `X RPL 1`, `X DKV 1`],
+        values: [82, 85, 84, 86],
+        truncatedMin: 78,
+        whyCorrect: `Tepat! Diagram batang ideal untuk membandingkan besaran antar kategori kelas secara langsung.`,
+        whyWrong: `Kurang sesuai: untuk membandingkan beberapa kategori terpisah tanpa urutan waktu, Diagram Batang jauh lebih akurat.`
+      },
+      {
+        title: `Tren Pengunjung Web Portal SMK (Jan–Jun)`,
+        desc: `Melihat arah kenaikan atau penurunan kunjungan tiap bulan.`,
+        bestType: `line`,
+        unit: `Jumlah kunjungan bulanan (ribuan sesi)`,
+        source: `Log Analitik Portal Akademik SMK`,
+        labels: [`Jan`, `Feb`, `Mar`, `Apr`, `Mei`, `Jun`],
+        values: [42, 48, 53, 51, 64, 72],
+        truncatedMin: 35,
+        whyCorrect: `Tepat! Diagram garis menegaskan kontinuitas tren naik dari bulan ke bulan.`,
+        whyWrong: `Kurang sesuai: data berurutan waktu (time series) paling jelas dibaca menggunakan Diagram Garis.`
+      },
+      {
+        title: `Komposisi Jalur Lulusan SMK`,
+        desc: `Menunjukkan porsi bagian dari total 100% lulusan.`,
+        bestType: `donut`,
+        unit: `Persentase lulusan (%) — Total 100%`,
+        source: `Data Penelusuran Tamatan (BKK) SMK`,
+        labels: [`Bekerja`, `Kuliah`, `Wirausaha`, `Lainnya`],
+        values: [58, 22, 15, 5],
+        truncatedMin: 0,
+        whyCorrect: `Tepat! Terdapat 4 kategori yang membentuk total 100%, sehingga Diagram Proporsi efektif dibaca.`,
+        whyWrong: `Kurang sesuai: karena tujuannya melihat kontribusi bagian terhadap keseluruhan 100% dengan 4 kategori, Diagram Proporsi lebih cocok.`
+      }
+    ];
+
+    function renderLab4Cases() {
+      const wrap = document.getElementById('viz-case-selector');
+      if (!wrap) return;
+      wrap.innerHTML = vizCases.map(function(c, idx) {
+        const active = idx === appState.lab4CaseIdx ? 'is-active' : '';
+        return `
+          <button type="button" class="viz-case-btn ${active}" onclick="selectVizCase(${idx})">
+            <span class="kicker">Kasus 0${idx + 1}</span>
+            <span class="viz-case-title">${c.title}</span>
+            <span class="viz-case-desc">${c.desc}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectVizCase(idx) {
+      appState.lab4CaseIdx = idx;
+      renderLab4Cases();
+      renderLab4Chart();
+      persistState();
+    }
+
+    function selectVizType(type) {
+      appState.lab4VizType = type;
+      markLabDone('lab4');
+      renderLab4Chart();
+      persistState();
+    }
+
+    function setAxisMode(mode) {
+      appState.lab4AxisMode = mode;
+      markLabDone('lab4');
+      renderLab4Chart();
+      persistState();
+    }
+
+    function renderLab4Chart() {
+      const c = vizCases[appState.lab4CaseIdx];
+      const vType = appState.lab4VizType;
+
+      ['bar', 'line', 'donut'].forEach(function(t) {
+        const b = document.getElementById('viz-type-' + t);
+        if (b) b.classList.toggle('is-selected', t === vType);
+      });
+
+      const fb = document.getElementById('viz-feedback');
+      if (fb) {
+        if (vType === c.bestType) {
+          fb.className = 'feedback-inline is-ok';
+          fb.textContent = c.whyCorrect;
+        } else {
+          fb.className = 'feedback-inline is-err';
+          fb.textContent = c.whyWrong;
+        }
+      }
+
+      const axisBox = document.getElementById('axis-integrity-box');
+      const btnH = document.getElementById('btn-axis-honest');
+      const btnT = document.getElementById('btn-axis-truncated');
+      const axisNote = document.getElementById('axis-note');
+
+      if (axisBox) axisBox.style.display = vType === 'donut' ? 'none' : 'flex';
+      if (btnH && btnT) {
+        btnH.className = appState.lab4AxisMode === 'honest' ? 'btn btn-primary' : 'btn btn-secondary';
+        btnT.className = appState.lab4AxisMode === 'truncated' ? 'btn btn-primary' : 'btn btn-secondary';
+      }
+      if (axisNote) {
+        axisNote.textContent = appState.lab4AxisMode === 'honest'
+          ? `Skala dimulai dari 0 sehingga perbandingan tinggi batang/titik proporsional dengan nilai aslinya.`
+          : `Peringatan Etika: Memotong sumbu Y mulai dari ${c.truncatedMin} memicu ilusi optik seolah-olah selisih antar kelas/bulan sangat ekstrem.`;
+      }
+
+      const titleEl = document.getElementById('viz-chart-title');
+      const subEl = document.getElementById('viz-chart-sub');
+      const srcEl = document.getElementById('viz-chart-source');
+      if (titleEl) titleEl.textContent = c.title;
+      if (subEl) subEl.textContent = c.unit;
+      if (srcEl) srcEl.textContent = `Sumber: ${c.source}`;
+
+      const svg = document.getElementById('viz-studio-svg');
+      if (!svg) return;
+
+      const W = 460, H = 270;
+      const padL = 44, padR = 24, padT = 20, padB = 38;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      if (vType === 'donut') {
+        const cx = 150, cy = 135, r = 82, innerR = 46;
+        const total = c.values.reduce(function(a, b) { return a + b; }, 0);
+        const colors = [`var(--data-1)`, `var(--data-2)`, `var(--data-3)`, `var(--data-context)`];
+        let angle = -Math.PI / 2;
+        let out = '';
+
+        c.values.forEach(function(val, i) {
+          const slice = (val / total) * Math.PI * 2;
+          const x1 = cx + r * Math.cos(angle);
+          const y1 = cy + r * Math.sin(angle);
+          const x2 = cx + r * Math.cos(angle + slice);
+          const y2 = cy + r * Math.sin(angle + slice);
+          const ix1 = cx + innerR * Math.cos(angle + slice);
+          const iy1 = cy + innerR * Math.sin(angle + slice);
+          const ix2 = cx + innerR * Math.cos(angle);
+          const iy2 = cy + innerR * Math.sin(angle);
+          const large = slice > Math.PI ? 1 : 0;
+
+          const path = [
+            `M ${x1.toFixed(1)} ${y1.toFixed(1)}`,
+            `A ${r} ${r} 0 ${large} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`,
+            `L ${ix1.toFixed(1)} ${iy1.toFixed(1)}`,
+            `A ${innerR} ${innerR} 0 ${large} 0 ${ix2.toFixed(1)} ${iy2.toFixed(1)}`,
+            `Z`
+          ].join(' ');
+
+          out += `<path d="${path}" fill="${colors[i % colors.length]}" stroke="var(--background)" stroke-width="2" />`;
+          angle += slice;
+
+          const ly = 72 + i * 32;
+          const pct = Math.round((val / total) * 100);
+          out += `<rect x="275" y="${ly - 10}" width="12" height="12" fill="${colors[i % colors.length]}" />`;
+          out += `<text x="295" y="${ly}" class="axis-tick" style="fill:var(--on-surface);font-weight:500;">${c.labels[i]} (${pct}%)</text>`;
+        });
+
+        out += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" class="axis-tick" style="fill:var(--on-surface);font-weight:500;">Total ${total}</text>`;
+        svg.innerHTML = out;
+        return;
+      }
+
+      const yMin = appState.lab4AxisMode === 'truncated' ? c.truncatedMin : 0;
+      const yMax = Math.ceil(Math.max.apply(null, c.values) * 1.12);
+
+      function yPos(val) {
+        return padT + plotH - ((val - yMin) / (yMax - yMin)) * plotH;
+      }
+
+      let out = '';
+      const ticks = 4;
+      for (let t = 0; t <= ticks; t++) {
+        const val = Math.round(yMin + ((yMax - yMin) * t) / ticks);
+        const y = yPos(val);
+        out += `<line x1="${padL}" y1="${y}" x2="${padL + plotW}" y2="${y}" class="${t === 0 ? 'baseline' : 'gridline'}" />`;
+        out += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" class="axis-tick">${val}</text>`;
+      }
+
+      if (vType === 'bar') {
+        const slotW = plotW / c.labels.length;
+        const barW = Math.min(48, slotW * 0.56);
+        const maxVal = Math.max.apply(null, c.values);
+
+        c.values.forEach(function(v, i) {
+          const bx = padL + slotW * i + (slotW - barW) / 2;
+          const by = yPos(v);
+          const bh = Math.max(2, (padT + plotH) - by);
+          const fill = v === maxVal ? `var(--data-1)` : `var(--data-context)`;
+          out += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" fill="${fill}" />`;
+          out += `<text x="${(bx + barW / 2).toFixed(1)}" y="${(by - 6).toFixed(1)}" text-anchor="middle" class="axis-tick" style="fill:${v === maxVal ? 'var(--tertiary)' : 'var(--on-surface)'};font-weight:500;">${v}</text>`;
+          out += `<text x="${(bx + barW / 2).toFixed(1)}" y="${padT + plotH + 18}" text-anchor="middle" class="axis-tick">${c.labels[i]}</text>`;
+        });
+      } else {
+        const pts = c.values.map(function(v, i) {
+          const x = padL + (i / (c.labels.length - 1)) * plotW;
+          const y = yPos(v);
+          return { x: x, y: y, v: v, lbl: c.labels[i] };
+        });
+        const d = pts.map(function(p, i) {
+          return (i === 0 ? 'M' : 'L') + p.x.toFixed(1) + ',' + p.y.toFixed(1);
+        }).join(' ');
+        out += `<path d="${d}" class="series-story" />`;
+        pts.forEach(function(p, i) {
+          out += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" class="series-story-end" />`;
+          out += `<text x="${p.x.toFixed(1)}" y="${(p.y - 8).toFixed(1)}" text-anchor="middle" class="label-story">${p.v}</text>`;
+          out += `<text x="${p.x.toFixed(1)}" y="${padT + plotH + 18}" text-anchor="middle" class="axis-tick">${p.lbl}</text>`;
+        });
+      }
+
+      svg.innerHTML = out;
+    }
+
+    function exportLab4Csv() {
+      const c = vizCases[appState.lab4CaseIdx];
+      const rows = [`Kategori,Nilai`];
+      c.labels.forEach(function(lbl, idx) {
+        rows.push(`"${lbl}",${c.values[idx]}`);
+      });
+      const csv = rows.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: `dataset-analisis-smk-kasus-${appState.lab4CaseIdx + 1}.csv`
+        });
+      }
+    }
+
+    // =========================================================================
+    // SECTION 5: LATIHAN PEMAHAMAN (8 SOAL KONTEKSTUAL SMK)
+    // =========================================================================
+    const quizData = [
+      {
+        id: `q1`,
+        tag: `Sub-bab 01 · Pengertian Data`,
+        q: `Manakah pernyataan yang paling tepat membedakan antara data dan informasi di Unit Produksi SMK?`,
+        options: [
+          `Data adalah laporan keuangan akhir semester, sedangkan informasi adalah angka struk kasir.`,
+          `Data adalah fakta mentah seperti angka "85000" atau teks "Lunas", sedangkan informasi adalah hasil olahan seperti "Omzet hari ini naik 15% dibanding kemarin".`,
+          `Data selalu berbentuk angka desimal, sedangkan informasi selalu berbentuk paragraf teks.`,
+          `Data hanya bisa diproses oleh program Python, sedangkan informasi hanya dibuat di Ms. Word.`
+        ],
+        correct: 1,
+        explain: `Data merupakan fakta mentah yang belum memberi konteks tindakan; setelah dikelompokkan, dihitung, dan diberi konteks, ia menjadi informasi yang berguna untuk mengambil keputusan.`
+      },
+      {
+        id: `q2`,
+        tag: `Sub-bab 01 · Tipe Data`,
+        q: `Untuk menyimpan nilai nomor WhatsApp pelanggan ("0812-9876-5432") dalam sistem pencatatan pesanan SMK agar angka nol di depan tidak hilang, tipe data apa yang paling tepat?`,
+        options: [
+          `Integer (int)`,
+          `Floating Point (float)`,
+          `Boolean (bool)`,
+          `String (str / text)`
+        ],
+        correct: 3,
+        explain: `Jika disimpan sebagai Integer, angka 0 di awal dan tanda hubung akan hilang atau error. Nomor telepon tidak untuk dihitung secara matematis sehingga wajib bertipe String.`
+      },
+      {
+        id: `q3`,
+        tag: `Sub-bab 01 · Privasi & Keamanan`,
+        q: `Sebelum membagikan dataset survei pelanggan bengkel SMK kepada kelompok belajar lain, tindakan etis apa yang wajib dilakukan terhadap kolom NIK dan nomor telepon responden?`,
+        options: [
+          `Mengubah tipe datanya menjadi Boolean agar lebih ringkas.`,
+          `Melakukan anonimisasi atau masking (misal 0812-XXXX-5432) atau menghapus kolom identitas pribadi.`,
+          `Mengurutkan datanya dari yang terbesar ke terkecil.`,
+          `Menampilkan seluruh data mentah tanpa perubahan agar laporan terlihat transparan.`
+        ],
+        correct: 1,
+        explain: `Sesuai prinsip keamanan dan privasi data Fase E, identitas pribadi sensitif harus dilindungi melalui anonimisasi/masking sebelum dianalisis atau dipublikasikan.`
+      },
+      {
+        id: `q4`,
+        tag: `Sub-bab 02 · Siklus & Pembersihan Data`,
+        q: `Dalam tabel pesanan kantin SMK terdapat penulisan kategori yang tidak seragam: "Lunas", "lunas ", dan "LUNAS". Jika langsung dihitung jumlah per kategori oleh komputer, apa yang akan terjadi?`,
+        options: [
+          `Komputer otomatis menggabungkan ketiganya menjadi satu kategori.`,
+          `Ketiganya dihitung sebagai tiga kategori yang berbeda sehingga ringkasan jumlah menjadi kacau.`,
+          `Semua baris tersebut otomatis terhapus saat file CSV dibuka.`,
+          `Angka total biaya akan berubah menjadi bilangan negatif.`
+        ],
+        correct: 1,
+        explain: `Komputer bersifat peka terhadap huruf besar-kecil dan spasi (case-sensitive). Tahap data cleaning seperti .str.strip().str.title() wajib dilakukan sebelum agregasi.`
+      },
+      {
+        id: `q5`,
+        tag: `Sub-bab 02 · Teknik Pengumpulan`,
+        q: `Tim siswa PPLG ingin memantau perubahan harga 50 jenis SSD dari beberapa halaman katalog toko daring setiap minggu secara otomatis. Teknik pengumpulan data apa yang paling efisien?`,
+        options: [
+          `Observasi lapangan manual memakai buku tulis.`,
+          `Membagikan angket kertas kepada seluruh siswa kelas 10.`,
+          `Otomatisasi pengambilan data melalui skrip web scraping.`,
+          `Menghitung rata-rata harga secara manual dari ingatan.`
+        ],
+        correct: 2,
+        explain: `Web scraping memungkinkan pengumpulan data publik bervolume cukup besar dari halaman web secara otomatis, terstruktur, dan berulang.`
+      },
+      {
+        id: `q6`,
+        tag: `Sub-bab 03 · Analisis & Interpretasi`,
+        q: `Pendapatan harian Unit Cetak DKV selama 5 hari berturut-turut adalah Rp200 rb, Rp210 rb, Rp220 rb, Rp190 rb, dan Rp1.500 rb (pesanan spanduk wisuda). Ukuran pemusatan manakah yang paling adil untuk memperkirakan omzet hari biasa?`,
+        options: [
+          `Mean (Rp464 rb), karena menjumlahkan seluruh pendapatan.`,
+          `Median (Rp210 rb), karena tidak tertarik oleh satu nilai outlier ekstrem Rp1.500 rb.`,
+          `Range (Rp1.310 rb), karena menunjukkan selisih tertinggi dan terendah.`,
+          `Modus, karena semua nilai pasti muncul dua kali.`
+        ],
+        correct: 1,
+        explain: `Nilai Rp1.500 rb merupakan outlier (pencilan) yang menarik Mean naik drastis hingga Rp464 rb. Median (Rp210 rb) tetap akurat menggambarkan kondisi harian normal.`
+      },
+      {
+        id: `q7`,
+        tag: `Sub-bab 04 · Pemilihan Grafik`,
+        q: `Kepala jurusan ingin melihat perkembangan jumlah pendaftar magang industri SMK dari tahun 2021 hingga 2026 untuk membaca pola kenaikan tiap tahunnya. Grafik manakah yang paling tepat?`,
+        options: [
+          `Diagram Garis (Line Chart)`,
+          `Diagram Lingkaran (Pie Chart)`,
+          `Tabel teks tanpa grafik`,
+          `Diagram Pencar tanpa sumbu waktu`
+        ],
+        correct: 0,
+        explain: `Diagram garis dirancang khusus untuk memperlihatkan tren atau perubahan nilai secara berkesinambungan sepanjang rentang waktu.`
+      },
+      {
+        id: `q8`,
+        tag: `Sub-bab 04 · Etika Publikasi Visual`,
+        q: `Sebuah poster laporan menampilkan Diagram Batang tingkat kelulusan dua jurusan (91% dan 94%), tetapi sumbu Y dimulai dari angka 90% sehingga batang kedua tampak 4 kali lebih tinggi. Mengapa visualisasi ini melanggar etika publikasi?`,
+        options: [
+          `Karena warna batangnya tidak menggunakan gradien.`,
+          `Karena memotong sumbu Y pada diagram batang menciptakan ilusi selisih ekstrem yang menyesatkan pembaca.`,
+          `Karena persentase tidak boleh digambar menggunakan diagram batang.`,
+          `Karena angka 94% seharusnya ditulis dalam format Timestamp.`
+        ],
+        correct: 1,
+        explain: `Pada diagram batang, panjang batang merepresentasikan nilai absolut; sumbu Y wajib dimulai dari nol agar perbandingan visual tetap jujur dan proporsional.`
+      }
+    ];
+
+    function computeQuizCorrect() {
+      let count = 0;
+      quizData.forEach(function(item) {
+        if (appState.quizAnswers[item.id] === item.correct) count++;
+      });
+      return count;
+    }
+
+    function selectQuizAnswer(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      updateProgressHeader();
+      persistState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Klik sekali lagi untuk reset`;
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `Ulangi Latihan`;
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Ulangi Latihan`;
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      updateProgressHeader();
+      persistState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      const letters = [`A`, `B`, `C`, `D`];
+      let answered = 0;
+      let correct = 0;
+
+      container.innerHTML = quizData.map(function(item, idx) {
+        const chosen = appState.quizAnswers[item.id];
+        const hasChosen = typeof chosen === 'number';
+        if (hasChosen) {
+          answered++;
+          if (chosen === item.correct) correct++;
+        }
+
+        const optsHtml = item.options.map(function(optText, oIdx) {
+          let cls = '';
+          if (hasChosen) {
+            if (oIdx === item.correct) cls = 'is-correct';
+            else if (oIdx === chosen) cls = 'is-wrong';
+          }
+          return `
+            <button type="button" class="quiz-opt ${cls}" onclick="selectQuizAnswer('${item.id}', ${oIdx})">
+              <span class="opt-key">${letters[oIdx]}.</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join('');
+
+        let fbHtml = '';
+        if (hasChosen) {
+          const isOk = chosen === item.correct;
+          fbHtml = `
+            <div class="feedback-inline ${isOk ? 'is-ok' : 'is-err'}" role="status">
+              <strong>${isOk ? 'Jawaban Tepat.' : 'Belum Tepat.'}</strong> ${item.explain}
+            </div>
+          `;
+        }
+
+        return `
+          <article class="quiz-item">
+            <div class="quiz-q-head">
+              <span class="kicker">Soal 0${idx + 1} &middot; ${item.tag}</span>
+            </div>
+            <p class="quiz-q-text">${item.q}</p>
+            <div class="quiz-options">${optsHtml}</div>
+            ${fbHtml}
+          </article>
+        `;
+      }).join('');
+
+      const aVal = document.getElementById('quiz-answered-val');
+      const sNote = document.getElementById('quiz-status-note');
+      const scVal = document.getElementById('quiz-score-val');
+      const pNote = document.getElementById('quiz-pass-note');
+      const sBar = document.getElementById('quiz-score-bar');
+
+      const pct = Math.round((correct / quizData.length) * 100);
+      if (aVal) aVal.textContent = `${answered} / ${quizData.length}`;
+      if (sNote) {
+        sNote.textContent = answered === 0
+          ? `Belum dimulai`
+          : (answered < quizData.length ? `Sedang dikerjakan` : `Semua soal terjawab`);
+      }
+      if (scVal) scVal.textContent = `${pct}%`;
+      if (sBar) sBar.style.width = `${pct}%`;
+      if (pNote) {
+        pNote.textContent = pct >= 75
+          ? `Lulus Pemahaman (${correct} dari ${quizData.length} benar)`
+          : `Minimal 75% untuk tuntas (${correct} dari ${quizData.length} benar)`;
+      }
+    }
+
+    // =========================================================================
+    // INIT & SCROLL REVEAL
+    // =========================================================================
+    function initReveals() {
+      const els = document.querySelectorAll('.reveal-ready');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function(el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      els.forEach(function(el) { obs.observe(el); });
+    }
+
+    function restoreFromState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (Array.isArray(saved.chaptersRead)) appState.chaptersRead = saved.chaptersRead;
+      if (Array.isArray(saved.labsCompleted)) appState.labsCompleted = saved.labsCompleted;
+      if (saved.lab1Selections && typeof saved.lab1Selections === 'object') appState.lab1Selections = saved.lab1Selections;
+      if (saved.lab2Cleaned && typeof saved.lab2Cleaned === 'object') appState.lab2Cleaned = saved.lab2Cleaned;
+      if (typeof saved.lab3H8 === 'number') appState.lab3H8 = saved.lab3H8;
+      if (typeof saved.lab4CaseIdx === 'number') appState.lab4CaseIdx = saved.lab4CaseIdx;
+      if (typeof saved.lab4VizType === 'string') appState.lab4VizType = saved.lab4VizType;
+      if (typeof saved.lab4AxisMode === 'string') appState.lab4AxisMode = saved.lab4AxisMode;
+      if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+    }
+
+    async function bootApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          restoreFromState(saved);
+        }
+      } catch (e) {
+        // Proceed with defaults
+      }
+
+      const sld = document.getElementById('slider-h8');
+      const inp = document.getElementById('input-h8');
+      if (sld) sld.value = appState.lab3H8;
+      if (inp) inp.value = appState.lab3H8;
+
+      renderChapterReadButtons();
+      renderLab1();
+      renderLab2();
+      updateLab3Stats();
+      renderLab4Cases();
+      renderLab4Chart();
+      renderQuiz();
+      updateProgressHeader();
+      initReveals();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', bootApp);
+  </script>
+</body>
+</html>

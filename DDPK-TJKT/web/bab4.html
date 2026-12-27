@@ -1,0 +1,2488 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="carbon">
+  <title>Bab 4: Dasar-dasar Teknik Jaringan Komputer dan Telekomunikasi — Kelas X SMK TJKT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Semantic */
+      --positive: #198038;
+      --positive-container: #defbe6;
+      --warning: #b28600;
+      --warning-container: #fcf4d6;
+      --error-container: #fff1f1;
+      --focus: #0f62fe;
+
+      /* TIA/EIA-568 UTP Wire & Fiber Jacket Tokens */
+      --wire-white: #ffffff;
+      --wire-orange: #ff6b00;
+      --wire-green: #198038;
+      --wire-blue: #0f62fe;
+      --wire-brown: #7a4b2a;
+      --wire-border: #8d8d8d;
+      --rj45-gold: #c89d28;
+      --rj45-shell: #d6dde6;
+      --led-off: #c6c6c6;
+      --led-active: #24a148;
+      --led-warn: #f1c21b;
+      --led-error: #da1e28;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+      --primary-hover: color-mix(in srgb, var(--primary), var(--on-surface) 25%);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .headline-display {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: 0;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .headline-display strong { font-weight: 600; }
+
+    .headline-section {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .headline-section strong { font-weight: 600; }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .key-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 1.875rem;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Carbon Layers & Rules */
+    .layer {
+      background: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-lg);
+    }
+    .layer .layer {
+      background: var(--surface-container-high);
+    }
+    .layer-tight {
+      background: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-md);
+    }
+
+    .section-head {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .is-active, .key-tile {
+      border-bottom: var(--indicator);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .tag-neutral {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tag-positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .tag-error {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Buttons (Carbon) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      border-radius: 0;
+      font-size: 0.9375rem;
+      font-weight: 400;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn-compact {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      gap: var(--space-sm);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      padding-left: var(--space-sm);
+      padding-right: var(--space-sm);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Masthead & Navigation */
+    .masthead {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .masthead-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule);
+    }
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    /* Metric strip */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .metric-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Progress bar strip */
+    .progress-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-left: 3px solid var(--primary);
+    }
+    .progress-track {
+      height: 6px;
+      background: var(--surface-container-high);
+      width: 100%;
+      margin-top: var(--space-sm);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Grids */
+    .split-8-4 {
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-6-6 {
+      display: grid;
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    /* List with hairline rules */
+    .ruled-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .ruled-item {
+      padding: var(--space-md) 0;
+      border-top: var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .ruled-item:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.carbon-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.carbon-table thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline);
+    }
+    table.carbon-table tbody tr {
+      border-bottom: var(--rule);
+    }
+    table.carbon-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+    table.carbon-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: top;
+    }
+    .mono-cell {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+    }
+
+    /* Interactive Device Selector */
+    .device-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      border-bottom: var(--rule);
+      margin-bottom: var(--space-lg);
+    }
+    .device-tab {
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-size: 0.9375rem;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .device-tab:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .device-tab.active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .carbon-select {
+      height: 40px;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 0;
+      border-bottom: var(--field-rule);
+      padding: 0 var(--space-xl) 0 var(--space-md);
+      font-size: 0.9375rem;
+      border-radius: 0;
+      cursor: pointer;
+    }
+
+    /* Packet Simulator SVG Stage */
+    .sim-stage {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+    }
+    .sim-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: flex-end;
+    }
+
+    /* Notification banner */
+    .notice {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-left: 3px solid var(--primary);
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+    .notice-success { border-left-color: var(--positive); }
+    .notice-error { border-left-color: var(--error); }
+    .notice-warning { border-left-color: var(--warning); }
+
+    /* RJ45 Pinout & Wire Simulator */
+    .cable-lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .rj45-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .rj45-plug {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .pin-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .pin-slot {
+      display: grid;
+      grid-template-columns: 36px 26px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+    .pin-slot:hover {
+      background: var(--surface-container-high);
+    }
+    .pin-slot.selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .pin-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .pin-role {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--on-surface-variant);
+    }
+    .wire-swatch {
+      width: 24px;
+      height: 14px;
+      border: 1px solid var(--wire-border);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    /* Wire color patterns via CSS classes using tokens only */
+    .w-po { background: repeating-linear-gradient(90deg, var(--wire-white) 0 4px, var(--wire-orange) 4px 8px); }
+    .w-o  { background: var(--wire-orange); }
+    .w-pg { background: repeating-linear-gradient(90deg, var(--wire-white) 0 4px, var(--wire-green) 4px 8px); }
+    .w-b  { background: var(--wire-blue); }
+    .w-pb { background: repeating-linear-gradient(90deg, var(--wire-white) 0 4px, var(--wire-blue) 4px 8px); }
+    .w-g  { background: var(--wire-green); }
+    .w-pc { background: repeating-linear-gradient(90deg, var(--wire-white) 0 4px, var(--wire-brown) 4px 8px); }
+    .w-c  { background: var(--wire-brown); }
+    .w-empty { background: var(--surface-container-high); border-style: dashed; }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .wire-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: var(--rule);
+      cursor: pointer;
+      font-size: 0.75rem;
+      color: var(--on-surface);
+      text-align: left;
+    }
+    .wire-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    /* LAN Tester LED Array */
+    .tester-box {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .tester-units {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .tester-unit {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .led-row {
+      display: grid;
+      grid-template-columns: 28px 16px minmax(0, 1fr);
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+    .led-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 0;
+      background: var(--led-off);
+      border: 1px solid var(--outline);
+    }
+    .led-dot.lit { background: var(--led-active); border-color: var(--led-active); }
+    .led-dot.cross { background: var(--led-warn); border-color: var(--led-warn); }
+    .led-dot.fault { background: var(--led-error); border-color: var(--led-error); }
+
+    /* Quiz Styling */
+    .quiz-item {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .quiz-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      cursor: pointer;
+      text-align: left;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .quiz-opt.opt-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+    }
+    .quiz-opt.opt-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+    .quiz-opt-key {
+      font-family: var(--font-label);
+      font-weight: 600;
+      min-width: 24px;
+    }
+
+    /* Checklist interactive items */
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container queries */
+    @container (max-width: 420px) {
+      .palette-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .split-8-4, .split-6-6, .cable-lab-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .metrics-grid { grid-template-columns: minmax(0, 1fr); }
+      .rj45-pair, .tester-units { grid-template-columns: minmax(0, 1fr); }
+      .palette-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .progress-panel { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-top">
+        <div>
+          <p class="label">SMK Kelas X · Fase E · Dasar-dasar Program Keahlian TJKT</p>
+        </div>
+        <div class="nav-strip" aria-label="Navigasi Bab 4">
+          <a class="nav-link" href="#bagian-1">01 Jaringan Komputer</a>
+          <a class="nav-link" href="#bagian-2">02 Pengkabelan &amp; Simulasi</a>
+          <a class="nav-link" href="#bagian-3">03 Telekomunikasi</a>
+          <a class="nav-link" href="#kuis">04 Kuis Pemahaman</a>
+        </div>
+      </div>
+
+      <div>
+        <h1 class="headline-display">Bab 4: <strong>Dasar-dasar Teknik Jaringan Komputer dan Telekomunikasi</strong></h1>
+        <p class="prose caption" style="margin-top: var(--space-md); font-size: 1rem;">
+          Modul belajar interaktif untuk menguasai fondasi perangkat keras, komponen logic, standar pengkabelan UTP/STP &amp; fiber optik, serta konsep sistem telekomunikasi sebelum memasuki konsentrasi keahlian Teknik Komputer dan Jaringan (TKJ) atau Teknik Jaringan Akses Telekomunikasi (TJAT) di Fase F.
+        </p>
+      </div>
+
+      <!-- Progress Status Strip -->
+      <div class="progress-panel" id="progress-panel">
+        <div>
+          <p class="label">Progres Belajar Bab 4</p>
+          <p id="progress-summary" style="margin: var(--space-xs) 0 0; font-weight: 500;">0 dari 4 capaian aktivitas selesai — mulai dengan mengeksplorasi komponen jaringan.</p>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <div>
+          <span class="tag" id="progress-badge">Belum dimulai</span>
+        </div>
+      </div>
+
+      <!-- Headline Metric Tiles -->
+      <div class="metrics-grid">
+        <div class="metric-tile key-tile">
+          <p class="label">Fokus Elemen CP</p>
+          <p class="key-value">5 &amp; 6</p>
+          <p class="caption">Dasar TJKT &amp; Media Jaringan Telekomunikasi</p>
+        </div>
+        <div class="metric-tile">
+          <p class="label">Standar Pinout UTP</p>
+          <p class="key-value">T568A/B</p>
+          <p class="caption">8 pin RJ45 untuk Straight &amp; Cross-over</p>
+        </div>
+        <div class="metric-tile">
+          <p class="label">Panjang Gelombang FO</p>
+          <p class="key-value">1.310 nm</p>
+          <p class="caption">Hingga 1.550 nm pada serat optik Single Mode</p>
+        </div>
+        <div class="metric-tile">
+          <p class="label">Evaluasi Formatif</p>
+          <p class="key-value" id="hero-quiz-score">0 / 10</p>
+          <p class="caption">Skor kuis pemahaman tersimpan otomatis</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- BAGIAN 1: DASAR-DASAR JARINGAN KOMPUTER -->
+    <section id="bagian-1" class="reveal">
+      <div class="section-head">
+        <p class="label">Bagian 01 · Dasar-dasar Jaringan Komputer</p>
+        <h2 class="headline-section">Jaringan komputer bekerja dari paduan <strong>komponen fisik</strong> dan <strong>aturan logic</strong></h2>
+      </div>
+
+      <div class="split-8-4">
+        <div style="display: flex; flex-direction: column; gap: var(--space-lg);">
+          <p class="prose">
+            Agar dua atau lebih komputer dapat bertukar data secara andal, jaringan memerlukan dua lapisan komponen yang saling bergantung: <strong>komponen fisik</strong> (perangkat keras serta media transmisi tempat sinyal mengalir) dan <strong>komponen logic</strong> (protokol komunikasi, skema pengalamatan, serta layanan jaringan yang mengatur ke mana data dikirim dan bagaimana paket dibaca).
+          </p>
+
+          <div class="split-6-6">
+            <div class="layer">
+              <p class="label">Lapisan Fisik (Hardware)</p>
+              <h3 class="subhead" style="margin: var(--space-xs) 0 var(--space-md);">Wujud Perangkat &amp; Media</h3>
+              <div class="ruled-list">
+                <div class="ruled-item">
+                  <strong>Host / End Device</strong>
+                  <span class="caption">PC, laptop, server, atau smartphone sebagai pengirim dan penerima akhir data.</span>
+                </div>
+                <div class="ruled-item">
+                  <strong>Shared Peripherals</strong>
+                  <span class="caption">Perangkat sumber daya bersama (misalnya printer jaringan) yang berkomunikasi melalui host.</span>
+                </div>
+                <div class="ruled-item">
+                  <strong>Perangkat Perantara</strong>
+                  <span class="caption">NIC, Hub, Switch, Router, Modem, dan Access Point yang mengarahkan lalu lintas paket.</span>
+                </div>
+                <div class="ruled-item">
+                  <strong>Media Transmisi</strong>
+                  <span class="caption">Kabel tembaga (UTP/STP, koaksial), kabel konsol, serat optik, serta gelombang radio nirkabel.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="layer">
+              <p class="label">Lapisan Logic (Software &amp; Aturan)</p>
+              <h3 class="subhead" style="margin: var(--space-xs) 0 var(--space-md);">Alamat, Protokol &amp; Layanan</h3>
+              <div class="ruled-list">
+                <div class="ruled-item">
+                  <strong>Protokol Komunikasi (TCP/IP)</strong>
+                  <span class="caption">Kesepakatan dan aturan baku (standardisasi) agar perangkat berbeda tetap dapat berkomunikasi.</span>
+                </div>
+                <div class="ruled-item">
+                  <strong>Alamat Logic (IPv4 &amp; IPv6)</strong>
+                  <span class="caption">Identitas jaringan (network &amp; host) yang dipakai router untuk menentukan rute antar-segmen.</span>
+                </div>
+                <div class="ruled-item">
+                  <strong>Alamat Fisik (MAC Address)</strong>
+                  <span class="caption">Alamat permanen pada Network Adapter yang disimpan switch dalam tabel CAM.</span>
+                </div>
+                <div class="ruled-item">
+                  <strong>Layanan Jaringan</strong>
+                  <span class="caption">DHCP (pembagian IP otomatis), DNS (penerjemah nama domain), HTTP (web), FTP, dan Email.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aside Checklist Capaian Bagian 1 -->
+        <aside class="layer" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <p class="label">Target Kompetensi Bagian 1</p>
+          <h3 class="subhead">Checklist Pemahaman</h3>
+          <p class="caption">Tandai setelah Anda memahami perbedaan fungsi perangkat keras dan mencoba simulasi aliran paket di bawah.</p>
+          <label class="check-row">
+            <input type="checkbox" id="chk-1" onchange="toggleMilestone('chk1', this.checked)">
+            <span>Membedakan komponen fisik vs komponen logic jaringan</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="chk-2" onchange="toggleMilestone('chk2', this.checked)">
+            <span>Menguji simulasi perbedaan Hub, Switch (CAM), dan Router</span>
+          </label>
+        </aside>
+      </div>
+
+      <!-- Eksplorasi Perangkat Jaringan + Simulasi Aliran Paket -->
+      <div style="margin-top: var(--space-xl);">
+        <h3 class="subhead" style="margin-bottom: var(--space-sm);">Bedah Perangkat Keras Jaringan</h3>
+        <p class="prose caption" style="margin-bottom: var(--space-md);">
+          Pilih tiap perangkat di bawah ini untuk membandingkan cara kerjanya, jenis antarmuka fisik berdasarkan standar IEEE, serta peran spesifiknya dalam topologi LAN maupun WAN.
+        </p>
+
+        <div class="device-selector" role="tablist" aria-label="Pilih Perangkat Jaringan">
+          <button class="device-tab active" type="button" data-device="nic" onclick="selectDevice('nic', this)">1. Network Adapter (NIC)</button>
+          <button class="device-tab" type="button" data-device="hub" onclick="selectDevice('hub', this)">2. Hub</button>
+          <button class="device-tab" type="button" data-device="switch" onclick="selectDevice('switch', this)">3. Switch</button>
+          <button class="device-tab" type="button" data-device="router" onclick="selectDevice('router', this)">4. Router</button>
+          <button class="device-tab" type="button" data-device="modem" onclick="selectDevice('modem', this)">5. Modem &amp; WLAN AP</button>
+        </div>
+
+        <div class="split-6-6">
+          <div class="layer" id="device-detail-panel">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Simulasi Aliran Paket -->
+          <div class="layer" style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+              <div>
+                <p class="label">Simulasi Interaktif 01</p>
+                <h4 class="subhead">Aliran Paket: Hub vs Switch vs Router</h4>
+              </div>
+              <span class="tag" id="pkt-mode-tag">Switch (CAM)</span>
+            </div>
+
+            <div class="controls-row">
+              <div class="field-group" style="flex: 1; min-width: 200px;">
+                <label class="field-label" for="pkt-scenario">Pilih Perangkat Penghubung</label>
+                <select class="carbon-select" id="pkt-scenario" onchange="updatePacketStage()">
+                  <option value="hub">Hub — Meneruskan ke semua port (Broadcast)</option>
+                  <option value="switch" selected>Switch — Menggunakan tabel CAM/MAC (Unicast)</option>
+                  <option value="router">Router — Menghubungkan segmen network berbeda</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-primary btn-compact" onclick="runPacketSimulation()">
+                <i data-lucide="send" style="width:16px;height:16px;"></i>
+                Kirim Paket Uji
+              </button>
+            </div>
+
+            <div class="sim-stage">
+              <svg class="sim-svg" viewBox="0 0 560 220" role="img" aria-label="Diagram simulasi aliran paket pada Hub, Switch, atau Router">
+                <!-- Links -->
+                <line id="link-a" x1="95" y1="60" x2="255" y2="110" stroke="var(--outline)" stroke-width="2" />
+                <line id="link-b" x1="95" y1="165" x2="255" y2="110" stroke="var(--outline)" stroke-width="2" />
+                <line id="link-c" x1="465" y1="60" x2="305" y2="110" stroke="var(--outline)" stroke-width="2" />
+                <line id="link-d" x1="465" y1="165" x2="305" y2="110" stroke="var(--outline)" stroke-width="2" />
+
+                <!-- Source PC1 -->
+                <rect x="20" y="34" width="85" height="52" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2" />
+                <text x="62" y="56" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--on-surface)">PC-1 (Pengirim)</text>
+                <text id="pc1-ip" x="62" y="74" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">192.168.1.10</text>
+
+                <!-- Bystander PC2 -->
+                <rect id="node-pc2" x="20" y="138" width="85" height="52" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1" />
+                <text x="62" y="160" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--on-surface)">PC-2</text>
+                <text id="pc2-ip" x="62" y="178" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">192.168.1.11</text>
+
+                <!-- Center Intermediate Device -->
+                <rect id="node-center" x="225" y="82" width="110" height="56" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+                <text id="center-title" x="280" y="107" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-surface)">SWITCH</text>
+                <text id="center-sub" x="280" y="124" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Tabel CAM Aktif</text>
+
+                <!-- Target PC3 / Server -->
+                <rect id="node-target" x="455" y="34" width="85" height="52" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="2" />
+                <text id="target-name" x="497" y="56" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--on-surface)">PC-3 (Tujuan)</text>
+                <text id="target-ip" x="497" y="74" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">192.168.1.12</text>
+
+                <!-- Bystander PC4 -->
+                <rect id="node-pc4" x="455" y="138" width="85" height="52" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1" />
+                <text id="pc4-name" x="497" y="160" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--on-surface)">PC-4</text>
+                <text id="pc4-ip" x="497" y="178" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">192.168.1.13</text>
+
+                <!-- Animated packet markers -->
+                <circle id="pkt-in" cx="95" cy="60" r="6" fill="var(--primary)" opacity="0" />
+                <circle id="pkt-out-target" cx="305" cy="110" r="6" fill="var(--tertiary)" opacity="0" />
+                <circle id="pkt-out-b2" cx="255" cy="110" r="6" fill="var(--error)" opacity="0" />
+                <circle id="pkt-out-b4" cx="305" cy="110" r="6" fill="var(--error)" opacity="0" />
+              </svg>
+            </div>
+
+            <div class="notice" id="pkt-feedback">
+              <div>
+                <strong style="display:block; margin-bottom: var(--space-xs);">Siap menguji aliran paket</strong>
+                <span class="caption" id="pkt-feedback-text">Klik tombol "Kirim Paket Uji" untuk mengamati bagaimana perangkat meneruskan data dari PC-1 ke perangkat tujuan.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabel 1.2 Jenis Network Adapter -->
+        <div style="margin-top: var(--space-xl);">
+          <p class="label">Referensi Tabel 1.2 Buku Panduan Guru</p>
+          <h4 class="subhead" style="margin: var(--space-xs) 0 var(--space-md);">Jenis-Jenis Network Adapter (NIC) Berdasarkan Media Transmisi</h4>
+          <div class="table-wrap">
+            <table class="carbon-table">
+              <thead>
+                <tr>
+                  <th>Jenis Network Adapter</th>
+                  <th>Media Transmisi</th>
+                  <th>Standar &amp; Kecepatan</th>
+                  <th>Keterangan Teknis</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Wireless Network Adapter</strong></td>
+                  <td>Gelombang Radio (2,4 GHz)</td>
+                  <td class="mono-cell">IEEE 802.11b/g/n · s.d. 300 Mbps</td>
+                  <td>Antarmuka nirkabel untuk terhubung ke Access Point atau router WLAN tanpa kabel fisik.</td>
+                </tr>
+                <tr>
+                  <td><strong>Fast Ethernet</strong></td>
+                  <td>Kabel UTP / STP</td>
+                  <td class="mono-cell">10/100BaseTX · s.d. 100 Mbps</td>
+                  <td>Memiliki fitur autosensing (menyesuaikan kecepatan switch) dan mendukung Virtual LAN (VLAN).</td>
+                </tr>
+                <tr>
+                  <td><strong>Gigabit Ethernet</strong></td>
+                  <td>Kabel UTP Cat5e / Cat6</td>
+                  <td class="mono-cell">1000BaseT · 1.000 Mbps</td>
+                  <td>Menyediakan konektivitas berkecepatan Gigabit untuk workstation maupun server lokal.</td>
+                </tr>
+                <tr>
+                  <td><strong>Optical Adapter Fast Ethernet</strong></td>
+                  <td>Kabel Fiber Optik</td>
+                  <td class="mono-cell">100BaseFX · 100 Mbps</td>
+                  <td>Antarmuka optik dengan fitur autosensing 10/100BaseTX atau 100BaseFX Ethernet.</td>
+                </tr>
+                <tr>
+                  <td><strong>PC-HOST-NM-1FGE</strong></td>
+                  <td>Kabel Fiber Optik</td>
+                  <td class="mono-cell">1000BaseFX · 1.000 Mbps</td>
+                  <td>Network adapter fiber optik berkecepatan Gigabit untuk koneksi jarak jauh dan data center.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 2: PENGKABELAN & LABORATORIUM SIMULASI RJ45 -->
+    <section id="bagian-2" class="reveal">
+      <div class="section-head">
+        <p class="label">Bagian 02 · Media Kabel Jaringan &amp; Standar Pengkabelan</p>
+        <h2 class="headline-section">Urutan pin <strong>T568A dan T568B</strong> menentukan keberhasilan komunikasi pada kabel UTP/STP</h2>
+      </div>
+
+      <p class="prose" style="margin-bottom: var(--space-lg);">
+        Setiap jenis kabel jaringan dirancang untuk fungsi dan port perangkat tertentu. Pada jaringan lokal Ethernet menggunakan kabel <em>Unshielded Twisted Pair</em> (UTP) atau <em>Shielded Twisted Pair</em> (STP) dengan konektor RJ45, terdapat dua standar urutan warna resmi menurut TIA/EIA-568: <strong>T568A</strong> dan <strong>T568B</strong>. Pemilihan kabel <strong>Straight-through</strong> atau <strong>Cross-over</strong> bergantung pada kesamaan jenis perangkat yang dihubungkan.
+      </p>
+
+      <!-- Tabel Jenis-Jenis Kabel (Tabel 1.3 & 2.2) -->
+      <div class="table-wrap" style="margin-bottom: var(--space-xl);">
+        <table class="carbon-table">
+          <thead>
+            <tr>
+              <th>Jenis Kabel</th>
+              <th>Konektor / Port</th>
+              <th>Kegunaan Utama</th>
+              <th>Standar &amp; Spesifikasi Penting</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>UTP/STP Copper Straight-Through</strong></td>
+              <td class="mono-cell">RJ45 (8 Pin)</td>
+              <td>Menghubungkan perangkat <strong>berbeda</strong> (PC ke Switch/Hub, Switch ke Router, Hub ke Router).</td>
+              <td>Kedua ujung identik: T568B–T568B atau T568A–T568A. Kecepatan 10 / 100 / 1.000 Mbps.</td>
+            </tr>
+            <tr>
+              <td><strong>UTP/STP Copper Cross-Over</strong></td>
+              <td class="mono-cell">RJ45 (8 Pin)</td>
+              <td>Menghubungkan perangkat <strong>sama/setara</strong> (PC ke PC, Hub ke Hub, Switch ke Switch).</td>
+              <td>Ujung A T568A dan ujung B T568B (pin kirim 1–2 ditukar ke pin terima 3–6).</td>
+            </tr>
+            <tr>
+              <td><strong>Kabel Konsol (Console)</strong></td>
+              <td class="mono-cell">RJ45 ke DB9 / USB</td>
+              <td>Menghubungkan PC ke port konsol router atau switch untuk konfigurasi awal (CLI).</td>
+              <td>Parameter sesi terminal PC &amp; perangkat harus sama: 8 data bit, paritas sama, stop bit 1 atau 2, flow control sesuai.</td>
+            </tr>
+            <tr>
+              <td><strong>Kabel Fiber Optik</strong></td>
+              <td class="mono-cell">LC / SC / ST / FC</td>
+              <td>Koneksi backbone berkecepatan tinggi (100 Mbps, 1.000 Mbps, hingga puluhan Gbps).</td>
+              <td><strong>Single Mode</strong> (core ~9 µm, laser tunggal, jarak sangat jauh) dan <strong>Multimode</strong> (core 50/62,5 µm, cahaya LED terpantul, jarak gedung).</td>
+            </tr>
+            <tr>
+              <td><strong>Phone, Coaxial &amp; Serial</strong></td>
+              <td class="mono-cell">RJ11 / BNC / Serial</td>
+              <td>Phone RJ11 untuk port modem; Coaxial untuk topologi Bus/modem kabel; Serial DCE/DTE untuk link WAN router.</td>
+              <td>Kabel serial wajib menghubungkan port serial DCE dan DTE antar-router WAN.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Perbandingan Single Mode vs Multimode Fiber Optic (Tabel 2.2) -->
+      <div class="split-6-6" style="margin-bottom: var(--space-xl);">
+        <div class="layer">
+          <p class="label">Fiber Optik · Jarak Jauh</p>
+          <h3 class="subhead" style="margin: var(--space-xs) 0 var(--space-sm);">Single Mode (SM)</h3>
+          <div class="ruled-list">
+            <div class="ruled-item">
+              <span class="caption">Diameter Core:</span>
+              <strong class="mono-cell">~9 mikrometer (µm)</strong>
+            </div>
+            <div class="ruled-item">
+              <span class="caption">Sumber Cahaya &amp; Pancaran:</span>
+              <span>Sinar laser, hanya 1 berkas pancaran cahaya lurus tanpa pantulan bias.</span>
+            </div>
+            <div class="ruled-item">
+              <span class="caption">Jarak, Bandwidth &amp; Biaya:</span>
+              <span>Jangkauan sangat jauh (puluhan km), bandwidth sangat besar, biaya perangkat optik lebih mahal.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="layer">
+          <p class="label">Fiber Optik · Area Lokal / Gedung</p>
+          <h3 class="subhead" style="margin: var(--space-xs) 0 var(--space-sm);">Multimode (MM)</h3>
+          <div class="ruled-list">
+            <div class="ruled-item">
+              <span class="caption">Diameter Core:</span>
+              <strong class="mono-cell">50 µm atau 62,5 µm</strong>
+            </div>
+            <div class="ruled-item">
+              <span class="caption">Sumber Cahaya &amp; Pancaran:</span>
+              <span>Cahaya LED, lebih dari 1 berkas cahaya yang memantul di dinding core.</span>
+            </div>
+            <div class="ruled-item">
+              <span class="caption">Jarak, Bandwidth &amp; Biaya:</span>
+              <span>Jarak lebih pendek (antar-ruang/gedung), bandwidth tinggi untuk LAN, biaya lebih ekonomis.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LABORATORIUM INTERAKTIF: SIMULATOR CRIMPING & LAN TESTER -->
+      <div class="layer" id="crimping-lab">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--space-md); margin-bottom: var(--space-lg); border-bottom: var(--rule); padding-bottom: var(--space-md);">
+          <div>
+            <p class="label">Simulasi Interaktif 02 · Praktikum Virtual</p>
+            <h3 class="headline-section">Laboratorium Pengkabelan <strong>RJ45 &amp; LAN Tester</strong></h3>
+            <p class="caption" style="margin-top: var(--space-xs);">Susun 8 inti kabel pada Ujung A dan Ujung B, lalu jalankan LAN Tester untuk memverifikasi tipe kabel serta kelayakannya terhadap perangkat target.</p>
+          </div>
+          <span class="tag" id="lab-cable-status">Menunggu Pengujian</span>
+        </div>
+
+        <!-- Task Selector & Preset Actions -->
+        <div class="controls-row" style="margin-bottom: var(--space-lg);">
+          <div class="field-group" style="flex: 1; min-width: 240px;">
+            <label class="field-label" for="lab-task">Pilih Skenario Koneksi Perangkat</label>
+            <select class="carbon-select" id="lab-task" onchange="onLabTaskChange()">
+              <option value="pc-switch">Tugas 1: PC ke Switch (Membutuhkan Straight-Through)</option>
+              <option value="pc-pc">Tugas 2: PC ke PC Langsung (Membutuhkan Cross-Over)</option>
+              <option value="switch-router">Tugas 3: Switch ke Router (Membutuhkan Straight-Through)</option>
+              <option value="switch-switch">Tugas 4: Switch ke Switch (Membutuhkan Cross-Over)</option>
+              <option value="free">Mode Eksperimen Bebas</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-secondary btn-compact" onclick="applyPresetCable('straightB')">Preset Straight (T568B–B)</button>
+          <button type="button" class="btn btn-secondary btn-compact" onclick="applyPresetCable('straightA')">Preset Straight (T568A–A)</button>
+          <button type="button" class="btn btn-secondary btn-compact" onclick="applyPresetCable('crossover')">Preset Cross-Over (T568A–B)</button>
+          <button type="button" class="btn btn-ghost btn-compact" onclick="applyPresetCable('fault')">Simulasi Kabel Salah/Putus</button>
+        </div>
+
+        <div class="cable-lab-grid">
+          <!-- Left: RJ45 Pinouts & Color Picker -->
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="rj45-pair">
+              <div class="rj45-plug">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <strong class="subhead" style="font-size: 1rem;">Konektor Ujung A</strong>
+                  <span class="tag tag-neutral" id="badge-end-a">T568B</span>
+                </div>
+                <p class="caption">Klik salah satu pin (1–8) lalu pilih warna kabel di bawah untuk mengubah susunan.</p>
+                <div class="pin-list" id="pins-a"></div>
+              </div>
+
+              <div class="rj45-plug">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <strong class="subhead" style="font-size: 1rem;">Konektor Ujung B</strong>
+                  <span class="tag tag-neutral" id="badge-end-b">T568B</span>
+                </div>
+                <p class="caption">Pin 1–2 (TX) dan 3–6 (RX) menjadi penentu utama Straight vs Cross-over.</p>
+                <div class="pin-list" id="pins-b"></div>
+              </div>
+            </div>
+
+            <!-- Wire Color Palette -->
+            <div class="card-wrapper">
+              <div class="rj45-plug">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-xs);">
+                  <span class="label">Palet 8 Warna Kabel UTP</span>
+                  <span class="caption" id="selected-pin-label">Pin terpilih: Ujung A · Pin 1</span>
+                </div>
+                <div class="palette-grid" id="wire-palette"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Virtual LAN Tester & Diagnosis -->
+          <div class="tester-box">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+              <div>
+                <p class="label">Alat Uji Konektivitas</p>
+                <h4 class="subhead">LAN Tester Virtual</h4>
+              </div>
+              <button type="button" class="btn btn-primary btn-compact" id="btn-run-tester" onclick="runLanTester()">
+                <i data-lucide="activity" style="width:16px;height:16px;"></i>
+                Jalankan LAN Tester
+              </button>
+            </div>
+
+            <div class="tester-units">
+              <div class="tester-unit">
+                <p class="label">Master (Ujung A)</p>
+                <div id="leds-a" style="display: flex; flex-direction: column; gap: var(--space-xs);"></div>
+              </div>
+              <div class="tester-unit">
+                <p class="label">Remote (Ujung B)</p>
+                <div id="leds-b" style="display: flex; flex-direction: column; gap: var(--space-xs);"></div>
+              </div>
+            </div>
+
+            <div class="notice" id="tester-diagnosis">
+              <div>
+                <strong id="diag-title" style="display: block; margin-bottom: var(--space-xs);">Siap Menguji Kabel</strong>
+                <span class="caption" id="diag-body">Tekan tombol "Jalankan LAN Tester" untuk melihat urutan nyala lampu LED pin 1 sampai 8.</span>
+              </div>
+            </div>
+
+            <label class="check-row">
+              <input type="checkbox" id="chk-3" onchange="toggleMilestone('chk3', this.checked)">
+              <span class="caption" style="color: var(--on-surface);">Tandai praktikum pengkabelan T568A/T568B selesai</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 3: DASAR-DASAR TELEKOMUNIKASI -->
+    <section id="bagian-3" class="reveal">
+      <div class="section-head">
+        <p class="label">Bagian 03 · Dasar-dasar Telekomunikasi</p>
+        <h2 class="headline-section">Dari jaringan <strong>dedicated terpisah</strong> menuju <strong>jaringan converged</strong> lintas media transmisi</h2>
+      </div>
+
+      <div class="split-8-4" style="margin-bottom: var(--space-xl);">
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <p class="prose">
+            Telekomunikasi adalah pertukaran informasi jarak jauh melalui media elektrik, optik, maupun gelombang elektromagnetik. Agar pengirim dan penerima dapat saling memahami sinyal yang dikirimkan, sistem komunikasi wajib memiliki kesepakatan bersama yang disebut <strong>protokol komunikasi</strong> — berisi standardisasi dan aturan baku (<em>rule</em>) seperti TCP/IP.
+          </p>
+          <p class="prose">
+            Dahulu, layanan telepon suara, siaran televisi, dan jaringan komputer berjalan pada infrastruktur terpisah dengan protokol yang berbeda-beda (<strong>jaringan dedicated</strong>). Saat ini, teknologi telah berkonvergensi menjadi <strong>jaringan converged</strong> (<em>Converged Network</em>): suara, video, dan data mengalir di atas satu kanal dan infrastruktur jaringan berbasis protokol TCP/IP yang sama.
+          </p>
+        </div>
+
+        <div class="layer">
+          <p class="label">Komponen Sistem Komunikasi</p>
+          <div class="ruled-list" style="margin-top: var(--space-sm);">
+            <div class="ruled-item">
+              <strong>1. Pengirim (Transmitter)</strong>
+              <span class="caption">Mengubah data menjadi sinyal dan membungkusnya sesuai protokol (enkapsulasi).</span>
+            </div>
+            <div class="ruled-item">
+              <strong>2. Media Transmisi</strong>
+              <span class="caption">Jalur kabel (tembaga/optik) atau nirkabel (radio/microwave/satelit).</span>
+            </div>
+            <div class="ruled-item">
+              <strong>3. Penerima (Receiver)</strong>
+              <span class="caption">Menangkap sinyal, memeriksa keutuhan data, dan membukanya kembali (dekapsulasi).</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabel Perbandingan Dedicated vs Converged -->
+      <div class="table-wrap" style="margin-bottom: var(--space-xl);">
+        <table class="carbon-table">
+          <thead>
+            <tr>
+              <th>Aspek Pembanding</th>
+              <th>Jaringan Dedicated (Klasik)</th>
+              <th>Jaringan Converged (Modern)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Struktur Jaringan</strong></td>
+              <td>Berdiri sendiri (independen) untuk masing-masing layanan: telepon, TV kabel, dan jaringan komputer terpisah.</td>
+              <td>Satu infrastruktur terpadu yang menyalurkan layanan suara, video, dan data secara bersamaan.</td>
+            </tr>
+            <tr>
+              <td><strong>Protokol Komunikasi</strong></td>
+              <td>Setiap jaringan memakai protokol dan aturan perangkat yang berbeda dan tidak saling terhubung.</td>
+              <td>Menggunakan kesepakatan protokol standar yang sama (TCP/IP) untuk seluruh perangkat akhir.</td>
+            </tr>
+            <tr>
+              <td><strong>Contoh Penggunaan</strong></td>
+              <td>Telepon rumah hanya untuk suara; antena TV hanya untuk siaran televisi.</td>
+              <td>Panggilan suara lewat internet (VoIP), video streaming di smartphone, serta akses internet melalui smart TV.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Simulasi Interaktif 03: Eksplorasi Media Transmisi Telekomunikasi -->
+      <div class="layer">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--space-md); margin-bottom: var(--space-md); border-bottom: var(--rule); padding-bottom: var(--space-md);">
+          <div>
+            <p class="label">Simulasi Interaktif 03 · Media &amp; Jaringan Telekomunikasi</p>
+            <h3 class="subhead">Pemilihan Media Transmisi Berdasarkan Kebutuhan Skenario</h3>
+          </div>
+          <span class="tag" id="media-badge">Kabel UTP / STP</span>
+        </div>
+
+        <div class="device-selector" role="tablist" aria-label="Pilih Media Transmisi Telekomunikasi">
+          <button class="device-tab active" type="button" data-media="utp" onclick="selectMedium('utp', this)">UTP / STP</button>
+          <button class="device-tab" type="button" data-media="fo" onclick="selectMedium('fo', this)">Fiber Optik</button>
+          <button class="device-tab" type="button" data-media="wlan" onclick="selectMedium('wlan', this)">WLAN (Wi-Fi)</button>
+          <button class="device-tab" type="button" data-media="cellular" onclick="selectMedium('cellular', this)">Seluler 4G/5G &amp; Microwave</button>
+          <button class="device-tab" type="button" data-media="vsat" onclick="selectMedium('vsat', this)">VSAT IP (Satelit)</button>
+        </div>
+
+        <div class="split-6-6">
+          <div class="sim-stage">
+            <svg class="sim-svg" viewBox="0 0 540 200" id="media-svg" role="img" aria-label="Skema transmisi telekomunikasi">
+              <!-- Dynamic content rendered by JS -->
+            </svg>
+          </div>
+          <div id="media-detail" style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 4: KUIS PEMAHAMAN SISWA -->
+    <section id="kuis" class="reveal">
+      <div class="section-head">
+        <p class="label">Bagian 04 · Asesmen Formatif Bab 4</p>
+        <h2 class="headline-section">Uji pemahaman <strong>konsep jaringan, pengkabelan, dan telekomunikasi</strong></h2>
+      </div>
+
+      <div class="split-8-4" style="margin-bottom: var(--space-lg); align-items: center;">
+        <p class="prose">
+          Jawab seluruh 10 pertanyaan berikut untuk mengukur penguasaan materi Bab 4 sesuai rubrik capaian Kurikulum Merdeka (<em>Baru Berkembang</em>, <em>Layak</em>, <em>Cakap</em>, hingga <em>Mahir</em>). Setiap jawaban langsung menampilkan umpan balik teknis.
+        </p>
+        <div class="layer-tight" style="display: flex; flex-direction: column; gap: var(--space-xs); border-bottom: var(--indicator);">
+          <p class="label">Skor &amp; Predikat Capaian</p>
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <span class="key-value" id="quiz-score-val">0 / 10</span>
+            <span class="tag" id="quiz-rubric-tag">Belum Dikerjakan</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="quiz-container" style="display: flex; flex-direction: column; gap: var(--space-md);">
+        <!-- Quiz questions injected by JS -->
+      </div>
+
+      <div class="controls-row" style="margin-top: var(--space-lg);">
+        <button type="button" class="btn btn-secondary" id="btn-reset-quiz" onclick="resetQuiz(this)">
+          <i data-lucide="rotate-ccw" style="width:16px;height:16px;"></i>
+          <span id="btn-reset-quiz-label">Ulangi Kuis</span>
+        </button>
+        <button type="button" class="btn btn-primary" onclick="exportLearningReport()">
+          <i data-lucide="download" style="width:16px;height:16px;"></i>
+          Unduh Laporan Belajar (.TXT)
+        </button>
+      </div>
+      <p class="caption" id="export-status" style="margin-top: var(--space-sm);"></p>
+    </section>
+
+    <!-- FOOTER / SUMBER RUJUKAN -->
+    <footer style="border-top: var(--rule); padding-top: var(--space-lg); padding-bottom: var(--space-xl); display: flex; flex-direction: column; gap: var(--space-sm);">
+      <p class="label">Sumber Rujukan Materi</p>
+      <p class="caption">
+        Materi pada laman pembelajaran ini disusun berdasarkan Capaian Pembelajaran Fase E Program Keahlian Teknik Jaringan Komputer dan Telekomunikasi (Keputusan Kepala BSKAP Kemendikbudristek No. 033/H/KR/2022 dan pembaruan No. 032/H/KR/2024) serta Buku Panduan Guru Dasar-Dasar Teknik Jaringan Komputer dan Telekomunikasi Kelas X SMK/MAK (Kemendikbudristek, 2023, penulis Ibnu Indarwati, Arif Muttakin, dan Agung Puspita Bantala).
+      </p>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (All strings use backtick template literals)
+    // =========================================================================
+
+    const DEVICES = {
+      nic: {
+        tag: `Lapisan Fisik & Data Link`,
+        title: `Network Interface Card (NIC / Network Adapter)`,
+        role: `Penghubung utama komputer atau end device ke jaringan`,
+        desc: `Network adapter berfungsi mengubah aliran data paralel dari bus internal komputer menjadi aliran data serial agar dapat dikirimkan melalui media jaringan (kabel tembaga, fiber optik, maupun gelombang radio).`,
+        facts: [
+          { k: `Identitas Unik`, v: `Memiliki alamat fisik MAC Address (48-bit) bawaan pabrik.` },
+          { k: `Autosensing`, v: `Fast Ethernet adapter mampu menyesuaikan kecepatan secara otomatis (10/100 Mbps).` },
+          { k: `Varian Media`, v: `Tersedia dalam bentuk UTP/STP (TX), Fiber Optik (FX / 1FGE), dan Wireless (802.11).` }
+        ]
+      },
+      hub: {
+        tag: `Lapisan Fisik (Layer 1)`,
+        title: `Hub`,
+        role: `Penghubung port pasif dengan mekanisme broadcast`,
+        desc: `Hub meneruskan setiap paket data yang masuk dari satu komputer ke seluruh komputer lain yang terhubung pada semua port di dalam hub tersebut tanpa memilah alamat tujuan.`,
+        facts: [
+          { k: `Kelemahan Utama`, v: `Rentan terjadi tabrakan data (collision) saat dua port mengirim bersamaan.` },
+          { k: `Efisiensi`, v: `Bandwidth terbagi rata ke semua port dan lalu lintas kurang privat.` },
+          { k: `Pengkabelan ke PC`, v: `Menggunakan kabel UTP Straight-through.` }
+        ]
+      },
+      switch: {
+        tag: `Lapisan Data Link (Layer 2)`,
+        title: `Switch`,
+        role: `Penghubung cerdas dalam satu segmen network yang sama`,
+        desc: `Switch memiliki fungsi dasar menghubungkan perangkat dalam satu jaringan lokal (segmen sama), namun jauh lebih cerdas dari hub karena memiliki memori khusus bernama CAM (Content Addressable Memory) untuk mencatat alamat MAC setiap port.`,
+        facts: [
+          { k: `Pencegah Collision`, v: `CAM table memastikan paket hanya dikirim ke port tujuan yang tepat.` },
+          { k: `Dua Jenis Switch`, v: `Switch Unmanagement (plug-and-play) dan Switch Management (mendukung konfigurasi VLAN).` },
+          { k: `Pengkabelan`, v: `Straight-through ke PC/Router; Cross-over jika menghubungkan sesama Switch.` }
+        ]
+      },
+      router: {
+        tag: `Lapisan Network (Layer 3)`,
+        title: `Router (Gateway)`,
+        role: `Penghubung antar-segmen jaringan atau jaringan berbeda`,
+        desc: `Router sering disebut gateway (pintu gerbang) karena bertugas menghubungkan dua atau lebih jaringan dengan alamat network yang berbeda, seperti menghubungkan LAN1 dengan LAN2 atau LAN ke Internet.`,
+        facts: [
+          { k: `Dasar Keputusan`, v: `Membaca alamat logic (IPv4/IPv6) dan tabel routing (static maupun dynamic).` },
+          { k: `Konektivitas WAN`, v: `Dapat memakai port Ethernet maupun port modular Serial (DCE/DTE) untuk link WAN.` },
+          { k: `Konfigurasi Awal`, v: `Dilakukan melalui kabel konsol dari PC ke port console router.` }
+        ]
+      },
+      modem: {
+        tag: `Akses WAN & Nirkabel`,
+        title: `Modem & Access Point WLAN`,
+        role: `Modulator-demodulator sinyal & jembatan jaringan nirkabel`,
+        desc: `Modem menghubungkan jaringan lokal ke penyedia layanan internet (ISP) menggunakan kabel telepon (RJ11) atau koaksial. Sementara Wireless LAN Access Point menghubungkan klien nirkabel memakai gelombang radio.`,
+        facts: [
+          { k: `Standar IEEE 802.11b`, v: `Frekuensi 2,4 GHz dengan kecepatan hingga 11 Mbps.` },
+          { k: `Standar IEEE 802.11g/n`, v: `Frekuensi 2,4 GHz dengan kecepatan 54 Mbps (g) hingga 300 Mbps (n).` },
+          { k: `Catatan Frekuensi 5 GHz`, v: `Penggunaan spektrum tertentu pada 5 GHz memerlukan regulasi/izin khusus sesuai ketentuan.` }
+        ]
+      }
+    };
+
+    const WIRE_TYPES = [
+      { id: `po`, label: `Putih-Oranye`, short: `P-Oranye`, cls: `w-po` },
+      { id: `o`,  label: `Oranye`,       short: `Oranye`,   cls: `w-o` },
+      { id: `pg`, label: `Putih-Hijau`,  short: `P-Hijau`,  cls: `w-pg` },
+      { id: `b`,  label: `Biru`,         short: `Biru`,     cls: `w-b` },
+      { id: `pb`, label: `Putih-Biru`,   short: `P-Biru`,   cls: `w-pb` },
+      { id: `g`,  label: `Hijau`,        short: `Hijau`,    cls: `w-g` },
+      { id: `pc`, label: `Putih-Cokelat`,short: `P-Cokelat`,cls: `w-pc` },
+      { id: `c`,  label: `Cokelat`,      short: `Cokelat`,  cls: `w-c` }
+    ];
+
+    const T568A = [`pg`, `g`, `po`, `b`, `pb`, `o`, `pc`, `c`];
+    const T568B = [`po`, `o`, `pg`, `b`, `pb`, `g`, `pc`, `c`];
+    const PIN_ROLES = [`TX+`, `TX-`, `RX+`, `—`, `—`, `RX-`, `—`, `—`];
+
+    const MEDIA_DATA = {
+      utp: {
+        badge: `Kabel Tembaga · Lokal`,
+        title: `Kabel UTP / STP (Twisted Pair)`,
+        signal: `Sinyal Listrik (Elektron)`,
+        range: `Maksimum 100 meter per segmen`,
+        speed: `10 / 100 / 1.000 Mbps`,
+        usecase: `Jaringan LAN ruang kelas, laboratorium komputer, kantor, dan koneksi workstation ke switch.`,
+        pros: `Biaya pemasangan ekonomis, terminasi RJ45 mudah dilakukan dengan tang crimping, kompatibel luas.`,
+        cons: `Rentan terhadap interferensi elektromagnetik (terutama UTP) dan jangkauan terbatas 100 m.`,
+        svgType: `copper`
+      },
+      fo: {
+        badge: `Media Cahaya · Backbone`,
+        title: `Kabel Fiber Optik (Single Mode & Multimode)`,
+        signal: `Pulsa Cahaya (Laser / LED)`,
+        range: `Antar-gedung hingga puluhan kilometer`,
+        speed: `100 Mbps – Multi-Gigabit`,
+        usecase: `Tulang punggung (backbone) antar-gedung sekolah, koneksi data center, dan jaringan ISP jarak jauh.`,
+        pros: `Bandwidth sangat besar, kebal terhadap interferensi elektromagnetik dan petir, redaman sangat rendah.`,
+        cons: `Memerlukan alat terminasi dan ukur khusus (fusion splicer, OPM, OTDR) serta penanganan hati-hati.`,
+        svgType: `fiber`
+      },
+      wlan: {
+        badge: `Nirkabel · IEEE 802.11`,
+        title: `Wireless LAN (Wi-Fi)`,
+        signal: `Gelombang Radio (2,4 GHz / 5 GHz)`,
+        range: `Puluhan meter dalam ruangan / area kampus`,
+        speed: `11 – 300 Mbps (802.11b/g/n) ke atas`,
+        usecase: `Akses perangkat bergerak (laptop, tablet, smartphone) di area kelas, perpustakaan, dan kantor.`,
+        pros: `Fleksibel tanpa menarik kabel ke setiap perangkat pengguna, instalasi cepat.`,
+        cons: `Dipengaruhi penghalang dinding, interferensi kanal, dan membutuhkan keamanan enkripsi (WPA2/Enterprise).`,
+        svgType: `radio`
+      },
+      cellular: {
+        badge: `Nirkabel Jarak Jauh`,
+        title: `Sistem Seluler (3G/4G/5G) & Microwave Link`,
+        signal: `Gelombang Radio Seluler & Gelombang Mikro (LoS)`,
+        range: `Kilometer (BTS) hingga puluhan km (Microwave Point-to-Point)`,
+        speed: `Puluhan Mbps (4G) hingga Multi-Gbps (5G/Microwave)`,
+        usecase: `Komunikasi bergerak publik (3G/4G/5G) serta tautan backhaul antar-menara tanpa halangan (Line-of-Sight).`,
+        pros: `Menghubungkan lokasi terpisah sungai, lembah, atau gedung tinggi tanpa penggalian kabel.`,
+        cons: `Microwave Link wajib bebas halangan pandang (Line-of-Sight) dan dapat terpengaruh cuaca ekstrem.`,
+        svgType: `microwave`
+      },
+      vsat: {
+        badge: `Komunikasi Satelit · 3T`,
+        title: `VSAT IP (Very Small Aperture Terminal)`,
+        signal: `Gelombang Mikro ke Satelit Geostasioner`,
+        range: `Cakupan Nasional / Daerah Terpencil (3T)`,
+        speed: `Bandwidth terdedikasi sesuai paket transponder`,
+        usecase: `Menyediakan akses internet di sekolah atau wilayah terdepan, terluar, dan tertinggal (3T) yang belum dijangkau fiber optik.`,
+        pros: `Dapat dipasang hampir di mana saja selama antena parabola menghadap langit bebas ke arah satelit.`,
+        cons: `Latensi (waktu tunda) lebih tinggi karena jarak tempuh sinyal ke orbit geostasioner.`,
+        svgType: `vsat`
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `Manakah yang termasuk komponen logic dalam sebuah jaringan komputer?`,
+        opts: [
+          `Kabel UTP Cat6 dan konektor RJ45`,
+          `Switch management dan Network Adapter`,
+          `Alamat IP (IPv4/IPv6), protokol TCP/IP, dan layanan DNS`,
+          `Router Mikrotik dan kabel konsol`
+        ],
+        ans: 2,
+        exp: `Alamat IP, protokol TCP/IP, serta layanan jaringan seperti DNS dan DHCP adalah komponen logic (aturan dan pengalamatan), sedangkan kabel, switch, NIC, dan router adalah komponen fisik.`
+      },
+      {
+        q: `Fungsi utama Network Interface Card (NIC) pada komputer adalah ....`,
+        opts: [
+          `Menghubungkan dua segmen IP yang berbeda antar-gedung`,
+          `Mengubah aliran data paralel dalam bus komputer menjadi data serial untuk dikirim ke media jaringan`,
+          `Menyimpan tabel routing dinamis dari seluruh internet`,
+          `Membagi alamat IP otomatis kepada setiap pengguna Wi-Fi`
+        ],
+        ans: 1,
+        exp: `Network adapter (NIC) menjembatani komputer dengan media jaringan dengan mengubah aliran data paralel internal menjadi data serial yang siap ditransmisikan.`
+      },
+      {
+        q: `Mengapa Switch lebih mampu mencegah tabrakan data (collision) dibandingkan Hub?`,
+        opts: [
+          `Karena Switch memiliki memori CAM (Content Addressable Memory) yang menyimpan alamat MAC tiap port`,
+          `Karena Switch selalu mengirim paket ke seluruh port secara bersamaan`,
+          `Karena Switch hanya bekerja dengan kabel fiber optik Single Mode`,
+          `Karena Switch menggantikan fungsi DHCP server`
+        ],
+        ans: 0,
+        exp: `Switch menyimpan daftar alamat MAC di RAM khusus bernama CAM (Content Addressable Memory), sehingga paket diteruskan tepat ke port tujuan, bukan disiarkan ke semua port seperti Hub.`
+      },
+      {
+        q: `Perangkat keras jaringan yang sering disebut "gateway" karena mampu menghubungkan beberapa segmen jaringan (network) yang berbeda adalah ....`,
+        opts: [
+          `Hub`,
+          `Optical Network Adapter`,
+          `Switch Unmanagement`,
+          `Router`
+        ],
+        ans: 3,
+        exp: `Router berfungsi sebagai pintu gerbang (gateway) yang menghubungkan dua atau lebih jaringan dengan segmen IP berbeda, misalnya LAN1 ke LAN2 atau LAN ke internet.`
+      },
+      {
+        q: `Anda diminta menghubungkan 1 unit PC teknisi ke port Switch di laboratorium. Jenis kabel UTP dan standar pinout yang tepat adalah ....`,
+        opts: [
+          `Kabel Cross-over dengan ujung A T568A dan ujung B T568B`,
+          `Kabel Straight-through dengan kedua ujung sama-sama T568B (atau sama-sama T568A)`,
+          `Kabel Konsol DB9 ke port Fast Ethernet`,
+          `Kabel Serial DTE ke DCE`
+        ],
+        ans: 1,
+        exp: `PC dan Switch adalah dua perangkat berbeda jenis, sehingga dihubungkan dengan kabel Straight-through yang urutan warna kedua ujungnya identik (T568B–T568B atau T568A–T568A).`
+      },
+      {
+        q: `Urutan warna Pin 1 hingga Pin 4 pada standar pengkabelan TIA/EIA-568B yang benar adalah ....`,
+        opts: [
+          `Putih-Hijau, Hijau, Putih-Oranye, Biru`,
+          `Putih-Oranye, Oranye, Putih-Hijau, Biru`,
+          `Putih-Oranye, Oranye, Putih-Biru, Hijau`,
+          `Oranye, Putih-Oranye, Hijau, Putih-Hijau`
+        ],
+        ans: 1,
+        exp: `Urutan lengkap T568B adalah: 1. Putih-Oranye, 2. Oranye, 3. Putih-Hijau, 4. Biru, 5. Putih-Biru, 6. Hijau, 7. Putih-Cokelat, 8. Cokelat.`
+      },
+      {
+        q: `Saat ingin melakukan konfigurasi awal pada router melalui komputer menggunakan Kabel Konsol, syarat kondisi sesi terminal yang wajib terpenuhi adalah ....`,
+        opts: [
+          `Kedua ujung kabel harus memakai konektor fiber optik LC`,
+          `Kecepatan bit data, panjang bit data (umumnya 8), paritas, dan stop bit (1 atau 2) harus sama antara PC dan perangkat`,
+          `Kabel harus disambungkan melalui Hub agar dapat dibaca`,
+          `PC harus terhubung ke satelit VSAT IP terlebih dahulu`
+        ],
+        ans: 1,
+        exp: `Berdasarkan Tabel 1.3 sumber resmi, sesi konsol mensyaratkan kecepatan bit data sama, jumlah bit data umumnya 8, paritas sama, stop bit 1 atau 2, serta flow control yang selaras.`
+      },
+      {
+        q: `Perbedaan mendasar antara kabel Fiber Optik Single Mode dan Multimode terletak pada ....`,
+        opts: [
+          `Single Mode memiliki diameter core kecil (~9 µm) dengan sinar laser tunggal untuk jarak jauh, sedangkan Multimode ber-core lebih besar (50/62,5 µm) dengan cahaya LED terpantul`,
+          `Single Mode terbuat dari tembaga berpelindung foil, sedangkan Multimode dari kaca`,
+          `Multimode hanya dapat bekerja untuk jarak antar-benua di bawah laut`,
+          `Single Mode tidak membutuhkan pengirim dan penerima optik`
+        ],
+        ans: 0,
+        exp: `Single Mode memakai core sangat kecil dengan pancaran laser tunggal tanpa pantulan sehingga mampu menjangkau jarak sangat jauh; Multimode memakai core lebih besar dengan beberapa berkas cahaya LED terpantul.`
+      },
+      {
+        q: `Apa ciri utama dari Jaringan Converged (Converged Network) dalam sistem telekomunikasi modern?`,
+        opts: [
+          `Layanan telepon, televisi, dan internet wajib memakai tiga kabel dan protokol yang terpisah`,
+          `Layanan suara, video, dan data terintegrasi dalam satu kanal dan struktur jaringan menggunakan kesepakatan protokol bersama (TCP/IP)`,
+          `Hanya dapat digunakan pada topologi Bus dengan kabel koaksial`,
+          `Komunikasi berlangsung tanpa memerlukan protokol atau aturan bersama`
+        ],
+        ans: 1,
+        exp: `Jaringan Converged menyatukan berbagai layanan komunikasi (suara, video, data) ke dalam satu infrastruktur jaringan dengan protokol yang sama.`
+      },
+      {
+        q: `Sebuah sekolah di wilayah kepulauan terpencil (daerah 3T) belum terjangkau jaringan kabel fiber optik maupun menara seluler. Media telekomunikasi yang paling tepat untuk menyediakan koneksi internet di lokasi tersebut adalah ....`,
+        opts: [
+          `Kabel UTP Straight-through sepanjang 50 km`,
+          `Kabel Konsol antar-pulau`,
+          `Sistem VSAT IP berbasis satelit`,
+          `Switch Unmanagement`
+        ],
+        ans: 2,
+        exp: `VSAT IP menggunakan antena parabola dan satelit geostasioner sehingga mampu menjangkau daerah terpencil yang tidak terlayani jaringan kabel terestrial.`
+      }
+    ];
+
+    // =========================================================================
+    // PERSISTENT APPLICATION STATE
+    // =========================================================================
+
+    let appState = {
+      milestones: { chk1: false, chk2: false, chk3: false },
+      selectedDevice: `nic`,
+      packetScenario: `switch`,
+      labTask: `pc-switch`,
+      endA: [...T568B],
+      endB: [...T568B],
+      selectedEnd: `A`,
+      selectedPin: 0,
+      selectedMedia: `utp`,
+      quizAnswers: {},
+      testerPassed: false
+    };
+
+    let testerAnimTimer = null;
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore persistence errors silently in non-hosted preview
+      }
+    }
+
+    function restoreUIFromState() {
+      const c1 = document.getElementById(`chk-1`);
+      const c2 = document.getElementById(`chk-2`);
+      const c3 = document.getElementById(`chk-3`);
+      if (c1) c1.checked = !!appState.milestones.chk1;
+      if (c2) c2.checked = !!appState.milestones.chk2;
+      if (c3) c3.checked = !!appState.milestones.chk3;
+
+      const pktSel = document.getElementById(`pkt-scenario`);
+      if (pktSel && appState.packetScenario) pktSel.value = appState.packetScenario;
+
+      const taskSel = document.getElementById(`lab-task`);
+      if (taskSel && appState.labTask) taskSel.value = appState.labTask;
+
+      const devKey = appState.selectedDevice || `nic`;
+      const devTabs = document.querySelectorAll(`#bagian-1 .device-tab`);
+      devTabs.forEach(t => t.classList.toggle(`active`, t.dataset.device === devKey));
+      renderDeviceDetail(devKey);
+
+      updatePacketStage();
+      renderCableLab();
+
+      const medKey = appState.selectedMedia || `utp`;
+      const medTabs = document.querySelectorAll(`#bagian-3 .device-tab`);
+      medTabs.forEach(t => t.classList.toggle(`active`, t.dataset.media === medKey));
+      renderMediaView(medKey);
+
+      renderQuiz();
+      updateProgressUI();
+    }
+
+    // =========================================================================
+    // PROGRESS TRACKING
+    // =========================================================================
+
+    function updateProgressUI() {
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      const quizDone = answeredCount === QUIZ_QUESTIONS.length;
+      let doneCount = 0;
+      if (appState.milestones.chk1) doneCount++;
+      if (appState.milestones.chk2) doneCount++;
+      if (appState.milestones.chk3) doneCount++;
+      if (quizDone) doneCount++;
+
+      const pct = Math.round((doneCount / 4) * 100);
+      const fillEl = document.getElementById(`progress-fill`);
+      const sumEl = document.getElementById(`progress-summary`);
+      const badgeEl = document.getElementById(`progress-badge`);
+
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (sumEl) {
+        sumEl.textContent = `${doneCount} dari 4 capaian aktivitas selesai (${answeredCount}/10 soal kuis terjawab).`;
+      }
+      if (badgeEl) {
+        badgeEl.className = `tag`;
+        if (doneCount === 4) {
+          badgeEl.textContent = `Selesai · 100%`;
+          badgeEl.classList.add(`tag-positive`);
+        } else if (doneCount > 0 || answeredCount > 0) {
+          badgeEl.textContent = `Berjalan · ${pct}%`;
+        } else {
+          badgeEl.textContent = `Belum dimulai`;
+          badgeEl.classList.add(`tag-neutral`);
+        }
+      }
+    }
+
+    function toggleMilestone(key, checked) {
+      appState.milestones[key] = !!checked;
+      updateProgressUI();
+      saveState();
+    }
+
+    // =========================================================================
+    // BAGIAN 1: DEVICE TABS & PACKET SIMULATION
+    // =========================================================================
+
+    function selectDevice(key, btnEl) {
+      appState.selectedDevice = key;
+      const tabs = document.querySelectorAll(`#bagian-1 .device-tab`);
+      tabs.forEach(t => t.classList.remove(`active`));
+      if (btnEl) btnEl.classList.add(`active`);
+      renderDeviceDetail(key);
+      saveState();
+    }
+
+    function renderDeviceDetail(key) {
+      const data = DEVICES[key] || DEVICES.nic;
+      const panel = document.getElementById(`device-detail-panel`);
+      if (!panel) return;
+
+      const rowsHtml = data.facts.map(f => `
+        <div class="ruled-item">
+          <span class="label">${f.k}</span>
+          <span>${f.v}</span>
+        </div>
+      `).join(``);
+
+      panel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs); margin-bottom:var(--space-sm);">
+          <span class="tag">${data.tag}</span>
+        </div>
+        <h4 class="subhead" style="margin-bottom:var(--space-xs);">${data.title}</h4>
+        <p class="caption" style="color:var(--on-surface); font-weight:500; margin-bottom:var(--space-sm);">${data.role}</p>
+        <p style="margin:0 0 var(--space-md);">${data.desc}</p>
+        <div class="ruled-list">${rowsHtml}</div>
+      `;
+    }
+
+    function updatePacketStage() {
+      const sel = document.getElementById(`pkt-scenario`);
+      const mode = sel ? sel.value : `switch`;
+      appState.packetScenario = mode;
+
+      const tagEl = document.getElementById(`pkt-mode-tag`);
+      const centerTitle = document.getElementById(`center-title`);
+      const centerSub = document.getElementById(`center-sub`);
+      const targetName = document.getElementById(`target-name`);
+      const targetIp = document.getElementById(`target-ip`);
+      const pc4Ip = document.getElementById(`pc4-ip`);
+      const fbText = document.getElementById(`pkt-feedback-text`);
+
+      if (mode === `hub`) {
+        if (tagEl) tagEl.textContent = `Hub (Broadcast)`;
+        if (centerTitle) centerTitle.textContent = `HUB`;
+        if (centerSub) centerSub.textContent = `Tanpa Tabel MAC`;
+        if (targetName) targetName.textContent = `PC-3 (Tujuan)`;
+        if (targetIp) targetIp.textContent = `192.168.1.12`;
+        if (pc4Ip) pc4Ip.textContent = `192.168.1.13`;
+        if (fbText) fbText.textContent = `Mode Hub siap: paket dari PC-1 akan disalin ke semua port lain (PC-2, PC-3, dan PC-4).`;
+      } else if (mode === `switch`) {
+        if (tagEl) tagEl.textContent = `Switch (CAM)`;
+        if (centerTitle) centerTitle.textContent = `SWITCH`;
+        if (centerSub) centerSub.textContent = `Tabel CAM Aktif`;
+        if (targetName) targetName.textContent = `PC-3 (Tujuan)`;
+        if (targetIp) targetIp.textContent = `192.168.1.12`;
+        if (pc4Ip) pc4Ip.textContent = `192.168.1.13`;
+        if (fbText) fbText.textContent = `Mode Switch siap: tabel CAM hanya meneruskan paket dari PC-1 ke port PC-3 (segmen sama).`;
+      } else {
+        if (tagEl) tagEl.textContent = `Router (Gateway)`;
+        if (centerTitle) centerTitle.textContent = `ROUTER`;
+        if (centerSub) centerSub.textContent = `LAN 1 ↔ LAN 2`;
+        if (targetName) targetName.textContent = `Server LAN 2`;
+        if (targetIp) targetIp.textContent = `10.10.2.50`;
+        if (pc4Ip) pc4Ip.textContent = `10.10.2.51`;
+        if (fbText) fbText.textContent = `Mode Router siap: menghubungkan jaringan 192.168.1.0/24 ke jaringan berbeda 10.10.2.0/24.`;
+      }
+
+      resetPacketDots();
+      saveState();
+    }
+
+    function resetPacketDots() {
+      const ids = [`pkt-in`, `pkt-out-target`, `pkt-out-b2`, `pkt-out-b4`];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute(`opacity`, `0`);
+      });
+    }
+
+    function animateDot(id, x1, y1, x2, y2, durationMs, onDone) {
+      const dot = document.getElementById(id);
+      if (!dot) return;
+      dot.setAttribute(`opacity`, `1`);
+      const start = performance.now();
+      function step(now) {
+        const t = Math.min(1, (now - start) / durationMs);
+        dot.setAttribute(`cx`, String(x1 + (x2 - x1) * t));
+        dot.setAttribute(`cy`, String(y1 + (y2 - y1) * t));
+        if (t < 1) {
+          requestAnimationFrame(step);
+        } else if (typeof onDone === `function`) {
+          onDone();
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function runPacketSimulation() {
+      const sel = document.getElementById(`pkt-scenario`);
+      const mode = sel ? sel.value : `switch`;
+      const fbBox = document.getElementById(`pkt-feedback`);
+      const fbText = document.getElementById(`pkt-feedback-text`);
+
+      resetPacketDots();
+      if (fbBox) fbBox.className = `notice`;
+
+      animateDot(`pkt-in`, 95, 60, 255, 110, 420, () => {
+        const pIn = document.getElementById(`pkt-in`);
+        if (pIn) pIn.setAttribute(`opacity`, `0`);
+
+        if (mode === `hub`) {
+          animateDot(`pkt-out-target`, 305, 110, 465, 60, 420);
+          animateDot(`pkt-out-b2`, 255, 110, 95, 165, 420);
+          animateDot(`pkt-out-b4`, 305, 110, 465, 165, 420, () => {
+            if (fbBox) fbBox.className = `notice notice-warning`;
+            if (fbText) {
+              fbText.textContent = `Hasil Hub: Paket sampai ke PC-3, namun juga terkirim ke PC-2 dan PC-4 (ditandai titik merah). Kondisi ini memboroskan bandwidth dan berisiko collision.`;
+            }
+          });
+        } else if (mode === `switch`) {
+          animateDot(`pkt-out-target`, 305, 110, 465, 60, 420, () => {
+            if (fbBox) fbBox.className = `notice notice-success`;
+            if (fbText) {
+              fbText.textContent = `Hasil Switch: Memori CAM mengenali MAC Address PC-3, sehingga frame diteruskan eksklusif ke PC-3 tanpa mengganggu PC-2 dan PC-4.`;
+            }
+          });
+        } else {
+          animateDot(`pkt-out-target`, 305, 110, 465, 60, 420, () => {
+            if (fbBox) fbBox.className = `notice notice-success`;
+            if (fbText) {
+              fbText.textContent = `Hasil Router: Sebagai gateway, router membaca IP tujuan (10.10.2.50) dan merutekan paket lintas segmen dari LAN 1 menuju Server di LAN 2.`;
+            }
+          });
+        }
+      });
+
+      appState.milestones.chk2 = true;
+      const c2 = document.getElementById(`chk-2`);
+      if (c2) c2.checked = true;
+      updateProgressUI();
+      saveState();
+    }
+
+    // =========================================================================
+    // BAGIAN 2: RJ45 CRIMPING & LAN TESTER SIMULATOR
+    // =========================================================================
+
+    function getWireObj(id) {
+      return WIRE_TYPES.find(w => w.id === id) || null;
+    }
+
+    function detectStandard(arr) {
+      if (arr.every((v, i) => v === T568A[i])) return `T568A`;
+      if (arr.every((v, i) => v === T568B[i])) return `T568B`;
+      return `Kustom`;
+    }
+
+    function selectPinSlot(end, idx) {
+      appState.selectedEnd = end;
+      appState.selectedPin = idx;
+      renderCableLab();
+    }
+
+    function assignWireToSelectedPin(wireId) {
+      if (appState.selectedEnd === `A`) {
+        appState.endA[appState.selectedPin] = wireId;
+      } else {
+        appState.endB[appState.selectedPin] = wireId;
+      }
+      if (appState.selectedPin < 7) {
+        appState.selectedPin += 1;
+      }
+      renderCableLab();
+      saveState();
+    }
+
+    function applyPresetCable(preset) {
+      if (preset === `straightB`) {
+        appState.endA = [...T568B];
+        appState.endB = [...T568B];
+      } else if (preset === `straightA`) {
+        appState.endA = [...T568A];
+        appState.endB = [...T568A];
+      } else if (preset === `crossover`) {
+        appState.endA = [...T568A];
+        appState.endB = [...T568B];
+      } else {
+        appState.endA = [...T568B];
+        appState.endB = [`po`, `o`, `b`, `pg`, `pb`, ``, `pc`, `c`];
+      }
+      renderCableLab();
+      saveState();
+    }
+
+    function onLabTaskChange() {
+      const sel = document.getElementById(`lab-task`);
+      if (sel) appState.labTask = sel.value;
+      saveState();
+    }
+
+    function renderPinColumn(containerId, endKey, arr) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.innerHTML = arr.map((wireId, idx) => {
+        const w = getWireObj(wireId);
+        const isSel = appState.selectedEnd === endKey && appState.selectedPin === idx;
+        const swatchCls = w ? w.cls : `w-empty`;
+        const wireLabel = w ? w.label : `Kosong / Putus`;
+        return `
+          <button type="button" class="pin-slot ${isSel ? `selected` : ``}" onclick="selectPinSlot('${endKey}', ${idx})">
+            <span class="pin-num">PIN ${idx + 1}</span>
+            <span class="wire-swatch ${swatchCls}"></span>
+            <span style="font-size:0.875rem; font-weight:500;">${wireLabel}</span>
+            <span class="pin-role">${PIN_ROLES[idx]}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function renderCableLab() {
+      renderPinColumn(`pins-a`, `A`, appState.endA);
+      renderPinColumn(`pins-b`, `B`, appState.endB);
+
+      const bA = document.getElementById(`badge-end-a`);
+      const bB = document.getElementById(`badge-end-b`);
+      if (bA) bA.textContent = detectStandard(appState.endA);
+      if (bB) bB.textContent = detectStandard(appState.endB);
+
+      const lbl = document.getElementById(`selected-pin-label`);
+      if (lbl) lbl.textContent = `Pin terpilih: Ujung ${appState.selectedEnd} · Pin ${appState.selectedPin + 1}`;
+
+      const palette = document.getElementById(`wire-palette`);
+      if (palette) {
+        palette.innerHTML = WIRE_TYPES.map(w => `
+          <button type="button" class="wire-btn" onclick="assignWireToSelectedPin('${w.id}')">
+            <span class="wire-swatch ${w.cls}"></span>
+            <span>${w.short}</span>
+          </button>
+        `).join(``);
+      }
+
+      renderLedArray(`leds-a`, -1, null);
+      renderLedArray(`leds-b`, -1, null);
+    }
+
+    function renderLedArray(containerId, activeIdx, modeClass) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      let html = ``;
+      for (let i = 0; i < 8; i++) {
+        const cls = i === activeIdx && modeClass ? modeClass : ``;
+        html += `
+          <div class="led-row">
+            <span>L${i + 1}</span>
+            <span class="led-dot ${cls}"></span>
+            <span class="caption" style="font-size:0.75rem;">Pin ${i + 1}</span>
+          </div>
+        `;
+      }
+      el.innerHTML = html;
+    }
+
+    function evaluateCable() {
+      const a = appState.endA;
+      const b = appState.endB;
+
+      // Check open wires or duplicate wire colors on same end
+      const missingA = a.some(x => !x);
+      const missingB = b.some(x => !x);
+      const uniqueA = new Set(a.filter(Boolean)).size === 8;
+      const uniqueB = new Set(b.filter(Boolean)).size === 8;
+
+      if (missingA || missingB || !uniqueA || !uniqueB) {
+        return {
+          type: `fault`,
+          label: `Kesalahan Terminasi / Putus`,
+          detail: `Terdapat pin yang kosong atau warna ganda dalam satu konektor. Pastikan ke-8 warna UTP terpasang lengkap tanpa duplikasi pada kedua ujung.`
+        };
+      }
+
+      // Compute pin mapping from End A wire color -> position in End B
+      const mapAtoB = a.map(color => b.indexOf(color));
+      const isStraight = mapAtoB.every((targetIdx, idx) => targetIdx === idx);
+
+      // Exact check for cross-over (1<->3, 2<->6, others straight)
+      const exactCross =
+        mapAtoB[0] === 2 &&
+        mapAtoB[1] === 5 &&
+        mapAtoB[2] === 0 &&
+        mapAtoB[3] === 3 &&
+        mapAtoB[4] === 4 &&
+        mapAtoB[5] === 1 &&
+        mapAtoB[6] === 6 &&
+        mapAtoB[7] === 7;
+
+      const stdA = detectStandard(a);
+      const stdB = detectStandard(b);
+
+      if (isStraight && (stdA === `T568A` || stdA === `T568B`)) {
+        return {
+          type: `straight`,
+          map: mapAtoB,
+          label: `Straight-Through Valid (${stdA} – ${stdB})`,
+          detail: `Urutan LED menyala serentak 1→1 sampai 8→8. Cocok untuk perangkat berbeda (PC ke Switch/Hub, Switch ke Router).`
+        };
+      }
+
+      if (exactCross && ((stdA === `T568A` && stdB === `T568B`) || (stdA === `T568B` && stdB === `T568A`))) {
+        return {
+          type: `crossover`,
+          map: mapAtoB,
+          label: `Cross-Over Valid (${stdA} – ${stdB})`,
+          detail: `Pin TX (1–2) bertukar dengan pin RX (3–6) dengan pola LED Master 1,2,3,6 ↔ Remote 3,6,1,2. Cocok untuk perangkat sama (PC ke PC, Switch ke Switch).`
+        };
+      }
+
+      return {
+        type: `miswired`,
+        map: mapAtoB,
+        label: `Susunan Non-Standar (Miswired)`,
+        detail: `Meskipun seluruh 8 pin tersambung, urutan warna tidak mengikuti standar TIA/EIA-568A maupun 568B sehingga berisiko menimbulkan crosstalk atau kegagalan link.`
+      };
+    }
+
+    function runLanTester() {
+      if (testerAnimTimer) {
+        clearInterval(testerAnimTimer);
+        testerAnimTimer = null;
+      }
+
+      const result = evaluateCable();
+      const taskSel = document.getElementById(`lab-task`);
+      const task = taskSel ? taskSel.value : `pc-switch`;
+      const statusBadge = document.getElementById(`lab-cable-status`);
+      const diagBox = document.getElementById(`tester-diagnosis`);
+      const diagTitle = document.getElementById(`diag-title`);
+      const diagBody = document.getElementById(`diag-body`);
+
+      let step = 0;
+      if (statusBadge) {
+        statusBadge.className = `tag`;
+        statusBadge.textContent = `Menguji Pin 1–8…`;
+      }
+
+      testerAnimTimer = setInterval(() => {
+        if (step >= 8) {
+          clearInterval(testerAnimTimer);
+          testerAnimTimer = null;
+
+          // Evaluate against task
+          const needStraight = task === `pc-switch` || task === `switch-router`;
+          const needCross = task === `pc-pc` || task === `switch-switch`;
+          let taskOk = false;
+          let taskNote = ``;
+
+          if (result.type === `fault` || result.type === `miswired`) {
+            taskOk = false;
+            taskNote = result.detail;
+          } else if (task === `free`) {
+            taskOk = true;
+            taskNote = result.detail;
+          } else if (needStraight && result.type === `straight`) {
+            taskOk = true;
+            taskNote = `Sesuai tugas! ${result.detail}`;
+          } else if (needCross && result.type === `crossover`) {
+            taskOk = true;
+            taskNote = `Sesuai tugas! ${result.detail}`;
+          } else {
+            taskOk = false;
+            taskNote = `Tipe kabel terdeteksi sebagai ${result.label}, padahal skenario yang Anda pilih membutuhkan kabel ${needStraight ? `Straight-Through` : `Cross-Over`}.`;
+          }
+
+          if (statusBadge) {
+            statusBadge.className = `tag ${taskOk ? `tag-positive` : `tag-error`}`;
+            statusBadge.textContent = taskOk ? `Lulus Uji` : `Perlu Perbaikan`;
+          }
+          if (diagBox) diagBox.className = `notice ${taskOk ? `notice-success` : `notice-error`}`;
+          if (diagTitle) diagTitle.textContent = result.label;
+          if (diagBody) diagBody.textContent = taskNote;
+
+          if (taskOk) {
+            appState.testerPassed = true;
+            appState.milestones.chk3 = true;
+            const c3 = document.getElementById(`chk-3`);
+            if (c3) c3.checked = true;
+            updateProgressUI();
+            saveState();
+          }
+          return;
+        }
+
+        const colorA = appState.endA[step];
+        const remoteIdx = colorA ? appState.endB.indexOf(colorA) : -1;
+        renderLedArray(`leds-a`, step, colorA ? `lit` : `fault`);
+
+        if (remoteIdx === -1) {
+          renderLedArray(`leds-b`, -1, null);
+        } else if (remoteIdx === step) {
+          renderLedArray(`leds-b`, remoteIdx, `lit`);
+        } else {
+          renderLedArray(`leds-b`, remoteIdx, `cross`);
+        }
+        step++;
+      }, 220);
+    }
+
+    // =========================================================================
+    // BAGIAN 3: TELECOMMUNICATION MEDIA EXPLORER
+    // =========================================================================
+
+    function selectMedium(key, btnEl) {
+      appState.selectedMedia = key;
+      const tabs = document.querySelectorAll(`#bagian-3 .device-tab`);
+      tabs.forEach(t => t.classList.remove(`active`));
+      if (btnEl) btnEl.classList.add(`active`);
+      renderMediaView(key);
+      saveState();
+    }
+
+    function renderMediaView(key) {
+      const m = MEDIA_DATA[key] || MEDIA_DATA.utp;
+      const badgeEl = document.getElementById(`media-badge`);
+      const detailEl = document.getElementById(`media-detail`);
+      const svgEl = document.getElementById(`media-svg`);
+
+      if (badgeEl) badgeEl.textContent = m.badge;
+      if (detailEl) {
+        detailEl.innerHTML = `
+          <div>
+            <p class="label">Karakteristik Teknis</p>
+            <h4 class="subhead" style="margin-top:var(--space-xs);">${m.title}</h4>
+          </div>
+          <div class="ruled-list">
+            <div class="ruled-item">
+              <span class="label">Bentuk Sinyal</span>
+              <strong>${m.signal}</strong>
+            </div>
+            <div class="ruled-item">
+              <span class="label">Jangkauan &amp; Kecepatan</span>
+              <span>${m.range} · <span class="mono-cell">${m.speed}</span></span>
+            </div>
+            <div class="ruled-item">
+              <span class="label">Penerapan Utama</span>
+              <span>${m.usecase}</span>
+            </div>
+            <div class="ruled-item">
+              <span class="label">Keunggulan &amp; Keterbatasan</span>
+              <span class="caption" style="color:var(--on-surface);">${m.pros} Namun: ${m.cons}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      if (svgEl) {
+        let midShape = ``;
+        if (m.svgType === `copper`) {
+          midShape = `
+            <line x1="120" y1="95" x2="420" y2="95" stroke="var(--wire-orange)" stroke-width="4" />
+            <line x1="120" y1="105" x2="420" y2="105" stroke="var(--wire-blue)" stroke-width="4" />
+            <text x="270" y="75" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">SINYAL LISTRIK · UTP/STP RJ45</text>
+          `;
+        } else if (m.svgType === `fiber`) {
+          midShape = `
+            <rect x="120" y="88" width="300" height="24" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1" />
+            <line x1="125" y1="100" x2="415" y2="100" stroke="var(--primary)" stroke-width="3" stroke-dasharray="10 5" />
+            <text x="270" y="72" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">PULSA CAHAYA · 1310 / 1550 nm</text>
+          `;
+        } else if (m.svgType === `radio`) {
+          midShape = `
+            <path d="M 135 80 Q 155 100 135 120" fill="none" stroke="var(--primary)" stroke-width="2" />
+            <path d="M 150 70 Q 178 100 150 130" fill="none" stroke="var(--primary)" stroke-width="2" />
+            <path d="M 165 60 Q 200 100 165 140" fill="none" stroke="var(--primary)" stroke-width="2" />
+            <line x1="190" y1="100" x2="415" y2="100" stroke="var(--primary)" stroke-width="2" stroke-dasharray="4 4" />
+            <text x="270" y="45" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">GELOMBANG RADIO · 2,4 / 5 GHz</text>
+          `;
+        } else if (m.svgType === `microwave`) {
+          midShape = `
+            <polygon points="120,130 140,70 160,130" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.5" />
+            <polygon points="380,130 400,70 420,130" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.5" />
+            <line x1="145" y1="74" x2="395" y2="74" stroke="var(--primary)" stroke-width="2.5" stroke-dasharray="6 4" />
+            <text x="270" y="54" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">LINE-OF-SIGHT MICROWAVE / BTS</text>
+          `;
+        } else {
+          midShape = `
+            <rect x="235" y="20" width="70" height="26" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" />
+            <text x="270" y="37" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface)">SATELIT</text>
+            <line x1="105" y1="85" x2="245" y2="46" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5 4" />
+            <line x1="295" y1="46" x2="435" y2="85" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="5 4" />
+            <text x="270" y="128" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">UPLINK &amp; DOWNLINK VSAT IP</text>
+          `;
+        }
+
+        svgEl.innerHTML = `
+          <rect x="20" y="75" width="100" height="50" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2" />
+          <text x="70" y="98" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--on-surface)">Pengirim</text>
+          <text x="70" y="114" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Transmitter</text>
+          ${midShape}
+          <rect x="420" y="75" width="100" height="50" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="2" />
+          <text x="470" y="98" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--on-surface)">Penerima</text>
+          <text x="470" y="114" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">Receiver</text>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // BAGIAN 4: FORMATIVE QUIZ & REPORT EXPORT
+    // =========================================================================
+
+    function selectQuizAnswer(qIdx, optIdx) {
+      appState.quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+      updateProgressUI();
+      saveState();
+    }
+
+    function computeQuizSummary() {
+      let score = 0;
+      const total = QUIZ_QUESTIONS.length;
+      QUIZ_QUESTIONS.forEach((item, idx) => {
+        if (appState.quizAnswers[idx] === item.ans) score++;
+      });
+      const answered = Object.keys(appState.quizAnswers).length;
+      let rubric = `Belum Dikerjakan`;
+      let tagCls = `tag-neutral`;
+
+      if (answered > 0) {
+        const pct = (score / total) * 100;
+        if (pct >= 80) { rubric = `Mahir`; tagCls = `tag-positive`; }
+        else if (pct >= 60) { rubric = `Cakap`; tagCls = ``; }
+        else if (pct >= 40) { rubric = `Layak`; tagCls = ``; }
+        else { rubric = `Baru Berkembang`; tagCls = `tag-error`; }
+      }
+      return { score, total, answered, rubric, tagCls };
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      const letters = [`A`, `B`, `C`, `D`];
+      container.innerHTML = QUIZ_QUESTIONS.map((item, qIdx) => {
+        const chosen = appState.quizAnswers[qIdx];
+        const hasAnswered = chosen !== undefined;
+        const isCorrect = hasAnswered && chosen === item.ans;
+
+        const optsHtml = item.opts.map((optText, oIdx) => {
+          let cls = `quiz-opt`;
+          if (hasAnswered) {
+            if (oIdx === item.ans) cls += ` opt-correct`;
+            else if (oIdx === chosen) cls += ` opt-wrong`;
+          }
+          return `
+            <button type="button" class="${cls}" onclick="selectQuizAnswer(${qIdx}, ${oIdx})">
+              <span class="quiz-opt-key">${letters[oIdx]}.</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const feedbackHtml = hasAnswered ? `
+          <div class="notice ${isCorrect ? `notice-success` : `notice-error`}">
+            <div>
+              <strong style="display:block; margin-bottom: var(--space-xs);">${isCorrect ? `Jawaban Tepat` : `Belum Tepat — Jawaban benar: ${letters[item.ans]}`}</strong>
+              <span class="caption" style="color:var(--on-surface);">${item.exp}</span>
+            </div>
+          </div>
+        ` : ``;
+
+        return `
+          <div class="quiz-item">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <span class="label">Soal ${qIdx + 1} dari ${QUIZ_QUESTIONS.length}</span>
+              ${hasAnswered ? `<span class="tag ${isCorrect ? `tag-positive` : `tag-error`}">${isCorrect ? `Benar` : `Salah`}</span>` : ``}
+            </div>
+            <p style="margin:0; font-weight:600;">${item.q}</p>
+            <div class="quiz-options">${optsHtml}</div>
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join(``);
+
+      const summary = computeQuizSummary();
+      const scoreEl = document.getElementById(`quiz-score-val`);
+      const heroScoreEl = document.getElementById(`hero-quiz-score`);
+      const rubricEl = document.getElementById(`quiz-rubric-tag`);
+
+      if (scoreEl) scoreEl.textContent = `${summary.score} / ${summary.total}`;
+      if (heroScoreEl) heroScoreEl.textContent = `${summary.score} / ${summary.total}`;
+      if (rubricEl) {
+        rubricEl.className = `tag ${summary.tagCls}`;
+        rubricEl.textContent = summary.rubric;
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      const lbl = document.getElementById(`btn-reset-quiz-label`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        if (lbl) lbl.textContent = `Klik sekali lagi untuk mengulang kuis`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            if (lbl) lbl.textContent = `Ulangi Kuis`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      if (lbl) lbl.textContent = `Ulangi Kuis`;
+      appState.quizAnswers = {};
+      renderQuiz();
+      updateProgressUI();
+      saveState();
+    }
+
+    function exportLearningReport() {
+      const summary = computeQuizSummary();
+      const stdA = detectStandard(appState.endA);
+      const stdB = detectStandard(appState.endB);
+      const reportLines = [
+        `LAPORAN BELAJAR BAB 4 — DASAR-DASAR TJKT KELAS X SMK (FASE E)`,
+        `================================================================`,
+        `Progres Checklist:`,
+        `- Komponen Fisik & Logic Jaringan : ${appState.milestones.chk1 ? `Selesai` : `Belum`}`,
+        `- Simulasi Hub/Switch/Router      : ${appState.milestones.chk2 ? `Selesai` : `Belum`}`,
+        `- Praktikum Pengkabelan RJ45      : ${appState.milestones.chk3 ? `Selesai` : `Belum`}`,
+        ``,
+        `Status Konfigurasi Kabel Terakhir:`,
+        `- Ujung A: ${stdA}`,
+        `- Ujung B: ${stdB}`,
+        ``,
+        `Hasil Kuis Pemahaman:`,
+        `- Soal Terjawab : ${summary.answered} / ${summary.total}`,
+        `- Skor Akhir    : ${summary.score} / ${summary.total}`,
+        `- Predikat      : ${summary.rubric}`
+      ].join(`\n`);
+
+      const statusEl = document.getElementById(`export-status`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: reportLines,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `laporan-bab4-tjkt.txt`
+        });
+        if (statusEl) statusEl.textContent = `Laporan belajar berhasil disiapkan untuk diunduh (laporan-bab4-tjkt.txt).`;
+      } else {
+        if (statusEl) statusEl.textContent = `Pratinjau lokal: Skor Anda ${summary.score}/${summary.total} (${summary.rubric}).`;
+      }
+    }
+
+    // =========================================================================
+    // INITIALIZATION & SCROLL REVEAL
+    // =========================================================================
+
+    function initScrollReveal() {
+      const items = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach(el => el.classList.add(`visible`));
+        return;
+      }
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      items.forEach(el => obs.observe(el));
+    }
+
+    document.addEventListener(`DOMContentLoaded`, async () => {
+      if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+        lucide.createIcons();
+      }
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              ...appState,
+              ...saved,
+              milestones: { ...appState.milestones, ...(saved.milestones || {}) },
+              quizAnswers: saved.quizAnswers || {}
+            };
+          }
+        }
+      } catch (err) {
+        // Fallback cleanly to default state
+      }
+
+      restoreUIFromState();
+      initScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>

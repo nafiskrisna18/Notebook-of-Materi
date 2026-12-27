@@ -1,0 +1,2230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>BAB 9: Praktik Lintas Bidang (PLB) — Informatika Fase E Kelas X SMK</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+
+      /* Shape (Handbook: strictly square) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-rule-success: 5px solid var(--positive);
+      --inset-rule-error: 5px solid var(--error);
+      --inset-rule-warning: 5px solid var(--warning);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Shared semantic tokens */
+      --positive: #00703c;
+      --positive-bg: #eef7f2;
+      --error-bg: #fdf3f2;
+      --warning: #c75a0a;
+      --focus: var(--focus-yellow);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 3vw, 3.25rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Two-column editorial layout on wide screens: main narrative + narrow reference rail */
+    .content-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+
+    .side-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-md);
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.08;
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.12;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    h4 {
+      font-size: var(--body-size);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
+    ul, ol {
+      margin: 0 0 var(--space-md) 0;
+      padding-left: var(--space-lg);
+      max-width: 65ch;
+    }
+    li {
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Links (Handbook voice) */
+    a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      transition: text-decoration-thickness var(--dur-micro) var(--ease-out);
+    }
+    a:hover {
+      text-decoration-thickness: 3px;
+    }
+    a:visited {
+      color: var(--secondary);
+    }
+    a:focus-visible {
+      outline: none;
+      background-color: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    /* Defining Treatment 1: Heavy top index rule & square step badges */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .status-tag {
+      display: inline-block;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .section-heading-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: 2px solid var(--on-surface);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+      border-radius: var(--rounded);
+      margin-top: 2px;
+    }
+
+    /* Defining Treatment 2: Inset blue rule */
+    .inset {
+      border-left: var(--inset-rule);
+      background-color: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin-block: var(--space-md);
+    }
+    .inset--white {
+      border-left: var(--inset-rule);
+      background-color: var(--background);
+      padding: var(--space-sm) var(--space-md);
+      margin-block: var(--space-md);
+    }
+    .inset--success {
+      border-left: var(--inset-rule-success);
+      background-color: var(--positive-bg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .inset--error {
+      border-left: var(--inset-rule-error);
+      background-color: var(--error-bg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Key figures row */
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .key-figure {
+      border-left: var(--inset-rule);
+      background-color: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+    .key-figure__label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+    .key-figure__value {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .key-figure__desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Defining Treatment 3: Grounded action buttons */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.2;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .button:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+    }
+    .button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .button--secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+    .button--secondary:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .button--secondary.is-active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 2px solid var(--primary);
+      box-shadow: none;
+      font-weight: 700;
+    }
+
+    /* Defining Treatment 4: Yellow focus */
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Jump navigation strip */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      padding: var(--space-md) 0;
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-top: var(--space-md);
+    }
+    .jump-nav a {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Tables (Handbook: no vertical lines, grey hairline under rows, tabular figures) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-block: var(--space-md);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    th {
+      text-align: left;
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 2px solid var(--on-surface);
+      color: var(--on-surface);
+      vertical-align: bottom;
+    }
+    td {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .row-clickable {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .row-clickable:hover {
+      background-color: var(--surface-container-low);
+    }
+    .row-clickable.is-selected {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+
+    /* Summary lists */
+    .summary-list {
+      margin: var(--space-md) 0;
+      padding: 0;
+      list-style: none;
+    }
+    .summary-list__row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .summary-list__key {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .summary-list__val {
+      color: var(--on-surface);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Interactive Selector Groups */
+    .selector-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-block: var(--space-md);
+    }
+
+    /* Form Controls (Handbook: 2px --outline border, bold label above, hint below) */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-block: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-group.has-error {
+      border-left: var(--inset-rule-error);
+      padding-left: var(--space-md);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .field-error {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--error);
+      margin: 0;
+    }
+    input[type="text"],
+    select,
+    textarea {
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--on-surface);
+      background-color: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      width: 100%;
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    /* Checklist items */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-block: var(--space-md);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .check-item:hover {
+      background-color: var(--surface-container-low);
+    }
+    .check-item input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      margin: 2px 0 0 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .check-item__text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .check-item__title {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .check-item__meta {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Rubric scoring controls */
+    .rubric-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .score-btn-group {
+      display: inline-flex;
+      gap: var(--space-xs);
+    }
+    .score-btn {
+      min-width: 44px;
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 1rem;
+      border: 2px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+    }
+    .score-btn:hover {
+      background-color: var(--surface-container-low);
+    }
+    .score-btn.is-selected {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Flat Handbook horizontal bars (square corners, no gradients) */
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-block: var(--space-md);
+    }
+    .bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .bar-row__head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .bar-track {
+      width: 100%;
+      height: 18px;
+      background-color: var(--surface-container-low);
+      border-left: 2px solid var(--on-surface);
+    }
+    .bar-fill {
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .bar-fill--1 { background-color: var(--data-1); }
+    .bar-fill--2 { background-color: var(--data-2); }
+    .bar-fill--3 { background-color: var(--data-3); }
+
+    /* Quiz components */
+    .quiz-card {
+      padding: var(--space-lg) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .quiz-question {
+      font-weight: 700;
+      font-size: var(--body-size);
+      margin-bottom: var(--space-md);
+      color: var(--on-surface);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border: 2px solid var(--outline-variant);
+      background-color: var(--background);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .quiz-option:hover {
+      border-color: var(--outline);
+      background-color: var(--surface-container-low);
+    }
+    .quiz-option.is-chosen {
+      border-color: var(--primary);
+      background-color: var(--primary-container);
+    }
+    .quiz-option input[type="radio"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      margin: 2px 0 0 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .muted-note {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    .inline-status {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      margin-top: var(--space-sm);
+    }
+    .inline-status--error {
+      color: var(--error);
+    }
+    .inline-status--success {
+      color: var(--positive);
+    }
+
+    .empty-state {
+      border-left: var(--inset-rule);
+      background-color: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin-block: var(--space-md);
+    }
+
+    footer {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      margin-top: var(--space-xl);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Container queries for component-level adaptation */
+    .rubric-wrapper { container-type: inline-size; }
+    @container (max-width: 480px) {
+      .rubric-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+      }
+    }
+
+    /* Responsive mobile layout */
+    @media (max-width: 860px) {
+      .content-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-xl);
+      }
+      .side-column {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .section-heading-row {
+        gap: var(--space-sm);
+      }
+      .action-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Top Index Header & Hero -->
+    <header>
+      <div class="index-header">
+        <span>BAB 9 · INFORMATIKA FASE E · KELAS X SMK</span>
+        <span class="status-tag" id="header-progress-tag">PROGRES BELAJAR: 0%</span>
+      </div>
+
+      <h1>Praktik Lintas Bidang (PLB)</h1>
+
+      <p>
+        Praktik Lintas Bidang adalah kegiatan mengelola proyek berbasis teknologi informatika secara berkelompok dalam tim inklusif untuk menyelesaikan persoalan nyata di konsentrasi keahlian SMK maupun lingkungan masyarakat. Pada bab ini, seluruh pengetahuan informatika—mulai dari berpikir komputasional, analisis data, TIK, hingga algoritma dan pemrograman—diwujudkan menjadi artefak komputasional yang teruji dan bermanfaat.
+      </p>
+
+      <nav class="jump-nav" aria-label="Navigasi Bab 9">
+        <a href="#peta-jalan">Peta Jalan PLB</a>
+        <a href="#subbab-1">1. Pengarahan Guru &amp; Observasi</a>
+        <a href="#subbab-2">2. Pelaksanaan Proyek PLB</a>
+        <a href="#subbab-3">3. Pengawasan &amp; Evaluasi</a>
+        <a href="#panduan-proyek">4. Panduan Proyek Interaktif</a>
+        <a href="#latihan">5. Latihan Pemahaman</a>
+      </nav>
+
+      <div class="figures-grid">
+        <div class="key-figure">
+          <div class="key-figure__label">Tim Inklusif</div>
+          <div class="key-figure__value">5–6 Siswa</div>
+          <p class="key-figure__desc">Bekerja kolaboratif dengan pembagian peran dan tanggung jawab yang jelas.</p>
+        </div>
+        <div class="key-figure">
+          <div class="key-figure__label">Durasi Terjadwal</div>
+          <div class="key-figure__value">7 Minggu</div>
+          <p class="key-figure__desc">Delapan aktivitas terukur dari observasi lapangan hingga presentasi akhir.</p>
+        </div>
+        <div class="key-figure">
+          <div class="key-figure__label">Asesmen Portofolio</div>
+          <div class="key-figure__value">12 Indikator</div>
+          <p class="key-figure__desc">Dinilai dari bukti dokumen kerja, prototipe, program komputer, dan paparan.</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="content-layout">
+      <main class="main-column">
+        <!-- Peta Jalan PLB (Tabel 3.8 Interaktif) -->
+        <section id="peta-jalan">
+          <h2>Peta Jalan 8 Aktivitas Proyek PLB</h2>
+          <p>
+            Agar proyek berjalan terarah, tim menggunakan <strong>Tabel Proyek</strong> sebagai alat kendali (<em>table control</em>) dari minggu pertama hingga minggu ketujuh. Pilih salah satu baris aktivitas di bawah ini untuk melihat rincian peran, rencana jadwal, dan bukti hasil yang harus disiapkan.
+          </p>
+
+          <div class="table-wrap">
+            <table aria-label="Tabel Proyek PLB UPJ">
+              <thead>
+                <tr>
+                  <th>No.</th>
+                  <th>Aktivitas Proyek</th>
+                  <th>Rencana Pelaksanaan</th>
+                  <th>Penanggung Jawab</th>
+                </tr>
+              </thead>
+              <tbody id="timeline-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="inset" id="timeline-detail" aria-live="polite"></div>
+        </section>
+
+        <!-- Sub-bab 1: Pengarahan Guru dan Observasi -->
+        <section id="subbab-1">
+          <div class="section-heading-row">
+            <span class="step-badge" aria-hidden="true">1</span>
+            <div>
+              <h2>Pengarahan Guru dan Observasi</h2>
+              <p class="muted-note">Menentukan tema proyek kejuruan, membentuk tim 5–6 orang, dan menggali masalah nyata melalui wawancara lapangan.</p>
+            </div>
+          </div>
+
+          <h3>1.1 Pengarahan Guru dan Penetapan Tujuan Proyek</h3>
+          <p>
+            Proyek PLB dimulai dari arahan guru mengenai tema persoalan yang relevan dengan konsentrasi keahlian SMK atau lingkungan sekitar sekolah. Pada studi kasus <strong>Unit Produksi dan Jasa (UPJ)</strong> di SMK, proyek diarahkan untuk mencapai empat tujuan utama:
+          </p>
+          <ol>
+            <li>Memahami masalah nyata di lapangan dan menemukan solusi teknologisnya.</li>
+            <li>Membangun sistem sederhana untuk mendukung proses pemasaran dan <em>branding</em> produk UPJ.</li>
+            <li>Memberikan pengalaman berinteraksi langsung dengan masyarakat atau warga sekolah.</li>
+            <li>Menerapkan konsep ilmu informatika dalam kehidupan bermasyarakat dan dunia kerja.</li>
+          </ol>
+
+          <div class="inset--white">
+            <h4>Pembentukan Tim Inklusif (5–6 Siswa)</h4>
+            <p>
+              Setelah tema dan tujuan disepakati, siswa membentuk kelompok berisi lima sampai enam orang. Pembagian peran yang seimbang—misalnya koordinator proyek, analis observasi, perancang antarmuka, pemrogram, dan penguji—memastikan setiap anggota berlatih bertanggung jawab atas tahapan kerjanya.
+            </p>
+          </div>
+
+          <h3>1.2 Observasi Lapangan dan Empat Pertanyaan Inti</h3>
+          <p>
+            Tim turun ke lapangan untuk mewawancarai ketua program keahlian, guru kejuruan, pengelola UPJ, atau warga sekolah. Empat pertanyaan dasar yang wajib digali dalam wawancara observasi meliputi:
+          </p>
+          <ul>
+            <li>Masalah apa saja yang terjadi pada unit produksi/jasa atau bidang keahlian?</li>
+            <li>Apa saja produk atau jasa yang disediakan kepada pelanggan?</li>
+            <li>Bagaimana proses produksi dan pemasaran saat ini dilakukan?</li>
+            <li>Siapa saja pihak yang terlibat dalam produksi, pemasaran, dan distribusi?</li>
+          </ul>
+
+          <h3>Simulasi Pemetaan Kasus SMK &amp; Panduan Wawancara</h3>
+          <p>
+            Selain kasus UPJ, proyek PLB dapat mengangkat kasus inventaris, peminjaman alat, atau pemeliharaan sarana kejuruan. Pilih salah satu studi kasus SMK berikut untuk mempelajari fokus observasinya:
+          </p>
+
+          <div class="selector-row" role="group" aria-label="Pilih studi kasus SMK">
+            <button type="button" class="button button--secondary" id="case-btn-upj-pemasaran" onclick="selectCase('upj-pemasaran')">Pemasaran &amp; Branding UPJ</button>
+            <button type="button" class="button button--secondary" id="case-btn-inventaris" onclick="selectCase('inventaris')">Inventaris Barang Bengkel</button>
+            <button type="button" class="button button--secondary" id="case-btn-peminjaman" onclick="selectCase('peminjaman')">Peminjaman Alat Praktik</button>
+            <button type="button" class="button button--secondary" id="case-btn-perawatan" onclick="selectCase('perawatan')">Pemeliharaan Alat &amp; Mesin</button>
+          </div>
+
+          <div class="inset" id="case-detail-panel" aria-live="polite"></div>
+        </section>
+
+        <!-- Sub-bab 2: Pelaksanaan Proyek PLB -->
+        <section id="subbab-2">
+          <div class="section-heading-row">
+            <span class="step-badge" aria-hidden="true">2</span>
+            <div>
+              <h2>Pelaksanaan Proyek PLB</h2>
+              <p class="muted-note">Menerapkan proses rekayasa perangkat lunak: merancang prototipe, mengimplementasi program terstruktur, menguji, dan mempresentasikan produk.</p>
+            </div>
+          </div>
+
+          <p>
+            Hasil observasi lapangan diolah melalui diskusi internal kelompok untuk menyusun alternatif solusi masalah. Selanjutnya, tim menjalankan lima tahapan pelaksanaan teknis untuk mengubah rancangan menjadi artefak komputasional yang siap pakai.
+          </p>
+
+          <h3>Penjelajah Tahap Pelaksanaan (Minggu ke-2 s.d. ke-7)</h3>
+          <div class="selector-row" role="group" aria-label="Tahapan Pelaksanaan Proyek">
+            <button type="button" class="button button--secondary" id="stage-btn-0" onclick="selectStage(0)">A. Desain &amp; Prototipe</button>
+            <button type="button" class="button button--secondary" id="stage-btn-1" onclick="selectStage(1)">B. Presentasi Desain</button>
+            <button type="button" class="button button--secondary" id="stage-btn-2" onclick="selectStage(2)">C. Implementasi Program</button>
+            <button type="button" class="button button--secondary" id="stage-btn-3" onclick="selectStage(3)">D. Pengujian &amp; Perbaikan</button>
+            <button type="button" class="button button--secondary" id="stage-btn-4" onclick="selectStage(4)">E. Presentasi Produk</button>
+          </div>
+
+          <div class="inset" id="stage-detail-panel" aria-live="polite"></div>
+
+          <div class="inset--white">
+            <h4>Jembatan dari Algoritma ke Kode Program</h4>
+            <p>
+              Sebelum programmer menulis kode, tim harus terlebih dahulu mengidentifikasi <strong>masukan (input)</strong>, <strong>proses</strong>, dan <strong>luaran (output)</strong> sistem, menentukan variabel beserta tipe datanya, serta memodelkan alurnya dengan struktur sekuensial, percabangan, maupun pengulangan agar program mudah diuji dan diperbaiki.
+            </p>
+          </div>
+        </section>
+
+        <!-- Sub-bab 3: Pengawasan dan Pengontrolan serta Evaluasi Proyek -->
+        <section id="subbab-3">
+          <div class="section-heading-row">
+            <span class="step-badge" aria-hidden="true">3</span>
+            <div>
+              <h2>Pengawasan, Pengontrolan, dan Evaluasi Proyek</h2>
+              <p class="muted-note">Menjaga ketepatan jadwal melalui jurnal aktivitas, menyusun laporan awal dan akhir, serta menilai kelengkapan bukti asesmen.</p>
+            </div>
+          </div>
+
+          <h3>3.1 Pengendalian Jadwal dan Pencatatan Aktivitas</h3>
+          <p>
+            Agar proyek tidak molor dari jadwal, kelompok wajib melakukan pemeriksaan silang antara rencana dan realisasi pada <em>table control</em> serta mencatat dua jenis rekaman aktivitas:
+          </p>
+          <ul>
+            <li><strong>Jurnal Kegiatan Kelompok (Format Tabel 3.13):</strong> Mencatat nomor, nama kegiatan, hari/tanggal/jam, pelaksana, dan keterangan kegiatan bersama.</li>
+            <li><strong>Rekaman Aktivitas Individu (Format Tabel 3.14):</strong> Setiap siswa mencatat tanggal, jam, aktivitas mandiri yang dikerjakan, dan keterangannya sebagai bahan penilaian tanggung jawab pribadi.</li>
+          </ul>
+
+          <h3>3.2 Perbandingan Laporan Awal dan Laporan Akhir</h3>
+          <p>
+            Pelaporan proyek dilakukan dalam dua tahap agar guru dapat memantau hambatan sejak dini dan mengevaluasi produk utuh di akhir proyek.
+          </p>
+
+          <div class="table-wrap">
+            <table aria-label="Perbandingan Sistematika Laporan Awal dan Laporan Akhir">
+              <thead>
+                <tr>
+                  <th>Bagian</th>
+                  <th>Laporan Awal (Kemajuan)</th>
+                  <th>Laporan Akhir (Lengkap)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="num-col">1</td>
+                  <td>Tinjauan / deskripsi proyek</td>
+                  <td>Tinjauan / deskripsi proyek</td>
+                </tr>
+                <tr>
+                  <td class="num-col">2</td>
+                  <td>Hasil observasi lapangan</td>
+                  <td>Hasil observasi lapangan</td>
+                </tr>
+                <tr>
+                  <td class="num-col">3</td>
+                  <td>Alternatif solusi yang digunakan</td>
+                  <td>Alternatif solusi yang digunakan</td>
+                </tr>
+                <tr>
+                  <td class="num-col">4</td>
+                  <td><strong>Hambatan</strong> pengembangan aplikasi</td>
+                  <td><strong>Proses desain dan pengembangan</strong> aplikasi</td>
+                </tr>
+                <tr>
+                  <td class="num-col">5</td>
+                  <td><strong>Rencana tindak lanjut</strong> pengembangan</td>
+                  <td><strong>Hasil uji coba</strong> aplikasi</td>
+                </tr>
+                <tr>
+                  <td class="num-col">6</td>
+                  <td>—</td>
+                  <td><strong>Saran</strong> dan dokumen pendukung (kode, prototipe, logo, poster)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>3.3 Simulasi Rubrik Penilaian Proyek PLB (Tabel 3.15)</h3>
+          <p>
+            Penilaian PLB didasarkan pada bukti nyata (dokumen kerja, foto/video kegiatan, desain prototipe, dan program komputer) dengan rentang skor <strong>1 hingga 3</strong> pada 12 kegiatan utama. Uji kelengkapan portofolio kelompok Anda di bawah ini:
+          </p>
+
+          <div class="action-row">
+            <button type="button" class="button button--secondary" onclick="loadSampleRubric()">Muat Simulasi Skor Lengkap</button>
+            <button type="button" class="button button--secondary" onclick="resetRubricScores(this)">Kosongkan Skor Rubrik</button>
+          </div>
+
+          <div class="figures-grid">
+            <div class="key-figure">
+              <div class="key-figure__label">Total Skor Portofolio</div>
+              <div class="key-figure__value" id="rubric-total-score">0 / 36</div>
+              <p class="key-figure__desc" id="rubric-predicate">Pilih skor 1–3 pada setiap indikator di bawah.</p>
+            </div>
+            <div class="key-figure">
+              <div class="key-figure__label">Indikator Terisi</div>
+              <div class="key-figure__value" id="rubric-filled-count">0 / 12</div>
+              <p class="key-figure__desc">Setiap poin memerlukan bukti fisik atau dokumentasi.</p>
+            </div>
+          </div>
+
+          <div class="bar-chart" aria-label="Ringkasan Skor per Fase PLB">
+            <div class="bar-row">
+              <div class="bar-row__head">
+                <span>Fase Perencanaan &amp; Observasi (No. 1–5)</span>
+                <span id="phase-score-1">0 / 15</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill bar-fill--1" id="phase-bar-1" style="width: 0%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-row__head">
+                <span>Fase Desain, Kode &amp; Uji Coba (No. 6–10)</span>
+                <span id="phase-score-2">0 / 15</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill bar-fill--2" id="phase-bar-2" style="width: 0%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-row__head">
+                <span>Fase Pelaporan &amp; Presentasi Akhir (No. 11–12)</span>
+                <span id="phase-score-3">0 / 6</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill bar-fill--3" id="phase-bar-3" style="width: 0%;"></div></div>
+            </div>
+          </div>
+
+          <div class="rubric-wrapper" id="rubric-list"></div>
+        </section>
+
+        <!-- Bagian 4: Panduan Proyek Interaktif -->
+        <section id="panduan-proyek">
+          <div class="section-heading-row">
+            <span class="step-badge" aria-hidden="true">4</span>
+            <div>
+              <h2>Panduan Proyek Interaktif</h2>
+              <p class="muted-note">Susun identitas proyek tim Anda, pantau checklist kesiapan langkah demi langkah, dan catat jurnal kegiatan kelompok.</p>
+            </div>
+          </div>
+
+          <h3>A. Identitas Proyek &amp; Pembagian Tim</h3>
+          <div class="action-row">
+            <button type="button" class="button button--secondary" onclick="loadSampleProjectPlan()">Muat Contoh Proyek UPJ</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label" for="plan-group">Nama Kelompok / Tim</label>
+              <p class="field-hint">Misalnya: Tim Inovasi Digital X-PPLG 1</p>
+              <input type="text" id="plan-group" oninput="updatePlanField('groupName', this.value)" placeholder="Masukkan nama kelompok">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="plan-major">Konsentrasi Keahlian SMK</label>
+              <p class="field-hint">Pilih jurusan atau bidang keahlian sekolah Anda</p>
+              <select id="plan-major" onchange="updatePlanField('major', this.value)">
+                <option value="Pengembangan Perangkat Lunak dan Gim (PPLG)">Pengembangan Perangkat Lunak dan Gim (PPLG)</option>
+                <option value="Teknik Jaringan Komputer dan Telekomunikasi (TJKT)">Teknik Jaringan Komputer dan Telekomunikasi (TJKT)</option>
+                <option value="Desain Komunikasi Visual (DKV)">Desain Komunikasi Visual (DKV)</option>
+                <option value="Pemasaran / Unit Produksi dan Jasa (UPJ)">Pemasaran / Unit Produksi dan Jasa (UPJ)</option>
+                <option value="Manajemen Perkantoran dan Layanan Bisnis (MPLB)">Manajemen Perkantoran dan Layanan Bisnis (MPLB)</option>
+                <option value="Teknik Otomotif / Teknik Mesin">Teknik Otomotif / Teknik Mesin</option>
+                <option value="Konsentrasi Keahlian Lainnya">Konsentrasi Keahlian Lainnya</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="plan-theme">Tema / Judul Proyek PLB</label>
+              <p class="field-hint">Fokus persoalan kejuruan atau masyarakat yang diselesaikan</p>
+              <input type="text" id="plan-theme" oninput="updatePlanField('theme', this.value)" placeholder="Contoh: Katalog Pemasaran Produk UPJ">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="plan-leader">Ketua / Koordinator Proyek</label>
+              <p class="field-hint">Siswa penanggung jawab koordinasi jadwal dan laporan</p>
+              <input type="text" id="plan-leader" oninput="updatePlanField('leader', this.value)" placeholder="Nama ketua kelompok">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="plan-members">Daftar Anggota Tim &amp; Peran (5–6 Siswa)</label>
+            <p class="field-hint">Tuliskan nama siswa beserta peran utamanya (Analis Observasi, Desainer UI, Programmer, Penguji)</p>
+            <textarea id="plan-members" oninput="updatePlanField('members', this.value)" placeholder="Contoh: 1. Imam (Ketua), 2. Andi (Analis Observasi), 3. Dewi (Desainer UI), 4. Udin (Programmer), 5. Dian (Penguji)"></textarea>
+          </div>
+
+          <h3>B. Checklist Panduan Langkah Kerja Proyek</h3>
+          <p class="muted-note" id="checklist-summary">0 dari 10 langkah panduan telah diselesaikan.</p>
+          <div class="checklist" id="project-checklist"></div>
+
+          <h3>C. Buku Catatan Jurnal Kegiatan Kelompok (Format Tabel 3.13)</h3>
+          <p>
+            Catat setiap aktivitas diskusi, wawancara, atau pengembangan program tim Anda di bawah ini. Seluruh isian tersimpan otomatis di ruang kerja sesi ini.
+          </p>
+
+          <div class="form-grid">
+            <div class="field-group" id="journal-activity-group">
+              <label class="field-label" for="journal-activity">Nama Kegiatan</label>
+              <p class="field-hint">Contoh: Wawancara Ketua UPJ Tata Busana</p>
+              <input type="text" id="journal-activity" placeholder="Tuliskan nama kegiatan">
+              <p class="field-error" id="journal-error-activity" hidden>Isi nama kegiatan terlebih dahulu.</p>
+            </div>
+
+            <div class="field-group" id="journal-datetime-group">
+              <label class="field-label" for="journal-datetime">Hari / Tanggal / Jam</label>
+              <p class="field-hint">Contoh: Senin / 24 Januari / 07:00</p>
+              <input type="text" id="journal-datetime" placeholder="Hari / Tanggal / Jam">
+              <p class="field-error" id="journal-error-datetime" hidden>Isi waktu pelaksanaan kegiatan.</p>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="journal-actor">Pelaksana</label>
+              <p class="field-hint">Anggota tim yang bertugas</p>
+              <input type="text" id="journal-actor" placeholder="Contoh: Imam dan Andi">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="journal-note">Keterangan / Hasil</label>
+              <p class="field-hint">Catatan capaian atau tindak lanjut</p>
+              <input type="text" id="journal-note" placeholder="Contoh: Daftar pertanyaan wawancara selesai">
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="button button--secondary" onclick="addJournalEntry()">Tambahkan ke Jurnal</button>
+            <button type="button" class="button button--secondary" onclick="loadSampleJournal()">Muat Contoh Jurnal Buku Siswa</button>
+          </div>
+
+          <div id="journal-list-container"></div>
+
+          <div class="action-row">
+            <button type="button" class="button" onclick="exportProjectSummary()">Unduh Ringkasan Panduan &amp; Jurnal (.txt)</button>
+            <button type="button" class="button button--secondary" onclick="resetProjectWorkspace(this)">Reset Ruang Kerja</button>
+          </div>
+          <p class="inline-status inline-status--success" id="workspace-feedback" aria-live="polite"></p>
+        </section>
+
+        <!-- Bagian 5: Latihan Pemahaman Siswa SMK -->
+        <section id="latihan">
+          <div class="section-heading-row">
+            <span class="step-badge" aria-hidden="true">5</span>
+            <div>
+              <h2>Latihan Pemahaman Siswa SMK</h2>
+              <p class="muted-note">Uji pemahaman Anda mengenai pengarahan, observasi, pelaksanaan, serta pengawasan dan evaluasi proyek PLB.</p>
+            </div>
+          </div>
+
+          <div class="inset" id="quiz-score-banner" aria-live="polite">
+            <strong>Status Latihan:</strong> Jawab 8 pertanyaan skenario di bawah ini, lalu tekan tombol <em>Periksa Jawaban Latihan</em> untuk melihat skor dan pembahasan lengkap.
+          </div>
+
+          <div id="quiz-container"></div>
+
+          <div class="action-row">
+            <button type="button" class="button" onclick="submitQuiz()">Periksa Jawaban Latihan</button>
+            <button type="button" class="button button--secondary" onclick="resetQuiz(this)">Ulangi Latihan</button>
+          </div>
+          <p class="inline-status inline-status--error" id="quiz-warning" hidden></p>
+        </section>
+      </main>
+
+      <!-- Side Reference Column -->
+      <aside class="side-column" aria-label="Ringkasan Kemajuan & Peran Tim">
+        <h3>Ringkasan Progres Anda</h3>
+        <ul class="summary-list">
+          <li class="summary-list__row">
+            <span class="summary-list__key">Checklist Panduan</span>
+            <span class="summary-list__val" id="side-checklist-count">0 / 10</span>
+          </li>
+          <li class="summary-list__row">
+            <span class="summary-list__key">Entri Jurnal Kelompok</span>
+            <span class="summary-list__val" id="side-journal-count">0 entri</span>
+          </li>
+          <li class="summary-list__row">
+            <span class="summary-list__key">Skor Simulasi Rubrik</span>
+            <span class="summary-list__val" id="side-rubric-score">0 / 36</span>
+          </li>
+          <li class="summary-list__row">
+            <span class="summary-list__key">Skor Latihan Pemahaman</span>
+            <span class="summary-list__val" id="side-quiz-score">Belum diperiksa</span>
+          </li>
+        </ul>
+
+        <div class="inset">
+          <h4>Produk Utama yang Dikumpulkan</h4>
+          <ul>
+            <li>Desain aplikasi / prototipe (<em>storyboard</em> &amp; rancangan UI)</li>
+            <li>Kode program komputer dan aplikasi teruji</li>
+            <li>Laporan Awal (kemajuan) dan Laporan Akhir proyek</li>
+            <li>Media pendukung: logo produk, poster/infografis, dokumen refleksi</li>
+          </ul>
+        </div>
+
+        <div class="inset--white">
+          <h4>Tips Pembagian Peran Tim (5–6 Orang)</h4>
+          <ul class="summary-list">
+            <li class="summary-list__row">
+              <span class="summary-list__key">Koordinator</span>
+              <span class="summary-list__val">Jadwal &amp; Presentasi</span>
+            </li>
+            <li class="summary-list__row">
+              <span class="summary-list__key">Analis</span>
+              <span class="summary-list__val">Observasi &amp; Solusi</span>
+            </li>
+            <li class="summary-list__row">
+              <span class="summary-list__key">Desainer UI</span>
+              <span class="summary-list__val">Prototipe &amp; Aset</span>
+            </li>
+            <li class="summary-list__row">
+              <span class="summary-list__key">Programmer</span>
+              <span class="summary-list__val">Kode &amp; Perbaikan</span>
+            </li>
+            <li class="summary-list__row">
+              <span class="summary-list__key">Penguji</span>
+              <span class="summary-list__val">Uji Coba &amp; Laporan Tes</span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      <p>
+        <strong>Sumber Rujukan Materi:</strong> Buku Siswa <em>Informatika untuk SMK/MAK Kelas X Semester 2</em> (Bab Praktik Lintas Bidang), Dokumen Capaian Pembelajaran Informatika Fase E (Keputusan Kepala BSKAP), dan Contoh Alur Tujuan Pembelajaran Informatika Fase E.
+      </p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const TIMELINE_DATA = [
+      {
+        no: 1,
+        activity: `Observasi Lapangan`,
+        plan: `Minggu ke-1`,
+        realization: `Minggu ke-1`,
+        owner: `Imam`,
+        result: `Laporan data hasil observasi lapangan.`,
+        cpCode: `PLB-01 & PLB-02 (Bergotong royong dan mengidentifikasi persoalan)`
+      },
+      {
+        no: 2,
+        activity: `Diskusi Hasil Observasi`,
+        plan: `Minggu ke-1`,
+        realization: `Minggu ke-1`,
+        owner: `Andi`,
+        result: `Laporan hasil diskusi internal kelompok.`,
+        cpCode: `PLB-02 (Menganalisis temuan wawancara warga sekolah/UPJ)`
+      },
+      {
+        no: 3,
+        activity: `Penyusunan Alternatif Solusi Masalah`,
+        plan: `Minggu ke-1 & Minggu ke-2`,
+        realization: `Minggu ke-1 & Minggu ke-2`,
+        owner: `Imam dan Andi`,
+        result: `Laporan hasil observasi dan alternatif solusi pemecahan masalah.`,
+        cpCode: `PLB-02 & PLB-03 (Menentukan solusi komputasional terbaik)`
+      },
+      {
+        no: 4,
+        activity: `Pembuatan Desain Aplikasi`,
+        plan: `Minggu ke-2 & Minggu ke-3`,
+        realization: `Minggu ke-2 & Minggu ke-3`,
+        owner: `Dewi`,
+        result: `Desain prototipe produk, storyboard, dan rancangan data.`,
+        cpCode: `PLB-03 (Merancang komponen program komputer dan UI)`
+      },
+      {
+        no: 5,
+        activity: `Presentasi Hasil Desain Aplikasi`,
+        plan: `Minggu ke-4`,
+        realization: `Minggu ke-4`,
+        owner: `Imam dan Dewi`,
+        result: `Laporan hasil presentasi desain dan catatan masukan guru.`,
+        cpCode: `PLB-03 & PLB-06 (Validasi rancangan sebelum pengodean)`
+      },
+      {
+        no: 6,
+        activity: `Pembuatan Aplikasi`,
+        plan: `Minggu ke-4 – Minggu ke-6`,
+        realization: `Minggu ke-4 – Minggu ke-6`,
+        owner: `Udin`,
+        result: `Implementasi hasil desain ke dalam program komputer terstruktur.`,
+        cpCode: `PLB-04 (Mengimplementasi program didasari strategi algoritma)`
+      },
+      {
+        no: 7,
+        activity: `Pengujian`,
+        plan: `Minggu ke-6`,
+        realization: `Minggu ke-6`,
+        owner: `Dian`,
+        result: `Laporan hasil pengujian dan daftar perbaikan bug oleh programmer.`,
+        cpCode: `PLB-05 (Menguji dan menyempurnakan program komputer)`
+      },
+      {
+        no: 8,
+        activity: `Presentasi Aplikasi`,
+        plan: `Minggu ke-7`,
+        realization: `Minggu ke-7`,
+        owner: `Imam`,
+        result: `Salindia, laporan akhir proyek, dan demonstrasi produk jadi.`,
+        cpCode: `PLB-06 (Mengomunikasikan produk, proses, dan manfaatnya)`
+      }
+    ];
+
+    const CASE_DATA = {
+      'upj-pemasaran': {
+        title: `Pemasaran & Branding Produk Unit Produksi dan Jasa (UPJ)`,
+        majors: `Pemasaran, DKV, PPLG, Tata Busana, Kuliner`,
+        problem: `Produk atau jasa hasil karya siswa di UPJ belum dikenal luas oleh warga sekolah maupun masyarakat karena katalog masih dicatat manual dan promosi belum terintegrasi.`,
+        interviewees: `Ketua Program Keahlian, Pengelola UPJ, Guru Produk Kreatif`,
+        questions: [
+          `Jenis produk atau jasa apa saja yang paling sering dipesan di UPJ?`,
+          `Kendala apa yang dialami saat mempromosikan produk dan mencatat pesanan?`,
+          `Informasi apa yang paling dibutuhkan pembeli (harga, spesifikasi, kontak pemesanan)?`
+        ],
+        solution: `Aplikasi katalog produk UPJ berbasis web atau dekstop sederhana disertai fitur pencarian produk, daftar harga, dan poster/logo branding digital.`
+      },
+      'inventaris': {
+        title: `Sistem Pencatatan Inventaris Barang Konsentrasi Keahlian`,
+        majors: `TJKT, Teknik Mesin, Teknik Elektronika, MPLB`,
+        problem: `Data jumlah alat, bahan habis pakai, dan lokasi penyimpanan di bengkel atau gudang jurusan sering selisih karena pencatatan masih tersebar di buku kertas.`,
+        interviewees: `Kepala Bengkel / Laboratorium, Teknisi Jurusan`,
+        questions: [
+          `Kategori barang apa saja yang wajib dicatat stok masuk dan keluarnya?`,
+          `Seberapa sering terjadi selisih stok atau kesulitan melacak lokasi alat?`,
+          `Format laporan stok bulanan seperti apa yang dibutuhkan guru bengkel?`
+        ],
+        solution: `Program komputer pengelola inventaris barang dengan fitur tambah/ubah stok, pencarian kode barang, dan peringatan otomatis saat stok menipis.`
+      },
+      'peminjaman': {
+        title: `Aplikasi Peminjaman dan Pengembalian Alat Praktik`,
+        majors: `Semua Konsentrasi Keahlian SMK (Laboratorium & Bengkel)`,
+        problem: `Saat jam praktik padat, peminjaman alat antar siswa sering tidak tercatat rapi sehingga ada alat yang tertinggal atau terlambat dikembalikan.`,
+        interviewees: `Toolman / Penjaga Alat Praktik, Guru Pengampu Praktikum`,
+        questions: [
+          `Bagaimana alur izin peminjaman alat sebelum dan sesudah jam praktik?`,
+          `Data apa yang wajib dicatat (nama peminjam, kelas, kode alat, jam pinjam)?`,
+          `Bagaimana cara mengecek alat yang belum kembali di akhir hari?`
+        ],
+        solution: `Sistem pencatatan peminjaman alat berbasis algoritma pencarian dan penyaringan status ("Dipinjam" vs "Dikembalikan") beserta rekap keterlambatan.`
+      },
+      'perawatan': {
+        title: `Penjadwalan Pemeliharaan & Perawatan Alat/Mesin`,
+        majors: `Teknik Otomotif, Teknik Ketenagalistrikan, Teknik Pengelasan`,
+        problem: `Jadwal servis berkala mesin praktik atau kalibrasi alat ukur sering terlewat karena tidak ada pengingat riwayat perawatan terakhir.`,
+        interviewees: `Guru Produktif Perawatan, Teknisi Bengkel`,
+        questions: [
+          `Alat atau mesin apa saja yang memerlukan perawatan berkala (mingguan/bulanan)?`,
+          `Tanda kerusakan atau komponen apa yang diperiksa saat pemeliharaan?`,
+          `Siapa yang memverifikasi bahwa mesin layak digunakan kembali?`
+        ],
+        solution: `Aplikasi kartu kendali perawatan mesin yang menyimpan riwayat tanggal servis, kondisi komponen, dan status kelayakan operasi alat.`
+      }
+    };
+
+    const STAGE_DATA = [
+      {
+        code: `Tahap A · Minggu ke-2 & ke-3`,
+        title: `Pembuatan Desain Aplikasi dan Prototipe`,
+        leadRole: `Desainer UI & Analis (contoh: Dewi)`,
+        summary: `Menerjemahkan alternatif solusi hasil observasi menjadi rancangan visual dan struktur data sebelum kode ditulis.`,
+        deliverables: [
+          `Storyboard alur penggunaan aplikasi dari awal hingga selesai`,
+          `Rancangan penyimpanan data (tabel/struktur data yang dibutuhkan)`,
+          `Rancangan antarmuka pengguna (User Interface / mockup layar)`
+        ],
+        checkTip: `Pastikan desain UI menjawab masalah yang ditemukan saat wawancara, bukan sekadar tampilan hiasan.`
+      },
+      {
+        code: `Tahap B · Minggu ke-4`,
+        title: `Presentasi Hasil Desain Aplikasi`,
+        leadRole: `Koordinator & Desainer (contoh: Imam dan Dewi)`,
+        summary: `Memaparkan prototipe kepada guru pembimbing dan rekan kelas untuk menguji kelayakan alur sebelum tahap pemrograman dimulai.`,
+        deliverables: [
+          `Salindia atau purwarupa desain aplikasi`,
+          `Laporan hasil presentasi dan daftar revisi desain dari guru`
+        ],
+        checkTip: `Revisi lebih murah dan cepat dilakukan pada tahap prototipe daripada setelah ribuan baris kode selesai ditulis.`
+      },
+      {
+        code: `Tahap C · Minggu ke-4 s.d. ke-6`,
+        title: `Implementasi Program Komputer`,
+        leadRole: `Programmer (contoh: Udin)`,
+        summary: `Mengimplementasikan desain ke dalam bahasa pemrograman prosedural tekstual yang terstruktur sesuai strategi algoritma yang tepat.`,
+        deliverables: [
+          `Kode program terstruktur (menerapkan sekuensial, percabangan, dan pengulangan)`,
+          `Aplikasi yang dapat dijalankan pada komputer/perangkat target`
+        ],
+        checkTip: `Pecah program menjadi fungsi atau modul kecil agar mudah dilacak bila terjadi kesalahan logika.`
+      },
+      {
+        code: `Tahap D · Minggu ke-6`,
+        title: `Pengujian Sistem dan Perbaikan (Debugging & Refining)`,
+        leadRole: `Penguji (Dian) dan Programmer (Udin)`,
+        summary: `Penguji memeriksa kesesuaian fitur terhadap kebutuhan pengguna. Programmer kemudian menganalisis laporan hasil tes dan melakukan perbaikan kode.`,
+        deliverables: [
+          `Skenario uji coba (input normal, input salah, dan batas data)`,
+          `Laporan hasil pengujian serta pembaruan kode program bebas galat`
+        ],
+        checkTip: `Penguji sebaiknya bukan orang yang menulis kode agar pengujian berjalan objektif dan menemukan celah yang terlewat.`
+      },
+      {
+        code: `Tahap E · Minggu ke-7`,
+        title: `Presentasi Aplikasi dan Komunikasi Produk`,
+        leadRole: `Koordinator & Seluruh Tim (contoh: Imam)`,
+        summary: `Mengomunikasikan produk akhir, proses pengembangan dari observasi hingga uji coba, serta manfaat nyata bagi masyarakat atau UPJ secara lisan dan tertulis.`,
+        deliverables: [
+          `Demonstrasi langsung aplikasi yang telah disempurnakan`,
+          `Salindia presentasi, Laporan Akhir lengkap, dan media pendukung (logo/poster)`
+        ],
+        checkTip: `Jelaskan dengan jelas bagaimana aplikasi menyelesaikan masalah awal yang ditemukan pada Minggu ke-1.`
+      }
+    ];
+
+    const RUBRIC_ITEMS = [
+      { no: 1, phase: 1, task: `Membentuk tim atau kelompok (5–6 orang)`, evidence: `Dokumen pembagian kerja kelompok` },
+      { no: 2, phase: 1, task: `Pemilihan tema proyek dan rencana kerja`, evidence: `Dokumen pembahasan tema & jadwal kerja` },
+      { no: 3, phase: 1, task: `Observasi lapangan`, evidence: `Dokumen hasil observasi & foto/video` },
+      { no: 4, phase: 1, task: `Diskusi internal kelompok`, evidence: `Dokumen tindak lanjut observasi & foto/video` },
+      { no: 5, phase: 1, task: `Diskusi perencanaan dengan guru`, evidence: `Dokumentasi tujuan, rencana, penanggung jawab & foto` },
+      { no: 6, phase: 2, task: `Membuat prototipe atau desain aplikasi`, evidence: `Dokumen hasil desain aplikasi / prototipe` },
+      { no: 7, phase: 2, task: `Mempresentasikan prototipe`, evidence: `Dokumen presentasi beserta foto/video` },
+      { no: 8, phase: 2, task: `Membuat program komputer`, evidence: `Produk berupa program komputer & dokumentasi` },
+      { no: 9, phase: 2, task: `Diskusi kemajuan program dengan guru`, evidence: `Program, laporan kemajuan, foto diskusi guru` },
+      { no: 10, phase: 2, task: `Melakukan pengujian program`, evidence: `Dokumen rencana pengujian & hasil pengujian` },
+      { no: 11, phase: 3, task: `Membuat laporan akhir proyek`, evidence: `Dokumen laporan akhir proyek lengkap` },
+      { no: 12, phase: 3, task: `Mempresentasikan proyek akhir`, evidence: `File presentasi proyek beserta foto/video` }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      { id: `c1`, title: `Menyepakati tema proyek dengan guru`, meta: `Sub-bab 1 · Sesuai konsentrasi keahlian atau UPJ` },
+      { id: `c2`, title: `Membentuk tim inklusif 5–6 siswa dengan peran jelas`, meta: `Sub-bab 1 · Koordinator, Analis, Desainer, Programmer, Penguji` },
+      { id: `c3`, title: `Menyiapkan 4+ pertanyaan dan melaksanakan observasi lapangan`, meta: `Sub-bab 1 · Dokumentasikan hasil wawancara & foto` },
+      { id: `c4`, title: `Menyusun Tabel Proyek (Table Control) Minggu 1–7`, meta: `Sub-bab 1 & 3 · Aktivitas, rencana, hasil, penanggung jawab` },
+      { id: `c5`, title: `Merancang prototipe UI, storyboard, dan struktur data`, meta: `Sub-bab 2 · Sebelum menulis kode program` },
+      { id: `c6`, title: `Mempresentasikan desain aplikasi dan mencatat masukan guru`, meta: `Sub-bab 2 · Validasi rancangan pada Minggu ke-4` },
+      { id: `c7`, title: `Mengimplementasikan kode program terstruktur & menyusun Laporan Awal`, meta: `Sub-bab 2 & 3 · Mencatat hambatan dan tindak lanjut` },
+      { id: `c8`, title: `Menguji aplikasi bersama tester dan memperbaiki galat (debugging)`, meta: `Sub-bab 2 · Laporan hasil uji coba lengkap` },
+      { id: `c9`, title: `Mengisi Jurnal Kelompok (Tabel 3.13) dan Rekaman Individu (Tabel 3.14)`, meta: `Sub-bab 3 · Bukti monitoring dan akuntabilitas` },
+      { id: `c10`, title: `Menyelesaikan Laporan Akhir, poster/logo pendukung, dan presentasi`, meta: `Sub-bab 3 · Pengumpulan artefak utuh pada Minggu ke-7` }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        id: `q1`,
+        question: `1. Berapakah jumlah anggota yang dianjurkan dalam satu tim inklusif untuk mengerjakan proyek Praktik Lintas Bidang (PLB) di SMK?`,
+        options: [
+          `1–2 orang agar keputusan cepat diambil`,
+          `5–6 orang dengan pembagian peran yang jelas`,
+          `10–12 orang agar seluruh kelas menjadi satu tim`,
+          `Dikerjakan secara individu tanpa kelompok`
+        ],
+        correct: 1,
+        explanation: `Dalam panduan Bab Praktik Lintas Bidang, setiap kelompok terdiri atas 5 sampai 6 siswa agar seluruh peran—mulai dari koordinator, analis observasi, desainer prototipe, programmer, hingga penguji—dapat berbagi tanggung jawab secara proporsional.`
+      },
+      {
+        id: `q2`,
+        question: `2. Berikut ini yang BUKAN termasuk empat pertanyaan inti observasi lapangan pada studi kasus Unit Produksi dan Jasa (UPJ) adalah…`,
+        options: [
+          `Masalah apa saja yang ada pada unit produksi atau jasa di konsentrasi keahlian?`,
+          `Apa saja produk atau jasa yang disediakan?`,
+          `Berapa nilai rapor semester lalu milik seluruh anggota tim?`,
+          `Siapa saja yang terlibat dalam produksi, pemasaran, dan distribusi?`
+        ],
+        correct: 2,
+        explanation: `Observasi lapangan berfokus pada pemetaan persoalan nyata, daftar produk/jasa, proses produksi dan pemasaran, serta pihak yang terlibat—bukan data pribadi yang tidak relevan dengan proyek.`
+      },
+      {
+        id: `q3`,
+        question: `3. Mengapa tim PLB perlu mempresentasikan desain atau prototipe aplikasi kepada guru pada Minggu ke-4 sebelum tahap pemrograman penuh dimulai?`,
+        options: [
+          `Agar proyek langsung dianggap selesai tanpa perlu menulis kode`,
+          `Untuk mengganti seluruh anggota tim yang tidak setuju`,
+          `Untuk memvalidasi kesesuaian rancangan dengan masalah lapangan sehingga perbaikan lebih mudah sebelum pengodean`,
+          `Karena desain aplikasi tidak perlu didokumentasikan lagi setelahnya`
+        ],
+        correct: 2,
+        explanation: `Presentasi desain bertujuan memastikan storyboard, struktur data, dan antarmuka benar-benar menjawab persoalan hasil observasi sebelum programmer menghabiskan waktu pada tahap implementasi.`
+      },
+      {
+        id: `q4`,
+        question: `4. Setelah penguji (tester) selesai melaksanakan pengujian sistem pada Minggu ke-6, apa tugas utama programmer?`,
+        options: [
+          `Menghapus seluruh kode program dan memulai wawancara ulang`,
+          `Menganalisis hasil tes dan melakukan perbaikan aplikasi sesuai temuan uji coba`,
+          `Menyerahkan penilaian akhir langsung tanpa laporan pengujian`,
+          `Mengubah tujuan proyek agar sesuai dengan bug yang muncul`
+        ],
+        correct: 1,
+        explanation: `Dalam siklus rekayasa PLB, setelah sistem diuji, programmer bertugas menganalisis laporan hasil tes (debugging) dan menyempurnakan aplikasi (refining) sesuai temuan pengujian.`
+      },
+      {
+        id: `q5`,
+        question: `5. Fungsi utama Tabel Proyek (yang memuat daftar kegiatan, rencana pelaksanaan, realisasi, hasil, dan penanggung jawab) dalam manajemen proyek PLB adalah sebagai…`,
+        options: [
+          `Daftar hadir harian upacara bendera`,
+          `Table control untuk kegiatan monitoring dan evaluasi pengerjaan proyek`,
+          `Pengganti kode program aplikasi`,
+          `Daftar harga jual produk di kantin sekolah`
+        ],
+        correct: 1,
+        explanation: `Tabel Proyek merupakan table control yang dipakai untuk memantau apakah realisasi kegiatan sesuai dengan rencana jadwal serta memastikan setiap aktivitas memiliki hasil dan penanggung jawab.`
+      },
+      {
+        id: `q6`,
+        question: `6. Apa perbedaan mendasar antara komponen isi Laporan Awal (kemajuan) dengan Laporan Akhir proyek PLB?`,
+        options: [
+          `Laporan Awal tidak memuat observasi lapangan sama sekali`,
+          `Laporan Awal memuat hambatan pengembangan dan rencana tindak lanjut, sedangkan Laporan Akhir memuat proses desain/pengembangan, hasil uji coba, dan saran`,
+          `Laporan Akhir hanya berisi kode program tanpa deskripsi proyek`,
+          `Laporan Awal dikumpulkan setelah presentasi aplikasi akhir`
+        ],
+        correct: 1,
+        explanation: `Laporan Awal (5 komponen) berfokus pada progres awal, hambatan pengembangan, dan rencana tindak lanjut. Laporan Akhir (6 komponen) bersifat lengkap hingga proses pengembangan, hasil uji coba aplikasi, dan saran.`
+      },
+      {
+        id: `q7`,
+        question: `7. Apa tujuan siswa membuat Rekaman Aktivitas Individu (Tabel 3.14) selain Jurnal Kegiatan Kelompok (Tabel 3.13)?`,
+        options: [
+          `Agar siswa tidak perlu berdiskusi dengan kelompoknya`,
+          `Mencatat kontribusi aktivitas mandiri tiap anggota sebagai bukti tanggung jawab dan bahan periksa silang laporan`,
+          `Menghitung jumlah jam tidur siswa selama 7 minggu`,
+          `Menggantikan seluruh dokumen desain prototipe`
+        ],
+        correct: 1,
+        explanation: `Setiap anggota kelompok wajib membuat catatan aktivitas individu untuk dikumpulkan kepada guru pada laporan awal dan akhir sebagai bukti kontribusi mandiri dan bahan periksa silang terhadap jadwal kelompok.`
+      },
+      {
+        id: `q8`,
+        question: `8. Berdasarkan rubrik Asesmen Tugas Proyek (Tabel 3.15), penilaian proyek PLB dilakukan pada skala 1–3 berdasarkan…`,
+        options: [
+          `Jumlah baris kode yang paling panjang tanpa memperhatikan fungsi`,
+          `Bukti nyata kegiatan siswa seperti dokumen pembagian kerja, hasil observasi, foto/video diskusi, prototipe, program, hasil uji, dan laporan`,
+          `Kecepatan menyelesaikan proyek dalam satu hari tanpa pengujian`,
+          `Banyaknya warna pada sampul laporan akhir`
+        ],
+        correct: 1,
+        explanation: `Asesmen PLB bersifat autentik dan berbasis bukti portofolio pada 12 aktivitas proyek—mulai dari dokumen tim, observasi, foto/video diskusi dengan guru, prototipe, program komputer, hasil pengujian, hingga laporan dan presentasi.`
+      }
+    ];
+
+    function createDefaultState() {
+      return {
+        selectedTimelineNo: 1,
+        selectedCaseId: `upj-pemasaran`,
+        selectedStageIndex: 0,
+        projectPlan: {
+          groupName: ``,
+          major: `Pengembangan Perangkat Lunak dan Gim (PPLG)`,
+          theme: ``,
+          leader: ``,
+          members: ``
+        },
+        checkedGuideItems: [],
+        journalEntries: [],
+        rubricScores: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        quizAnswers: {},
+        quizSubmitted: false
+      };
+    }
+
+    let appState = createDefaultState();
+
+    function mergeState(saved) {
+      const def = createDefaultState();
+      return {
+        selectedTimelineNo: typeof saved.selectedTimelineNo === `number` ? saved.selectedTimelineNo : def.selectedTimelineNo,
+        selectedCaseId: saved.selectedCaseId && CASE_DATA[saved.selectedCaseId] ? saved.selectedCaseId : def.selectedCaseId,
+        selectedStageIndex: typeof saved.selectedStageIndex === `number` && saved.selectedStageIndex >= 0 && saved.selectedStageIndex < STAGE_DATA.length ? saved.selectedStageIndex : def.selectedStageIndex,
+        projectPlan: {
+          groupName: saved.projectPlan && typeof saved.projectPlan.groupName === `string` ? saved.projectPlan.groupName : ``,
+          major: saved.projectPlan && typeof saved.projectPlan.major === `string` ? saved.projectPlan.major : def.projectPlan.major,
+          theme: saved.projectPlan && typeof saved.projectPlan.theme === `string` ? saved.projectPlan.theme : ``,
+          leader: saved.projectPlan && typeof saved.projectPlan.leader === `string` ? saved.projectPlan.leader : ``,
+          members: saved.projectPlan && typeof saved.projectPlan.members === `string` ? saved.projectPlan.members : ``
+        },
+        checkedGuideItems: Array.isArray(saved.checkedGuideItems) ? saved.checkedGuideItems : [],
+        journalEntries: Array.isArray(saved.journalEntries) ? saved.journalEntries : [],
+        rubricScores: Array.isArray(saved.rubricScores) && saved.rubricScores.length === 12 ? saved.rubricScores : def.rubricScores,
+        quizAnswers: saved.quizAnswers && typeof saved.quizAnswers === `object` ? saved.quizAnswers : {},
+        quizSubmitted: Boolean(saved.quizSubmitted)
+      };
+    }
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence failures
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function selectTimeline(no) {
+      appState.selectedTimelineNo = no;
+      renderTimeline();
+      saveState();
+    }
+
+    function renderTimeline() {
+      const tbody = document.getElementById(`timeline-tbody`);
+      const detail = document.getElementById(`timeline-detail`);
+      if (!tbody || !detail) return;
+
+      tbody.innerHTML = TIMELINE_DATA.map((row) => {
+        const isSelected = row.no === appState.selectedTimelineNo;
+        return `
+          <tr class="row-clickable ${isSelected ? `is-selected` : ``}" onclick="selectTimeline(${row.no})" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTimeline(${row.no});}">
+            <td class="num-col">${row.no}</td>
+            <td>${escapeHtml(row.activity)}</td>
+            <td>${escapeHtml(row.plan)}</td>
+            <td>${escapeHtml(row.owner)}</td>
+          </tr>
+        `;
+      }).join(``);
+
+      const active = TIMELINE_DATA.find((r) => r.no === appState.selectedTimelineNo) || TIMELINE_DATA[0];
+      detail.innerHTML = `
+        <span class="status-tag">AKTIVITAS ${active.no} · ${escapeHtml(active.plan)}</span>
+        <h3 style="margin-top: var(--space-sm); margin-bottom: var(--space-xs);">${escapeHtml(active.activity)}</h3>
+        <p><strong>Hasil yang Ditargetkan:</strong> ${escapeHtml(active.result)}</p>
+        <p><strong>Realisasi Jadwal:</strong> ${escapeHtml(active.realization)} · <strong>Contoh Penanggung Jawab:</strong> ${escapeHtml(active.owner)}</p>
+        <p class="muted-note"><strong>Keterkaitan Capaian Pembelajaran:</strong> ${escapeHtml(active.cpCode)}</p>
+      `;
+    }
+
+    function selectCase(caseId) {
+      if (!CASE_DATA[caseId]) return;
+      appState.selectedCaseId = caseId;
+      renderCasePanel();
+      saveState();
+    }
+
+    function renderCasePanel() {
+      const panel = document.getElementById(`case-detail-panel`);
+      if (!panel) return;
+
+      Object.keys(CASE_DATA).forEach((id) => {
+        const btn = document.getElementById(`case-btn-` + id);
+        if (btn) {
+          btn.classList.toggle(`is-active`, id === appState.selectedCaseId);
+        }
+      });
+
+      const item = CASE_DATA[appState.selectedCaseId];
+      panel.innerHTML = `
+        <span class="status-tag">STUDI KASUS SMK</span>
+        <h4 style="margin-top: var(--space-sm); margin-bottom: var(--space-xs);">${escapeHtml(item.title)}</h4>
+        <p class="muted-note"><strong>Relevan untuk Keahlian:</strong> ${escapeHtml(item.majors)}</p>
+        <p><strong>Persoalan di Lapangan:</strong> ${escapeHtml(item.problem)}</p>
+        <p><strong>Target Wawancara:</strong> ${escapeHtml(item.interviewees)}</p>
+        <p><strong>Contoh Pertanyaan Observasi Lanjutan:</strong></p>
+        <ul>
+          ${item.questions.map((q) => `<li>${escapeHtml(q)}</li>`).join(``)}
+        </ul>
+        <p><strong>Alternatif Solusi Informatika:</strong> ${escapeHtml(item.solution)}</p>
+      `;
+    }
+
+    function selectStage(idx) {
+      if (idx < 0 || idx >= STAGE_DATA.length) return;
+      appState.selectedStageIndex = idx;
+      renderStagePanel();
+      saveState();
+    }
+
+    function renderStagePanel() {
+      const panel = document.getElementById(`stage-detail-panel`);
+      if (!panel) return;
+
+      STAGE_DATA.forEach((_, i) => {
+        const btn = document.getElementById(`stage-btn-` + i);
+        if (btn) {
+          btn.classList.toggle(`is-active`, i === appState.selectedStageIndex);
+        }
+      });
+
+      const stage = STAGE_DATA[appState.selectedStageIndex];
+      panel.innerHTML = `
+        <span class="status-tag">${escapeHtml(stage.code)}</span>
+        <h4 style="margin-top: var(--space-sm); margin-bottom: var(--space-xs);">${escapeHtml(stage.title)}</h4>
+        <p class="muted-note"><strong>Peran Utama:</strong> ${escapeHtml(stage.leadRole)}</p>
+        <p>${escapeHtml(stage.summary)}</p>
+        <p><strong>Keluaran Tahap Ini:</strong></p>
+        <ul>
+          ${stage.deliverables.map((d) => `<li>${escapeHtml(d)}</li>`).join(``)}
+        </ul>
+        <p><strong>Catatan Mutu:</strong> ${escapeHtml(stage.checkTip)}</p>
+      `;
+    }
+
+    function setRubricScore(index, score) {
+      if (index < 0 || index >= 12) return;
+      appState.rubricScores[index] = appState.rubricScores[index] === score ? 0 : score;
+      renderRubric();
+      renderSummaryStats();
+      saveState();
+    }
+
+    function loadSampleRubric() {
+      appState.rubricScores = [3, 3, 3, 2, 3, 3, 2, 3, 3, 2, 3, 3];
+      renderRubric();
+      renderSummaryStats();
+      saveState();
+    }
+
+    function resetRubricScores(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik Lagi untuk Kosongkan`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Kosongkan Skor Rubrik`;
+      }
+      appState.rubricScores = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+      renderRubric();
+      renderSummaryStats();
+      saveState();
+    }
+
+    function renderRubric() {
+      const container = document.getElementById(`rubric-list`);
+      const totalEl = document.getElementById(`rubric-total-score`);
+      const predEl = document.getElementById(`rubric-predicate`);
+      const filledEl = document.getElementById(`rubric-filled-count`);
+      if (!container || !totalEl || !predEl || !filledEl) return;
+
+      container.innerHTML = RUBRIC_ITEMS.map((item, idx) => {
+        const current = appState.rubricScores[idx] || 0;
+        return `
+          <div class="rubric-row">
+            <div>
+              <strong>${item.no}. ${escapeHtml(item.task)}</strong>
+              <div class="muted-note">Bukti: ${escapeHtml(item.evidence)}</div>
+            </div>
+            <div class="score-btn-group" role="group" aria-label="Skor item ${item.no}">
+              <button type="button" class="score-btn ${current === 1 ? `is-selected` : ``}" onclick="setRubricScore(${idx}, 1)">1</button>
+              <button type="button" class="score-btn ${current === 2 ? `is-selected` : ``}" onclick="setRubricScore(${idx}, 2)">2</button>
+              <button type="button" class="score-btn ${current === 3 ? `is-selected` : ``}" onclick="setRubricScore(${idx}, 3)">3</button>
+            </div>
+          </div>
+        `;
+      }).join(``);
+
+      const total = appState.rubricScores.reduce((acc, v) => acc + (v || 0), 0);
+      const filled = appState.rubricScores.filter((v) => v > 0).length;
+      totalEl.textContent = `${total} / 36`;
+      filledEl.textContent = `${filled} / 12`;
+
+      if (filled === 0) {
+        predEl.textContent = `Pilih skor 1–3 pada setiap indikator di bawah.`;
+      } else if (total >= 30) {
+        predEl.textContent = `Sangat Siap (${Math.round((total / 36) * 100)}%) — Portofolio bukti dan produk lengkap.`;
+      } else if (total >= 20) {
+        predEl.textContent = `Cukup Baik (${Math.round((total / 36) * 100)}%) — Lengkapi bukti dokumentasi yang masih bernilai 1–2.`;
+      } else {
+        predEl.textContent = `Perlu Pendampingan (${Math.round((total / 36) * 100)}%) — Periksa ulang bukti observasi, uji coba, dan laporan.`;
+      }
+
+      const p1 = appState.rubricScores.slice(0, 5).reduce((a, b) => a + (b || 0), 0);
+      const p2 = appState.rubricScores.slice(5, 10).reduce((a, b) => a + (b || 0), 0);
+      const p3 = appState.rubricScores.slice(10, 12).reduce((a, b) => a + (b || 0), 0);
+
+      const s1 = document.getElementById(`phase-score-1`);
+      const s2 = document.getElementById(`phase-score-2`);
+      const s3 = document.getElementById(`phase-score-3`);
+      const b1 = document.getElementById(`phase-bar-1`);
+      const b2 = document.getElementById(`phase-bar-2`);
+      const b3 = document.getElementById(`phase-bar-3`);
+
+      if (s1) s1.textContent = `${p1} / 15`;
+      if (s2) s2.textContent = `${p2} / 15`;
+      if (s3) s3.textContent = `${p3} / 6`;
+      if (b1) b1.style.width = `${Math.round((p1 / 15) * 100)}%`;
+      if (b2) b2.style.width = `${Math.round((p2 / 15) * 100)}%`;
+      if (b3) b3.style.width = `${Math.round((p3 / 6) * 100)}%`;
+    }
+
+    function updatePlanField(field, value) {
+      appState.projectPlan[field] = value;
+      saveState();
+    }
+
+    function loadSampleProjectPlan() {
+      appState.projectPlan = {
+        groupName: `Kelompok 1 · Tim Digital UPJ`,
+        major: `Pemasaran / Unit Produksi dan Jasa (UPJ)`,
+        theme: `Sistem Katalog Pemasaran dan Pemesanan Produk UPJ Sekolah`,
+        leader: `Imam`,
+        members: `1. Imam (Koordinator & Presentasi)\n2. Andi (Analis Observasi & Solusi)\n3. Dewi (Desainer Antarmuka & Prototipe)\n4. Udin (Programmer Aplikasi)\n5. Dian (Penguji Sistem / Tester)`
+      };
+      syncPlanInputs();
+      setWorkspaceFeedback(`Contoh profil proyek UPJ berhasil dimuat.`);
+      saveState();
+    }
+
+    function syncPlanInputs() {
+      const g = document.getElementById(`plan-group`);
+      const m = document.getElementById(`plan-major`);
+      const t = document.getElementById(`plan-theme`);
+      const l = document.getElementById(`plan-leader`);
+      const mem = document.getElementById(`plan-members`);
+      if (g) g.value = appState.projectPlan.groupName;
+      if (m) m.value = appState.projectPlan.major;
+      if (t) t.value = appState.projectPlan.theme;
+      if (l) l.value = appState.projectPlan.leader;
+      if (mem) mem.value = appState.projectPlan.members;
+    }
+
+    function toggleChecklistItem(id) {
+      const idx = appState.checkedGuideItems.indexOf(id);
+      if (idx >= 0) {
+        appState.checkedGuideItems.splice(idx, 1);
+      } else {
+        appState.checkedGuideItems.push(id);
+      }
+      renderChecklist();
+      renderSummaryStats();
+      saveState();
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById(`project-checklist`);
+      const summary = document.getElementById(`checklist-summary`);
+      if (!container || !summary) return;
+
+      container.innerHTML = CHECKLIST_ITEMS.map((item) => {
+        const checked = appState.checkedGuideItems.includes(item.id);
+        return `
+          <label class="check-item" for="chk-${item.id}">
+            <input type="checkbox" id="chk-${item.id}" ${checked ? `checked` : ``} onchange="toggleChecklistItem('${item.id}')">
+            <span class="check-item__text">
+              <span class="check-item__title">${escapeHtml(item.title)}</span>
+              <span class="check-item__meta">${escapeHtml(item.meta)}</span>
+            </span>
+          </label>
+        `;
+      }).join(``);
+
+      summary.textContent = `${appState.checkedGuideItems.length} dari ${CHECKLIST_ITEMS.length} langkah panduan telah diselesaikan.`;
+    }
+
+    function addJournalEntry() {
+      const actInput = document.getElementById(`journal-activity`);
+      const dtInput = document.getElementById(`journal-datetime`);
+      const actorInput = document.getElementById(`journal-actor`);
+      const noteInput = document.getElementById(`journal-note`);
+      const actGroup = document.getElementById(`journal-activity-group`);
+      const dtGroup = document.getElementById(`journal-datetime-group`);
+      const actErr = document.getElementById(`journal-error-activity`);
+      const dtErr = document.getElementById(`journal-error-datetime`);
+
+      if (!actInput || !dtInput || !actorInput || !noteInput) return;
+
+      const activity = actInput.value.trim();
+      const datetime = dtInput.value.trim();
+      const actor = actorInput.value.trim() || `Tim Kelompok`;
+      const note = noteInput.value.trim() || `—`;
+
+      let hasError = false;
+      if (!activity) {
+        hasError = true;
+        if (actGroup) actGroup.classList.add(`has-error`);
+        if (actErr) actErr.hidden = false;
+      } else {
+        if (actGroup) actGroup.classList.remove(`has-error`);
+        if (actErr) actErr.hidden = true;
+      }
+
+      if (!datetime) {
+        hasError = true;
+        if (dtGroup) dtGroup.classList.add(`has-error`);
+        if (dtErr) dtErr.hidden = false;
+      } else {
+        if (dtGroup) dtGroup.classList.remove(`has-error`);
+        if (dtErr) dtErr.hidden = true;
+      }
+
+      if (hasError) return;
+
+      appState.journalEntries.push({
+        id: Date.now(),
+        activity: activity,
+        datetime: datetime,
+        actor: actor,
+        note: note
+      });
+
+      actInput.value = ``;
+      dtInput.value = ``;
+      actorInput.value = ``;
+      noteInput.value = ``;
+
+      renderJournalList();
+      renderSummaryStats();
+      setWorkspaceFeedback(`Catatan kegiatan "${activity}" ditambahkan ke jurnal kelompok.`);
+      saveState();
+    }
+
+    function loadSampleJournal() {
+      const sampleExists = appState.journalEntries.some((e) => e.activity === `Membuat daftar pertanyaan untuk wawancara`);
+      if (!sampleExists) {
+        appState.journalEntries.push(
+          {
+            id: Date.now(),
+            activity: `Membuat daftar pertanyaan untuk wawancara`,
+            datetime: `Senin / 24 Januari / 07:00`,
+            actor: `Siswa 1`,
+            note: `Persiapan instrumen observasi UPJ`
+          },
+          {
+            id: Date.now() + 1,
+            activity: `Wawancara pengelola UPJ dan observasi`,
+            datetime: `Selasa / 25 Januari / 10:00`,
+            actor: `Imam dan Andi`,
+            note: `Terkumpul daftar 12 produk UPJ dan alur pemesanan`
+          }
+        );
+      }
+      renderJournalList();
+      renderSummaryStats();
+      setWorkspaceFeedback(`Contoh catatan jurnal format Tabel 3.13 dimuat.`);
+      saveState();
+    }
+
+    function deleteJournalEntry(id) {
+      appState.journalEntries = appState.journalEntries.filter((e) => e.id !== id);
+      renderJournalList();
+      renderSummaryStats();
+      saveState();
+    }
+
+    function renderJournalList() {
+      const container = document.getElementById(`journal-list-container`);
+      if (!container) return;
+
+      if (appState.journalEntries.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <strong>Belum ada catatan jurnal kegiatan kelompok.</strong>
+            <p>Isi formulir di atas untuk mencatat kegiatan pertama kelompok Anda, atau tekan tombol <em>Muat Contoh Jurnal Buku Siswa</em> untuk melihat format pengisian Tabel 3.13.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="table-wrap">
+          <table aria-label="Jurnal Kegiatan Kelompok">
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>Kegiatan</th>
+                <th>Hari / Tanggal / Jam</th>
+                <th>Pelaksana</th>
+                <th>Keterangan</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${appState.journalEntries.map((entry, idx) => `
+                <tr>
+                  <td class="num-col">${idx + 1}</td>
+                  <td>${escapeHtml(entry.activity)}</td>
+                  <td>${escapeHtml(entry.datetime)}</td>
+                  <td>${escapeHtml(entry.actor)}</td>
+                  <td>${escapeHtml(entry.note)}</td>
+                  <td>
+                    <button type="button" class="button button--secondary" style="min-height: 44px; padding: var(--space-xs) var(--space-sm); font-size: 0.875rem;" onclick="deleteJournalEntry(${entry.id})">Hapus</button>
+                  </td>
+                </tr>
+              `).join(``)}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function setWorkspaceFeedback(msg) {
+      const el = document.getElementById(`workspace-feedback`);
+      if (el) el.textContent = msg;
+    }
+
+    function exportProjectSummary() {
+      const p = appState.projectPlan;
+      const lines = [
+        `RINGKASAN PANDUAN PROYEK PRAKTIK LINTAS BIDANG (PLB)`,
+        `Mata Pelajaran: Informatika Fase E - Kelas X SMK (BAB 9)`,
+        `============================================================`,
+        `Nama Kelompok : ${p.groupName || `-`}`,
+        `Keahlian SMK  : ${p.major || `-`}`,
+        `Tema Proyek   : ${p.theme || `-`}`,
+        `Ketua Tim     : ${p.leader || `-`}`,
+        `Daftar Anggota:\n${p.members || `-`}`,
+        ``,
+        `CHECKLIST LANGKAH PROYEK (${appState.checkedGuideItems.length}/${CHECKLIST_ITEMS.length} selesai)`,
+        ...CHECKLIST_ITEMS.map((c) => `[${appState.checkedGuideItems.includes(c.id) ? `x` : ` `}] ${c.title}`),
+        ``,
+        `JURNAL KEGIATAN KELOMPOK (${appState.journalEntries.length} entri)`,
+        ...(appState.journalEntries.length > 0
+          ? appState.journalEntries.map((e, i) => `${i + 1}. ${e.activity} | ${e.datetime} | ${e.actor} | ${e.note}`)
+          : [`(Belum ada catatan jurnal)`]),
+        ``,
+        `SKOR SIMULASI RUBRIK ASESMEN: ${appState.rubricScores.reduce((a, b) => a + (b || 0), 0)} / 36`
+      ];
+
+      const textContent = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: textContent,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `panduan-proyek-plb-bab9.txt`
+        });
+        setWorkspaceFeedback(`Ringkasan panduan proyek dan jurnal siap diunduh sebagai panduan-proyek-plb-bab9.txt.`);
+      } else {
+        setWorkspaceFeedback(`Ringkasan siap diekspor (fitur unduh aktif di lingkungan aplikasi).`);
+      }
+    }
+
+    function resetProjectWorkspace(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik Lagi untuk Reset Ruang Kerja`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset Ruang Kerja`;
+      }
+      const def = createDefaultState();
+      appState.projectPlan = def.projectPlan;
+      appState.checkedGuideItems = [];
+      appState.journalEntries = [];
+      syncPlanInputs();
+      renderChecklist();
+      renderJournalList();
+      renderSummaryStats();
+      setWorkspaceFeedback(`Ruang kerja panduan proyek telah dikosongkan.`);
+      saveState();
+    }
+
+    function selectQuizOption(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      const warn = document.getElementById(`quiz-warning`);
+      if (warn) warn.hidden = true;
+      renderQuiz();
+      saveState();
+    }
+
+    function submitQuiz() {
+      const answeredCount = QUIZ_DATA.filter((q) => typeof appState.quizAnswers[q.id] === `number`).length;
+      const warn = document.getElementById(`quiz-warning`);
+      if (answeredCount < QUIZ_DATA.length) {
+        if (warn) {
+          warn.hidden = false;
+          warn.textContent = `Baru ${answeredCount} dari ${QUIZ_DATA.length} soal yang dijawab. Lengkapi semua pilihan sebelum memeriksa hasil.`;
+        }
+        return;
+      }
+      if (warn) warn.hidden = true;
+      appState.quizSubmitted = true;
+      renderQuiz();
+      renderSummaryStats();
+      saveState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik Lagi untuk Mengulang`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Ulangi Latihan`;
+      }
+      appState.quizAnswers = {};
+      appState.quizSubmitted = false;
+      const warn = document.getElementById(`quiz-warning`);
+      if (warn) warn.hidden = true;
+      renderQuiz();
+      renderSummaryStats();
+      saveState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      const banner = document.getElementById(`quiz-score-banner`);
+      if (!container || !banner) return;
+
+      let correctCount = 0;
+
+      container.innerHTML = QUIZ_DATA.map((q) => {
+        const chosen = appState.quizAnswers[q.id];
+        const isAnswered = typeof chosen === `number`;
+        const isCorrect = isAnswered && chosen === q.correct;
+        if (appState.quizSubmitted && isCorrect) correctCount += 1;
+
+        let feedbackHtml = ``;
+        if (appState.quizSubmitted) {
+          feedbackHtml = `
+            <div class="${isCorrect ? `inset--success` : `inset--error`}" style="margin-top: var(--space-md);">
+              <strong>${isCorrect ? `Jawaban Tepat.` : `Perlu Diluruskan.`}</strong>
+              <span> Jawaban benar: <strong>${escapeHtml(q.options[q.correct])}</strong>. ${escapeHtml(q.explanation)}</span>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="quiz-card">
+            <div class="quiz-question">${escapeHtml(q.question)}</div>
+            <div class="quiz-options" role="radiogroup" aria-label="Pilihan soal ${q.id}">
+              ${q.options.map((opt, idx) => {
+                const isChosen = chosen === idx;
+                return `
+                  <label class="quiz-option ${isChosen ? `is-chosen` : ``}">
+                    <input type="radio" name="${q.id}" value="${idx}" ${isChosen ? `checked` : ``} onchange="selectQuizOption('${q.id}', ${idx})">
+                    <span>${escapeHtml(opt)}</span>
+                  </label>
+                `;
+              }).join(``)}
+            </div>
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join(``);
+
+      if (appState.quizSubmitted) {
+        const pct = Math.round((correctCount / QUIZ_DATA.length) * 100);
+        banner.className = correctCount >= 6 ? `inset--success` : `inset--error`;
+        banner.innerHTML = `<strong>Hasil Latihan Pemahaman: ${correctCount} / ${QUIZ_DATA.length} Benar (${pct}%).</strong> ${
+          correctCount >= 6
+            ? `Pemahaman Anda terhadap alur PLB sudah kuat dan siap diterapkan pada proyek tim.`
+            : `Tinjau kembali pembahasan di tiap nomor untuk memperkuat pemahaman sebelum melaksanakan proyek.`
+        }`;
+      } else {
+        banner.className = `inset`;
+        const answered = QUIZ_DATA.filter((q) => typeof appState.quizAnswers[q.id] === `number`).length;
+        banner.innerHTML = `<strong>Status Latihan:</strong> ${answered} dari ${QUIZ_DATA.length} soal telah dipilih. Tekan tombol <em>Periksa Jawaban Latihan</em> di bagian bawah untuk melihat skor dan pembahasan.`;
+      }
+    }
+
+    function renderSummaryStats() {
+      const sideChk = document.getElementById(`side-checklist-count`);
+      const sideJrn = document.getElementById(`side-journal-count`);
+      const sideRub = document.getElementById(`side-rubric-score`);
+      const sideQuiz = document.getElementById(`side-quiz-score`);
+      const headerTag = document.getElementById(`header-progress-tag`);
+
+      const chkCount = appState.checkedGuideItems.length;
+      const rubTotal = appState.rubricScores.reduce((a, b) => a + (b || 0), 0);
+
+      if (sideChk) sideChk.textContent = `${chkCount} / ${CHECKLIST_ITEMS.length}`;
+      if (sideJrn) sideJrn.textContent = `${appState.journalEntries.length} entri`;
+      if (sideRub) sideRub.textContent = `${rubTotal} / 36`;
+
+      let quizScore = 0;
+      if (appState.quizSubmitted) {
+        quizScore = QUIZ_DATA.filter((q) => appState.quizAnswers[q.id] === q.correct).length;
+        if (sideQuiz) sideQuiz.textContent = `${quizScore} / ${QUIZ_DATA.length} benar`;
+      } else {
+        if (sideQuiz) sideQuiz.textContent = `Belum diperiksa`;
+      }
+
+      // Calculate combined engagement progress (checklist 50% + quiz 50%)
+      const chkPct = (chkCount / CHECKLIST_ITEMS.length) * 50;
+      const quizPct = appState.quizSubmitted ? 50 : (QUIZ_DATA.filter((q) => typeof appState.quizAnswers[q.id] === `number`).length / QUIZ_DATA.length) * 25;
+      const totalPct = Math.round(chkPct + quizPct);
+      if (headerTag) headerTag.textContent = `PROGRES BELAJAR: ${totalPct}%`;
+    }
+
+    function renderAll() {
+      renderTimeline();
+      renderCasePanel();
+      renderStagePanel();
+      renderRubric();
+      syncPlanInputs();
+      renderChecklist();
+      renderJournalList();
+      renderQuiz();
+      renderSummaryStats();
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = mergeState(saved);
+          }
+        }
+      } catch (e) {
+        // Proceed with default state
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

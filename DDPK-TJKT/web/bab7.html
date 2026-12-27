@@ -1,0 +1,2639 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="carbon">
+  <title>Bab 7: Web Development — Dasar-dasar TJKT Fase E Kelas X SMK</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --primary-hover: #0353e9;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --tertiary-container: #defbe6;
+      --error: #da1e28;
+      --error-container: #fff1f1;
+      --on-error: #ffffff;
+
+      /* Code & Terminal Surface Tokens (Carbon Gray 100) */
+      --code-bg: #161616;
+      --code-surface: #262626;
+      --code-border: #393939;
+      --code-text: #f4f4f4;
+      --code-muted: #c6c6c6;
+      --code-accent: #78a9ff;
+      --code-green: #42be65;
+      --code-error: #ff8389;
+      --code-warn: #f1c21b;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Box model visualization fills */
+      --bm-margin-bg: #edf5ff;
+      --bm-border-bg: #d0e2ff;
+      --bm-padding-bg: #defbe6;
+      --bm-content-bg: #ffffff;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+
+      /* Shared Semantic Tokens */
+      --positive: #198038;
+      --warning: #8a6300;
+      --warning-container: #fcf4d6;
+      --focus: #0f62fe;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.5rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 300;
+      line-height: 1.12;
+      letter-spacing: 0;
+      margin: var(--space-sm) 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .display-title strong { font-weight: 600; }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 300;
+      line-height: 1.18;
+      margin: var(--space-xs) 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .section-title strong { font-weight: 600; }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .lede {
+      font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg);
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .prose + .prose { margin-top: var(--space-sm); }
+
+    code.inline-code {
+      font-family: var(--font-label);
+      font-size: 0.875em;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      padding: 0.1em 0.35em;
+      border-radius: var(--rounded);
+    }
+
+    /* Header & Syllabus Masthead */
+    .masthead {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-xl);
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 var(--space-sm);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 400;
+      border-radius: var(--rounded-full);
+    }
+
+    .tag--positive {
+      background-color: var(--tertiary-container);
+      color: var(--tertiary);
+    }
+
+    .tag--warning {
+      background-color: var(--warning-container);
+      color: var(--warning);
+    }
+
+    .tag--error {
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+
+    /* KPI / Progress Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+
+    .kpi-tile {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-tile--active {
+      border-bottom: var(--indicator);
+    }
+    .kpi-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 1.75rem;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section Jump Nav */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-lg);
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .jump-link {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .jump-link:hover, .jump-link:focus-visible {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Section Layout */
+    .chapter-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule);
+    }
+    .chapter-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-head {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    .asymmetric-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .split-equal {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Carbon Layers */
+    .layer {
+      background-color: var(--surface-container);
+      padding: var(--space-lg);
+      border-radius: 0;
+    }
+    .layer .layer {
+      background-color: var(--surface-container-high);
+      padding: var(--space-md);
+    }
+
+    /* Notification / Callout Strip */
+    .callout {
+      background-color: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .callout--success {
+      border-left-color: var(--tertiary);
+    }
+    .callout--warn {
+      border-left-color: var(--warning);
+    }
+    .callout-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .callout-body {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Step Checklist */
+    .step-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .step-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      border-top: var(--rule);
+      align-items: start;
+    }
+    .step-item:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .step-check-btn {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      flex-shrink: 0;
+    }
+    .step-check-btn:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .step-check-btn.is-done {
+      background-color: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .step-title {
+      font-weight: 600;
+      font-size: 1rem;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .step-desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Buttons (Carbon) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-top: var(--space-md);
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      font-size: 0.9375rem;
+      font-weight: 400;
+      border-radius: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn--primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn--primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+    .btn--secondary {
+      background-color: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn--secondary:hover:not(:disabled) {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn--ghost {
+      background-color: transparent;
+      color: var(--primary);
+      padding-left: var(--space-sm);
+      padding-right: var(--space-sm);
+    }
+    .btn--ghost:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+    }
+    .btn--compact {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    /* Form Controls (Carbon) */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .field-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .field-input, .field-select {
+      height: 40px;
+      background-color: var(--background);
+      border: none;
+      border-bottom: var(--field-rule);
+      border-radius: var(--rounded);
+      padding: 0 var(--space-md);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .field-select {
+      padding-right: var(--space-xl);
+    }
+    .field-input--gray {
+      background-color: var(--surface-container-low);
+    }
+    .field-input.is-error {
+      border-bottom: 2px solid var(--error);
+    }
+    .field-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .field-error {
+      font-size: 0.8125rem;
+      color: var(--error);
+      margin: 0;
+      font-weight: 500;
+    }
+
+    .input-action-row {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: flex-end;
+    }
+    .input-action-row .field-group {
+      flex: 1;
+      margin-bottom: 0;
+    }
+
+    /* Tables (Carbon) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-bottom: var(--rule);
+    }
+    table.carbon-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.carbon-table thead tr {
+      background-color: var(--surface-container-high);
+    }
+    table.carbon-table th {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+    }
+    table.carbon-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    table.carbon-table tbody tr:nth-child(even) {
+      background-color: var(--surface-container-low);
+    }
+    .mono-cell {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      white-space: nowrap;
+    }
+
+    /* Terminal Simulator */
+    .terminal-box {
+      background-color: var(--code-bg);
+      color: var(--code-text);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      padding: var(--space-md);
+      border: 1px solid var(--code-border);
+    }
+    .terminal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--code-border);
+      color: var(--code-muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .terminal-output {
+      min-height: 150px;
+      max-height: 220px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      line-height: 1.5;
+      color: var(--code-text);
+      margin-bottom: var(--space-md);
+    }
+    .term-cmd { color: var(--code-accent); }
+    .term-ok { color: var(--code-green); }
+    .term-err { color: var(--code-error); }
+    .term-muted { color: var(--code-muted); }
+
+    .terminal-input-wrap {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: flex-end;
+      border-top: 1px solid var(--code-border);
+      padding-top: var(--space-sm);
+    }
+    .terminal-input-wrap label {
+      color: var(--code-muted);
+      font-size: 0.75rem;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .terminal-input {
+      width: 100%;
+      height: 40px;
+      background-color: var(--code-surface);
+      color: var(--code-text);
+      border: 1px solid var(--code-border);
+      padding: 0 var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+    }
+
+    /* GitHub Repo Preview Card */
+    .repo-preview {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .repo-url {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      color: var(--primary);
+      word-break: break-all;
+      margin: var(--space-xs) 0;
+    }
+    .code-snippet {
+      background-color: var(--code-bg);
+      color: var(--code-text);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      padding: var(--space-md);
+      overflow-x: auto;
+      white-space: pre;
+      margin: var(--space-sm) 0 0;
+    }
+
+    /* Box Model Interactive Inspector */
+    .box-model-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .slider-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 76px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      height: 24px;
+      cursor: pointer;
+    }
+    .slider-num {
+      height: 36px;
+      background-color: var(--background);
+      border: none;
+      border-bottom: var(--field-rule);
+      padding: 0 var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      text-align: right;
+      color: var(--on-surface);
+    }
+
+    .bm-stage {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-lg);
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+    }
+    .bm-margin {
+      background-color: var(--bm-margin-bg);
+      border: 1px dashed var(--primary);
+      position: relative;
+      transition: padding var(--dur-micro) var(--ease-out);
+    }
+    .bm-border {
+      background-color: var(--bm-border-bg);
+      border-style: solid;
+      border-color: var(--primary);
+      transition: border-width var(--dur-micro) var(--ease-out);
+    }
+    .bm-padding {
+      background-color: var(--bm-padding-bg);
+      transition: padding var(--dur-micro) var(--ease-out);
+    }
+    .bm-content {
+      background-color: var(--bm-content-bg);
+      border: 1px solid var(--outline);
+      padding: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      text-align: center;
+      color: var(--on-surface);
+    }
+    .bm-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .bm-swatch {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      vertical-align: middle;
+      margin-right: var(--space-xs);
+      border: 1px solid var(--outline);
+    }
+
+    /* JS DOM Flow Simulator */
+    .dom-sim-stage {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .dom-target-card {
+      padding: var(--space-md);
+      border-left: 3px solid var(--tertiary);
+      background-color: var(--surface-container-low);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .dom-target-card.is-offline {
+      border-left-color: var(--error);
+      background-color: var(--error-container);
+    }
+    .dom-trace {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .trace-step {
+      background-color: var(--surface-container-low);
+      padding: var(--space-sm);
+      border-top: 2px solid var(--outline-variant);
+      font-size: 0.8125rem;
+    }
+    .trace-step.is-lit {
+      border-top-color: var(--primary);
+      background-color: var(--primary-container);
+    }
+
+    /* Interactive Code Sandbox */
+    .sandbox-shell {
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container);
+    }
+    .sandbox-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-high);
+      border-bottom: var(--rule);
+    }
+    .preset-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tab-btn {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      color: var(--on-surface);
+    }
+    .tab-btn.is-active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+
+    .sandbox-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0;
+    }
+    .sandbox-editor-pane {
+      border-right: var(--rule);
+      display: flex;
+      flex-direction: column;
+      background-color: var(--code-bg);
+    }
+    .code-lang-tabs {
+      display: flex;
+      background-color: var(--code-surface);
+      border-bottom: 1px solid var(--code-border);
+    }
+    .code-tab {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--code-muted);
+      cursor: pointer;
+    }
+    .code-tab.is-active {
+      color: var(--code-text);
+      border-bottom-color: var(--code-accent);
+      background-color: var(--code-bg);
+    }
+    .editor-label-row {
+      padding: var(--space-sm) var(--space-md) 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--code-muted);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+    }
+    .code-textarea {
+      width: 100%;
+      min-height: 300px;
+      padding: var(--space-md);
+      background-color: var(--code-bg);
+      color: var(--code-text);
+      border: none;
+      resize: vertical;
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      line-height: 1.55;
+      tab-size: 2;
+    }
+    .code-textarea.is-hidden {
+      display: none;
+    }
+
+    .sandbox-preview-pane {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--background);
+    }
+    .preview-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border-bottom: var(--rule);
+    }
+    .preview-frame {
+      width: 100%;
+      min-height: 300px;
+      border: none;
+      background-color: var(--background);
+      flex: 1;
+    }
+    .sandbox-console {
+      background-color: var(--code-bg);
+      color: var(--code-text);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 92px;
+      max-height: 130px;
+      overflow-y: auto;
+      border-top: 1px solid var(--code-border);
+    }
+    .console-line {
+      margin: 2px 0;
+      white-space: pre-wrap;
+    }
+    .console-line--err { color: var(--code-error); }
+    .console-line--log { color: var(--code-green); }
+
+    /* Quiz Section */
+    .quiz-summary-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background-color: var(--surface-container);
+      padding: var(--space-lg);
+      border-left: 3px solid var(--outline-variant);
+    }
+    .quiz-card.is-correct {
+      border-left-color: var(--tertiary);
+    }
+    .quiz-card.is-wrong {
+      border-left-color: var(--error);
+    }
+    .quiz-q-title {
+      font-weight: 600;
+      font-size: 1.0625rem;
+      margin: var(--space-xs) 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: flex;
+      gap: var(--space-sm);
+      align-items: flex-start;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background-color: var(--primary-container);
+    }
+    .quiz-opt-btn.is-selected-correct {
+      background-color: var(--tertiary-container);
+      border-color: var(--tertiary);
+      font-weight: 600;
+    }
+    .quiz-opt-btn.is-selected-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+    }
+    .quiz-opt-key {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border-left: 3px solid var(--primary);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .quiz-feedback.is-correct { border-left-color: var(--tertiary); }
+    .quiz-feedback.is-wrong { border-left-color: var(--error); }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--rule);
+      padding-top: var(--space-lg);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 900px) {
+      .asymmetric-grid,
+      .split-equal,
+      .box-model-grid,
+      .sandbox-grid {
+        grid-template-columns: 1fr;
+      }
+      .sandbox-editor-pane {
+        border-right: none;
+        border-bottom: var(--rule);
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .kpi-grid,
+      .quiz-summary-bar,
+      .quiz-options,
+      .dom-trace {
+        grid-template-columns: 1fr;
+      }
+      .input-action-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="meta-strip">
+        <span class="mono-label">KURIKULUM MERDEKA · FASE E · KELAS X SMK</span>
+        <span class="tag">Program Keahlian TJKT</span>
+        <span class="tag">Bab 7 · Web Development</span>
+      </div>
+      <h1 class="display-title">Membangun Halaman Web: <strong>Dari Editor Kode hingga Interaktivitas</strong></h1>
+      <p class="lede">
+        Panduan praktik langkah demi langkah bagi siswa Teknik Jaringan Komputer dan Telekomunikasi (TJKT) untuk menyiapkan Visual Studio Code, membuat portofolio kode di GitHub, menyusun struktur HTML &amp; CSS, serta menghidupkan halaman web dengan JavaScript.
+      </p>
+
+      <div class="kpi-grid" aria-label="Ringkasan progres belajar Bab 7">
+        <div class="kpi-tile kpi-tile--active">
+          <span class="mono-label">01 · Subbab 7.1</span>
+          <span class="kpi-value" id="kpi-vscode">0 / 5</span>
+          <span class="kpi-caption">Langkah instalasi VS Code selesai</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="mono-label">02 · Subbab 7.2</span>
+          <span class="kpi-value" id="kpi-github">0 / 5</span>
+          <span class="kpi-caption">Langkah akun &amp; repo GitHub selesai</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="mono-label">03 · Subbab 7.3–7.4</span>
+          <span class="kpi-value" id="kpi-sandbox">3 Preset</span>
+          <span class="kpi-caption">Lab HTML, CSS &amp; JS siap diuji</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="mono-label">04 · Asesmen Bab 7</span>
+          <span class="kpi-value" id="kpi-quiz">0 / 8</span>
+          <span class="kpi-caption">Soal kuis dijawab benar</span>
+        </div>
+      </div>
+
+      <nav class="jump-nav" aria-label="Navigasi subbab Bab 7">
+        <a class="jump-link" href="#subbab-1">7.1 Instalasi VS Code</a>
+        <a class="jump-link" href="#subbab-2">7.2 Akun GitHub.com</a>
+        <a class="jump-link" href="#subbab-3">7.3 HTML &amp; CSS Dasar</a>
+        <a class="jump-link" href="#subbab-4">7.4 JavaScript Interaktif</a>
+        <a class="jump-link" href="#sandbox">Laboratorium Kode</a>
+        <a class="jump-link" href="#kuis">Kuis Pemahaman</a>
+      </nav>
+    </header>
+
+    <!-- SUBBAB 7.1: VISUAL STUDIO CODE -->
+    <section id="subbab-1" class="chapter-section" aria-labelledby="title-subbab-1">
+      <div class="section-head">
+        <p class="mono-label">Subbab 7.1 · Lingkungan Pengembangan</p>
+        <h2 id="title-subbab-1" class="section-title">Menyiapkan Ruang Kerja dengan <strong>Visual Studio Code</strong></h2>
+      </div>
+
+      <div class="asymmetric-grid">
+        <div>
+          <p class="prose">
+            Sebelum menulis baris kode pertama, pengembang web membutuhkan <strong>code editor</strong>—aplikasi khusus untuk menulis, merapikan, dan memeriksa sintaks kode secara cepat. <strong>Visual Studio Code (VS Code)</strong> menjadi standar industri di bidang TJKT karena ringan, gratis, lintas platform (Windows, Linux Debian/Ubuntu, macOS), serta memiliki terminal dan dukungan Git bawaan.
+          </p>
+          <p class="prose">
+            Ikuti lima langkah berurutan di bawah ini. Klik nomor langkah setelah Anda mempraktikkannya di komputer lab atau laptop pribadi untuk mencatat progres.
+          </p>
+
+          <ol class="step-list" id="checklist-vscode">
+            <li class="step-item">
+              <button type="button" class="step-check-btn" data-group="vscode" data-index="0" onclick="toggleStep('vscode', 0)" aria-label="Tandai langkah 1 instalasi VS Code selesai">1</button>
+              <div>
+                <h3 class="step-title">Unduh Installer Resmi Sesuai Sistem Operasi</h3>
+                <p class="step-desc">Kunjungi situs resmi <code class="inline-code">code.visualstudio.com</code> melalui peramban. Untuk pengguna Windows 10/11 pilih <strong>User Installer 64-bit</strong> (<code class="inline-code">.exe</code>), sedangkan pengguna Linux Debian/Ubuntu dapat mengunduh paket <code class="inline-code">.deb</code>.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <button type="button" class="step-check-btn" data-group="vscode" data-index="1" onclick="toggleStep('vscode', 1)" aria-label="Tandai langkah 2 instalasi VS Code selesai">2</button>
+              <div>
+                <h3 class="step-title">Jalankan Setup dan Setujui Lisensi</h3>
+                <p class="step-desc">Buka berkas installer, pilih <em>I accept the agreement</em>, klik <strong>Next</strong>, dan biarkan lokasi instalasi pada jalur bawaan agar mudah dikelola.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <button type="button" class="step-check-btn" data-group="vscode" data-index="2" onclick="toggleStep('vscode', 2)" aria-label="Tandai langkah 3 instalasi VS Code selesai">3</button>
+              <div>
+                <h3 class="step-title">Centang Opsi Krusial di Select Additional Tasks</h3>
+                <p class="step-desc">Pastikan mencentang <strong>Add "Open with Code" action to Windows Explorer</strong> dan wajib mencentang <strong>Add to PATH</strong> agar perintah <code class="inline-code">code .</code> dapat dipanggil dari terminal mana pun.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <button type="button" class="step-check-btn" data-group="vscode" data-index="3" onclick="toggleStep('vscode', 3)" aria-label="Tandai langkah 4 instalasi VS Code selesai">4</button>
+              <div>
+                <h3 class="step-title">Verifikasi Instalasi Melalui Command Prompt / Terminal</h3>
+                <p class="step-desc">Buka Command Prompt (Windows) atau Terminal (Linux), lalu ketik <code class="inline-code">code --version</code>. Jika nomor versi muncul, berarti instalasi dan PATH sudah berhasil.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <button type="button" class="step-check-btn" data-group="vscode" data-index="4" onclick="toggleStep('vscode', 4)" aria-label="Tandai langkah 5 instalasi VS Code selesai">5</button>
+              <div>
+                <h3 class="step-title">Pasang Ekstensi Wajib Pemula Web Development</h3>
+                <p class="step-desc">Tekan <code class="inline-code">Ctrl + Shift + X</code> untuk membuka panel Extensions, lalu pasang <strong>Live Server</strong> (preview browser otomatis), <strong>Prettier</strong> (perapian kode), dan <strong>Auto Rename Tag</strong>.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="callout">
+            <p class="callout-title">Kesalahan Umum Saat Instalasi di Lab Sekolah</p>
+            <p class="callout-body">Banyak siswa langsung menekan <em>Next</em> tanpa mencentang <strong>Add to PATH</strong>. Akibatnya, saat menjalankan <code class="inline-code">code .</code> di terminal, muncul pesan <em>"is not recognized as an internal or external command"</em>. Jika terlewat, jalankan ulang installer dengan opsi tersebut dicentang.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="layer">
+            <p class="mono-label">Simulasi Praktik · Terminal Verifikasi</p>
+            <h3 class="subhead">Uji Perintah CLI VS Code</h3>
+            <p class="prose" style="font-size: 0.9375rem; margin-bottom: var(--space-md);">
+              Klik tombol perintah cepat atau ketik perintah sendiri untuk melihat respons terminal setelah instalasi berhasil.
+            </p>
+
+            <div class="terminal-box">
+              <div class="terminal-header">
+                <span>cmd.exe — C:\Users\SiswaTJKT\proyek-web</span>
+                <span>BASH / CMD</span>
+              </div>
+              <div class="terminal-output" id="term-output">
+<span class="term-muted">Siap menerima perintah verifikasi. Coba klik tombol di bawah atau ketik "help".</span>
+              </div>
+              <div class="terminal-input-wrap">
+                <div style="flex: 1;">
+                  <label for="term-cmd-input">Perintah Terminal</label>
+                  <input type="text" id="term-cmd-input" class="terminal-input" value="code --version" onkeydown="handleTerminalKey(event)">
+                </div>
+                <button type="button" class="btn btn--primary btn--compact" onclick="runTerminalCmd()">Jalankan</button>
+              </div>
+            </div>
+
+            <div class="btn-row" style="margin-top: var(--space-sm);">
+              <button type="button" class="btn btn--secondary btn--compact" onclick="quickTermCmd('code --version')">code --version</button>
+              <button type="button" class="btn btn--secondary btn--compact" onclick="quickTermCmd('code .')">code .</button>
+              <button type="button" class="btn btn--secondary btn--compact" onclick="quickTermCmd('dir')">dir / ls</button>
+              <button type="button" class="btn btn--ghost btn--compact" onclick="quickTermCmd('clear')">Bersihkan</button>
+            </div>
+          </div>
+
+          <div class="table-wrap" style="margin-top: var(--space-lg);">
+            <table class="carbon-table" aria-label="Daftar ekstensi wajib Visual Studio Code untuk pemula">
+              <thead>
+                <tr>
+                  <th>Ekstensi</th>
+                  <th>Fungsi Utama</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Live Server</strong><br><span class="mono-cell">ritwickdey</span></td>
+                  <td>Menjalankan server lokal (<code class="inline-code">127.0.0.1:5500</code>) dan menyegarkan halaman otomatis setiap kode disimpan.</td>
+                </tr>
+                <tr>
+                  <td><strong>Prettier</strong><br><span class="mono-cell">esbenp</span></td>
+                  <td>Merapikan indentasi, spasi, dan tanda kutip kode HTML, CSS, serta JavaScript secara otomatis.</td>
+                </tr>
+                <tr>
+                  <td><strong>Auto Rename Tag</strong><br><span class="mono-cell">formulahendry</span></td>
+                  <td>Mengubah tag penutup HTML otomatis saat tag pembuka disunting agar terhindar dari tag rusak.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBBAB 7.2: MEMBUAT AKUN GITHUB.COM -->
+    <section id="subbab-2" class="chapter-section" aria-labelledby="title-subbab-2">
+      <div class="section-head">
+        <p class="mono-label">Subbab 7.2 · Repositori Cloud &amp; Portofolio</p>
+        <h2 id="title-subbab-2" class="section-title">Membuat Akun dan Repositori Pertama di <strong>GitHub.com</strong></h2>
+      </div>
+
+      <div class="asymmetric-grid">
+        <div>
+          <p class="prose">
+            Dalam dunia kerja TJKT maupun <em>technopreneurship</em> (Elemen Profesi dan Kewirausahaan Fase E), kode proyek tidak cukup hanya disimpan di hard disk lokal. <strong>GitHub</strong> adalah platform hosting repositori Git berbasis cloud yang berfungsi menyimpan riwayat perubahan kode (<em>version control</em>), memfasilitasi kerja tim, sekaligus menjadi portofolio digital saat melamar PKL atau pekerjaan di IDUKA.
+          </p>
+
+          <ol class="step-list" id="checklist-github">
+            <li class="step-item">
+              <button type="button" class="step-check-btn" data-group="github" data-index="0" onclick="toggleStep('github', 0)" aria-label="Tandai langkah 1 pembuatan akun GitHub selesai">1</button>
+              <div>
+                <h3 class="step-title">Akses GitHub.com dan Pilih Sign Up</h3>
+                <p class="step-desc">Buka alamat <code class="inline-code">github.com</code> lalu klik tombol <strong>Sign up</strong>. Siapkan alamat email aktif yang akan digunakan sebagai identitas akun pengembang Anda.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <button type="button" class="step-check-btn" data-group="github" data-index="1" onclick="toggleStep('github', 1)" aria-label="Tandai langkah 2 pembuatan akun GitHub selesai">2</button>
+              <div>
+                <h3 class="step-title">Atur Email, Password Kuat, dan Username Profesional</h3>
+                <p class="step-desc">Buat kata sandi minimal 15 karakter (atau 8 karakter kombinasi angka dan huruf kecil). Pilih <em>username</em> yang mudah dibaca dan mencerminkan nama Anda, misalnya <code class="inline-code">andi-tjkt</code>.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <button type="button" class="step-check-btn" data-group="github" data-index="2" onclick="toggleStep('github', 2)" aria-label="Tandai langkah 3 pembuatan akun GitHub selesai">3</button>
+              <div>
+                <h3 class="step-title">Selesaikan Verifikasi Keamanan &amp; Kode OTP Email</h3>
+                <p class="step-desc">Ikuti puzzle verifikasi manusia untuk mencegah akun bot, lalu buka kotak masuk email Anda dan salin 8 digit kode verifikasi ke halaman GitHub.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <button type="button" class="step-check-btn" data-group="github" data-index="3" onclick="toggleStep('github', 3)" aria-label="Tandai langkah 4 pembuatan akun GitHub selesai">4</button>
+              <div>
+                <h3 class="step-title">Pilih Paket Gratis (GitHub Free)</h3>
+                <p class="step-desc">Pada tahap personalisasi, pilih peran <em>Student</em>. Paket <strong>Free</strong> sudah menyediakan repositori publik maupun privat tanpa batas serta fitur <strong>GitHub Pages</strong> untuk menayangkan web HTML/CSS/JS secara gratis.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <button type="button" class="step-check-btn" data-group="github" data-index="4" onclick="toggleStep('github', 4)" aria-label="Tandai langkah 5 pembuatan akun GitHub selesai">5</button>
+              <div>
+                <h3 class="step-title">Buat Repositori Pertama &amp; Tambahkan README.md</h3>
+                <p class="step-desc">Klik ikon <strong>+</strong> di pojok kanan atas &rarr; <strong>New repository</strong>. Isi nama repositori dengan huruf kecil dan tanda hubung (<em>kebab-case</em>), centang <strong>Add a README file</strong>, lalu klik <strong>Create repository</strong>.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="layer">
+          <p class="mono-label">Simulasi Praktik · Perencana Repositori</p>
+          <h3 class="subhead">Rancang Username &amp; URL GitHub Pages</h3>
+          <p class="prose" style="font-size: 0.9375rem; margin-bottom: var(--space-md);">
+            Uji format penamaan akun dan repositori Anda sesuai aturan penamaan GitHub (huruf kecil, angka, dan tanda hubung tanpa spasi).
+          </p>
+
+          <div class="field-group">
+            <label class="field-label" for="gh-username">Username GitHub</label>
+            <input type="text" id="gh-username" class="field-input" value="rizky-tjkt" oninput="updateGithubPreview()">
+            <p class="field-error" id="gh-user-err" style="display: none;"></p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="gh-reponame">Nama Repositori (format kebab-case)</label>
+            <input type="text" id="gh-reponame" class="field-input" value="profil-web-smk" oninput="updateGithubPreview()">
+            <p class="field-error" id="gh-repo-err" style="display: none;"></p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="gh-visibility">Visibilitas Repositori</label>
+            <select id="gh-visibility" class="field-select" onchange="updateGithubPreview()">
+              <option value="Public">Public — Dapat dilihat guru, tim, dan IDUKA (bisa pakai GitHub Pages gratis)</option>
+              <option value="Private">Private — Hanya dapat diakses oleh pemilik dan kolaborator</option>
+            </select>
+          </div>
+
+          <div class="repo-preview">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <span class="mono-label">Pratinjau Alamat Repositori</span>
+              <span class="tag" id="gh-vis-tag">Public</span>
+            </div>
+            <p class="repo-url" id="gh-repo-url">github.com/rizky-tjkt/profil-web-smk</p>
+            <span class="mono-label">Alamat Web Statis (GitHub Pages)</span>
+            <p class="repo-url" id="gh-pages-url">rizky-tjkt.github.io/profil-web-smk/</p>
+            <pre class="code-snippet" id="gh-readme-preview"># profil-web-smk
+Proyek praktik Bab 7 Web Development — Kelas X TJKT.
+Dibuat oleh @rizky-tjkt menggunakan HTML, CSS, dan JavaScript.</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBBAB 7.3: HTML DAN CSS DASAR -->
+    <section id="subbab-3" class="chapter-section" aria-labelledby="title-subbab-3">
+      <div class="section-head">
+        <p class="mono-label">Subbab 7.3 · Struktur &amp; Tata Letak Halaman</p>
+        <h2 id="title-subbab-3" class="section-title">HTML dan CSS Dasar untuk <strong>Membangun Halaman Web</strong></h2>
+      </div>
+
+      <div class="split-equal">
+        <div>
+          <h3 class="subhead">1. HTML (HyperText Markup Language)</h3>
+          <p class="prose">
+            HTML adalah bahasa markup yang menyusun <strong>kerangka dan makna konten</strong> di halaman web—bukan bahasa pemrograman berlogika. Setiap berkas HTML5 wajib diawali deklarasi <code class="inline-code">&lt;!DOCTYPE html&gt;</code>, lalu dibungkus elemen <code class="inline-code">&lt;html&gt;</code> yang berisi dua bagian utama: <code class="inline-code">&lt;head&gt;</code> (metadata, judul tab, tautan CSS) dan <code class="inline-code">&lt;body&gt;</code> (seluruh isi yang terlihat pengguna).
+          </p>
+          <div class="table-wrap">
+            <table class="carbon-table" aria-label="Tag HTML esensial untuk pemula">
+              <thead>
+                <tr>
+                  <th>Tag HTML</th>
+                  <th>Fungsi Semantik</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono-cell">&lt;h1&gt; ... &lt;h6&gt;</td>
+                  <td>Judul bertingkat dari judul utama (<code class="inline-code">&lt;h1&gt;</code>) hingga subjudul kecil.</td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">&lt;p&gt;</td>
+                  <td>Paragraf teks biasa.</td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">&lt;a href="..."&gt;</td>
+                  <td>Tautan (hyperlink) menuju halaman atau bagian lain.</td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">&lt;img src="..." alt="..."&gt;</td>
+                  <td>Menampilkan gambar beserta teks alternatif aksesibilitas (<code class="inline-code">alt</code>).</td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">&lt;ul&gt; / &lt;ol&gt; / &lt;li&gt;</td>
+                  <td>Daftar poin tak bernomor (<code class="inline-code">ul</code>) atau daftar bernomor (<code class="inline-code">ol</code>).</td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">&lt;header&gt; &lt;main&gt; &lt;footer&gt;</td>
+                  <td>Tag semantik HTML5 untuk memisahkan bagian kepala, isi utama, dan kaki halaman.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="subhead">2. CSS (Cascading Style Sheets)</h3>
+          <p class="prose">
+            CSS mengatur <strong>tampilan visual</strong> elemen HTML: warna, jenis huruf, jarak, hingga tata letak responsif dengan Flexbox atau Grid. Aturan CSS ditulis dengan pola <code class="inline-code">selector { property: value; }</code>. Dalam praktik proyek TJKT, gunakan <strong>External CSS</strong> (<code class="inline-code">&lt;link rel="stylesheet" href="style.css"&gt;</code>) agar kode gaya terpisah rapi dari struktur HTML.
+          </p>
+          <div class="callout callout--success">
+            <p class="callout-title">Mengenal CSS Box Model</p>
+            <p class="callout-body">Setiap elemen HTML diperlakukan browser sebagai kotak persegi panjang yang tersusun dari empat lapisan dari dalam ke luar: <strong>Content</strong> (isi) &rarr; <strong>Padding</strong> (ruang dalam) &rarr; <strong>Border</strong> (garis tepi) &rarr; <strong>Margin</strong> (jarak luar antarelemen).</p>
+          </div>
+          <pre class="code-snippet">/* Contoh External CSS untuk kartu profil */
+.kartu-siswa {
+  background-color: #f4f4f4;
+  padding: 16px;
+  border: 2px solid #0f62fe;
+  margin: 12px;
+  box-sizing: border-box;
+}</pre>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE BOX MODEL INSPECTOR -->
+      <div class="layer">
+        <p class="mono-label">Eksplorasi Interaktif · CSS Box Model</p>
+        <h3 class="subhead">Inspektur Lapisan Box Model</h3>
+        <p class="prose" style="font-size: 0.9375rem; margin-bottom: var(--space-md);">
+          Geser nilai <strong>Padding</strong>, <strong>Border</strong>, dan <strong>Margin</strong> di sebelah kiri untuk mengamati bagaimana browser menghitung ruang elemen dan ukuran total kotak.
+        </p>
+
+        <div class="box-model-grid">
+          <div>
+            <div class="field-group">
+              <label class="field-label" for="bm-padding-range">Padding (ruang dalam, px)</label>
+              <div class="slider-row">
+                <input type="range" id="bm-padding-range" min="0" max="40" value="16" oninput="syncPaddingFromSlider(this.value)">
+                <input type="number" id="bm-padding-num" class="slider-num" min="0" max="40" value="16" oninput="syncPaddingFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="bm-border-range">Border (ketebalan garis tepi, px)</label>
+              <div class="slider-row">
+                <input type="range" id="bm-border-range" min="0" max="12" value="3" oninput="syncBorderFromSlider(this.value)">
+                <input type="number" id="bm-border-num" class="slider-num" min="0" max="12" value="3" oninput="syncBorderFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="bm-margin-range">Margin (jarak luar antarelemen, px)</label>
+              <div class="slider-row">
+                <input type="range" id="bm-margin-range" min="0" max="40" value="20" oninput="syncMarginFromSlider(this.value)">
+                <input type="number" id="bm-margin-num" class="slider-num" min="0" max="40" value="20" oninput="syncMarginFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="bm-sizing-select">Aturan box-sizing</label>
+              <select id="bm-sizing-select" class="field-select" onchange="updateBoxModel()">
+                <option value="content-box">content-box (lebar 180px hanya untuk konten; padding &amp; border menambah total)</option>
+                <option value="border-box">border-box (total lebar kotak terkunci di 180px)</option>
+              </select>
+            </div>
+
+            <pre class="code-snippet" id="bm-css-code">.kotak {
+  width: 180px;
+  padding: 16px;
+  border: 3px solid #0f62fe;
+  margin: 20px;
+  box-sizing: content-box;
+}</pre>
+          </div>
+
+          <div>
+            <div class="bm-stage">
+              <div class="bm-margin" id="bm-vis-margin" style="padding: 20px;">
+                <div class="bm-border" id="bm-vis-border" style="border-width: 3px;">
+                  <div class="bm-padding" id="bm-vis-padding" style="padding: 16px;">
+                    <div class="bm-content" id="bm-vis-content" style="width: 180px;">
+                      KONTEN<br><span id="bm-dim-label">180px</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="bm-legend">
+              <span><span class="bm-swatch" style="background: var(--bm-margin-bg);"></span>Margin</span>
+              <span><span class="bm-swatch" style="background: var(--bm-border-bg);"></span>Border</span>
+              <span><span class="bm-swatch" style="background: var(--bm-padding-bg);"></span>Padding</span>
+              <span><span class="bm-swatch" style="background: var(--bm-content-bg);"></span>Content</span>
+            </div>
+            <p class="field-hint" id="bm-summary-text" style="margin-top: var(--space-sm);">
+              Lebar terender kotak (tanpa margin): <strong>218 px</strong> (180 + 32 padding + 6 border).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBBAB 7.4: JAVASCRIPT PADA WEB -->
+    <section id="subbab-4" class="chapter-section" aria-labelledby="title-subbab-4">
+      <div class="section-head">
+        <p class="mono-label">Subbab 7.4 · Logika &amp; Interaktivitas</p>
+        <h2 id="title-subbab-4" class="section-title">Bahasa Pemrograman <strong>JavaScript</strong> pada Web untuk Interaktivitas</h2>
+      </div>
+
+      <div class="asymmetric-grid">
+        <div>
+          <p class="prose">
+            Jika HTML adalah kerangka bangunan dan CSS adalah cat serta tata ruangnya, maka <strong>JavaScript (JS)</strong> adalah sistem kelistrikan yang membuat tombol bekerja, data divalidasi, dan tampilan berubah secara langsung tanpa memuat ulang halaman. JavaScript berjalan langsung di dalam mesin peramban (<em>client-side</em>).
+          </p>
+          <p class="prose">
+            Empat fondasi JavaScript yang wajib dikuasai siswa Kelas X TJKT:
+          </p>
+
+          <div class="table-wrap">
+            <table class="carbon-table" aria-label="Konsep inti JavaScript untuk pemula web">
+              <thead>
+                <tr>
+                  <th>Konsep</th>
+                  <th>Sintaks Contoh</th>
+                  <th>Kegunaan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Variabel</strong></td>
+                  <td class="mono-cell">const ip = "192.168.1.1";<br>let jumlah = 0;</td>
+                  <td><code class="inline-code">const</code> untuk nilai tetap; <code class="inline-code">let</code> untuk nilai yang berubah.</td>
+                </tr>
+                <tr>
+                  <td><strong>Fungsi</strong></td>
+                  <td class="mono-cell">function cekStatus() { ... }</td>
+                  <td>Membungkus langkah logika agar bisa dipanggil berulang kali.</td>
+                </tr>
+                <tr>
+                  <td><strong>DOM Selection</strong></td>
+                  <td class="mono-cell">document.getElementById("status")</td>
+                  <td>Menjangkau elemen HTML melalui JavaScript (<em>Document Object Model</em>).</td>
+                </tr>
+                <tr>
+                  <td><strong>Event Listener</strong></td>
+                  <td class="mono-cell">btn.addEventListener("click", ...)</td>
+                  <td>Merespons aksi pengguna seperti klik tombol, ketikan, atau perubahan input.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="layer">
+          <p class="mono-label">Simulasi Alur · Event &rarr; Fungsi &rarr; DOM</p>
+          <h3 class="subhead">Bagaimana JavaScript Mengubah Halaman?</h3>
+          <p class="prose" style="font-size: 0.9375rem; margin-bottom: var(--space-md);">
+            Tekan salah satu tombol aksi di bawah ini dan amati tiga tahapan reaksi yang terjadi di dalam peramban.
+          </p>
+
+          <div class="dom-sim-stage">
+            <div class="dom-target-card" id="dom-sim-card">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+                <span class="mono-label">Elemen Target: #router-panel</span>
+                <span class="tag tag--positive" id="dom-sim-badge">ONLINE</span>
+              </div>
+              <p style="margin: var(--space-xs) 0 0; font-weight: 600;" id="dom-sim-text">Gateway Sekolah: 192.168.10.1 aktif (Ping 4 ms)</p>
+              <p style="margin: var(--space-xs) 0 0; font-size: 0.875rem; color: var(--on-surface-variant);" id="dom-sim-count">Paket terhitung: 0</p>
+            </div>
+
+            <div class="btn-row" style="margin-top: 0;">
+              <button type="button" class="btn btn--primary btn--compact" onclick="triggerDomSim('toggle')">Toggle Status Online/Offline</button>
+              <button type="button" class="btn btn--secondary btn--compact" onclick="triggerDomSim('ping')">Tambah Paket (+1)</button>
+              <button type="button" class="btn btn--ghost btn--compact" onclick="triggerDomSim('reset')">Reset Panel</button>
+            </div>
+
+            <div class="dom-trace">
+              <div class="trace-step" id="trace-1">
+                <span class="mono-label">1. Event</span>
+                <div id="trace-1-text">Menunggu klik pengguna</div>
+              </div>
+              <div class="trace-step" id="trace-2">
+                <span class="mono-label">2. Logika JS</span>
+                <div id="trace-2-text">Belum ada fungsi berjalan</div>
+              </div>
+              <div class="trace-step" id="trace-3">
+                <span class="mono-label">3. Update DOM</span>
+                <div id="trace-3-text">Tampilan HTML tetap</div>
+              </div>
+            </div>
+
+            <pre class="code-snippet" id="dom-sim-code">// Klik salah satu tombol simulasi untuk melihat kode JS yang dieksekusi</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SANDBOX KODE INTERAKTIF -->
+    <section id="sandbox" class="chapter-section" aria-labelledby="title-sandbox">
+      <div class="section-head">
+        <p class="mono-label">Laboratorium Praktik Terpadu · HTML + CSS + JavaScript</p>
+        <h2 id="title-sandbox" class="section-title">Sandbox Kode Interaktif: <strong>Uji Langsung di Peramban</strong></h2>
+      </div>
+
+      <p class="prose">
+        Pilih salah satu proyek contoh bertema TJKT, ubah kode HTML, CSS, atau JavaScript di panel sebelah kiri, lalu tekan <strong>Jalankan Kode</strong> untuk melihat hasilnya secara langsung beserta log konsol JavaScript di sebelah kanan.
+      </p>
+
+      <div class="sandbox-shell">
+        <div class="sandbox-toolbar">
+          <div class="preset-tabs" role="tablist" aria-label="Pilih contoh proyek sandbox">
+            <button type="button" class="tab-btn is-active" id="preset-btn-0" onclick="loadSandboxPreset(0)">Preset 1: Kartu Profil TJKT</button>
+            <button type="button" class="tab-btn" id="preset-btn-1" onclick="loadSandboxPreset(1)">Preset 2: Cek Status IP Sederhana</button>
+            <button type="button" class="tab-btn" id="preset-btn-2" onclick="loadSandboxPreset(2)">Preset 3: Mode Gelap &amp; Counter</button>
+          </div>
+          <div class="btn-row" style="margin-top: 0;">
+            <button type="button" class="btn btn--secondary btn--compact" onclick="resetCurrentPreset()">Kembalikan Preset</button>
+            <button type="button" class="btn btn--primary btn--compact" onclick="runSandbox()">Jalankan Kode</button>
+          </div>
+        </div>
+
+        <div class="sandbox-grid">
+          <div class="sandbox-editor-pane">
+            <div class="code-lang-tabs" role="tablist" aria-label="Pilih bahasa editor kode">
+              <button type="button" class="code-tab is-active" id="lang-tab-html" onclick="switchCodeTab('html')">index.html</button>
+              <button type="button" class="code-tab" id="lang-tab-css" onclick="switchCodeTab('css')">style.css</button>
+              <button type="button" class="code-tab" id="lang-tab-js" onclick="switchCodeTab('js')">script.js</button>
+            </div>
+
+            <div class="editor-label-row">
+              <label id="editor-active-label" for="code-html">Kode HTML (Struktur Halaman)</label>
+              <span id="editor-lang-hint">HTML5</span>
+            </div>
+
+            <textarea id="code-html" class="code-textarea" spellcheck="false" aria-label="Editor kode HTML"></textarea>
+            <textarea id="code-css" class="code-textarea is-hidden" spellcheck="false" aria-label="Editor kode CSS"></textarea>
+            <textarea id="code-js" class="code-textarea is-hidden" spellcheck="false" aria-label="Editor kode JavaScript"></textarea>
+          </div>
+
+          <div class="sandbox-preview-pane">
+            <div class="preview-bar">
+              <span class="mono-label">Pratinjau Hasil Web (Live Output)</span>
+              <span class="tag" id="sandbox-status-tag">Siap dijalankan</span>
+            </div>
+            <iframe id="sandbox-preview" class="preview-frame" title="Pratinjau Hasil Kode Sandbox" sandbox="allow-scripts"></iframe>
+            <div class="sandbox-console" id="sandbox-console" aria-live="polite">
+              <div class="console-line term-muted">Konsol JavaScript siap. Pesan console.log() akan muncul di sini.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KUIS PEMAHAMAN SISWA SMK -->
+    <section id="kuis" class="chapter-section" aria-labelledby="title-kuis">
+      <div class="section-head">
+        <p class="mono-label">Asesmen Formatif Bab 7 · Standar Kompetensi SMK TJKT</p>
+        <h2 id="title-kuis" class="section-title">Kuis Pemahaman: <strong>Evaluasi Materi Web Development</strong></h2>
+      </div>
+
+      <p class="prose">
+        Jawab kedelapan soal berikut untuk mengukur pemahaman Anda pada Subbab 7.1 hingga 7.4. Setiap jawaban langsung disertai pembahasan konsep. Target ketuntasan minimal (KKM) adalah <strong>75</strong> (minimal 6 soal benar).
+      </p>
+
+      <div class="quiz-summary-bar">
+        <div class="kpi-tile kpi-tile--active">
+          <span class="mono-label">Skor Anda</span>
+          <span class="kpi-value" id="quiz-score-pct">0</span>
+          <span class="kpi-caption">Skala 0 – 100 (KKM: 75)</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="mono-label">Soal Terjawab</span>
+          <span class="kpi-value" id="quiz-answered-count">0 / 8</span>
+          <span class="kpi-caption" id="quiz-correct-count">0 jawaban benar</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="mono-label">Status Capaian</span>
+          <div style="margin-top: var(--space-xs);">
+            <span class="tag" id="quiz-status-tag">Belum Selesai</span>
+          </div>
+          <span class="kpi-caption" id="quiz-status-desc" style="margin-top: var(--space-xs);">Selesaikan seluruh 8 soal di bawah.</span>
+        </div>
+      </div>
+
+      <div class="quiz-list" id="quiz-container"></div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn--secondary" id="quiz-reset-btn" onclick="resetQuiz(this)">Ulangi Kuis</button>
+      </div>
+    </section>
+
+    <!-- FOOTER SUMBER -->
+    <footer class="source-footer">
+      <p style="margin: 0 0 var(--space-xs);">
+        <strong>Acuan Kurikulum &amp; Sumber Materi:</strong> Capaian Pembelajaran Dasar-dasar Teknik Jaringan Komputer dan Telekomunikasi (TJKT) Fase E Kelas X SMK berdasarkan Keputusan Kepala BSKAP Kemendikbudristek Nomor 033/H/KR/2022 dan pembaruan 032/H/KR/2024; Buku Panduan Guru Dasar-Dasar TJKT Kelas X (Kemendikbudristek, 2023); serta dokumentasi teknis Visual Studio Code, GitHub Docs, dan MDN Web Docs.
+      </p>
+      <p style="margin: 0;">
+        Progres checklist langkah instalasi, kode sandbox terakhir, dan jawaban kuis Anda tersimpan otomatis selama sesi di ruang belajar ini.
+      </p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================
+    // STATE MODEL
+    // =========================================================
+    var appState = {
+      vscodeSteps: [false, false, false, false, false],
+      githubSteps: [false, false, false, false, false],
+      ghUsername: 'rizky-tjkt',
+      ghReponame: 'profil-web-smk',
+      ghVisibility: 'Public',
+      bmPadding: 16,
+      bmBorder: 3,
+      bmMargin: 20,
+      bmSizing: 'content-box',
+      activePreset: 0,
+      activeLangTab: 'html',
+      sandboxHtml: '',
+      sandboxCss: '',
+      sandboxJs: '',
+      quizAnswers: {}
+    };
+
+    var SANDBOX_PRESETS = [
+      {
+        title: `Kartu Profil TJKT`,
+        html: [
+          `<div class="kartu">`,
+          `  <span class="label">KELAS X TJKT · FASE E</span>`,
+          `  <h1>Andi Pratama</h1>`,
+          `  <p>Siswa SMK bidang Teknik Jaringan Komputer dan Telekomunikasi. Sedang belajar HTML, CSS, dan konfigurasi jaringan.</p>`,
+          `  <button id="btn-sapa">Sapa Pengunjung</button>`,
+          `  <p id="pesan-sapa"></p>`,
+          `</div>`
+        ].join('\n'),
+        css: [
+          `body {`,
+          `  font-family: sans-serif;`,
+          `  background-color: #f4f4f4;`,
+          `  padding: 20px;`,
+          `  margin: 0;`,
+          `}`,
+          `.kartu {`,
+          `  background-color: #ffffff;`,
+          `  border-left: 4px solid #0f62fe;`,
+          `  padding: 20px;`,
+          `  max-width: 380px;`,
+          `}`,
+          `.label {`,
+          `  font-size: 12px;`,
+          `  color: #525252;`,
+          `  letter-spacing: 0.08em;`,
+          `}`,
+          `h1 { margin: 8px 0; font-size: 24px; color: #161616; }`,
+          `p { color: #525252; line-height: 1.5; }`,
+          `button {`,
+          `  background-color: #0f62fe;`,
+          `  color: #ffffff;`,
+          `  border: none;`,
+          `  padding: 10px 16px;`,
+          `  cursor: pointer;`,
+          `}`
+        ].join('\n'),
+        js: [
+          `const tombol = document.getElementById` + `('btn-sapa');`,
+          `const pesan = document.getElementById` + `('pesan-sapa');`,
+          ``,
+          `tombol.addEventListener('click', function() {`,
+          `  pesan.textContent = 'Halo! Selamat datang di portofolio web TJKT saya.';`,
+          `  console.log('Tombol sapa berhasil diklik!');`,
+          `});`
+        ].join('\n')
+      },
+      {
+        title: `Cek Status IP Sederhana`,
+        html: [
+          `<div class="panel">`,
+          `  <h2>Simulasi Cek Kelas IPv4</h2>`,
+          `  <label for="oktet">Masukkan Oktet Pertama (1 - 223):</label>`,
+          `  <input type="number" id="oktet" value="192" min="1" max="223">`,
+          `  <button id="btn-cek">Periksa Kelas IP</button>`,
+          `  <p id="hasil-ip">Klik tombol untuk memeriksa kelas IP.</p>`,
+          `</div>`
+        ].join('\n'),
+        css: [
+          `body { font-family: sans-serif; padding: 20px; background: #ffffff; }`,
+          `.panel {`,
+          `  background: #f4f4f4;`,
+          `  padding: 16px;`,
+          `  border-top: 3px solid #0f62fe;`,
+          `  max-width: 360px;`,
+          `}`,
+          `label { display: block; font-size: 13px; margin-bottom: 6px; }`,
+          `input { width: 100%; padding: 8px; margin-bottom: 10px; box-sizing: border-box; }`,
+          `button {`,
+          `  background: #0f62fe;`,
+          `  color: #fff;`,
+          `  border: none;`,
+          `  padding: 10px 14px;`,
+          `  cursor: pointer;`,
+          `}`,
+          `#hasil-ip { margin-top: 12px; font-weight: bold; color: #161616; }`
+        ].join('\n'),
+        js: [
+          `const inputOktet = document.getElementById` + `('oktet');`,
+          `const btnCek = document.getElementById` + `('btn-cek');`,
+          `const hasil = document.getElementById` + `('hasil-ip');`,
+          ``,
+          `btnCek.addEventListener('click', function() {`,
+          `  const nilai = Number(inputOktet.value);`,
+          `  let kelas = 'Tidak valid (gunakan 1-223)';`,
+          `  if (nilai >= 1 && nilai <= 126) kelas = 'Kelas A (jaringan skala besar)';`,
+          `  else if (nilai === 127) kelas = 'Loopback Address (127.0.0.1)';`,
+          `  else if (nilai >= 128 && nilai <= 191) kelas = 'Kelas B (jaringan menengah)';`,
+          `  else if (nilai >= 192 && nilai <= 223) kelas = 'Kelas C (umum untuk LAN / 192.168.x.x)';`,
+          `  hasil.textContent = 'Hasil: ' + kelas;`,
+          `  console.log('Oktet dicek:', nilai, '->', kelas);`,
+          `});`
+        ].join('\n')
+      },
+      {
+        title: `Mode Gelap & Counter`,
+        html: [
+          `<main id="halaman" class="wadah">`,
+          `  <h2>Panel Kontrol Lab TJKT</h2>`,
+          `  <p>Jumlah perangkat terhubung: <strong id="angka">0</strong> unit</p>`,
+          `  <button id="tambah">+ Tambah Perangkat</button>`,
+          `  <button id="tema">Ganti Mode Gelap/Terang</button>`,
+          `</main>`
+        ].join('\n'),
+        css: [
+          `body { font-family: sans-serif; margin: 0; padding: 20px; }`,
+          `.wadah {`,
+          `  background-color: #f4f4f4;`,
+          `  color: #161616;`,
+          `  padding: 20px;`,
+          `  border: 1px solid #8d8d8d;`,
+          `}`,
+          `.wadah.gelap {`,
+          `  background-color: #161616;`,
+          `  color: #f4f4f4;`,
+          `}`,
+          `button {`,
+          `  padding: 8px 14px;`,
+          `  margin-right: 6px;`,
+          `  border: none;`,
+          `  background: #0f62fe;`,
+          `  color: #ffffff;`,
+          `  cursor: pointer;`,
+          `}`
+        ].join('\n'),
+        js: [
+          `let jumlah = 0;`,
+          `const teksAngka = document.getElementById` + `('angka');`,
+          `const halaman = document.getElementById` + `('halaman');`,
+          ``,
+          `document.getElementById` + `('tambah').addEventListener('click', function() {`,
+          `  jumlah = jumlah + 1;`,
+          `  teksAngka.textContent = jumlah;`,
+          `  console.log('Perangkat aktif:', jumlah);`,
+          `});`,
+          ``,
+          `document.getElementById` + `('tema').addEventListener('click', function() {`,
+          `  halaman.classList.toggle('gelap');`,
+          `  console.log('Mode gelap aktif?', halaman.classList.contains('gelap'));`,
+          `});`
+        ].join('\n')
+      }
+    ];
+
+    var QUIZ_QUESTIONS = [
+      {
+        id: 'q1',
+        subbab: `Subbab 7.1 · VS Code`,
+        prompt: `Mengapa opsi "Add to PATH" sangat penting dicentang saat menginstal Visual Studio Code di Windows?`,
+        options: [
+          `Agar tema warna gelap otomatis aktif`,
+          `Agar perintah "code ." bisa dijalankan langsung dari Command Prompt atau Terminal mana pun`,
+          `Agar komputer tidak memerlukan koneksi internet`,
+          `Agar berkas HTML otomatis berubah menjadi PDF`
+        ],
+        correct: 1,
+        explanation: `Mencentang "Add to PATH" mendaftarkan lokasi program VS Code ke variabel lingkungan sistem, sehingga perintah CLI seperti "code --version" dan "code ." dikenali oleh terminal.`
+      },
+      {
+        id: 'q2',
+        subbab: `Subbab 7.1 · VS Code`,
+        prompt: `Ekstensi Visual Studio Code manakah yang berfungsi menjalankan server lokal dan menyegarkan halaman browser secara otomatis setiap kode disimpan?`,
+        options: [
+          `Live Server`,
+          `Auto Rename Tag`,
+          `GitLens`,
+          `Material Icon Theme`
+        ],
+        correct: 0,
+        explanation: `Live Server (oleh Ritwick Dey) membuat server pengembangan lokal (misalnya 127.0.0.1:5500) dengan fitur hot-reload setiap kali file HTML/CSS/JS disimpan.`
+      },
+      {
+        id: 'q3',
+        subbab: `Subbab 7.2 · GitHub.com`,
+        prompt: `Apa manfaat utama layanan GitHub Pages bagi siswa SMK TJKT yang telah memiliki akun dan repositori publik di GitHub?`,
+        options: [
+          `Mengubah kode HTML menjadi aplikasi Android (.apk)`,
+          `Menghapus riwayat perubahan kode secara permanen`,
+          `Menayangkan halaman web statis (HTML, CSS, JS) secara online dan gratis dengan alamat github.io`,
+          `Menggantikan fungsi router Mikrotik di laboratorium`
+        ],
+        correct: 2,
+        explanation: `GitHub Pages memungkinkan repositori berisi file HTML, CSS, dan JavaScript ditayangkan langsung sebagai situs web statis gratis di domain <username>.github.io/<nama-repo>.`
+      },
+      {
+        id: 'q4',
+        subbab: `Subbab 7.2 · GitHub.com`,
+        prompt: `Manakah format penamaan repositori baru di GitHub yang paling rapi dan sesuai standar konvensi web (kebab-case)?`,
+        options: [
+          `Proyek Web Saya!!`,
+          `tugas sekolah tjkt`,
+          `portofolio-tjkt-x`,
+          `123_PROYEK BARU`
+        ],
+        correct: 2,
+        explanation: `Penamaan kebab-case menggunakan huruf kecil semua dan tanda hubung "-" sebagai pemisah kata (contoh: portofolio-tjkt-x), sehingga bersih dan aman di dalam URL.`
+      },
+      {
+        id: 'q5',
+        subbab: `Subbab 7.3 · HTML Dasar`,
+        prompt: `Di dalam struktur dokumen HTML5, bagian manakah yang menampung seluruh konten yang tampil di layar pengguna seperti judul, paragraf, dan tombol?`,
+        options: [
+          `<head>`,
+          `<title>`,
+          `<body>`,
+          `<meta>`
+        ],
+        correct: 2,
+        explanation: `Elemen <body> menampung konten visual halaman web, sedangkan <head> menyimpan metadata, judul tab browser (<title>), dan tautan stylesheet (<link>).`
+      },
+      {
+        id: 'q6',
+        subbab: `Subbab 7.3 · CSS Box Model`,
+        prompt: `Pada konsep CSS Box Model, properti manakah yang mengatur jarak ruang DI DALAM elemen antara konten teks dan garis tepi (border)?`,
+        options: [
+          `margin`,
+          `padding`,
+          `display`,
+          `z-index`
+        ],
+        correct: 1,
+        explanation: `Padding adalah ruang penyangga di dalam garis tepi (border) yang mengelilingi konten, sedangkan margin adalah jarak di luar border terhadap elemen lain.`
+      },
+      {
+        id: 'q7',
+        subbab: `Subbab 7.4 · JavaScript`,
+        prompt: `Kapan seorang pengembang web sebaiknya menggunakan kata kunci "const" dibanding "let" saat mendeklarasikan variabel JavaScript?`,
+        options: [
+          `Saat nilai variabel tersebut tetap dan tidak akan ditugaskan ulang (reassigned)`,
+          `Saat variabel harus selalu berupa angka desimal`,
+          `Saat ingin mematikan seluruh kode CSS`,
+          `Saat variabel hanya dipakai di dalam berkas HTML`
+        ],
+        correct: 0,
+        explanation: `Gunakan "const" secara default untuk referensi nilai yang tidak berubah (misalnya elemen tombol DOM), dan gunakan "let" bila nilainya perlu diubah seperti penghitung (counter).`
+      },
+      {
+        id: 'q8',
+        subbab: `Subbab 7.4 · JavaScript DOM`,
+        prompt: `Potongan kode JavaScript manakah yang tepat untuk menangkap klik pada tombol ber-id "btn-simpan"?`,
+        options: [
+          `document.getElementById` + `("btn-simpan").style.color = "click";`,
+          `document.getElementById` + `("btn-simpan").addEventListener("click", fungsiSimpan);`,
+          `<button href="click">Simpan</button>`,
+          `console.log("btn-simpan").click();`
+        ],
+        correct: 1,
+        explanation: `document.getElementById` + `("btn-simpan") memilih elemen tombol di DOM, lalu .addEventListener("click", fungsiSimpan) mendaftarkan fungsi yang berjalan saat tombol diklik.`
+      }
+    ];
+
+    // =========================================================
+    // PERSISTENCE HELPERS (notebookAppApi)
+    // =========================================================
+    function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    // =========================================================
+    // SUBBAB 7.1 & 7.2: CHECKLISTS
+    // =========================================================
+    function toggleStep(group, index) {
+      if (group === 'vscode') {
+        appState.vscodeSteps[index] = !appState.vscodeSteps[index];
+      } else if (group === 'github') {
+        appState.githubSteps[index] = !appState.githubSteps[index];
+      }
+      renderChecklists();
+      saveState();
+    }
+
+    function renderChecklists() {
+      var vBtns = document.querySelectorAll('#checklist-vscode .step-check-btn');
+      var vDone = 0;
+      for (var i = 0; i < vBtns.length; i++) {
+        var done = Boolean(appState.vscodeSteps[i]);
+        if (done) vDone++;
+        vBtns[i].classList.toggle('is-done', done);
+        vBtns[i].textContent = done ? 'OK' : String(i + 1);
+        vBtns[i].setAttribute('aria-pressed', done ? 'true' : 'false');
+      }
+      var kpiVs = document.getElementById('kpi-vscode');
+      if (kpiVs) kpiVs.textContent = vDone + ' / 5';
+
+      var gBtns = document.querySelectorAll('#checklist-github .step-check-btn');
+      var gDone = 0;
+      for (var j = 0; j < gBtns.length; j++) {
+        var gIsDone = Boolean(appState.githubSteps[j]);
+        if (gIsDone) gDone++;
+        gBtns[j].classList.toggle('is-done', gIsDone);
+        gBtns[j].textContent = gIsDone ? 'OK' : String(j + 1);
+        gBtns[j].setAttribute('aria-pressed', gIsDone ? 'true' : 'false');
+      }
+      var kpiGh = document.getElementById('kpi-github');
+      if (kpiGh) kpiGh.textContent = gDone + ' / 5';
+    }
+
+    // =========================================================
+    // SUBBAB 7.1: TERMINAL SIMULATOR
+    // =========================================================
+    function appendTerminalHtml(htmlSnippet) {
+      var out = document.getElementById('term-output');
+      if (!out) return;
+      out.innerHTML += '\n' + htmlSnippet;
+      out.scrollTop = out.scrollHeight;
+    }
+
+    function quickTermCmd(cmd) {
+      var inp = document.getElementById('term-cmd-input');
+      if (cmd === 'clear') {
+        var out = document.getElementById('term-output');
+        if (out) out.innerHTML = '<span class="term-muted">Terminal dibersihkan. Ketik perintah verifikasi atau "help".</span>';
+        return;
+      }
+      if (inp) inp.value = cmd;
+      runTerminalCmd();
+    }
+
+    function handleTerminalKey(ev) {
+      if (ev && ev.key === 'Enter') {
+        ev.preventDefault();
+        runTerminalCmd();
+      }
+    }
+
+    function runTerminalCmd() {
+      var inp = document.getElementById('term-cmd-input');
+      if (!inp) return;
+      var raw = inp.value.trim();
+      if (!raw) return;
+      var lower = raw.toLowerCase();
+
+      appendTerminalHtml('<span class="term-cmd">C:\\Users\\SiswaTJKT\\proyek-web&gt; ' + escapeHtml(raw) + '</span>');
+
+      if (lower === 'code --version' || lower === 'code -v') {
+        appendTerminalHtml('<span class="term-ok">1.96.2\nx64 (PATH terdeteksi dengan benar!)</span>');
+      } else if (lower === 'code .') {
+        appendTerminalHtml('<span class="term-ok">Membuka folder "proyek-web" di jendela Visual Studio Code...</span>');
+      } else if (lower === 'dir' || lower === 'ls') {
+        appendTerminalHtml('index.html    style.css    script.js    README.md');
+      } else if (lower === 'help') {
+        appendTerminalHtml('<span class="term-muted">Perintah tersedia: code --version, code ., dir, ls, clear</span>');
+      } else if (lower === 'clear' || lower === 'cls') {
+        var out = document.getElementById('term-output');
+        if (out) out.innerHTML = '<span class="term-muted">Terminal dibersihkan.</span>';
+      } else {
+        appendTerminalHtml('<span class="term-err">\'' + escapeHtml(raw) + '\' tidak dikenali. Coba ketik "code --version" atau "help".</span>');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================
+    // SUBBAB 7.2: GITHUB REPOSITORY PLANNER
+    // =========================================================
+    function updateGithubPreview() {
+      var uInp = document.getElementById('gh-username');
+      var rInp = document.getElementById('gh-reponame');
+      var vSel = document.getElementById('gh-visibility');
+      var uErr = document.getElementById('gh-user-err');
+      var rErr = document.getElementById('gh-repo-err');
+      var repoUrlEl = document.getElementById('gh-repo-url');
+      var pagesUrlEl = document.getElementById('gh-pages-url');
+      var visTag = document.getElementById('gh-vis-tag');
+      var readmeEl = document.getElementById('gh-readme-preview');
+
+      if (!uInp || !rInp || !vSel) return;
+
+      var username = uInp.value.trim();
+      var reponame = rInp.value.trim();
+      var vis = vSel.value;
+
+      appState.ghUsername = username;
+      appState.ghReponame = reponame;
+      appState.ghVisibility = vis;
+
+      var validSlug = /^[a-z0-9][a-z0-9-]*$/;
+      var uValid = validSlug.test(username);
+      var rValid = validSlug.test(reponame);
+
+      if (uErr) {
+        if (!uValid) {
+          uErr.style.display = 'block';
+          uErr.textContent = 'Gunakan huruf kecil, angka, dan tanda hubung (-) tanpa spasi.';
+          uInp.classList.add('is-error');
+        } else {
+          uErr.style.display = 'none';
+          uInp.classList.remove('is-error');
+        }
+      }
+
+      if (rErr) {
+        if (!rValid) {
+          rErr.style.display = 'block';
+          rErr.textContent = 'Nama repo sebaiknya kebab-case (contoh: profil-web-smk) tanpa spasi.';
+          rInp.classList.add('is-error');
+        } else {
+          rErr.style.display = 'none';
+          rInp.classList.remove('is-error');
+        }
+      }
+
+      var safeUser = username || 'username';
+      var safeRepo = reponame || 'nama-repo';
+
+      if (repoUrlEl) repoUrlEl.textContent = 'github.com/' + safeUser + '/' + safeRepo;
+      if (pagesUrlEl) {
+        pagesUrlEl.textContent = vis === 'Public'
+          ? safeUser + '.github.io/' + safeRepo + '/'
+          : '(Tidak aktif — GitHub Pages gratis membutuhkan visibilitas Public)';
+      }
+      if (visTag) {
+        visTag.textContent = vis;
+        visTag.className = vis === 'Public' ? 'tag tag--positive' : 'tag tag--warning';
+      }
+      if (readmeEl) {
+        readmeEl.textContent = '# ' + safeRepo + '\nProyek praktik Bab 7 Web Development — Kelas X TJKT.\nDibuat oleh @' + safeUser + ' menggunakan HTML, CSS, dan JavaScript.';
+      }
+
+      saveState();
+    }
+
+    // =========================================================
+    // SUBBAB 7.3: CSS BOX MODEL INSPECTOR (DEDICATED HANDLERS)
+    // =========================================================
+    function clampInt(val, min, max) {
+      var n = parseInt(val, 10);
+      if (isNaN(n)) n = min;
+      if (n < min) n = min;
+      if (n > max) n = max;
+      return n;
+    }
+
+    function syncPaddingFromSlider(val) {
+      var v = clampInt(val, 0, 40);
+      var num = document.getElementById('bm-padding-num');
+      if (num) num.value = v;
+      appState.bmPadding = v;
+      updateBoxModel();
+    }
+    function syncPaddingFromNumber(val) {
+      var v = clampInt(val, 0, 40);
+      var sl = document.getElementById('bm-padding-range');
+      if (sl) sl.value = v;
+      appState.bmPadding = v;
+      updateBoxModel();
+    }
+
+    function syncBorderFromSlider(val) {
+      var v = clampInt(val, 0, 12);
+      var num = document.getElementById('bm-border-num');
+      if (num) num.value = v;
+      appState.bmBorder = v;
+      updateBoxModel();
+    }
+    function syncBorderFromNumber(val) {
+      var v = clampInt(val, 0, 12);
+      var sl = document.getElementById('bm-border-range');
+      if (sl) sl.value = v;
+      appState.bmBorder = v;
+      updateBoxModel();
+    }
+
+    function syncMarginFromSlider(val) {
+      var v = clampInt(val, 0, 40);
+      var num = document.getElementById('bm-margin-num');
+      if (num) num.value = v;
+      appState.bmMargin = v;
+      updateBoxModel();
+    }
+    function syncMarginFromNumber(val) {
+      var v = clampInt(val, 0, 40);
+      var sl = document.getElementById('bm-margin-range');
+      if (sl) sl.value = v;
+      appState.bmMargin = v;
+      updateBoxModel();
+    }
+
+    function updateBoxModel() {
+      var p = appState.bmPadding;
+      var b = appState.bmBorder;
+      var m = appState.bmMargin;
+      var sizingSel = document.getElementById('bm-sizing-select');
+      var sizing = sizingSel ? sizingSel.value : appState.bmSizing;
+      appState.bmSizing = sizing;
+
+      var visMargin = document.getElementById('bm-vis-margin');
+      var visBorder = document.getElementById('bm-vis-border');
+      var visPadding = document.getElementById('bm-vis-padding');
+      var visContent = document.getElementById('bm-vis-content');
+      var dimLabel = document.getElementById('bm-dim-label');
+      var cssCode = document.getElementById('bm-css-code');
+      var summary = document.getElementById('bm-summary-text');
+
+      if (visMargin) visMargin.style.padding = m + 'px';
+      if (visBorder) visBorder.style.borderWidth = b + 'px';
+      if (visPadding) visPadding.style.padding = p + 'px';
+
+      var baseWidth = 180;
+      var contentWidth = sizing === 'border-box' ? Math.max(60, baseWidth - (p * 2) - (b * 2)) : baseWidth;
+      var renderedTotal = sizing === 'border-box' ? baseWidth : (baseWidth + (p * 2) + (b * 2));
+
+      if (visContent) visContent.style.width = contentWidth + 'px';
+      if (dimLabel) dimLabel.textContent = contentWidth + 'px';
+
+      if (cssCode) {
+        cssCode.textContent = [
+          `.kotak {`,
+          `  width: 180px;`,
+          `  padding: ` + p + `px;`,
+          `  border: ` + b + `px solid #0f62fe;`,
+          `  margin: ` + m + `px;`,
+          `  box-sizing: ` + sizing + `;`,
+          `}`
+        ].join('\n');
+      }
+
+      if (summary) {
+        summary.innerHTML = sizing === 'border-box'
+          ? `Lebar terender kotak (tanpa margin): <strong>` + renderedTotal + ` px</strong> (terkunci 180 px; konten menyusut menjadi ` + contentWidth + ` px).`
+          : `Lebar terender kotak (tanpa margin): <strong>` + renderedTotal + ` px</strong> (180 konten + ` + (p * 2) + ` padding + ` + (b * 2) + ` border).`;
+      }
+
+      saveState();
+    }
+
+    // =========================================================
+    // SUBBAB 7.4: JS DOM FLOW SIMULATOR
+    // =========================================================
+    var domSimOnline = true;
+    var domSimPackets = 0;
+
+    function triggerDomSim(action) {
+      var card = document.getElementById('dom-sim-card');
+      var badge = document.getElementById('dom-sim-badge');
+      var text = document.getElementById('dom-sim-text');
+      var countEl = document.getElementById('dom-sim-count');
+      var codeEl = document.getElementById('dom-sim-code');
+      var t1 = document.getElementById('trace-1');
+      var t2 = document.getElementById('trace-2');
+      var t3 = document.getElementById('trace-3');
+      var t1Txt = document.getElementById('trace-1-text');
+      var t2Txt = document.getElementById('trace-2-text');
+      var t3Txt = document.getElementById('trace-3-text');
+
+      if (!card || !badge || !text || !countEl || !codeEl) return;
+
+      if (action === 'toggle') {
+        domSimOnline = !domSimOnline;
+        if (t1Txt) t1Txt.textContent = 'click pada tombol Toggle';
+        if (t2Txt) t2Txt.textContent = 'domSimOnline = ' + domSimOnline;
+        if (t3Txt) t3Txt.textContent = domSimOnline ? 'classList.remove("is-offline")' : 'classList.add("is-offline")';
+        codeEl.textContent = [
+          `badge.textContent = "` + (domSimOnline ? 'ONLINE' : 'OFFLINE') + `";`,
+          `card.classList.toggle("is-offline");`
+        ].join('\n');
+      } else if (action === 'ping') {
+        domSimPackets++;
+        if (t1Txt) t1Txt.textContent = 'click pada Tambah Paket';
+        if (t2Txt) t2Txt.textContent = 'paket = paket + 1 (' + domSimPackets + ')';
+        if (t3Txt) t3Txt.textContent = 'countEl.textContent diperbarui';
+        codeEl.textContent = [
+          `paket += 1;`,
+          `countEl.textContent = "Paket terhitung: " + paket;`
+        ].join('\n');
+      } else {
+        domSimOnline = true;
+        domSimPackets = 0;
+        if (t1Txt) t1Txt.textContent = 'click pada Reset Panel';
+        if (t2Txt) t2Txt.textContent = 'Variabel dikembalikan ke awal';
+        if (t3Txt) t3Txt.textContent = 'DOM kembali ke kondisi awal';
+        codeEl.textContent = '// Panel dikembalikan ke status awal';
+      }
+
+      card.classList.toggle('is-offline', !domSimOnline);
+      badge.textContent = domSimOnline ? 'ONLINE' : 'OFFLINE';
+      badge.className = domSimOnline ? 'tag tag--positive' : 'tag tag--error';
+      text.textContent = domSimOnline
+        ? 'Gateway Sekolah: 192.168.10.1 aktif (Ping 4 ms)'
+        : 'Gateway Sekolah: 192.168.10.1 terputus (Request Timed Out)';
+      countEl.textContent = 'Paket terhitung: ' + domSimPackets;
+
+      if (t1) t1.classList.add('is-lit');
+      if (t2) t2.classList.add('is-lit');
+      if (t3) t3.classList.add('is-lit');
+    }
+
+    // =========================================================
+    // LIVE CODE SANDBOX (HTML + CSS + JS)
+    // =========================================================
+    function loadSandboxPreset(idx, skipSave) {
+      var preset = SANDBOX_PRESETS[idx] || SANDBOX_PRESETS[0];
+      appState.activePreset = idx;
+      appState.sandboxHtml = preset.html;
+      appState.sandboxCss = preset.css;
+      appState.sandboxJs = preset.js;
+
+      syncEditorsFromState();
+      updatePresetButtons();
+      runSandbox();
+      if (!skipSave) saveState();
+    }
+
+    function resetCurrentPreset() {
+      loadSandboxPreset(appState.activePreset);
+    }
+
+    function updatePresetButtons() {
+      for (var i = 0; i < SANDBOX_PRESETS.length; i++) {
+        var btn = document.getElementById('preset-btn-' + i);
+        if (btn) btn.classList.toggle('is-active', i === appState.activePreset);
+      }
+    }
+
+    function syncEditorsFromState() {
+      var h = document.getElementById('code-html');
+      var c = document.getElementById('code-css');
+      var j = document.getElementById('code-js');
+      if (h) h.value = appState.sandboxHtml;
+      if (c) c.value = appState.sandboxCss;
+      if (j) j.value = appState.sandboxJs;
+    }
+
+    function switchCodeTab(lang) {
+      appState.activeLangTab = lang;
+      var langs = ['html', 'css', 'js'];
+      var labels = {
+        html: ['Kode HTML (Struktur Halaman)', 'HTML5'],
+        css: ['Kode CSS (Gaya & Tata Letak)', 'CSS3'],
+        js: ['Kode JavaScript (Interaktivitas)', 'ES6+']
+      };
+      for (var i = 0; i < langs.length; i++) {
+        var l = langs[i];
+        var tab = document.getElementById('lang-tab-' + l);
+        var area = document.getElementById('code-' + l);
+        if (tab) tab.classList.toggle('is-active', l === lang);
+        if (area) area.classList.toggle('is-hidden', l !== lang);
+      }
+      var lbl = document.getElementById('editor-active-label');
+      var hint = document.getElementById('editor-lang-hint');
+      if (lbl && labels[lang]) {
+        lbl.textContent = labels[lang][0];
+        lbl.setAttribute('for', 'code-' + lang);
+      }
+      if (hint && labels[lang]) {
+        hint.textContent = labels[lang][1];
+      }
+    }
+
+    function runSandbox() {
+      var hEl = document.getElementById('code-html');
+      var cEl = document.getElementById('code-css');
+      var jEl = document.getElementById('code-js');
+      var iframe = document.getElementById('sandbox-preview');
+      var consoleBox = document.getElementById('sandbox-console');
+      var statusTag = document.getElementById('sandbox-status-tag');
+
+      if (!hEl || !cEl || !jEl || !iframe) return;
+
+      appState.sandboxHtml = hEl.value;
+      appState.sandboxCss = cEl.value;
+      appState.sandboxJs = jEl.value;
+      saveState();
+
+      if (consoleBox) {
+        consoleBox.innerHTML = '<div class="console-line term-muted">Menjalankan kode sandbox...</div>';
+      }
+      if (statusTag) {
+        statusTag.textContent = 'Berjalan';
+        statusTag.className = 'tag tag--positive';
+      }
+
+      var bridgeScript = [
+        `(function() {`,
+        `  var origLog = console.log;`,
+        `  console.log = function() {`,
+        `    var args = Array.prototype.slice.call(arguments).map(function(a) {`,
+        `      return typeof a === 'object' ? JSON.stringify(a) : String(a);`,
+        `    });`,
+        `    window.parent.postMessage({ type: 'sandbox-log', level: 'log', text: args.join(' ') }, '*');`,
+        `    if (origLog) origLog.apply(console, arguments);`,
+        `  };`,
+        `  window.onerror = function(msg, url, line) {`,
+        `    window.parent.postMessage({ type: 'sandbox-log', level: 'err', text: 'Error (baris ' + line + '): ' + msg }, '*');`,
+        `    return false;`,
+        `  };`,
+        `})();`
+      ].join('\n');
+
+      var safeUserJs = appState.sandboxJs.replace(/<\/script>/gi, '<\\/script>');
+
+      var doc = [
+        `<!DOCTYPE html>`,
+        `<html lang="id">`,
+        `<head>`,
+        `<meta charset="UTF-8">`,
+        `<style>`,
+        appState.sandboxCss,
+        `</style>`,
+        `</head>`,
+        `<body>`,
+        appState.sandboxHtml,
+        `<scr` + `ipt>`,
+        bridgeScript,
+        `\ntry {\n` + safeUserJs + `\n} catch (err) { window.parent.postMessage({ type: 'sandbox-log', level: 'err', text: 'Syntax/Runtime Error: ' + err.message }, '*'); }`,
+        `</scr` + `ipt>`,
+        `</body>`,
+        `</html>`
+      ].join('\n');
+
+      iframe.srcdoc = doc;
+    }
+
+    window.addEventListener('message', function(ev) {
+      if (!ev.data || ev.data.type !== 'sandbox-log') return;
+      var consoleBox = document.getElementById('sandbox-console');
+      var statusTag = document.getElementById('sandbox-status-tag');
+      if (!consoleBox) return;
+      var line = document.createElement('div');
+      line.className = 'console-line ' + (ev.data.level === 'err' ? 'console-line--err' : 'console-line--log');
+      line.textContent = (ev.data.level === 'err' ? '[ERR] ' : '> ') + ev.data.text;
+      consoleBox.appendChild(line);
+      consoleBox.scrollTop = consoleBox.scrollHeight;
+      if (ev.data.level === 'err' && statusTag) {
+        statusTag.textContent = 'Ada Error JS';
+        statusTag.className = 'tag tag--error';
+      }
+    });
+
+    // =========================================================
+    // QUIZ MODULE
+    // =========================================================
+    function renderQuiz() {
+      var container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      var letters = ['A', 'B', 'C', 'D'];
+      var html = '';
+
+      for (var i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        var q = QUIZ_QUESTIONS[i];
+        var chosen = appState.quizAnswers[q.id];
+        var isAnswered = typeof chosen === 'number';
+        var isCorrect = isAnswered && chosen === q.correct;
+
+        var cardClass = 'quiz-card';
+        if (isAnswered) cardClass += isCorrect ? ' is-correct' : ' is-wrong';
+
+        html += '<article class="' + cardClass + '" id="card-' + q.id + '">';
+        html += '<p class="mono-label">Soal ' + (i + 1) + ' dari ' + QUIZ_QUESTIONS.length + ' · ' + escapeHtml(q.subbab) + '</p>';
+        html += '<h3 class="quiz-q-title">' + escapeHtml(q.prompt) + '</h3>';
+        html += '<div class="quiz-options">';
+
+        for (var k = 0; k < q.options.length; k++) {
+          var optClass = 'quiz-opt-btn';
+          if (isAnswered) {
+            if (k === q.correct) optClass += ' is-selected-correct';
+            else if (k === chosen && chosen !== q.correct) optClass += ' is-selected-wrong';
+          }
+          html += '<button type="button" class="' + optClass + '" onclick="answerQuiz(\'' + q.id + '\', ' + k + ')">';
+          html += '<span class="quiz-opt-key">' + letters[k] + '</span>';
+          html += '<span>' + escapeHtml(q.options[k]) + '</span>';
+          html += '</button>';
+        }
+        html += '</div>';
+
+        if (isAnswered) {
+          var fbClass = 'quiz-feedback ' + (isCorrect ? 'is-correct' : 'is-wrong');
+          var prefix = isCorrect ? 'Benar. ' : 'Kurang tepat. ';
+          html += '<div class="' + fbClass + '"><strong>' + prefix + '</strong>' + escapeHtml(q.explanation) + '</div>';
+        }
+        html += '</article>';
+      }
+
+      container.innerHTML = html;
+      updateQuizSummary();
+    }
+
+    function answerQuiz(qid, optionIdx) {
+      appState.quizAnswers[qid] = optionIdx;
+      var resetBtn = document.getElementById('quiz-reset-btn');
+      if (resetBtn) {
+        resetBtn.dataset.armed = 'false';
+        resetBtn.textContent = 'Ulangi Kuis';
+      }
+      renderQuiz();
+      saveState();
+    }
+
+    function updateQuizSummary() {
+      var total = QUIZ_QUESTIONS.length;
+      var answered = 0;
+      var correct = 0;
+
+      for (var i = 0; i < total; i++) {
+        var q = QUIZ_QUESTIONS[i];
+        var ans = appState.quizAnswers[q.id];
+        if (typeof ans === 'number') {
+          answered++;
+          if (ans === q.correct) correct++;
+        }
+      }
+
+      var score = Math.round((correct / total) * 100);
+      var kpiQuiz = document.getElementById('kpi-quiz');
+      var scoreEl = document.getElementById('quiz-score-pct');
+      var ansEl = document.getElementById('quiz-answered-count');
+      var corrEl = document.getElementById('quiz-correct-count');
+      var tagEl = document.getElementById('quiz-status-tag');
+      var descEl = document.getElementById('quiz-status-desc');
+
+      if (kpiQuiz) kpiQuiz.textContent = correct + ' / ' + total;
+      if (scoreEl) scoreEl.textContent = String(score);
+      if (ansEl) ansEl.textContent = answered + ' / ' + total;
+      if (corrEl) corrEl.textContent = correct + ' jawaban benar';
+
+      if (tagEl && descEl) {
+        if (answered < total) {
+          tagEl.textContent = 'Sedang Berlangsung';
+          tagEl.className = 'tag';
+          descEl.textContent = 'Sisa ' + (total - answered) + ' soal lagi untuk melihat status tuntas.';
+        } else if (score >= 75) {
+          tagEl.textContent = 'Kompeten / Tuntas';
+          tagEl.className = 'tag tag--positive';
+          descEl.textContent = 'Selamat! Anda memenuhi target KKM 75 untuk Bab 7.';
+        } else {
+          tagEl.textContent = 'Perlu Penguatan';
+          tagEl.className = 'tag tag--warning';
+          descEl.textContent = 'Skor di bawah 75. Ulangi materi subbab terkait lalu coba lagi.';
+        }
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Klik sekali lagi untuk mengosongkan jawaban';
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'Ulangi Kuis';
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      saveState();
+    }
+
+    // =========================================================
+    // INITIALIZATION
+    // =========================================================
+    async function initApp() {
+      var restored = null;
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          restored = await window.notebookAppApi.getAppState();
+        } catch (e) {
+          restored = null;
+        }
+      }
+
+      if (restored && typeof restored === 'object') {
+        if (Array.isArray(restored.vscodeSteps) && restored.vscodeSteps.length === 5) {
+          appState.vscodeSteps = restored.vscodeSteps;
+        }
+        if (Array.isArray(restored.githubSteps) && restored.githubSteps.length === 5) {
+          appState.githubSteps = restored.githubSteps;
+        }
+        if (typeof restored.ghUsername === 'string') appState.ghUsername = restored.ghUsername;
+        if (typeof restored.ghReponame === 'string') appState.ghReponame = restored.ghReponame;
+        if (typeof restored.ghVisibility === 'string') appState.ghVisibility = restored.ghVisibility;
+        if (typeof restored.bmPadding === 'number') appState.bmPadding = restored.bmPadding;
+        if (typeof restored.bmBorder === 'number') appState.bmBorder = restored.bmBorder;
+        if (typeof restored.bmMargin === 'number') appState.bmMargin = restored.bmMargin;
+        if (typeof restored.bmSizing === 'string') appState.bmSizing = restored.bmSizing;
+        if (typeof restored.activePreset === 'number') appState.activePreset = restored.activePreset;
+        if (typeof restored.activeLangTab === 'string') appState.activeLangTab = restored.activeLangTab;
+        if (typeof restored.sandboxHtml === 'string' && restored.sandboxHtml.length > 0) {
+          appState.sandboxHtml = restored.sandboxHtml;
+          appState.sandboxCss = restored.sandboxCss || '';
+          appState.sandboxJs = restored.sandboxJs || '';
+        }
+        if (restored.quizAnswers && typeof restored.quizAnswers === 'object') {
+          appState.quizAnswers = restored.quizAnswers;
+        }
+      }
+
+      // Sync GitHub planner fields
+      var uInp = document.getElementById('gh-username');
+      var rInp = document.getElementById('gh-reponame');
+      var vSel = document.getElementById('gh-visibility');
+      if (uInp) uInp.value = appState.ghUsername;
+      if (rInp) rInp.value = appState.ghReponame;
+      if (vSel) vSel.value = appState.ghVisibility;
+      updateGithubPreview();
+
+      // Sync Box Model controls
+      var pR = document.getElementById('bm-padding-range');
+      var pN = document.getElementById('bm-padding-num');
+      var bR = document.getElementById('bm-border-range');
+      var bN = document.getElementById('bm-border-num');
+      var mR = document.getElementById('bm-margin-range');
+      var mN = document.getElementById('bm-margin-num');
+      var sz = document.getElementById('bm-sizing-select');
+      if (pR) pR.value = appState.bmPadding;
+      if (pN) pN.value = appState.bmPadding;
+      if (bR) bR.value = appState.bmBorder;
+      if (bN) bN.value = appState.bmBorder;
+      if (mR) mR.value = appState.bmMargin;
+      if (mN) mN.value = appState.bmMargin;
+      if (sz) sz.value = appState.bmSizing;
+      updateBoxModel();
+
+      // Render Checklists & Quiz
+      renderChecklists();
+      renderQuiz();
+
+      // Initialize Sandbox
+      if (!appState.sandboxHtml) {
+        loadSandboxPreset(appState.activePreset || 0, true);
+      } else {
+        syncEditorsFromState();
+        updatePresetButtons();
+        runSandbox();
+      }
+      switchCodeTab(appState.activeLangTab || 'html');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

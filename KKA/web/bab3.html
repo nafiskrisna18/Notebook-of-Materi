@@ -1,0 +1,3485 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>BAB 3: Algoritma Pemrograman — Koding dan Kecerdasan Artifisial Fase E SMK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Bauhaus) */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+      --surface-code: #1f1f1f;
+      --on-surface-code: #f5f0e8;
+
+      /* Ink */
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      /* Lines */
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      /* Accents */
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #156d33;
+      --on-positive: #ffffff;
+      --positive-surface: #dff2e4;
+      --warning: #9a7300;
+      --warning-surface: #fff4cc;
+      --error-surface: #fde4e4;
+      --focus: #0055ff;
+
+      /* Data series */
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      /* Fonts */
+      --font-headline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Grotesk', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.8vw, 4.4rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Accessibility focus */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+    .prose-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      width: fit-content;
+    }
+    .kicker--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+    .kicker--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .label-text {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .mono {
+      font-family: var(--font-mono);
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top Workshop Strip */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-bottom: var(--border-thick);
+      padding-bottom: var(--space-md);
+    }
+    .top-bar__meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .progress-strip {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .progress-meter {
+      width: 140px;
+      height: 16px;
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      position: relative;
+    }
+    .progress-meter__fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      padding-top: var(--space-sm);
+    }
+    .hero__title {
+      font-size: var(--display-size);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      margin-top: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .hero__title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-xs);
+      box-decoration-break: clone;
+    }
+    .hero__lede {
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+    }
+
+    /* Blocks & Cards (Bauhaus treatment 1) */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+    .block--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .block--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .block--white {
+      background: var(--surface-container);
+    }
+    .block--flat {
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      padding: var(--space-md);
+    }
+
+    .spec-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-top: var(--border-medium);
+      padding-top: var(--space-sm);
+    }
+    .spec-row__val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    /* Sub-chapter Roadmap Grid */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .roadmap-card {
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-top-width: 8px;
+    }
+    .roadmap-card--blue { border-top-color: var(--tertiary); }
+    .roadmap-card--red { border-top-color: var(--secondary); }
+    .roadmap-card--yellow { border-top-color: var(--primary-container); }
+    .roadmap-card--black { border-top-color: var(--primary); }
+    .roadmap-card__link {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      width: fit-content;
+      min-height: 44px;
+    }
+    .roadmap-card__link:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      text-decoration: none;
+      padding-inline: var(--space-xs);
+    }
+
+    /* Status Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border: var(--border-medium);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .tag--done {
+      background: var(--positive-surface);
+      color: var(--positive);
+    }
+    .tag--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    /* Section Openings (Bauhaus treatment 3) */
+    .section-open {
+      --section-accent: var(--tertiary);
+      border-top: 8px solid var(--section-accent);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .section-open--blue { --section-accent: var(--tertiary); }
+    .section-open--red { --section-accent: var(--secondary); }
+    .section-open--yellow { --section-accent: var(--primary-container); }
+    .section-open--black { --section-accent: var(--primary); }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    /* Heavy divider (Bauhaus treatment 4) */
+    .divider {
+      border-top: var(--rule-heavy);
+      margin-block: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn--primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn--active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-1px, -1px);
+    }
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Inputs, selects, textareas */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .field-input, .field-select, .field-textarea {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      width: 100%;
+    }
+    .field-select {
+      padding-right: var(--space-xl);
+    }
+    .field-textarea {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      border-color: var(--tertiary);
+      outline: 3px solid var(--focus);
+      outline-offset: 0;
+    }
+
+    /* Controls row alignment */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    thead tr {
+      background: var(--surface-container-high);
+      border-bottom: var(--border-thick);
+    }
+    th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-sm) var(--space-md);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Two-column Asymmetric Layouts */
+    .asym-2-1 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .asym-1-1 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Container queries for interactive labs */
+    .lab-container {
+      container-type: inline-size;
+    }
+    @container (max-width: 720px) {
+      .lab-split {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+    }
+
+    /* Sub-bab 3.1 Visualizer */
+    .viz-stage {
+      border: var(--border-thick);
+      background: var(--background);
+      padding: var(--space-md);
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .bars-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 170px;
+      border-bottom: var(--border-medium);
+      padding-top: var(--space-md);
+    }
+    .sort-bar {
+      flex: 1;
+      background: var(--data-context);
+      border: 2px solid var(--outline);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 4px;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.78rem;
+      color: var(--on-surface);
+      transition: height var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .sort-bar--compare {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .sort-bar--swap {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .sort-bar--sorted {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    /* Search comparison cells */
+    .search-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(46px, 1fr));
+      gap: 6px;
+    }
+    .search-cell {
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      padding: 6px 4px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .search-cell__idx {
+      font-size: 0.68rem;
+      color: var(--on-surface-variant);
+    }
+    .search-cell--checking {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+    .search-cell--visited {
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+    .search-cell--eliminated {
+      opacity: 0.35;
+    }
+    .search-cell--found {
+      background: var(--positive);
+      color: var(--on-positive);
+      font-weight: 700;
+    }
+
+    /* KPI tiles inside labs */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      border: var(--border-medium);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .kpi-tile__val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.75rem;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      margin-top: var(--space-xs);
+    }
+
+    /* Code blocks & Console */
+    .code-panel {
+      background: var(--surface-code);
+      color: var(--on-surface-code);
+      border: var(--border-thick);
+      padding: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .console-out {
+      background: var(--surface-code);
+      color: var(--on-surface-code);
+      border: var(--border-thick);
+      padding: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      line-height: 1.5;
+      min-height: 140px;
+      white-space: pre-wrap;
+    }
+    .console-out--error {
+      border-color: var(--error);
+    }
+
+    /* Feedback callout */
+    .callout {
+      border: var(--border-medium);
+      border-left: 6px solid var(--primary);
+      background: var(--surface-container);
+      padding: var(--space-md);
+    }
+    .callout--success {
+      border-left-color: var(--positive);
+      background: var(--positive-surface);
+      color: var(--on-surface);
+    }
+    .callout--error {
+      border-left-color: var(--error);
+      background: var(--error-surface);
+      color: var(--on-surface);
+    }
+    .callout--warning {
+      border-left-color: var(--warning);
+      background: var(--warning-surface);
+      color: var(--on-surface);
+    }
+
+    /* Sub-bab 3.3 Simulated Desktop Window */
+    .desktop-frame {
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow);
+      background: var(--background);
+    }
+    .desktop-titlebar {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+    }
+    .desktop-controls {
+      display: flex;
+      gap: 6px;
+    }
+    .desktop-dot {
+      width: 12px;
+      height: 12px;
+      border: 2px solid var(--on-primary);
+      display: inline-block;
+    }
+    .desktop-dot--accent {
+      background: var(--primary-container);
+    }
+    .desktop-body {
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .desktop-grid-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .desktop-pack-layout {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .event-flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .event-step {
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      padding: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .event-step--active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Collapsible details */
+    details.bauhaus-details {
+      border: var(--border-medium);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.bauhaus-details summary {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Checklist items */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      border: var(--border-medium);
+      background: var(--background);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--tertiary);
+      flex-shrink: 0;
+    }
+
+    /* Quiz options */
+    .quiz-card {
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border: var(--border-medium);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .quiz-opt:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .quiz-opt--correct {
+      background: var(--positive-surface);
+      border-color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-opt--wrong {
+      background: var(--error-surface);
+      border-color: var(--error);
+    }
+
+    /* SVG chart sizing */
+    .chart-box {
+      border: var(--border-thick);
+      background: var(--background);
+      padding: var(--space-md);
+      min-height: 260px;
+    }
+    .chart-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--rule-heavy);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive Mobile */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero, .asym-2-1, .asym-1-1, .desktop-grid-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .block {
+        padding: var(--space-md);
+        box-shadow: var(--offset-shadow-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- TOP BAR -->
+    <header class="top-bar">
+      <div class="top-bar__meta">
+        <span class="kicker">FASE E · KELAS 10 SMK</span>
+        <span class="kicker kicker--yellow">KODING &amp; KECERDASAN ARTIFISIAL</span>
+        <span class="label-text">ELEMEN 3.3 ALGORITMA PEMROGRAMAN</span>
+      </div>
+      <div class="progress-strip">
+        <div class="field-group" style="gap: 2px;">
+          <span class="label-text">Progres Penguasaan Bab 3</span>
+          <div style="display: flex; align-items: center; gap: var(--space-sm);">
+            <div class="progress-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+              <div class="progress-meter__fill" id="progress-meter-fill"></div>
+            </div>
+            <span class="mono tabular" id="progress-label" style="font-weight: 700; font-size: 0.9rem;">0/4 Sub-bab</span>
+          </div>
+        </div>
+        <button type="button" class="btn" id="btn-reset-all" onclick="handleResetProgress(this)">
+          <i data-lucide="rotate-ccw" width="16" height="16"></i>
+          Reset Progres
+        </button>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div>
+        <span class="kicker kicker--blue">BAB 3 · PEMBELAJARAN MENDALAM</span>
+        <h1 class="hero__title" id="hero-heading">Algoritma <mark>Pemrograman</mark>: Dari Logika ke Aplikasi Nyata</h1>
+        <p class="hero__lede">
+          Pelajari cara membandingkan efisiensi algoritma, menerjemahkannya ke dalam kode Python berbasis teks yang bebas bug, merakit antarmuka aplikasi desktop untuk kebutuhan dunia kerja SMK, hingga mengemas dan membagikannya bersama tim.
+        </p>
+        <div class="btn-row" style="margin-top: var(--space-lg);">
+          <a href="#orientasi" class="btn btn--primary" style="text-decoration: none;">
+            <i data-lucide="play" width="16" height="16"></i>
+            Mulai Belajar Terstruktur
+          </a>
+          <a href="#sub-3-2" class="btn" style="text-decoration: none;">
+            <i data-lucide="terminal" width="16" height="16"></i>
+            Langsung ke Sandbox Python
+          </a>
+        </div>
+      </div>
+
+      <aside class="block block--yellow" aria-label="Ringkasan Kurikulum Bab 3">
+        <span class="kicker">ACUAN CAPAIAN PEMBELAJARAN</span>
+        <div class="spec-list">
+          <div class="spec-row">
+            <span class="label-text" style="color: var(--on-primary-container);">Target Kompetensi</span>
+            <span class="spec-row__val">CP Fase E (BSKAP 46/2025)</span>
+          </div>
+          <div class="spec-row">
+            <span class="label-text" style="color: var(--on-primary-container);">Alokasi Waktu</span>
+            <span class="spec-row__val">2 JP / Minggu</span>
+          </div>
+          <div class="spec-row">
+            <span class="label-text" style="color: var(--on-primary-container);">Bahasa &amp; GUI</span>
+            <span class="spec-row__val">Python 3 &amp; Tkinter</span>
+          </div>
+          <div class="spec-row">
+            <span class="label-text" style="color: var(--on-primary-container);">Pendekatan</span>
+            <span class="spec-row__val">Mindful · Meaningful · Joyful</span>
+          </div>
+        </div>
+        <p style="margin-top: var(--space-md); font-size: 0.9rem;">
+          Semua latihan, perbaikan kode, dan jurnal refleksi Anda tersimpan otomatis di sesi belajar ini.
+        </p>
+      </aside>
+    </section>
+
+    <!-- PETA 4 SUB-BAB -->
+    <section aria-label="Peta Jalan Empat Sub-bab">
+      <div class="roadmap-grid">
+        <article class="roadmap-card roadmap-card--blue">
+          <div class="prose-stack" style="gap: var(--space-xs);">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <span class="label-text">Sub-bab 3.1</span>
+              <span class="tag" id="badge-3-1">Belum Selesai</span>
+            </div>
+            <h2 style="font-size: 1.25rem;">Algoritma Tingkat Menengah</h2>
+            <p style="font-size: 0.92rem; color: var(--on-surface-variant);">
+              Membandingkan strategi pencarian dan pengurutan data berdasarkan jumlah langkah komputasi.
+            </p>
+          </div>
+          <a class="roadmap-card__link" href="#sub-3-1">Buka Lab Algoritma <i data-lucide="arrow-down-right" width="16" height="16"></i></a>
+        </article>
+
+        <article class="roadmap-card roadmap-card--red">
+          <div class="prose-stack" style="gap: var(--space-xs);">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <span class="label-text">Sub-bab 3.2</span>
+              <span class="tag" id="badge-3-2">Belum Selesai</span>
+            </div>
+            <h2 style="font-size: 1.25rem;">Algoritma dalam Aplikasi Pemrograman</h2>
+            <p style="font-size: 0.92rem; color: var(--on-surface-variant);">
+              Implementasi dasar Python berbasis teks, fungsi modular, serta teknik debugging galat kode.
+            </p>
+          </div>
+          <a class="roadmap-card__link" href="#sub-3-2">Buka Lab Python &amp; Debug <i data-lucide="arrow-down-right" width="16" height="16"></i></a>
+        </article>
+
+        <article class="roadmap-card roadmap-card--yellow">
+          <div class="prose-stack" style="gap: var(--space-xs);">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <span class="label-text">Sub-bab 3.3</span>
+              <span class="tag" id="badge-3-3">Belum Selesai</span>
+            </div>
+            <h2 style="font-size: 1.25rem;">Membuat Aplikasi Desktop</h2>
+            <p style="font-size: 0.92rem; color: var(--on-surface-variant);">
+              Merancang antarmuka grafis (GUI) berbasis event dengan Tkinter untuk kasus kerja SMK.
+            </p>
+          </div>
+          <a class="roadmap-card__link" href="#sub-3-3">Buka Studio Desktop <i data-lucide="arrow-down-right" width="16" height="16"></i></a>
+        </article>
+
+        <article class="roadmap-card roadmap-card--black">
+          <div class="prose-stack" style="gap: var(--space-xs);">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <span class="label-text">Sub-bab 3.4</span>
+              <span class="tag" id="badge-3-4">Belum Selesai</span>
+            </div>
+            <h2 style="font-size: 1.25rem;">Berbagi Aplikasi Bersama</h2>
+            <p style="font-size: 0.92rem; color: var(--on-surface-variant);">
+              Mengemas program (.exe), kolaborasi Git, menyusun README.md, dan etika distribusi kode.
+            </p>
+          </div>
+          <a class="roadmap-card__link" href="#sub-3-4">Buka Lab Kolaborasi <i data-lucide="arrow-down-right" width="16" height="16"></i></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ORIENTASI PEMBELAJARAN MENDALAM -->
+    <section id="orientasi" class="block">
+      <div class="asym-2-1">
+        <div class="prose-stack">
+          <span class="kicker">ORIENTASI PEMBELAJARAN MENDALAM</span>
+          <h2 style="font-size: 1.65rem;">Belajar Mengkode Bukan Sekadar Menghafal Sintaks</h2>
+          <p>
+            Dalam pendekatan <strong>Pembelajaran Mendalam</strong>, Anda tidak sekadar meniru baris kode. Setiap sub-bab mengajak Anda membangun pemahaman secara sadar (<em>mindful</em>), menghubungkannya dengan pekerjaan nyata teknisi/kreator SMK (<em>meaningful</em>), dan mengujinya langsung lewat simulasi (<em>joyful</em>).
+          </p>
+          <div class="cards-3" style="margin-top: var(--space-xs);">
+            <div class="block--flat">
+              <span class="label-text">1. Mindful Learning</span>
+              <p style="font-size: 0.9rem; margin-top: var(--space-xs);">Sadar mengapa memilih algoritma tertentu dan mampu melacak alur memori saat terjadi kesalahan.</p>
+            </div>
+            <div class="block--flat">
+              <span class="label-text">2. Meaningful Learning</span>
+              <p style="font-size: 0.9rem; margin-top: var(--space-xs);">Setiap latihan berakar pada skenario nyata SMK: stok gudang, kasir kantin, dan antrean servis.</p>
+            </div>
+            <div class="block--flat">
+              <span class="label-text">3. Joyful Learning</span>
+              <p style="font-size: 0.9rem; margin-top: var(--space-xs);">Bereksperimen bebas melalui visualizer algoritma, interpreter Python langsung, dan perakit GUI.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="block--flat" style="background: var(--background);">
+          <span class="kicker kicker--yellow">PEMANTIK MINDFUL</span>
+          <p style="font-weight: 600; margin-top: var(--space-sm); font-size: 0.98rem;">
+            Bayangkan Anda mengelola sistem gudang SMK dengan 10.000 kode suku cadang terurut. Jika pelanggan menanyakan satu kode barang, berapa tebakan maksimal yang dibutuhkan jika Anda selalu membelah daftar menjadi dua?
+          </p>
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn" onclick="answerWarmup('a')">Sekitar 5.000 kali</button>
+            <button type="button" class="btn" onclick="answerWarmup('b')">Maksimal 14 kali</button>
+            <button type="button" class="btn" onclick="answerWarmup('c')">Harus 10.000 kali</button>
+          </div>
+          <div id="warmup-feedback" class="callout" style="margin-top: var(--space-md); display: none;"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- =========================================================
+         SUB-BAB 3.1: ALGORITMA TINGKAT MENENGAH
+         ========================================================= -->
+    <section id="sub-3-1" class="section-open section-open--blue">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker kicker--blue">SUB-BAB 3.1 · BERPIKIR ALGORITMIK</span>
+          <h2 class="section-title" style="margin-top: var(--space-sm);">Algoritma Tingkat Menengah: Membandingkan Efisiensi Pencarian &amp; Pengurutan</h2>
+        </div>
+        <button type="button" class="btn" id="btn-complete-3-1" onclick="toggleChapterDone('3-1')">
+          <i data-lucide="check-square" width="16" height="16"></i>
+          Tandai Sub-bab 3.1 Selesai
+        </button>
+      </div>
+
+      <div class="asym-2-1">
+        <div class="prose-stack">
+          <p>
+            Pada tingkat dasar, Anda telah mengenal runtunan (<em>sequence</em>), percabangan (<em>branching</em>), dan perulangan (<em>looping</em>). Di Fase E SMK, tantangan meningkat: bagaimana memilih strategi algoritma yang <strong>tepat guna dan hemat waktu</strong> ketika data berjumlah ratusan hingga ribuan baris.
+          </p>
+          <p>
+            Dua keluarga algoritma tingkat menengah yang paling sering dipakai dalam aplikasi industri adalah <strong>Pencarian (Searching)</strong> dan <strong>Pengurutan (Sorting)</strong>. Memahami perbandingan langkah antar-algoritma membuat Anda mampu merancang aplikasi yang tetap responsif meskipun data terus bertambah.
+          </p>
+        </div>
+        <div class="block--flat">
+          <span class="label-text">KONSEP KUNCI</span>
+          <ul style="margin: var(--space-sm) 0 0 var(--space-md); padding: 0; display: grid; gap: var(--space-xs); font-size: 0.94rem;">
+            <li><strong>Linear Search:</strong> Mengecek satu per satu dari awal; cocok untuk data acak kecil.</li>
+            <li><strong>Binary Search:</strong> Membagi dua rentang pencarian; wajib data <em>sudah terurut</em>.</li>
+            <li><strong>Bubble Sort:</strong> Menukar elemen bersebelahan berulang kali; sederhana namun banyak pertukaran.</li>
+            <li><strong>Selection Sort:</strong> Mencari nilai terkecil lalu menempatkannya ke posisi tepat; sangat hemat pertukaran memori.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Algoritma</th>
+              <th>Syarat Data</th>
+              <th>Cara Kerja Inti</th>
+              <th>Kompleksitas Rata-Rata</th>
+              <th>Contoh Penggunaan di SMK</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Linear Search</strong></td>
+              <td>Bebas (acak atau terurut)</td>
+              <td>Periksa indeks 0, 1, 2… hingga ketemu</td>
+              <td class="mono tabular">O(n)</td>
+              <td>Mencari nama siswa di daftar absen harian (35 anak)</td>
+            </tr>
+            <tr>
+              <td><strong>Binary Search</strong></td>
+              <td>Wajib sudah terurut</td>
+              <td>Bandingkan titik tengah, buang separuh sisa</td>
+              <td class="mono tabular">O(log n)</td>
+              <td>Mencari nomor SKU di katalog gudang (10.000+ barang)</td>
+            </tr>
+            <tr>
+              <td><strong>Bubble Sort</strong></td>
+              <td>Daftar angka/teks</td>
+              <td>Bandingkan pasangan berdekatan &amp; tukar jika salah urutan</td>
+              <td class="mono tabular">O(n²)</td>
+              <td>Simulasi pengurutan skor mini-game atau data kecil</td>
+            </tr>
+            <tr>
+              <td><strong>Selection Sort</strong></td>
+              <td>Daftar angka/teks</td>
+              <td>Pilih elemen minimum tiap putaran, tukar sekali</td>
+              <td class="mono tabular">O(n²)</td>
+              <td>Mengurutkan harga servis atau stok barang dengan sedikit penulisan memori</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INTERACTIVE LAB 3.1 -->
+      <div class="block lab-container">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <span class="kicker">LABORATORIUM INTERAKTIF 3.1</span>
+            <h3 style="font-size: 1.35rem; margin-top: var(--space-xs);">Simulator Perbandingan Algoritma Langkah demi Langkah</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn--primary" id="tab-lab-sort" onclick="switchAlgoMode('sort')">Mode 1: Pengurutan (Sorting)</button>
+            <button type="button" class="btn" id="tab-lab-search" onclick="switchAlgoMode('search')">Mode 2: Pencarian (Searching)</button>
+          </div>
+        </div>
+
+        <!-- MODE SORT -->
+        <div id="panel-algo-sort" class="prose-stack">
+          <div class="controls-row">
+            <div class="field-group" style="min-width: 190px;">
+              <label class="field-label" for="sort-algo-select">Pilih Algoritma</label>
+              <select class="field-select" id="sort-algo-select" onchange="resetSortLab()">
+                <option value="bubble">Bubble Sort (Tukar Bersebelahan)</option>
+                <option value="selection">Selection Sort (Pilih Minimum)</option>
+              </select>
+            </div>
+            <div class="field-group" style="min-width: 210px;">
+              <label class="field-label" for="sort-preset-select">Skenario Data Harga/Stok (dalam ribuan)</label>
+              <select class="field-select" id="sort-preset-select" onchange="resetSortLab()">
+                <option value="random">Acak: [64, 25, 82, 18, 45, 90, 33, 52]</option>
+                <option value="reversed">Terburuk (Terbalik): [95, 80, 68, 54, 41, 30, 22, 12]</option>
+                <option value="nearly">Hampir Terurut: [15, 28, 22, 40, 55, 49, 75, 88]</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn--blue" id="btn-sort-step" onclick="stepSortLab()">
+              <i data-lucide="step-forward" width="16" height="16"></i>
+              1 Langkah
+            </button>
+            <button type="button" class="btn btn--primary" id="btn-sort-auto" onclick="toggleAutoSort()">
+              <i data-lucide="play" width="16" height="16"></i>
+              Jalankan Otomatis
+            </button>
+            <button type="button" class="btn" onclick="resetSortLab()">
+              <i data-lucide="rotate-ccw" width="16" height="16"></i>
+              Ulangi
+            </button>
+          </div>
+
+          <div class="viz-stage">
+            <div class="bars-row" id="sort-bars-container" aria-label="Visualisasi batang pengurutan"></div>
+            <div class="callout" id="sort-narration">
+              Pilih algoritma dan tekan <strong>1 Langkah</strong> atau <strong>Jalankan Otomatis</strong> untuk mengamati pergeseran elemen.
+            </div>
+          </div>
+
+          <div class="kpi-row">
+            <div class="kpi-tile">
+              <div class="label-text">Perbandingan</div>
+              <div class="kpi-tile__val" id="sort-stat-comp">0</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="label-text">Pertukaran (Swap)</div>
+              <div class="kpi-tile__val" id="sort-stat-swap">0</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="label-text">Putaran (Pass)</div>
+              <div class="kpi-tile__val" id="sort-stat-pass">0</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="label-text">Status</div>
+              <div class="kpi-tile__val" id="sort-stat-status" style="font-size: 1.15rem;">Siap</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODE SEARCH -->
+        <div id="panel-algo-search" class="prose-stack" style="display: none;">
+          <div class="controls-row">
+            <div class="field-group" style="min-width: 190px;">
+              <label class="field-label" for="search-target-input">Target Kode Barang (101–260)</label>
+              <input class="field-input mono" type="number" id="search-target-input" value="235" min="100" max="300">
+            </div>
+            <button type="button" class="btn btn--primary" onclick="runSearchComparison()">
+              <i data-lucide="search" width="16" height="16"></i>
+              Bandingkan Linear vs Binary
+            </button>
+            <button type="button" class="btn" onclick="stepSearchBoth()">
+              <i data-lucide="step-forward" width="16" height="16"></i>
+              Maju 1 Langkah
+            </button>
+            <button type="button" class="btn" onclick="initSearchLab()">Reset</button>
+          </div>
+
+          <div class="asym-1-1 lab-split">
+            <div class="viz-stage">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="kicker">LINEAR SEARCH</span>
+                <span class="mono tabular" id="linear-steps-badge" style="font-weight: 700;">0 langkah</span>
+              </div>
+              <div class="search-grid" id="linear-grid"></div>
+              <p id="linear-msg" style="font-size: 0.9rem; color: var(--on-surface-variant);">Mengecek berurutan dari indeks 0.</p>
+            </div>
+            <div class="viz-stage">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="kicker kicker--blue">BINARY SEARCH</span>
+                <span class="mono tabular" id="binary-steps-badge" style="font-weight: 700;">0 langkah</span>
+              </div>
+              <div class="search-grid" id="binary-grid"></div>
+              <p id="binary-msg" style="font-size: 0.9rem; color: var(--on-surface-variant);">Membagi rentang pencarian menjadi dua setiap langkah.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHART: Pertumbuhan Langkah Komputasi -->
+      <div class="asym-2-1">
+        <div class="chart-box">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <h3 style="font-size: 1.1rem;">Pertumbuhan Jumlah Operasi Maksimum saat Data Membesar</h3>
+            <span class="label-text">Skala Logaritmik Visual · Jumlah Item (n) vs Langkah</span>
+          </div>
+          <svg viewBox="0 0 640 215" role="img" aria-label="Grafik perbandingan jumlah operasi maksimum antara Binary Search, Linear Search, dan Bubble Sort untuk n = 10, 100, dan 1000">
+            <!-- Grid lines -->
+            <line x1="70" y1="30" x2="610" y2="30" stroke="var(--outline-variant)" stroke-width="1"/>
+            <line x1="70" y1="80" x2="610" y2="80" stroke="var(--outline-variant)" stroke-width="1"/>
+            <line x1="70" y1="130" x2="610" y2="130" stroke="var(--outline-variant)" stroke-width="1"/>
+            <!-- Axes -->
+            <line x1="70" y1="20" x2="70" y2="175" stroke="var(--outline)" stroke-width="2"/>
+            <line x1="70" y1="175" x2="610" y2="175" stroke="var(--outline)" stroke-width="2"/>
+
+            <!-- Group n=10 -->
+            <text x="145" y="198" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">n = 10</text>
+            <rect x="95" y="162" width="28" height="13" fill="var(--data-2)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="109" y="156" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--on-surface)">4</text>
+            <rect x="131" y="152" width="28" height="23" fill="var(--data-3)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="145" y="146" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--on-surface)">10</text>
+            <rect x="167" y="128" width="28" height="47" fill="var(--data-1)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="181" y="122" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--on-surface)">100</text>
+
+            <!-- Group n=100 -->
+            <text x="335" y="198" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">n = 100</text>
+            <rect x="285" y="157" width="28" height="18" fill="var(--data-2)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="299" y="151" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--on-surface)">7</text>
+            <rect x="321" y="128" width="28" height="47" fill="var(--data-3)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="335" y="122" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--on-surface)">100</text>
+            <rect x="357" y="80" width="28" height="95" fill="var(--data-1)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="371" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--on-surface)">10 rb</text>
+
+            <!-- Group n=1000 -->
+            <text x="525" y="198" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">n = 1.000</text>
+            <rect x="475" y="152" width="28" height="23" fill="var(--data-2)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="489" y="146" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--on-surface)">10</text>
+            <rect x="511" y="104" width="28" height="71" fill="var(--data-3)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="525" y="98" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--on-surface)">1.000</text>
+            <rect x="547" y="34" width="28" height="141" fill="var(--data-1)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="561" y="28" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--on-surface)">1 jt</text>
+
+            <!-- Legend -->
+            <rect x="78" y="12" width="12" height="12" fill="var(--data-2)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="96" y="22" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Binary O(log n)</text>
+            <rect x="200" y="12" width="12" height="12" fill="var(--data-3)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="218" y="22" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Linear O(n)</text>
+            <rect x="302" y="12" width="12" height="12" fill="var(--data-1)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="320" y="22" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Sort Kuadratik O(n²)</text>
+          </svg>
+        </div>
+
+        <div class="block block--yellow prose-stack">
+          <span class="kicker">INTI SARI 3.1</span>
+          <h3 style="font-size: 1.2rem;">Kapan Harus Mengurutkan Terlebih Dahulu?</h3>
+          <p style="font-size: 0.94rem;">
+            Mengurutkan 1.000 data dengan Bubble Sort memakan hingga 1 juta operasi. Namun, jika data tersebut akan dicari ratusan kali oleh pelanggan/kasir, mengurutkan sekali di awal lalu memakai <strong>Binary Search</strong> (maksimal 10 langkah per pencarian) jauh lebih hemat tenaga dibanding Linear Search berulang!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- =========================================================
+         SUB-BAB 3.2: ALGORITMA DALAM APLIKASI PEMROGRAMAN (PYTHON & DEBUGGING)
+         ========================================================= -->
+    <section id="sub-3-2" class="section-open section-open--red">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker">SUB-BAB 3.2 · PEMROGRAMAN TEKS PYTHON &amp; DEBUGGING</span>
+          <h2 class="section-title" style="margin-top: var(--space-sm);">Menerjemahkan Algoritma ke Python Berbasis Teks &amp; Melacak Kesalahan Kode</h2>
+        </div>
+        <button type="button" class="btn" id="btn-complete-3-2" onclick="toggleChapterDone('3-2')">
+          <i data-lucide="check-square" width="16" height="16"></i>
+          Tandai Sub-bab 3.2 Selesai
+        </button>
+      </div>
+
+      <div class="prose-stack">
+        <p>
+          Algoritma yang masih berupa catatan kertas atau diagram alir belum bisa dijalankan komputer sampai diterjemahkan menjadi kode sumber. Di Fase E SMK, kita menggunakan <strong>Python</strong>—bahasa pemrograman berbasis teks yang sintaksnya ringkas, dekat dengan bahasa manusia, dan menjadi fondasi industri perangkat lunak maupun Kecerdasan Artifisial.
+        </p>
+      </div>
+
+      <!-- 5 PILAR PYTHON -->
+      <div class="cards-3">
+        <article class="block--flat prose-stack" style="gap: var(--space-xs);">
+          <span class="label-text">1. Variabel &amp; Tipe Data</span>
+          <p style="font-size: 0.92rem;">Menyimpan nilai berjenis bilangan bulat (<code class="mono">int</code>), desimal (<code class="mono">float</code>), teks (<code class="mono">str</code>), logika (<code class="mono">bool</code>), atau kumpulan data (<code class="mono">list</code>).</p>
+          <pre class="code-panel">harga = 45000
+diskon = 0.1
+nama = "Oli Mesin"
+ready = True</pre>
+        </article>
+
+        <article class="block--flat prose-stack" style="gap: var(--space-xs);">
+          <span class="label-text">2. Percabangan &amp; Indentasi</span>
+          <p style="font-size: 0.92rem;">Python memakai <strong>4 spasi indentasi</strong> (bukan kurung kurawal) untuk menandai blok di dalam <code class="mono">if / elif / else</code>.</p>
+          <pre class="code-panel">if total >= 100000:
+    potongan = 15000
+else:
+    potongan = 0</pre>
+        </article>
+
+        <article class="block--flat prose-stack" style="gap: var(--space-xs);">
+          <span class="label-text">3. Perulangan &amp; Fungsi</span>
+          <p style="font-size: 0.92rem;">Gunakan <code class="mono">for</code> atau <code class="mono">while</code> untuk proses berulang, lalu bungkus logika ke dalam fungsi <code class="mono">def</code> agar rapi dan dapat dipakai ulang.</p>
+          <pre class="code-panel">def hitung_total(daftar):
+    total = 0
+    for h in daftar:
+        total = total + h
+    return total</pre>
+        </article>
+      </div>
+
+      <!-- INTERACTIVE LAB 3.2A: SANDBOX PYTHON -->
+      <div class="block lab-container">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <span class="kicker">LABORATORIUM INTERAKTIF 3.2A · SANDBOX PYTHON</span>
+            <h3 style="font-size: 1.35rem; margin-top: var(--space-xs);">Tulis, Modifikasi, dan Jalankan Algoritma Python Langsung</h3>
+          </div>
+          <div class="field-group" style="min-width: 240px;">
+            <label class="field-label" for="py-preset-select">Pilih Contoh Program SMK</label>
+            <select class="field-select" id="py-preset-select" onchange="loadPythonPreset(this.value)">
+              <option value="kasir">1. Kasir Bengkel &amp; Diskon Servis (if-elif)</option>
+              <option value="cari">2. Linear Search Stok Gudang (list &amp; def)</option>
+              <option value="nilai">3. Rekap Rata-rata Praktik Siswa (for loop)</option>
+              <option value="while_demo">4. Simulasi Antrean Tiket (while loop)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="asym-2-1 lab-split">
+          <div class="field-group">
+            <label class="field-label" for="py-editor">Editor Kode Python (Gunakan 4 spasi untuk indentasi)</label>
+            <textarea class="field-textarea" id="py-editor" rows="13" spellcheck="false"></textarea>
+            <div class="btn-row" style="margin-top: var(--space-sm);">
+              <button type="button" class="btn btn--primary" onclick="runPythonSandbox()">
+                <i data-lucide="play" width="16" height="16"></i>
+                Jalankan Kode
+              </button>
+              <button type="button" class="btn" onclick="loadPythonPreset(document.getElementById('py-preset-select').value)">
+                <i data-lucide="rotate-ccw" width="16" height="16"></i>
+                Kembalikan Contoh
+              </button>
+            </div>
+          </div>
+
+          <div class="prose-stack">
+            <div class="field-group">
+              <span class="field-label">Keluaran Terminal (Output / Traceback)</span>
+              <div class="console-out" id="py-output" aria-live="polite">Tekan "Jalankan Kode" untuk mengeksekusi skrip Python di atas.</div>
+            </div>
+            <div class="field-group">
+              <span class="field-label">Inspektor Memori (Nilai Variabel Akhir)</span>
+              <div class="block--flat" id="py-vars" style="font-family: var(--font-mono); font-size: 0.85rem; min-height: 92px;">
+                Belum ada variabel dieksekusi.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MATERI DEBUGGING -->
+      <div class="prose-stack" style="margin-top: var(--space-sm);">
+        <h3 style="font-size: 1.4rem;">Teknik Debugging: Memburu Tiga Jenis Galat (Error)</h3>
+        <p>
+          <em>Debugging</em> adalah proses sistematis menemukan dan memperbaiki kesalahan pada program. Jangan panik saat terminal menampilkan teks kesalahan merah—pesan <strong>Traceback</strong> justru adalah peta penunjuk lokasi baris dan jenis galat.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Jenis Galat</th>
+              <th>Ciri di Terminal</th>
+              <th>Contoh Penyebab Umum</th>
+              <th>Strategi Perbaikan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. SyntaxError / IndentationError</strong></td>
+              <td>Program gagal mulai sebelum baris pertama jalan</td>
+              <td>Lupa titik dua <code class="mono">:</code> di akhir <code class="mono">if/for/def</code>, tanda kutip tidak ditutup, spasi menjorok tidak rata</td>
+              <td>Periksa baris yang ditunjuk tanda panah <code class="mono">^</code> dan baris tepat di atasnya</td>
+            </tr>
+            <tr>
+              <td><strong>2. RuntimeError (TypeError, ZeroDivisionError, IndexError)</strong></td>
+              <td>Program berjalan lalu berhenti mendadak di tengah jalan</td>
+              <td>Menjumlahkan <code class="mono">str</code> dengan <code class="mono">int</code>, membagi dengan nol, mengakses indeks list di luar batas</td>
+              <td>Cek tipe data dengan <code class="mono">print()</code>, konversi dengan <code class="mono">int()</code>, validasi pembagi tidak nol</td>
+            </tr>
+            <tr>
+              <td><strong>3. Logic Error (Galat Logika)</strong></td>
+              <td><strong>Tidak ada pesan error!</strong> Output muncul tetapi keliru</td>
+              <td>Salah rumus matematika (lupa kurung), kondisi <code class="mono">&gt;</code> tertukar <code class="mono">&lt;</code>, variabel tidak direset di dalam loop</td>
+              <td>Lakukan <em>dry run</em> (tabel telusur) atau cetak nilai variabel per iterasi</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INTERACTIVE LAB 3.2B: KLINIK DEBUGGING -->
+      <div class="block">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <span class="kicker">LABORATORIUM INTERAKTIF 3.2B · KLINIK DEBUGGING</span>
+            <h3 style="font-size: 1.35rem; margin-top: var(--space-xs);">3 Misi Perbaikan Kode Kasus SMK</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn--primary" id="dbg-btn-1" onclick="selectDebugMission(1)">Misi 1: Syntax</button>
+            <button type="button" class="btn" id="dbg-btn-2" onclick="selectDebugMission(2)">Misi 2: Runtime</button>
+            <button type="button" class="btn" id="dbg-btn-3" onclick="selectDebugMission(3)">Misi 3: Logic</button>
+          </div>
+        </div>
+
+        <div class="asym-2-1">
+          <div class="prose-stack">
+            <div class="callout" id="dbg-brief"></div>
+            <div class="field-group">
+              <label class="field-label" for="dbg-editor">Perbaiki Kode Bermasalah di Bawah Ini</label>
+              <textarea class="field-textarea" id="dbg-editor" rows="9" spellcheck="false"></textarea>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn--blue" onclick="verifyDebugMission()">
+                <i data-lucide="bug" width="16" height="16"></i>
+                Uji Perbaikan Kode
+              </button>
+              <button type="button" class="btn" onclick="resetDebugMission()">Reset Kode Misi</button>
+            </div>
+          </div>
+
+          <div class="prose-stack">
+            <div class="field-group">
+              <span class="field-label">Hasil Pengujian Misi</span>
+              <div class="console-out" id="dbg-output">Jalankan pengujian untuk melihat apakah bug sudah teratasi.</div>
+            </div>
+            <div id="dbg-status-box" class="callout">
+              Status misi terselesaikan: <strong id="dbg-solved-count">0 dari 3 misi</strong>.
+            </div>
+            <details class="bauhaus-details">
+              <summary><i data-lucide="help-circle" width="16" height="16"></i> Lihat Petunjuk Debugging</summary>
+              <p id="dbg-hint" style="margin-top: var(--space-sm); font-size: 0.92rem;"></p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- =========================================================
+         SUB-BAB 3.3: MEMBUAT APLIKASI DESKTOP
+         ========================================================= -->
+    <section id="sub-3-3" class="section-open section-open--yellow">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker kicker--yellow">SUB-BAB 3.3 · ANTARMUKA GRAFIS (GUI)</span>
+          <h2 class="section-title" style="margin-top: var(--space-sm);">Membuat Aplikasi Desktop: Mengubah Skrip Teks Menjadi Jendela Interaktif</h2>
+        </div>
+        <button type="button" class="btn" id="btn-complete-3-3" onclick="toggleChapterDone('3-3')">
+          <i data-lucide="check-square" width="16" height="16"></i>
+          Tandai Sub-bab 3.3 Selesai
+        </button>
+      </div>
+
+      <div class="asym-2-1">
+        <div class="prose-stack">
+          <p>
+            Kasir bengkel, petugas gudang, atau operator koperasi sekolah tidak mungkin menjalankan perintah terminal setiap kali melayani pelanggan. Agar algoritma Python Anda nyaman dipakai orang lain, kita membungkusnya dalam <strong>Aplikasi Desktop berbasis GUI (Graphical User Interface)</strong> menggunakan pustaka bawaan Python, yaitu <strong>Tkinter</strong>.
+          </p>
+          <p>
+            Perubahan pola pikir terbesar di tahap ini adalah beralih ke <strong>Event-Driven Programming</strong>: program tidak langsung selesai setelah baris terakhir, melainkan menunggu aksi pengguna (klik tombol, ketik teks) di dalam putaran <code class="mono">window.mainloop()</code>.
+          </p>
+        </div>
+
+        <div class="block--flat prose-stack" style="gap: var(--space-sm);">
+          <span class="label-text">4 KOMPONEN INTI TKINTER</span>
+          <div style="font-size: 0.92rem;"><strong>1. Root Window:</strong> Jendela utama aplikasi (<code class="mono">tk.Tk()</code>).</div>
+          <div style="font-size: 0.92rem;"><strong>2. Widget:</strong> Elemen visual seperti <code class="mono">Label</code> (teks), <code class="mono">Entry</code> (kotak input), dan <code class="mono">Button</code> (tombol aksi).</div>
+          <div style="font-size: 0.92rem;"><strong>3. Geometry Manager:</strong> Pengatur tata letak, utama memakai <code class="mono">.grid(row, column)</code> atau <code class="mono">.pack()</code>.</div>
+          <div style="font-size: 0.92rem;"><strong>4. Callback &amp; Validasi:</strong> Fungsi algoritma yang dipanggil lewat <code class="mono">command=...</code> serta dilindungi blok <code class="mono">try-except</code> agar tidak macet jika pengguna salah mengetik huruf.</div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 3.3: STUDIO RAKIT APLIKASI DESKTOP -->
+      <div class="block lab-container">
+        <div style="margin-bottom: var(--space-md);">
+          <span class="kicker">LABORATORIUM INTERAKTIF 3.3 · STUDIO APLIKASI DESKTOP</span>
+          <h3 style="font-size: 1.35rem; margin-top: var(--space-xs);">Rakit Komponen GUI &amp; Uji Simulasi Jendela Desktop</h3>
+        </div>
+
+        <div class="asym-1-1 lab-split">
+          <!-- KIRI: KONTROL KONFIGURASI & KODE TKINTER -->
+          <div class="prose-stack">
+            <div class="field-group">
+              <label class="field-label" for="gui-template-select">1. Pilih Kasus Aplikasi SMK</label>
+              <select class="field-select" id="gui-template-select" onchange="applyGuiTemplate()">
+                <option value="kasir">Kasir Kantin Sekolah (Harga × Jumlah + Diskon 10%)</option>
+                <option value="servis">Kalkulator Jasa Servis Komputer (Biaya Part + Jasa)</option>
+                <option value="antrean">Cek Kelayakan Stok Minimum Gudang (Stok vs Batas Aman)</option>
+              </select>
+            </div>
+
+            <div class="asym-1-1">
+              <div class="field-group">
+                <label class="field-label" for="gui-title-input">Judul Jendela Aplikasi</label>
+                <input class="field-input" type="text" id="gui-title-input" value="Kasir Kantin SMK" oninput="updateGuiPreview()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="gui-btn-input">Teks Tombol Aksi</label>
+                <input class="field-input" type="text" id="gui-btn-input" value="Hitung Total Bayar" oninput="updateGuiPreview()">
+              </div>
+            </div>
+
+            <div class="asym-1-1">
+              <div class="field-group">
+                <label class="field-label" for="gui-layout-select">Manajer Tata Letak (Layout)</label>
+                <select class="field-select" id="gui-layout-select" onchange="updateGuiPreview()">
+                  <option value="grid">grid() — Rapi 2 Kolom</option>
+                  <option value="pack">pack() — Susun Vertikal</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="gui-validation-select">Proteksi Input (try-except)</label>
+                <select class="field-select" id="gui-validation-select" onchange="updateGuiPreview()">
+                  <option value="safe">Aktif (Tangkap ValueError)</option>
+                  <option value="unsafe">Nonaktif (Rawan Crash)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="field-label">Kode Python Tkinter Tersinkron</span>
+                <button type="button" class="btn" style="min-height: 36px; padding: 4px 10px; font-size: 0.75rem;" onclick="copyTkinterCode(this)">
+                  <i data-lucide="copy" width="14" height="14"></i>
+                  Salin Kode
+                </button>
+              </div>
+              <pre class="code-panel" id="gui-code-preview" style="max-height: 290px;"></pre>
+            </div>
+          </div>
+
+          <!-- KANAN: PRATINJAU JENDELA DESKTOP LIVE -->
+          <div class="prose-stack">
+            <span class="field-label">2. Pratinjau Aplikasi Desktop (Silakan Uji Coba Langsung!)</span>
+            <div class="desktop-frame">
+              <div class="desktop-titlebar">
+                <span id="preview-window-title">Kasir Kantin SMK</span>
+                <div class="desktop-controls" aria-hidden="true">
+                  <span class="desktop-dot"></span>
+                  <span class="desktop-dot desktop-dot--accent"></span>
+                </div>
+              </div>
+              <div class="desktop-body">
+                <div id="preview-layout-box" class="desktop-grid-layout">
+                  <div class="field-group">
+                    <label class="field-label" for="sim-input-1" id="sim-label-1">Harga Satuan (Rp)</label>
+                    <input class="field-input mono" type="text" id="sim-input-1" value="12000">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="sim-input-2" id="sim-label-2">Jumlah Beli</label>
+                    <input class="field-input mono" type="text" id="sim-input-2" value="5">
+                  </div>
+                </div>
+
+                <div class="btn-row">
+                  <button type="button" class="btn btn--primary" id="sim-action-btn" onclick="executeDesktopSim()">Hitung Total Bayar</button>
+                  <button type="button" class="btn" onclick="testInvalidDesktopInput()">Uji Input Salah ("abc")</button>
+                </div>
+
+                <div class="callout" id="sim-result-box" aria-live="polite">
+                  Masukkan angka lalu klik tombol aksi untuk memicu <em>event callback</em>.
+                </div>
+              </div>
+            </div>
+
+            <div class="block--flat">
+              <span class="label-text">Alur Eksekusi Event-Driven</span>
+              <div class="event-flow" id="event-flow-diagram">
+                <div class="event-step" id="ev-step-1">1. Pengguna Klik Tombol</div>
+                <div class="event-step" id="ev-step-2">2. Panggil Callback</div>
+                <div class="event-step" id="ev-step-3">3. Validasi &amp; Algoritma</div>
+                <div class="event-step" id="ev-step-4">4. Perbarui Label GUI</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- =========================================================
+         SUB-BAB 3.4: BERBAGI APLIKASI BERSAMA
+         ========================================================= -->
+    <section id="sub-3-4" class="section-open section-open--black">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker">SUB-BAB 3.4 · PENGEMASAN, GIT &amp; ETIKA DISTRIBUSI</span>
+          <h2 class="section-title" style="margin-top: var(--space-sm);">Berbagi Aplikasi Bersama: Dari Kode Proyek ke Produk Siap Pakai</h2>
+        </div>
+        <button type="button" class="btn" id="btn-complete-3-4" onclick="toggleChapterDone('3-4')">
+          <i data-lucide="check-square" width="16" height="16"></i>
+          Tandai Sub-bab 3.4 Selesai
+        </button>
+      </div>
+
+      <div class="prose-stack">
+        <p>
+          Sebuah aplikasi SMK baru memberi dampak nyata ketika bisa digunakan oleh teman sekelas, guru, atau mitra industri tanpa harus mengerti pemrograman. Tahap akhir dalam Bab 3 membekali Anda empat praktik kolaborasi standar industri: <strong>pengemasan</strong>, <strong>kontrol versi (Git)</strong>, <strong>dokumentasi</strong>, dan <strong>keamanan distribusi</strong>.
+        </p>
+      </div>
+
+      <div class="cards-3">
+        <article class="block--flat prose-stack" style="gap: var(--space-xs);">
+          <span class="label-text">1. Pengemasan (Packaging)</span>
+          <p style="font-size: 0.92rem;">Gunakan alat seperti <code class="mono">PyInstaller</code> (<code class="mono">pyinstaller --onefile --windowed app.py</code>) untuk membungkus kode Python menjadi file <code class="mono">.exe</code> agar berjalan di Windows tanpa instalasi Python.</p>
+        </article>
+        <article class="block--flat prose-stack" style="gap: var(--space-xs);">
+          <span class="label-text">2. Kontrol Versi (Git)</span>
+          <p style="font-size: 0.92rem;">Simpan riwayat perubahan kode (<code class="mono">commit</code>), kembangkan fitur baru di jalur terpisah (<code class="mono">branch</code>), dan gabungkan setelah diuji (<code class="mono">merge</code>) tanpa menimpa kerja rekan tim.</p>
+        </article>
+        <article class="block--flat prose-stack" style="gap: var(--space-xs);">
+          <span class="label-text">3. Dokumentasi &amp; Keamanan</span>
+          <p style="font-size: 0.92rem;">Sertakan <code class="mono">README.md</code> berisi cara pakai, versi (<code class="mono">v1.0.0</code>), dan lisensi (misal MIT). <strong>Dilarang keras</strong> meninggalkan kata sandi atau kunci API di dalam kode yang dibagikan.</p>
+        </article>
+      </div>
+
+      <!-- INTERACTIVE LAB 3.4A: SIMULATOR ALUR GIT -->
+      <div class="block">
+        <div style="margin-bottom: var(--space-md);">
+          <span class="kicker kicker--blue">LABORATORIUM INTERAKTIF 3.4A · SIMULATOR KOLABORASI GIT</span>
+          <h3 style="font-size: 1.35rem; margin-top: var(--space-xs);">Klik Tahapan Kerja Tim untuk Mengamati Graf Commit</h3>
+        </div>
+
+        <div class="btn-row" style="margin-bottom: var(--space-md);">
+          <button type="button" class="btn btn--primary" id="git-step-btn-1" onclick="setGitStage(1)">1. git init &amp; commit awal</button>
+          <button type="button" class="btn" id="git-step-btn-2" onclick="setGitStage(2)">2. git branch fitur-gui</button>
+          <button type="button" class="btn" id="git-step-btn-3" onclick="setGitStage(3)">3. commit tim di branch</button>
+          <button type="button" class="btn" id="git-step-btn-4" onclick="setGitStage(4)">4. git merge ke main</button>
+          <button type="button" class="btn" id="git-step-btn-5" onclick="setGitStage(5)">5. git tag v1.0.0</button>
+        </div>
+
+        <div class="asym-2-1">
+          <div class="chart-box" style="min-height: 185px;">
+            <svg id="git-svg" viewBox="0 0 600 160" role="img" aria-label="Diagram alur commit dan branch Git"></svg>
+          </div>
+          <div class="callout" id="git-stage-info"></div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 3.4B: GENERATOR README & AUDIT RILIS -->
+      <div class="block lab-container">
+        <div style="margin-bottom: var(--space-md);">
+          <span class="kicker kicker--yellow">LABORATORIUM INTERAKTIF 3.4B · AUDIT &amp; GENERATOR README.MD</span>
+          <h3 style="font-size: 1.35rem; margin-top: var(--space-xs);">Siapkan Paket Dokumentasi &amp; Cek Kelayakan Rilis Aplikasi</h3>
+        </div>
+
+        <div class="asym-1-1 lab-split">
+          <div class="prose-stack">
+            <div class="asym-1-1">
+              <div class="field-group">
+                <label class="field-label" for="rm-name">Nama Aplikasi</label>
+                <input class="field-input" type="text" id="rm-name" value="Kasir Bengkel SMK" oninput="updateReadmeBuilder()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="rm-version">Versi (SemVer)</label>
+                <input class="field-input mono" type="text" id="rm-version" value="v1.0.0" oninput="updateReadmeBuilder()">
+              </div>
+            </div>
+
+            <div class="asym-1-1">
+              <div class="field-group">
+                <label class="field-label" for="rm-author">Nama Siswa / Tim</label>
+                <input class="field-input" type="text" id="rm-author" value="Tim RPL Kelas 10 SMK" oninput="updateReadmeBuilder()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="rm-license">Lisensi Distribusi</label>
+                <select class="field-select" id="rm-license" onchange="updateReadmeBuilder()">
+                  <option value="MIT">MIT License (Terbuka &amp; Bebas Pakai)</option>
+                  <option value="Apache-2.0">Apache 2.0 (Terbuka + Perlindungan Paten)</option>
+                  <option value="Proprietary">Lisensi Internal Sekolah (Terbatas)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="rm-desc">Ringkasan Fungsi Aplikasi</label>
+              <input class="field-input" type="text" id="rm-desc" value="Aplikasi desktop Python Tkinter untuk menghitung biaya servis dan diskon pelanggan bengkel sekolah." oninput="updateReadmeBuilder()">
+            </div>
+
+            <div class="prose-stack" style="gap: var(--space-xs);">
+              <span class="field-label">Daftar Periksa Keamanan &amp; Kualitas Sebelum Berbagi</span>
+              <label class="check-item">
+                <input type="checkbox" id="chk-rel-1" onchange="updateReadmeBuilder()">
+                <span>Tidak ada kata sandi, token, atau kunci rahasia tertinggal di kode sumber.</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="chk-rel-2" onchange="updateReadmeBuilder()">
+                <span>Semua input pengguna telah divalidasi dengan <code class="mono">try-except</code> agar tidak macet.</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="chk-rel-3" onchange="updateReadmeBuilder()">
+                <span>Aplikasi sudah diuji pada komputer teman/guru tanpa Python terpasang (<code class="mono">.exe</code>).</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="prose-stack">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <span class="field-label">Pratinjau File README.md</span>
+              <span class="tag" id="release-readiness-tag">Skor Siap Rilis: 0/3</span>
+            </div>
+            <pre class="code-panel" id="rm-preview" style="min-height: 250px;"></pre>
+            <div class="btn-row">
+              <button type="button" class="btn btn--primary" onclick="downloadReadmeFile()">
+                <i data-lucide="download" width="16" height="16"></i>
+                Unduh README.md
+              </button>
+              <button type="button" class="btn" onclick="copyReadmeText(this)">
+                <i data-lucide="copy" width="16" height="16"></i>
+                Salin Teks
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- =========================================================
+         ASESMEN DIAGNOSTIK & REFLEKSI PEMBELAJARAN MENDALAM
+         ========================================================= -->
+    <section id="evaluasi" class="prose-stack">
+      <div>
+        <span class="kicker kicker--blue">EVALUASI &amp; REFLEKSI PEMBELAJARAN MENDALAM</span>
+        <h2 class="section-title" style="margin-top: var(--space-sm);">Uji Pemahaman Lintas Sub-bab &amp; Jurnal Belajar Siswa</h2>
+      </div>
+
+      <div class="asym-2-1">
+        <div class="prose-stack" id="quiz-container"></div>
+
+        <aside class="block block--yellow prose-stack">
+          <span class="kicker">JURNAL REFLEKSI 3M</span>
+          <h3 style="font-size: 1.25rem;">Catat Makna Belajar Anda</h3>
+          <p style="font-size: 0.9rem;">Catatan tersimpan otomatis selama sesi ini dan dapat diunduh sebagai bukti portofolio praktik.</p>
+
+          <div class="field-group">
+            <label class="field-label" for="ref-mindful">Mindful — Konsep apa yang paling membuka wawasan Anda di Bab 3?</label>
+            <textarea class="field-textarea" id="ref-mindful" rows="3" style="font-family: var(--font-body);" oninput="saveUserNotes()"></textarea>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ref-meaningful">Meaningful — Aplikasi desktop apa yang ingin Anda buat untuk jurusan SMK Anda?</label>
+            <textarea class="field-textarea" id="ref-meaningful" rows="3" style="font-family: var(--font-body);" oninput="saveUserNotes()"></textarea>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ref-joyful">Joyful — Bagian praktik mana yang paling seru dicoba?</label>
+            <textarea class="field-textarea" id="ref-joyful" rows="2" style="font-family: var(--font-body);" oninput="saveUserNotes()"></textarea>
+          </div>
+
+          <div class="kpi-tile" style="background: var(--background);">
+            <div class="label-text">Skor Kuis Diagnostik</div>
+            <div class="kpi-tile__val" id="quiz-score-display">0 / 6</div>
+          </div>
+
+          <button type="button" class="btn btn--blue" onclick="exportLearningSummary()">
+            <i data-lucide="file-text" width="16" height="16"></i>
+            Ekspor Ringkasan Belajar (.txt)
+          </button>
+          <span id="save-status-msg" class="label-text" style="color: var(--on-primary-container);"></span>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div>
+        <strong>Sumber Rujukan Kurikulum &amp; Materi:</strong>
+        Permendikdasmen Nomor 13 Tahun 2025 tentang struktur kurikulum mata pelajaran pilihan Koding dan Kecerdasan Artifisial; Keputusan Kepala BSKAP Nomor 46 Tahun 2025 tentang Capaian Pembelajaran Fase E (Elemen 3.3 Algoritma Pemrograman); Modul Ajar &amp; Sumber Belajar Koding dan KA Fase E Kelas 10 (Ruang GTK, Ruang Murid Direktorat SMA/SMK, Kemendikdasmen) dengan pendekatan Pembelajaran Mendalam (<em>Mindful, Meaningful, Joyful Learning</em>).
+      </div>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       STATE & PERSISTENCE (notebookAppApi)
+       ========================================================================= */
+    const appState = {
+      completedChapters: [],
+      debugSolved: [],
+      quizAnswers: {},
+      notes: { mindful: ``, meaningful: ``, joyful: `` },
+      pythonCode: ``,
+      readmeChecks: [false, false, false]
+    };
+
+    const PY_PRESETS = {
+      kasir: `# Kasus SMK: Kasir Bengkel & Diskon Servis
+biaya_servis = 120000
+member = True
+
+if biaya_servis >= 100000 and member:
+    diskon = biaya_servis * 0.15
+elif biaya_servis >= 50000:
+    diskon = biaya_servis * 0.05
+else:
+    diskon = 0
+
+total_bayar = biaya_servis - diskon
+print(f"Biaya awal: Rp{biaya_servis}")
+print(f"Diskon: Rp{int(diskon)}")
+print(f"Total bayar: Rp{int(total_bayar)}")`,
+      cari: `# Kasus SMK: Linear Search Kode Suku Cadang
+def cari_barang(daftar, target):
+    for i in range(len(daftar)):
+        if daftar[i] == target:
+            return i
+    return -1
+
+stok_sku = ["OLI-01", "BUSI-04", "REM-09", "AKI-12"]
+dicari = "REM-09"
+posisi = cari_barang(stok_sku, dicari)
+
+if posisi != -1:
+    print(f"Barang {dicari} ditemukan di rak indeks {posisi}")
+else:
+    print(f"Barang {dicari} tidak tersedia")`,
+      nilai: `# Kasus SMK: Rata-rata Nilai Praktik Koding
+nilai_siswa = [82, 90, 76, 88, 94]
+total = 0
+
+for n in nilai_siswa:
+    total = total + n
+
+rata_rata = total / len(nilai_siswa)
+print(f"Jumlah siswa: {len(nilai_siswa)}")
+print(f"Rata-rata kelas: {rata_rata}")`,
+      while_demo: `# Kasus SMK: Antrean Layanan Lab Komputer
+antrean = 1
+batas = 4
+
+while antrean <= batas:
+    print(f"Memanggil nomor antrean: A-0{antrean}")
+    antrean = antrean + 1
+
+print("Semua antrean selesai dilayani.")`
+    };
+
+    const DEBUG_MISSIONS = {
+      1: {
+        title: `Misi 1 — SyntaxError pada Percabangan`,
+        desc: `Kode kasir berikut gagal dijalankan karena ada pelanggaran aturan penulisan (SyntaxError) pada blok percabangan. Perbaiki agar program mencetak "Mendapat bonus alat tulis".`,
+        buggy: `total_belanja = 75000
+if total_belanja >= 50000
+    print("Mendapat bonus alat tulis")
+else
+    print("Belum dapat bonus")`,
+        hint: `Perhatikan akhir baris pernyataan if dan else. Setiap kepala blok di Python wajib diakhiri tanda titik dua (:).`,
+        expectedOut: `Mendapat bonus alat tulis`
+      },
+      2: {
+        title: `Misi 2 — TypeError Penggabungan Teks dan Angka`,
+        desc: `Data jumlah dari kotak input GUI terbaca sebagai teks (str). Menjumlahkan angka dengan teks langsung memicu TypeError. Ubah jumlah_teks menjadi int lalu kalikan dengan harga agar mencetak "Total: 15000".`,
+        buggy: `harga = 5000
+jumlah_teks = "3"
+total = harga + jumlah_teks
+print(f"Total: {total}")`,
+        hint: `Gunakan int(jumlah_teks) untuk mengubah teks menjadi bilangan bulat, lalu kalikan: total = harga * int(jumlah_teks).`,
+        expectedOut: `Total: 15000`
+      },
+      3: {
+        title: `Misi 3 — Logic Error pada Rumus Rata-Rata`,
+        desc: `Program berjalan lancar tanpa pesan error merah, tetapi hasilnya salah! Untuk nilai 80 dan 90, rata-ratanya seharusnya 85.0, bukan 125.0. Temukan kesalahan logikanya!`,
+        buggy: `nilai_teori = 80
+nilai_praktik = 90
+rata_rata = nilai_teori + nilai_praktik / 2
+print(f"Rata-rata: {rata_rata}")`,
+        hint: `Ingat prioritas operator matematika: pembagian (/) dikerjakan lebih dulu daripada penjumlahan (+). Gunakan tanda kurung pada pembilang.`,
+        expectedOut: `Rata-rata: 85`
+      }
+    };
+
+    const QUIZ_DATA = [
+      {
+        id: `q1`,
+        q: `1. Di gudang SMK tersedia 8.000 kode barang yang sudah diurutkan dari terkecil ke terbesar. Algoritma pencarian mana yang paling efisien untuk menemukan satu kode barang?`,
+        opts: [
+          `Linear Search karena tidak perlu membagi data`,
+          `Binary Search karena membuang separuh data setiap langkah (O(log n))`,
+          `Bubble Sort karena menukar elemen bersebelahan`
+        ],
+        ans: 1,
+        exp: `Tepat. Karena data sudah terurut, Binary Search maksimal hanya butuh sekitar 13 langkah untuk 8.000 item, jauh lebih cepat daripada Linear Search yang bisa mencapai 8.000 langkah.`
+      },
+      {
+        id: `q2`,
+        q: `2. Apa perbedaan paling mendasar antara Logic Error dengan SyntaxError dalam Python?`,
+        opts: [
+          `SyntaxError terjadi saat mengetik kode tanpa tanda titik dua, sedangkan Logic Error berjalan normal tanpa error merah tetapi hasilnya keliru`,
+          `Logic Error membuat jendela aplikasi langsung tertutup otomatis`,
+          `SyntaxError hanya terjadi pada aplikasi desktop Tkinter`
+        ],
+        ans: 0,
+        exp: `Benar. Logic Error paling berbahaya karena Python tidak menampilkan pesan error merah, sehingga programmer wajib menguji dengan kasus uji (test case) dan tabel telusur.`
+      },
+      {
+        id: `q3`,
+        q: `3. Perhatikan kode Python: for i in range(3): print(i). Output apa yang akan muncul di terminal?`,
+        opts: [
+          `1, 2, 3`,
+          `0, 1, 2`,
+          `0, 1, 2, 3`
+        ],
+        ans: 1,
+        exp: `Benar. Fungsi range(3) di Python menghasilkan urutan mulai dari 0 hingga sebelum 3, yaitu 0, 1, dan 2.`
+      },
+      {
+        id: `q4`,
+        q: `4. Mengapa aplikasi desktop Tkinter memerlukan pemanggilan window.mainloop() di akhir program?`,
+        opts: [
+          `Untuk menghapus seluruh variabel memori secara otomatis`,
+          `Untuk menjalankan event loop agar jendela tetap terbuka dan merespons klik/input pengguna`,
+          `Untuk mengonversi file .py menjadi .exe`
+        ],
+        ans: 1,
+        exp: `Tepat. Aplikasi GUI bersifat event-driven, sehingga mainloop() menjaga jendela tetap aktif menunggu event dari pengguna.`
+      },
+      {
+        id: `q5`,
+        q: `5. Ketika membuat aplikasi kasir desktop, mengapa kita membungkus proses konversi input int(entry.get()) dengan blok try-except ValueError?`,
+        opts: [
+          `Agar aplikasi tetap aman dan menampilkan pesan peringatan ramah jika kasir tidak sengaja mengetik huruf atau membiarkan kotak kosong`,
+          `Agar warna tombol berubah menjadi kuning`,
+          `Agar algoritma sorting berjalan dua kali lebih cepat`
+        ],
+        ans: 0,
+        exp: `Benar. Validasi input mencegah RuntimeError yang membuat aplikasi desktop tertutup tiba-tiba di tangan pengguna.`
+      },
+      {
+        id: `q6`,
+        q: `6. Sebelum membagikan kode proyek aplikasi ke repositori publik bersama tim, langkah keamanan apa yang WAJIB dilakukan?`,
+        opts: [
+          `Menghapus file README.md agar kode lebih ringkas`,
+          `Memastikan tidak ada kata sandi, token akses, atau API key tertinggal di dalam kode`,
+          `Menghapus semua komentar dan fungsi def`
+        ],
+        ans: 1,
+        exp: `Benar. Kebocoran kredensial rahasia di repositori terbuka adalah risiko keamanan serius; selalu bersihkan rahasia dan sertakan README.md yang jelas.`
+      }
+    ];
+
+    let currentDebugMission = 1;
+    let sortTimer = null;
+    let sortState = null;
+    let searchState = null;
+
+    async function persistState() {
+      const msgEl = document.getElementById('save-status-msg');
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+          if (msgEl) msgEl.textContent = `Tersimpan otomatis`;
+        }
+      } catch (err) {
+        if (msgEl) msgEl.textContent = `Mode pratinjau lokal`;
+      }
+    }
+
+    function updateProgressUI() {
+      const doneCount = appState.completedChapters.length;
+      const pct = Math.round((doneCount / 4) * 100);
+      const fill = document.getElementById('progress-meter-fill');
+      const wrap = document.getElementById('progress-bar-wrap');
+      const lbl = document.getElementById('progress-label');
+      if (fill) fill.style.width = `${pct}%`;
+      if (wrap) wrap.setAttribute('aria-valuenow', String(pct));
+      if (lbl) lbl.textContent = `${doneCount}/4 Sub-bab`;
+
+      const chapters = ['3-1', '3-2', '3-3', '3-4'];
+      for (const ch of chapters) {
+        const isDone = appState.completedChapters.includes(ch);
+        const badge = document.getElementById(`badge-${ch}`);
+        const btn = document.getElementById(`btn-complete-${ch}`);
+        if (badge) {
+          badge.textContent = isDone ? `Selesai` : `Belum Selesai`;
+          badge.className = isDone ? `tag tag--done` : `tag`;
+        }
+        if (btn) {
+          btn.className = isDone ? `btn btn--primary` : `btn`;
+          btn.innerHTML = isDone
+            ? `<i data-lucide="check-square" width="16" height="16"></i> Sub-bab ${ch.replace('-', '.')} Selesai`
+            : `<i data-lucide="check-square" width="16" height="16"></i> Tandai Sub-bab ${ch.replace('-', '.')} Selesai`;
+        }
+      }
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function toggleChapterDone(chId) {
+      const idx = appState.completedChapters.indexOf(chId);
+      if (idx === -1) {
+        appState.completedChapters.push(chId);
+      } else {
+        appState.completedChapters.splice(idx, 1);
+      }
+      updateProgressUI();
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Klik lagi untuk konfirmasi reset`;
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16"></i> Reset Progres`;
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16"></i> Reset Progres`;
+      appState.completedChapters = [];
+      appState.debugSolved = [];
+      appState.quizAnswers = {};
+      appState.notes = { mindful: ``, meaningful: ``, joyful: `` };
+      appState.readmeChecks = [false, false, false];
+      const m = document.getElementById('ref-mindful');
+      const me = document.getElementById('ref-meaningful');
+      const j = document.getElementById('ref-joyful');
+      if (m) m.value = ``;
+      if (me) me.value = ``;
+      if (j) j.value = ``;
+      for (let i = 1; i <= 3; i++) {
+        const chk = document.getElementById(`chk-rel-${i}`);
+        if (chk) chk.checked = false;
+      }
+      updateDebugSolvedDisplay();
+      renderQuiz();
+      updateProgressUI();
+      updateReadmeBuilder();
+      persistState();
+    }
+
+    /* =========================================================================
+       ORIENTATION WARMUP
+       ========================================================================= */
+    function answerWarmup(choice) {
+      const box = document.getElementById('warmup-feedback');
+      if (!box) return;
+      box.style.display = 'block';
+      if (choice === 'b') {
+        box.className = `callout callout--success`;
+        box.innerHTML = `<strong>Tepat sekali!</strong> Dengan selalu membelah dua rentang pencarian (<em>Binary Search</em>), 10.000 data mengecil menjadi 5.000 → 2.500 → … → 1 hanya dalam maksimal <strong>14 langkah</strong>. Inilah kekuatan algoritma efisien di Sub-bab 3.1.`;
+      } else {
+        box.className = `callout callout--warning`;
+        box.innerHTML = `<strong>Hampir tepat untuk pencarian berurutan, namun belum optimal!</strong> Jika kita membelah daftar terurut menjadi dua setiap kali menebak, 10.000 item bisa ditemukan maksimal dalam <strong>14 tebakan</strong> saja (2¹⁴ = 16.384). Mari buktikan di Lab 3.1!`;
+      }
+    }
+
+    /* =========================================================================
+       SUB-BAB 3.1: ALGORITHM VISUALIZER (SORTING & SEARCHING)
+       ========================================================================= */
+    function switchAlgoMode(mode) {
+      const sortPanel = document.getElementById('panel-algo-sort');
+      const searchPanel = document.getElementById('panel-algo-search');
+      const tabSort = document.getElementById('tab-lab-sort');
+      const tabSearch = document.getElementById('tab-lab-search');
+      if (!sortPanel || !searchPanel || !tabSort || !tabSearch) return;
+      if (mode === 'sort') {
+        sortPanel.style.display = 'flex';
+        searchPanel.style.display = 'none';
+        tabSort.className = `btn btn--primary`;
+        tabSearch.className = `btn`;
+      } else {
+        stopAutoSort();
+        sortPanel.style.display = 'none';
+        searchPanel.style.display = 'flex';
+        tabSort.className = `btn`;
+        tabSearch.className = `btn btn--primary`;
+      }
+    }
+
+    function getSortPresetArray(key) {
+      if (key === 'reversed') return [95, 80, 68, 54, 41, 30, 22, 12];
+      if (key === 'nearly') return [15, 28, 22, 40, 55, 49, 75, 88];
+      return [64, 25, 82, 18, 45, 90, 33, 52];
+    }
+
+    function stopAutoSort() {
+      if (sortTimer !== null) {
+        clearInterval(sortTimer);
+        sortTimer = null;
+      }
+      const btn = document.getElementById('btn-sort-auto');
+      if (btn) btn.innerHTML = `<i data-lucide="play" width="16" height="16"></i> Jalankan Otomatis`;
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function resetSortLab() {
+      stopAutoSort();
+      const algoSel = document.getElementById('sort-algo-select');
+      const presetSel = document.getElementById('sort-preset-select');
+      const algo = algoSel ? algoSel.value : 'bubble';
+      const arr = getSortPresetArray(presetSel ? presetSel.value : 'random');
+      sortState = {
+        algo: algo,
+        arr: arr,
+        i: 0,
+        j: 0,
+        minIdx: 0,
+        comps: 0,
+        swaps: 0,
+        pass: 0,
+        done: false,
+        comparePair: [],
+        swapPair: [],
+        sortedCount: 0,
+        message: `Data awal siap (${arr.join(', ')}). Klik "1 Langkah" untuk memulai ${algo === 'bubble' ? 'Bubble Sort' : 'Selection Sort'}.`
+      };
+      renderSortLab();
+    }
+
+    function stepSortLab() {
+      if (!sortState || sortState.done) {
+        stopAutoSort();
+        return;
+      }
+      const s = sortState;
+      const n = s.arr.length;
+      s.swapPair = [];
+
+      if (s.algo === 'bubble') {
+        if (s.i >= n - 1) {
+          s.done = true;
+          s.sortedCount = n;
+          s.comparePair = [];
+          s.message = `Pengurutan Bubble Sort selesai! Total ${s.comps} perbandingan dan ${s.swaps} pertukaran.`;
+          stopAutoSort();
+          renderSortLab();
+          return;
+        }
+        const a = s.j;
+        const b = s.j + 1;
+        s.comparePair = [a, b];
+        s.comps += 1;
+        if (s.arr[a] > s.arr[b]) {
+          const tmp = s.arr[a];
+          s.arr[a] = s.arr[b];
+          s.arr[b] = tmp;
+          s.swaps += 1;
+          s.swapPair = [a, b];
+          s.message = `Bandingkan indeks ${a} (${s.arr[b]}) dan ${b} (${s.arr[a]}): lebih besar di kiri, sehingga DITUKAR.`;
+        } else {
+          s.message = `Bandingkan indeks ${a} (${s.arr[a]}) dan ${b} (${s.arr[b]}): sudah benar, tidak ditukar.`;
+        }
+        s.j += 1;
+        if (s.j >= n - 1 - s.i) {
+          s.i += 1;
+          s.j = 0;
+          s.pass = s.i;
+          s.sortedCount = s.i;
+          if (s.i >= n - 1) {
+            s.done = true;
+            s.sortedCount = n;
+            s.comparePair = [];
+            s.message = `Pengurutan Bubble Sort selesai! Total ${s.comps} perbandingan dan ${s.swaps} pertukaran.`;
+            stopAutoSort();
+          }
+        }
+      } else {
+        // Selection Sort
+        if (s.i >= n - 1) {
+          s.done = true;
+          s.sortedCount = n;
+          s.comparePair = [];
+          s.message = `Pengurutan Selection Sort selesai! Total ${s.comps} perbandingan dan hanya ${s.swaps} pertukaran.`;
+          stopAutoSort();
+          renderSortLab();
+          return;
+        }
+        if (s.j === 0) {
+          s.minIdx = s.i;
+          s.j = s.i + 1;
+        }
+        if (s.j < n) {
+          s.comparePair = [s.minIdx, s.j];
+          s.comps += 1;
+          if (s.arr[s.j] < s.arr[s.minIdx]) {
+            s.minIdx = s.j;
+            s.message = `Putaran ${s.i + 1}: indeks ${s.j} (${s.arr[s.j]}) lebih kecil, menjadi kandidat minimum baru.`;
+          } else {
+            s.message = `Putaran ${s.i + 1}: cek indeks ${s.j} (${s.arr[s.j]}), kandidat minimum tetap ${s.arr[s.minIdx]}.`;
+          }
+          s.j += 1;
+        } else {
+          if (s.minIdx !== s.i) {
+            const tmp = s.arr[s.i];
+            s.arr[s.i] = s.arr[s.minIdx];
+            s.arr[s.minIdx] = tmp;
+            s.swaps += 1;
+            s.swapPair = [s.i, s.minIdx];
+            s.message = `Akhir putaran ${s.i + 1}: tukar elemen terkecil ke posisi indeks ${s.i}.`;
+          } else {
+            s.message = `Akhir putaran ${s.i + 1}: indeks ${s.i} sudah yang terkecil, tidak perlu tukar.`;
+          }
+          s.i += 1;
+          s.pass = s.i;
+          s.sortedCount = s.i;
+          s.j = 0;
+          s.comparePair = [];
+          if (s.i >= n - 1) {
+            s.done = true;
+            s.sortedCount = n;
+            s.message = `Pengurutan Selection Sort selesai! Total ${s.comps} perbandingan dan hanya ${s.swaps} pertukaran.`;
+            stopAutoSort();
+          }
+        }
+      }
+      renderSortLab();
+    }
+
+    function toggleAutoSort() {
+      if (sortTimer !== null) {
+        stopAutoSort();
+        return;
+      }
+      if (!sortState || sortState.done) resetSortLab();
+      const btn = document.getElementById('btn-sort-auto');
+      if (btn) btn.innerHTML = `<i data-lucide="pause" width="16" height="16"></i> Jeda`;
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+      sortTimer = setInterval(stepSortLab, 450);
+    }
+
+    function renderSortLab() {
+      const container = document.getElementById('sort-bars-container');
+      const nar = document.getElementById('sort-narration');
+      const cEl = document.getElementById('sort-stat-comp');
+      const swEl = document.getElementById('sort-stat-swap');
+      const pEl = document.getElementById('sort-stat-pass');
+      const stEl = document.getElementById('sort-stat-status');
+      if (!container || !sortState) return;
+
+      const s = sortState;
+      const n = s.arr.length;
+      const maxVal = Math.max(...s.arr, 100);
+
+      container.innerHTML = ``;
+      s.arr.forEach((val, idx) => {
+        const bar = document.createElement('div');
+        bar.className = `sort-bar`;
+        const hPct = Math.max(20, Math.round((val / maxVal) * 100));
+        bar.style.height = `${hPct}%`;
+
+        const isSorted = s.done || (s.algo === 'bubble' ? idx >= n - s.sortedCount : idx < s.sortedCount);
+        if (s.swapPair.includes(idx)) {
+          bar.classList.add('sort-bar--swap');
+        } else if (s.comparePair.includes(idx)) {
+          bar.classList.add('sort-bar--compare');
+        } else if (isSorted) {
+          bar.classList.add('sort-bar--sorted');
+        }
+        bar.textContent = String(val);
+        container.appendChild(bar);
+      });
+
+      if (nar) nar.innerHTML = s.message;
+      if (cEl) cEl.textContent = String(s.comps);
+      if (swEl) swEl.textContent = String(s.swaps);
+      if (pEl) pEl.textContent = String(s.pass);
+      if (stEl) stEl.textContent = s.done ? `Selesai` : (s.comps > 0 ? `Berjalan` : `Siap`);
+    }
+
+    const SEARCH_DATA = [105, 112, 120, 128, 136, 145, 152, 164, 173, 185, 194, 208, 219, 235, 247, 260];
+
+    function initSearchLab() {
+      const targetInput = document.getElementById('search-target-input');
+      const target = targetInput ? Number(targetInput.value) : 235;
+      searchState = {
+        target: target,
+        linIdx: 0,
+        linSteps: 0,
+        linVisited: [],
+        linDone: false,
+        linFound: -1,
+        binLow: 0,
+        binHigh: SEARCH_DATA.length - 1,
+        binMid: -1,
+        binSteps: 0,
+        binDone: false,
+        binFound: -1
+      };
+      renderSearchLab();
+    }
+
+    function stepSearchBoth() {
+      if (!searchState) initSearchLab();
+      const targetInput = document.getElementById('search-target-input');
+      const currentTarget = targetInput ? Number(targetInput.value) : 235;
+      if (currentTarget !== searchState.target) {
+        initSearchLab();
+      }
+      const s = searchState;
+
+      if (!s.linDone) {
+        if (s.linIdx < SEARCH_DATA.length) {
+          s.linSteps += 1;
+          s.linVisited.push(s.linIdx);
+          if (SEARCH_DATA[s.linIdx] === s.target) {
+            s.linDone = true;
+            s.linFound = s.linIdx;
+          } else {
+            s.linIdx += 1;
+            if (s.linIdx >= SEARCH_DATA.length) s.linDone = true;
+          }
+        } else {
+          s.linDone = true;
+        }
+      }
+
+      if (!s.binDone) {
+        if (s.binLow <= s.binHigh) {
+          s.binMid = Math.floor((s.binLow + s.binHigh) / 2);
+          s.binSteps += 1;
+          if (SEARCH_DATA[s.binMid] === s.target) {
+            s.binDone = true;
+            s.binFound = s.binMid;
+          } else if (SEARCH_DATA[s.binMid] < s.target) {
+            s.binLow = s.binMid + 1;
+          } else {
+            s.binHigh = s.binMid - 1;
+          }
+          if (!s.binDone && s.binLow > s.binHigh) {
+            s.binDone = true;
+          }
+        } else {
+          s.binDone = true;
+        }
+      }
+      renderSearchLab();
+    }
+
+    function runSearchComparison() {
+      initSearchLab();
+      let guard = 0;
+      while ((!searchState.linDone || !searchState.binDone) && guard < 30) {
+        stepSearchBoth();
+        guard++;
+      }
+    }
+
+    function renderSearchLab() {
+      const linGrid = document.getElementById('linear-grid');
+      const binGrid = document.getElementById('binary-grid');
+      const linBadge = document.getElementById('linear-steps-badge');
+      const binBadge = document.getElementById('binary-steps-badge');
+      const linMsg = document.getElementById('linear-msg');
+      const binMsg = document.getElementById('binary-msg');
+      if (!linGrid || !binGrid || !searchState) return;
+
+      const s = searchState;
+      linGrid.innerHTML = ``;
+      binGrid.innerHTML = ``;
+
+      SEARCH_DATA.forEach((val, idx) => {
+        const lCell = document.createElement('div');
+        lCell.className = `search-cell`;
+        if (s.linFound === idx) lCell.classList.add('search-cell--found');
+        else if (!s.linDone && idx === s.linIdx && s.linSteps > 0) lCell.classList.add('search-cell--checking');
+        else if (s.linVisited.includes(idx)) lCell.classList.add('search-cell--visited');
+        lCell.innerHTML = `<span class="search-cell__idx">#${idx}</span><span>${val}</span>`;
+        linGrid.appendChild(lCell);
+
+        const bCell = document.createElement('div');
+        bCell.className = `search-cell`;
+        if (s.binFound === idx) bCell.classList.add('search-cell--found');
+        else if (idx === s.binMid) bCell.classList.add('search-cell--checking');
+        else if (idx < s.binLow || idx > s.binHigh) bCell.classList.add('search-cell--eliminated');
+        bCell.innerHTML = `<span class="search-cell__idx">#${idx}</span><span>${val}</span>`;
+        binGrid.appendChild(bCell);
+      });
+
+      if (linBadge) linBadge.textContent = `${s.linSteps} langkah`;
+      if (binBadge) binBadge.textContent = `${s.binSteps} langkah`;
+
+      if (linMsg) {
+        if (!s.linDone && s.linSteps === 0) linMsg.textContent = `Siap mencari ${s.target} dari indeks 0.`;
+        else if (s.linFound !== -1) linMsg.textContent = `Ketemu di indeks #${s.linFound} setelah ${s.linSteps} langkah.`;
+        else if (s.linDone) linMsg.textContent = `Kode ${s.target} tidak ada setelah memeriksa seluruh ${s.linSteps} item.`;
+        else linMsg.textContent = `Sedang memeriksa satu per satu (langkah ke-${s.linSteps}).`;
+      }
+      if (binMsg) {
+        if (!s.binDone && s.binSteps === 0) binMsg.textContent = `Rentang awal indeks #0 sampai #${SEARCH_DATA.length - 1}.`;
+        else if (s.binFound !== -1) binMsg.textContent = `Ketemu di indeks #${s.binFound} hanya dalam ${s.binSteps} langkah!`;
+        else if (s.binDone) binMsg.textContent = `Kode ${s.target} tidak ada; terhenti setelah ${s.binSteps} langkah pembelahan.`;
+        else binMsg.textContent = `Tengah (mid) di #${s.binMid} (${SEARCH_DATA[s.binMid]}). Rentang aktif: #${s.binLow}..#${s.binHigh}.`;
+      }
+    }
+
+    /* =========================================================================
+       SUB-BAB 3.2: SAFE CLIENT-SIDE PYTHON INTERPRETER SUBSET
+       ========================================================================= */
+    function loadPythonPreset(key) {
+      const editor = document.getElementById('py-editor');
+      if (!editor) return;
+      editor.value = PY_PRESETS[key] || PY_PRESETS.kasir;
+      appState.pythonCode = editor.value;
+      persistState();
+    }
+
+    function executePythonSubset(code) {
+      const rawLines = code.replace(/\r\n/g, '\n').split('\n');
+      const output = [];
+      const globalScope = {};
+      const functions = {};
+
+      function getIndent(line) {
+        let count = 0;
+        for (let i = 0; i < line.length; i++) {
+          if (line[i] === ' ') count++;
+          else if (line[i] === '\t') count += 4;
+          else break;
+        }
+        return count;
+      }
+
+      function formatVal(v) {
+        if (v === true) return `True`;
+        if (v === false) return `False`;
+        if (v === null || v === undefined) return `None`;
+        if (Array.isArray(v)) return `[${v.map(x => typeof x === 'string' ? `'${x}'` : formatVal(x)).join(', ')}]`;
+        return String(v);
+      }
+
+      function evalExpr(exprStr, scope, lineNum) {
+        const s = exprStr.trim();
+        if (!s) return undefined;
+
+        // Handle f-string literals f"..." or f'...'
+        if ((s.startsWith('f"') && s.endsWith('"')) || (s.startsWith("f'") && s.endsWith("'"))) {
+          const inner = s.slice(2, -1);
+          return inner.replace(/\{([^}]+)\}/g, (_, sub) => {
+            return formatVal(evalExpr(sub, scope, lineNum));
+          });
+        }
+
+        // Convert Python operators & keywords into safe JS expression tokens outside quotes
+        let out = '';
+        let inQ = null;
+        let i = 0;
+        while (i < s.length) {
+          const ch = s[i];
+          if (inQ) {
+            out += ch;
+            if (ch === inQ && s[i - 1] !== '\\') inQ = null;
+            i++;
+            continue;
+          }
+          if (ch === '"' || ch === "'") {
+            inQ = ch;
+            out += ch;
+            i++;
+            continue;
+          }
+          if (s.startsWith('True', i) && !/[A-Za-z0-9_]/.test(s[i - 1] || '') && !/[A-Za-z0-9_]/.test(s[i + 4] || '')) {
+            out += 'true'; i += 4; continue;
+          }
+          if (s.startsWith('False', i) && !/[A-Za-z0-9_]/.test(s[i - 1] || '') && !/[A-Za-z0-9_]/.test(s[i + 5] || '')) {
+            out += 'false'; i += 5; continue;
+          }
+          if (s.startsWith('None', i) && !/[A-Za-z0-9_]/.test(s[i - 1] || '') && !/[A-Za-z0-9_]/.test(s[i + 4] || '')) {
+            out += 'null'; i += 4; continue;
+          }
+          if (s.startsWith('and', i) && !/[A-Za-z0-9_]/.test(s[i - 1] || '') && !/[A-Za-z0-9_]/.test(s[i + 3] || '')) {
+            out += '&&'; i += 3; continue;
+          }
+          if (s.startsWith('or', i) && !/[A-Za-z0-9_]/.test(s[i - 1] || '') && !/[A-Za-z0-9_]/.test(s[i + 2] || '')) {
+            out += '||'; i += 2; continue;
+          }
+          if (s.startsWith('not ', i) && !/[A-Za-z0-9_]/.test(s[i - 1] || '')) {
+            out += '!'; i += 4; continue;
+          }
+          if (s.startsWith('//', i)) {
+            out += '/'; i += 2; continue;
+          }
+          out += ch;
+          i++;
+        }
+
+        // Builtin helpers available in evaluation
+        const builtins = {
+          len: (x) => (x && typeof x.length === 'number') ? x.length : 0,
+          int: (x) => {
+            const n = parseInt(x, 10);
+            if (Number.isNaN(n)) throw new Error(`ValueError: invalid literal for int(): '${x}'`);
+            return n;
+          },
+          float: (x) => {
+            const n = parseFloat(x);
+            if (Number.isNaN(n)) throw new Error(`ValueError: could not convert string to float: '${x}'`);
+            return n;
+          },
+          str: (x) => formatVal(x),
+          sum: (arr) => Array.isArray(arr) ? arr.reduce((a, b) => a + b, 0) : 0,
+          min: (arr) => Array.isArray(arr) ? Math.min(...arr) : arr,
+          max: (arr) => Array.isArray(arr) ? Math.max(...arr) : arr,
+          range: (...args) => {
+            let start = 0, stop = 0, step = 1;
+            if (args.length === 1) stop = args[0];
+            else if (args.length === 2) { start = args[0]; stop = args[1]; }
+            else if (args.length >= 3) { start = args[0]; stop = args[1]; step = args[2]; }
+            const res = [];
+            for (let k = start; step > 0 ? k < stop : k > stop; k += step) res.push(k);
+            return res;
+          }
+        };
+
+        // Add user-defined functions wrapper
+        const fnWrappers = {};
+        for (const fnName of Object.keys(functions)) {
+          fnWrappers[fnName] = (...args) => callUserFunction(fnName, args, lineNum);
+        }
+
+        const combined = Object.assign({}, builtins, fnWrappers, scope);
+        const keys = Object.keys(combined);
+        const vals = keys.map(k => combined[k]);
+
+        // Reject unsafe JS keywords
+        if (/\b(window|document|eval|Function|fetch|import|require|this)\b/.test(out)) {
+          throw new Error(`SyntaxError (baris ${lineNum}): ekspresi tidak diizinkan`);
+        }
+
+        // Check simple Python + str/int TypeError simulation
+        try {
+          const fn = new Function(...keys, `"use strict"; return (${out});`);
+          const res = fn(...vals);
+          if (typeof res === 'number' && !Number.isFinite(res)) {
+            throw new Error(`ZeroDivisionError: division by zero`);
+          }
+          // Detect explicit string + number addition like 5000 + "3"
+          if (/^\s*([A-Za-z_]\w*|\d+)\s*\+\s*([A-Za-z_]\w*|["'].*["'])/.test(s)) {
+            const parts = s.split('+').map(p => p.trim());
+            if (parts.length === 2) {
+              const leftV = evalExpr(parts[0], scope, lineNum);
+              const rightV = evalExpr(parts[1], scope, lineNum);
+              if ((typeof leftV === 'string' && typeof rightV === 'number') || (typeof leftV === 'number' && typeof rightV === 'string')) {
+                throw new Error(`TypeError: unsupported operand type(s) for +: '${typeof leftV === 'number' ? 'int' : 'str'}' and '${typeof rightV === 'number' ? 'int' : 'str'}'`);
+              }
+            }
+          }
+          return res;
+        } catch (e) {
+          if (e.message && (e.message.startsWith('ValueError') || e.message.startsWith('ZeroDivisionError') || e.message.startsWith('TypeError'))) {
+            throw e;
+          }
+          if (e instanceof ReferenceError) {
+            throw new Error(`NameError (baris ${lineNum}): ${e.message}`);
+          }
+          throw new Error(`SyntaxError (baris ${lineNum}): periksa sintaks pada '${s}'`);
+        }
+      }
+
+      // Parse statements into structured AST lines
+      const parsed = [];
+      for (let i = 0; i < rawLines.length; i++) {
+        const raw = rawLines[i];
+        const trimmed = raw.trim();
+        if (!trimmed || trimmed.startsWith('#')) continue;
+        parsed.push({ num: i + 1, indent: getIndent(raw), text: trimmed });
+      }
+
+      function callUserFunction(fnName, args, callLine) {
+        const fnDef = functions[fnName];
+        if (!fnDef) throw new Error(`NameError (baris ${callLine}): fungsi '${fnName}' belum didefinisikan`);
+        const localScope = Object.assign({}, globalScope);
+        fnDef.params.forEach((p, idx) => {
+          localScope[p] = args[idx];
+        });
+        const res = runBlock(fnDef.body, 0, fnDef.bodyIndent, localScope);
+        return res.returned ? res.returnValue : null;
+      }
+
+      function runBlock(lines, startIdx, expectedIndent, scope) {
+        let i = startIdx;
+        let loopGuard = 0;
+        while (i < lines.length) {
+          loopGuard++;
+          if (loopGuard > 2500) {
+            throw new Error(`RuntimeError: batas 2.500 langkah tercapai (indikasi infinite loop).`);
+          }
+          const st = lines[i];
+          if (st.indent < expectedIndent) break;
+          if (st.indent > expectedIndent) {
+            throw new Error(`IndentationError (baris ${st.num}): spasi indentasi tidak sejajar.`);
+          }
+
+          const t = st.text;
+
+          // def func(params):
+          if (t.startsWith('def ')) {
+            const m = t.match(/^def\s+([A-Za-z_]\w*)\s*\(([^)]*)\)\s*:$/);
+            if (!m) throw new Error(`SyntaxError (baris ${st.num}): penulisan fungsi def harus diakhiri titik dua ':'`);
+            const fnName = m[1];
+            const params = m[2].trim() ? m[2].split(',').map(p => p.trim()) : [];
+            const body = [];
+            let j = i + 1;
+            const bodyIndent = j < lines.length ? lines[j].indent : expectedIndent + 4;
+            if (j >= lines.length || bodyIndent <= expectedIndent) {
+              throw new Error(`IndentationError (baris ${st.num}): isi fungsi def harus menjorok ke dalam.`);
+            }
+            while (j < lines.length && lines[j].indent >= bodyIndent) {
+              body.push(lines[j]);
+              j++;
+            }
+            functions[fnName] = { params, body, bodyIndent };
+            i = j;
+            continue;
+          }
+
+          // return
+          if (t === 'return' || t.startsWith('return ')) {
+            const expr = t.slice(6).trim();
+            const val = expr ? evalExpr(expr, scope, st.num) : null;
+            return { returned: true, returnValue: val, nextIndex: i + 1 };
+          }
+
+          // if / elif / else
+          if (t.startsWith('if ')) {
+            if (!t.endsWith(':')) throw new Error(`SyntaxError (baris ${st.num}): pernyataan 'if' wajib diakhiri titik dua ':'`);
+            const branches = [];
+            let curIdx = i;
+            let matchedFirst = false;
+
+            while (curIdx < lines.length && lines[curIdx].indent === expectedIndent) {
+              const curText = lines[curIdx].text;
+              let condExpr = null;
+              let isElse = false;
+              if (!matchedFirst && curText.startsWith('if ')) {
+                if (!curText.endsWith(':')) throw new Error(`SyntaxError (baris ${lines[curIdx].num}): wajib diakhiri ':'`);
+                condExpr = curText.slice(3, -1).trim();
+                matchedFirst = true;
+              } else if (curText.startsWith('elif ')) {
+                if (!curText.endsWith(':')) throw new Error(`SyntaxError (baris ${lines[curIdx].num}): wajib diakhiri ':'`);
+                condExpr = curText.slice(5, -1).trim();
+              } else if (curText === 'else:') {
+                isElse = true;
+              } else if (curText.startsWith('else') && !curText.endsWith(':')) {
+                throw new Error(`SyntaxError (baris ${lines[curIdx].num}): pernyataan 'else' wajib diakhiri titik dua ':'`);
+              } else {
+                break;
+              }
+
+              let j = curIdx + 1;
+              if (j >= lines.length || lines[j].indent <= expectedIndent) {
+                throw new Error(`IndentationError (baris ${lines[curIdx].num}): blok setelah ':' harus menjorok ke dalam.`);
+              }
+              const blockIndent = lines[j].indent;
+              const blockLines = [];
+              while (j < lines.length && lines[j].indent >= blockIndent) {
+                blockLines.push(lines[j]);
+                j++;
+              }
+              branches.push({ condExpr, isElse, blockLines, blockIndent, lineNum: lines[curIdx].num });
+              curIdx = j;
+              if (isElse) break;
+            }
+
+            for (const br of branches) {
+              const ok = br.isElse ? true : Boolean(evalExpr(br.condExpr, scope, br.lineNum));
+              if (ok) {
+                const subRes = runBlock(br.blockLines, 0, br.blockIndent, scope);
+                if (subRes.returned) return { returned: true, returnValue: subRes.returnValue, nextIndex: curIdx };
+                break;
+              }
+            }
+            i = curIdx;
+            continue;
+          }
+
+          // for x in iterable:
+          if (t.startsWith('for ')) {
+            const m = t.match(/^for\s+([A-Za-z_]\w*)\s+in\s+(.+):$/);
+            if (!m) throw new Error(`SyntaxError (baris ${st.num}): sintaks for harus 'for var in koleksi:'`);
+            const loopVar = m[1];
+            const iterable = evalExpr(m[2], scope, st.num);
+            if (!Array.isArray(iterable)) throw new Error(`TypeError (baris ${st.num}): objek bukan koleksi yang dapat diulang`);
+            let j = i + 1;
+            if (j >= lines.length || lines[j].indent <= expectedIndent) {
+              throw new Error(`IndentationError (baris ${st.num}): isi perulangan for harus menjorok.`);
+            }
+            const blockIndent = lines[j].indent;
+            const blockLines = [];
+            while (j < lines.length && lines[j].indent >= blockIndent) {
+              blockLines.push(lines[j]);
+              j++;
+            }
+            for (const item of iterable) {
+              scope[loopVar] = item;
+              const subRes = runBlock(blockLines, 0, blockIndent, scope);
+              if (subRes.returned) return { returned: true, returnValue: subRes.returnValue, nextIndex: j };
+            }
+            i = j;
+            continue;
+          }
+
+          // while cond:
+          if (t.startsWith('while ')) {
+            if (!t.endsWith(':')) throw new Error(`SyntaxError (baris ${st.num}): pernyataan 'while' wajib diakhiri ':'`);
+            const condExpr = t.slice(6, -1).trim();
+            let j = i + 1;
+            if (j >= lines.length || lines[j].indent <= expectedIndent) {
+              throw new Error(`IndentationError (baris ${st.num}): isi perulangan while harus menjorok.`);
+            }
+            const blockIndent = lines[j].indent;
+            const blockLines = [];
+            while (j < lines.length && lines[j].indent >= blockIndent) {
+              blockLines.push(lines[j]);
+              j++;
+            }
+            let wGuard = 0;
+            while (Boolean(evalExpr(condExpr, scope, st.num))) {
+              wGuard++;
+              if (wGuard > 500) {
+                throw new Error(`RuntimeError (baris ${st.num}): perulangan while melebihi 500 iterasi (hentikan infinite loop).`);
+              }
+              const subRes = runBlock(blockLines, 0, blockIndent, scope);
+              if (subRes.returned) return { returned: true, returnValue: subRes.returnValue, nextIndex: j };
+            }
+            i = j;
+            continue;
+          }
+
+          // print(...)
+          if (t.startsWith('print(') && t.endsWith(')')) {
+            const inner = t.slice(6, -1).trim();
+            const val = inner ? evalExpr(inner, scope, st.num) : ``;
+            output.push(formatVal(val));
+            i++;
+            continue;
+          }
+
+          // variable assignment (exclude ==, !=, <=, >=)
+          const assignMatch = t.match(/^([A-Za-z_]\w*)\s*=\s*(.+)$/);
+          if (assignMatch && !t.includes('==') && !t.startsWith('if ') && !t.startsWith('elif ')) {
+            const varName = assignMatch[1];
+            const val = evalExpr(assignMatch[2], scope, st.num);
+            scope[varName] = val;
+            i++;
+            continue;
+          }
+
+          // Standalone expression / function call
+          evalExpr(t, scope, st.num);
+          i++;
+        }
+        return { returned: false, returnValue: null, nextIndex: i };
+      }
+
+      try {
+        runBlock(parsed, 0, 0, globalScope);
+        return { ok: true, output: output, scope: globalScope };
+      } catch (err) {
+        return { ok: false, error: err.message, output: output, scope: globalScope };
+      }
+    }
+
+    function runPythonSandbox() {
+      const editor = document.getElementById('py-editor');
+      const outEl = document.getElementById('py-output');
+      const varsEl = document.getElementById('py-vars');
+      if (!editor || !outEl || !varsEl) return;
+
+      appState.pythonCode = editor.value;
+      persistState();
+
+      const res = executePythonSubset(editor.value);
+      if (res.ok) {
+        outEl.className = `console-out`;
+        outEl.textContent = res.output.length > 0 ? res.output.join('\n') : `(Program selesai tanpa output print)`;
+      } else {
+        outEl.className = `console-out console-out--error`;
+        const partial = res.output.length > 0 ? res.output.join('\n') + `\n\n` : ``;
+        outEl.textContent = `${partial}Traceback (most recent call last):\n  ${res.error}`;
+      }
+
+      const keys = Object.keys(res.scope);
+      if (keys.length === 0) {
+        varsEl.textContent = `Tidak ada variabel global yang tercatat.`;
+      } else {
+        varsEl.innerHTML = keys.map(k => {
+          const val = res.scope[k];
+          const shown = Array.isArray(val) ? `[${val.join(', ')}]` : String(val);
+          return `<div><strong>${k}</strong> = ${shown} <span style="color: var(--on-surface-variant);">(${Array.isArray(val) ? 'list' : typeof val})</span></div>`;
+        }).join('');
+      }
+    }
+
+    /* =========================================================================
+       SUB-BAB 3.2B: KLINIK DEBUGGING
+       ========================================================================= */
+    function selectDebugMission(num) {
+      currentDebugMission = num;
+      for (let i = 1; i <= 3; i++) {
+        const b = document.getElementById(`dbg-btn-${i}`);
+        if (b) b.className = i === num ? `btn btn--primary` : `btn`;
+      }
+      const m = DEBUG_MISSIONS[num];
+      const briefEl = document.getElementById('dbg-brief');
+      const editorEl = document.getElementById('dbg-editor');
+      const hintEl = document.getElementById('dbg-hint');
+      const outEl = document.getElementById('dbg-output');
+      if (briefEl) briefEl.innerHTML = `<strong>${m.title}</strong><br>${m.desc}`;
+      if (editorEl) editorEl.value = m.buggy;
+      if (hintEl) hintEl.textContent = m.hint;
+      if (outEl) {
+        outEl.className = `console-out`;
+        outEl.textContent = `Jalankan pengujian untuk memeriksa kode misi ${num}.`;
+      }
+    }
+
+    function resetDebugMission() {
+      selectDebugMission(currentDebugMission);
+    }
+
+    function updateDebugSolvedDisplay() {
+      const el = document.getElementById('dbg-solved-count');
+      if (el) el.textContent = `${appState.debugSolved.length} dari 3 misi`;
+    }
+
+    function verifyDebugMission() {
+      const editorEl = document.getElementById('dbg-editor');
+      const outEl = document.getElementById('dbg-output');
+      const statusBox = document.getElementById('dbg-status-box');
+      if (!editorEl || !outEl || !statusBox) return;
+
+      const m = DEBUG_MISSIONS[currentDebugMission];
+      const res = executePythonSubset(editorEl.value);
+
+      if (!res.ok) {
+        outEl.className = `console-out console-out--error`;
+        outEl.textContent = `Masih terdapat error:\n${res.error}`;
+        statusBox.className = `callout callout--error`;
+        return;
+      }
+
+      const joined = res.output.join('\n').trim();
+      if (joined.includes(m.expectedOut)) {
+        outEl.className = `console-out`;
+        outEl.textContent = `${joined}\n\n[VERIFIKASI LULUS] Output sesuai target!`;
+        statusBox.className = `callout callout--success`;
+        if (!appState.debugSolved.includes(currentDebugMission)) {
+          appState.debugSolved.push(currentDebugMission);
+          persistState();
+        }
+        updateDebugSolvedDisplay();
+      } else {
+        outEl.className = `console-out`;
+        outEl.textContent = `${joined}\n\n[BELUM TEPAT] Target output: "${m.expectedOut}"`;
+        statusBox.className = `callout callout--warning`;
+      }
+    }
+
+    /* =========================================================================
+       SUB-BAB 3.3: DESKTOP GUI BUILDER & LIVE SIMULATOR
+       ========================================================================= */
+    const GUI_TEMPLATES = {
+      kasir: {
+        title: `Kasir Kantin SMK`,
+        btn: `Hitung Total Bayar`,
+        lbl1: `Harga Satuan (Rp)`,
+        lbl2: `Jumlah Beli`,
+        val1: `12000`,
+        val2: `5`
+      },
+      servis: {
+        title: `Kalkulator Jasa Servis TKJ`,
+        btn: `Hitung Biaya Servis`,
+        lbl1: `Biaya Suku Cadang (Rp)`,
+        lbl2: `Tarif Jasa Teknisi (Rp)`,
+        val1: `150000`,
+        val2: `50000`
+      },
+      antrean: {
+        title: `Cek Batas Aman Stok Gudang`,
+        btn: `Periksa Status Stok`,
+        lbl1: `Stok Saat Ini (unit)`,
+        lbl2: `Batas Minimum (unit)`,
+        val1: `8`,
+        val2: `10`
+      }
+    };
+
+    function applyGuiTemplate() {
+      const sel = document.getElementById('gui-template-select');
+      const tpl = GUI_TEMPLATES[sel ? sel.value : 'kasir'];
+      const titleIn = document.getElementById('gui-title-input');
+      const btnIn = document.getElementById('gui-btn-input');
+      const lbl1 = document.getElementById('sim-label-1');
+      const lbl2 = document.getElementById('sim-label-2');
+      const in1 = document.getElementById('sim-input-1');
+      const in2 = document.getElementById('sim-input-2');
+      if (titleIn) titleIn.value = tpl.title;
+      if (btnIn) btnIn.value = tpl.btn;
+      if (lbl1) lbl1.textContent = tpl.lbl1;
+      if (lbl2) lbl2.textContent = tpl.lbl2;
+      if (in1) in1.value = tpl.val1;
+      if (in2) in2.value = tpl.val2;
+      updateGuiPreview();
+    }
+
+    function updateGuiPreview() {
+      const sel = document.getElementById('gui-template-select');
+      const titleIn = document.getElementById('gui-title-input');
+      const btnIn = document.getElementById('gui-btn-input');
+      const layoutSel = document.getElementById('gui-layout-select');
+      const valSel = document.getElementById('gui-validation-select');
+
+      const tplKey = sel ? sel.value : 'kasir';
+      const tpl = GUI_TEMPLATES[tplKey];
+      const titleTxt = (titleIn && titleIn.value.trim()) ? titleIn.value.trim() : tpl.title;
+      const btnTxt = (btnIn && btnIn.value.trim()) ? btnIn.value.trim() : tpl.btn;
+      const layoutMode = layoutSel ? layoutSel.value : 'grid';
+      const isSafe = valSel ? valSel.value === 'safe' : true;
+
+      const winTitle = document.getElementById('preview-window-title');
+      const simBtn = document.getElementById('sim-action-btn');
+      const layoutBox = document.getElementById('preview-layout-box');
+      const codePreview = document.getElementById('gui-code-preview');
+
+      if (winTitle) winTitle.textContent = titleTxt;
+      if (simBtn) simBtn.textContent = btnTxt;
+      if (layoutBox) {
+        layoutBox.className = layoutMode === 'grid' ? `desktop-grid-layout` : `desktop-pack-layout`;
+      }
+
+      let logicPy = ``;
+      if (tplKey === 'kasir') {
+        logicPy = `        total = angka1 * angka2
+        if total >= 50000:
+            total = int(total * 0.9)
+        lbl_hasil.config(text=f"Total Bayar: Rp{total:,}")`;
+      } else if (tplKey === 'servis') {
+        logicPy = `        total = angka1 + angka2
+        lbl_hasil.config(text=f"Total Tagihan Servis: Rp{total:,}")`;
+      } else {
+        logicPy = `        status = "AMAN" if angka1 >= angka2 else "PERLU RESTOK!"
+        lbl_hasil.config(text=f"Status Stok: {status} ({angka1}/{angka2})")`;
+      }
+
+      const callbackPy = isSafe
+        ? `def proses_klik():
+    try:
+        angka1 = int(entry_1.get())
+        angka2 = int(entry_2.get())
+${logicPy}
+    except ValueError:
+        lbl_hasil.config(text="Galat: Masukkan angka bulat yang valid!")`
+        : `def proses_klik():
+    angka1 = int(entry_1.get())
+    angka2 = int(entry_2.get())
+${logicPy.replace(/        /g, '    ')}`;
+
+      const layoutPy = layoutMode === 'grid'
+        ? `tk.Label(root, text="${tpl.lbl1}").grid(row=0, column=0, padx=8, pady=6)
+entry_1 = tk.Entry(root)
+entry_1.grid(row=0, column=1, padx=8, pady=6)
+
+tk.Label(root, text="${tpl.lbl2}").grid(row=1, column=0, padx=8, pady=6)
+entry_2 = tk.Entry(root)
+entry_2.grid(row=1, column=1, padx=8, pady=6)
+
+tk.Button(root, text="${btnTxt}", command=proses_klik).grid(row=2, columnspan=2, pady=10)
+lbl_hasil = tk.Label(root, text="Siap menghitung...")
+lbl_hasil.grid(row=3, columnspan=2)`
+        : `tk.Label(root, text="${tpl.lbl1}").pack(pady=4)
+entry_1 = tk.Entry(root)
+entry_1.pack(pady=4)
+
+tk.Label(root, text="${tpl.lbl2}").pack(pady=4)
+entry_2 = tk.Entry(root)
+entry_2.pack(pady=4)
+
+tk.Button(root, text="${btnTxt}", command=proses_klik).pack(pady=10)
+lbl_hasil = tk.Label(root, text="Siap menghitung...")
+lbl_hasil.pack(pady=4)`;
+
+      if (codePreview) {
+        codePreview.textContent = `import tkinter as tk
+
+${callbackPy}
+
+root = tk.Tk()
+root.title("${titleTxt}")
+root.geometry("380x240")
+
+${layoutPy}
+
+root.mainloop()`;
+      }
+    }
+
+    function animateEventFlow() {
+      const steps = [1, 2, 3, 4];
+      steps.forEach((n, idx) => {
+        const el = document.getElementById(`ev-step-${n}`);
+        if (!el) return;
+        el.classList.remove('event-step--active');
+        setTimeout(() => {
+          el.classList.add('event-step--active');
+        }, idx * 140);
+      });
+    }
+
+    function executeDesktopSim() {
+      animateEventFlow();
+      const sel = document.getElementById('gui-template-select');
+      const valSel = document.getElementById('gui-validation-select');
+      const in1 = document.getElementById('sim-input-1');
+      const in2 = document.getElementById('sim-input-2');
+      const out = document.getElementById('sim-result-box');
+      if (!in1 || !in2 || !out) return;
+
+      const tplKey = sel ? sel.value : 'kasir';
+      const isSafe = valSel ? valSel.value === 'safe' : true;
+      const raw1 = in1.value.trim();
+      const raw2 = in2.value.trim();
+      const validInt = /^-?\d+$/.test(raw1) && /^-?\d+$/.test(raw2);
+
+      if (!validInt) {
+        if (isSafe) {
+          out.className = `callout callout--warning`;
+          out.innerHTML = `<strong>Pesan Validasi (except ValueError):</strong> Input harus berupa angka bulat! Aplikasi tetap aman dan tidak crash.`;
+        } else {
+          out.className = `callout callout--error`;
+          out.innerHTML = `<strong>CRASH! ValueError: invalid literal for int()</strong> — Karena <code>try-except</code> dimatikan, program berhenti mendadak di hadapan pengguna.`;
+        }
+        return;
+      }
+
+      const a1 = parseInt(raw1, 10);
+      const a2 = parseInt(raw2, 10);
+      out.className = `callout callout--success`;
+      if (tplKey === 'kasir') {
+        const bruto = a1 * a2;
+        const diskon = bruto >= 50000 ? Math.round(bruto * 0.1) : 0;
+        const netto = bruto - diskon;
+        out.innerHTML = `<strong>Total Bayar: Rp${netto.toLocaleString('id-ID')}</strong><br><span style="font-size: 0.88rem;">Subtotal Rp${bruto.toLocaleString('id-ID')} ${diskon > 0 ? '— Diskon 10% (Rp' + diskon.toLocaleString('id-ID') + ')' : '(Belum mencapai minimal diskon Rp50.000)'}</span>`;
+      } else if (tplKey === 'servis') {
+        const total = a1 + a2;
+        out.innerHTML = `<strong>Total Tagihan Servis: Rp${total.toLocaleString('id-ID')}</strong><br><span style="font-size: 0.88rem;">Part Rp${a1.toLocaleString('id-ID')} + Jasa Teknisi Rp${a2.toLocaleString('id-ID')}</span>`;
+      } else {
+        const aman = a1 >= a2;
+        out.className = aman ? `callout callout--success` : `callout callout--warning`;
+        out.innerHTML = `<strong>Status Stok: ${aman ? 'AMAN' : 'PERLU RESTOK SEGERA!'}</strong><br><span style="font-size: 0.88rem;">Stok tersedia ${a1} unit (batas aman ${a2} unit).</span>`;
+      }
+    }
+
+    function testInvalidDesktopInput() {
+      const in1 = document.getElementById('sim-input-1');
+      if (in1) in1.value = `abc`;
+      executeDesktopSim();
+    }
+
+    function copyTkinterCode(btn) {
+      const pre = document.getElementById('gui-code-preview');
+      if (!pre || !navigator.clipboard) return;
+      navigator.clipboard.writeText(pre.textContent).then(() => {
+        const orig = btn.innerHTML;
+        btn.textContent = `Kode Disalin!`;
+        setTimeout(() => {
+          btn.innerHTML = orig;
+          if (typeof lucide !== 'undefined') lucide.createIcons();
+        }, 1600);
+      }).catch(() => {});
+    }
+
+    /* =========================================================================
+       SUB-BAB 3.4: GIT WORKFLOW SVG & README GENERATOR
+       ========================================================================= */
+    const GIT_STAGES = {
+      1: {
+        cmd: `git init && git commit -m "Inisialisasi logika Python"`,
+        desc: `Tim menginisialisasi repositori proyek dan menyimpan titik riwayat pertama (C1) di cabang utama (main).`
+      },
+      2: {
+        cmd: `git checkout -b fitur-gui`,
+        desc: `Rekan tim membuat cabang terpisah bernama "fitur-gui" agar pengembangan jendela Tkinter tidak merusak kode stabil di cabang main.`
+      },
+      3: {
+        cmd: `git commit -m "Tambah form input & validasi"`,
+        desc: `Perubahan GUI direkam sebagai commit baru (C2, C3) di cabang fitur-gui. Cabang main tetap bersih dan aman.`
+      },
+      4: {
+        cmd: `git checkout main && git merge fitur-gui`,
+        desc: `Setelah seluruh fitur diuji dan bebas bug, cabang fitur-gui digabungkan kembali ke cabang utama main.`
+      },
+      5: {
+        cmd: `git tag v1.0.0`,
+        desc: `Tim memberi penanda versi rilis resmi v1.0.0 (Semantic Versioning), siap dikemas menjadi .exe dengan PyInstaller.`
+      }
+    };
+
+    function setGitStage(stage) {
+      for (let i = 1; i <= 5; i++) {
+        const b = document.getElementById(`git-step-btn-${i}`);
+        if (b) b.className = i === stage ? `btn btn--primary` : `btn`;
+      }
+      const info = document.getElementById('git-stage-info');
+      const g = GIT_STAGES[stage];
+      if (info && g) {
+        info.innerHTML = `<div class="mono" style="font-weight: 600; margin-bottom: var(--space-xs);">$ ${g.cmd}</div><p style="font-size: 0.92rem;">${g.desc}</p>`;
+      }
+
+      const svg = document.getElementById('git-svg');
+      if (!svg) return;
+
+      let nodes = `
+        <line x1="50" y1="50" x2="540" y2="50" stroke="var(--outline-variant)" stroke-width="3" stroke-dasharray="6 4"/>
+        <text x="16" y="54" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">main</text>
+        <text x="16" y="124" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--tertiary)">fitur</text>
+        <circle cx="95" cy="50" r="16" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+        <text x="95" y="54" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="var(--on-primary)">C1</text>
+      `;
+
+      if (stage >= 2) {
+        nodes += `
+          <path d="M 111 50 C 145 50, 145 120, 195 120" fill="none" stroke="var(--tertiary)" stroke-width="3"/>
+          <rect x="165" y="102" width="60" height="32" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="195" y="122" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="var(--on-primary-container)">BRANCH</text>
+        `;
+      }
+      if (stage >= 3) {
+        nodes += `
+          <line x1="225" y1="120" x2="345" y2="120" stroke="var(--tertiary)" stroke-width="3"/>
+          <circle cx="275" cy="120" r="15" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="275" y="124" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="var(--on-primary)">C2</text>
+          <circle cx="345" cy="120" r="15" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="345" y="124" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="var(--on-primary)">C3</text>
+        `;
+      }
+      if (stage >= 4) {
+        nodes += `
+          <line x1="111" y1="50" x2="430" y2="50" stroke="var(--outline)" stroke-width="3"/>
+          <path d="M 360 120 C 395 120, 395 50, 430 50" fill="none" stroke="var(--tertiary)" stroke-width="3"/>
+          <circle cx="430" cy="50" r="16" fill="var(--positive)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="430" y="54" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="var(--on-positive)">M1</text>
+        `;
+      }
+      if (stage >= 5) {
+        nodes += `
+          <line x1="446" y1="50" x2="520" y2="50" stroke="var(--outline)" stroke-width="3"/>
+          <rect x="490" y="30" width="84" height="40" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+          <text x="532" y="55" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="var(--on-primary-container)">v1.0.0</text>
+        `;
+      }
+      svg.innerHTML = nodes;
+    }
+
+    function buildReadmeContent() {
+      const name = (document.getElementById('rm-name') || {}).value || `Aplikasi SMK`;
+      const ver = (document.getElementById('rm-version') || {}).value || `v1.0.0`;
+      const author = (document.getElementById('rm-author') || {}).value || `Tim Siswa SMK`;
+      const lic = (document.getElementById('rm-license') || {}).value || `MIT`;
+      const desc = (document.getElementById('rm-desc') || {}).value || `Aplikasi desktop Python.`;
+
+      return `# ${name} (${ver})
+
+${desc}
+
+## Pengembang
+- **Tim / Pembuat:** ${author}
+- **Lisensi:** ${lic}
+
+## Cara Menjalankan (Pengguna Akhir)
+1. Unduh paket rilis \`${name.toLowerCase().replace(/\s+/g, '-')}-${ver}.zip\`.
+2. Ekstrak folder lalu klik dua kali file aplikasi (\`.exe\`).
+
+## Cara Menjalankan dari Kode Sumber (Pengembang)
+\`\`\`bash
+python main.py
+\`\`\`
+Prasyarat: Python 3.10+ (menggunakan pustaka standar \`tkinter\`).`;
+    }
+
+    function updateReadmeBuilder() {
+      const pre = document.getElementById('rm-preview');
+      const tag = document.getElementById('release-readiness-tag');
+      if (pre) pre.textContent = buildReadmeContent();
+
+      let checked = 0;
+      const states = [];
+      for (let i = 1; i <= 3; i++) {
+        const c = document.getElementById(`chk-rel-${i}`);
+        const val = Boolean(c && c.checked);
+        states.push(val);
+        if (val) checked++;
+      }
+      appState.readmeChecks = states;
+      if (tag) {
+        tag.textContent = `Skor Siap Rilis: ${checked}/3`;
+        tag.className = checked === 3 ? `tag tag--done` : (checked > 0 ? `tag tag--yellow` : `tag`);
+      }
+      persistState();
+    }
+
+    function downloadReadmeFile() {
+      const content = buildReadmeContent();
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'README.md'
+        });
+      }
+    }
+
+    function copyReadmeText(btn) {
+      const content = buildReadmeContent();
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(content).then(() => {
+        const orig = btn.innerHTML;
+        btn.textContent = `README Disalin!`;
+        setTimeout(() => {
+          btn.innerHTML = orig;
+          if (typeof lucide !== 'undefined') lucide.createIcons();
+        }, 1600);
+      }).catch(() => {});
+    }
+
+    /* =========================================================================
+       QUIZ & JOURNAL REFLECTION
+       ========================================================================= */
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      let score = 0;
+      container.innerHTML = ``;
+
+      QUIZ_DATA.forEach((item) => {
+        const chosen = appState.quizAnswers[item.id];
+        if (chosen === item.ans) score++;
+
+        const card = document.createElement('div');
+        card.className = `quiz-card`;
+
+        const title = document.createElement('h3');
+        title.style.fontSize = `1.05rem`;
+        title.textContent = item.q;
+        card.appendChild(title);
+
+        const optsWrap = document.createElement('div');
+        optsWrap.className = `quiz-options`;
+
+        item.opts.forEach((optText, idx) => {
+          const btn = document.createElement('button');
+          btn.type = `button`;
+          btn.className = `quiz-opt`;
+          if (chosen !== undefined) {
+            if (idx === item.ans) btn.classList.add('quiz-opt--correct');
+            else if (idx === chosen && chosen !== item.ans) btn.classList.add('quiz-opt--wrong');
+          }
+          btn.textContent = `${String.fromCharCode(65 + idx)}. ${optText}`;
+          btn.onclick = function() {
+            appState.quizAnswers[item.id] = idx;
+            renderQuiz();
+            persistState();
+          };
+          optsWrap.appendChild(btn);
+        });
+        card.appendChild(optsWrap);
+
+        if (chosen !== undefined) {
+          const fb = document.createElement('div');
+          fb.className = chosen === item.ans ? `callout callout--success` : `callout callout--error`;
+          fb.style.fontSize = `0.9rem`;
+          fb.textContent = item.exp;
+          card.appendChild(fb);
+        }
+
+        container.appendChild(card);
+      });
+
+      const scoreEl = document.getElementById('quiz-score-display');
+      if (scoreEl) scoreEl.textContent = `${score} / ${QUIZ_DATA.length}`;
+    }
+
+    function saveUserNotes() {
+      const m = document.getElementById('ref-mindful');
+      const me = document.getElementById('ref-meaningful');
+      const j = document.getElementById('ref-joyful');
+      appState.notes = {
+        mindful: m ? m.value : ``,
+        meaningful: me ? me.value : ``,
+        joyful: j ? j.value : ``
+      };
+      persistState();
+    }
+
+    function exportLearningSummary() {
+      let score = 0;
+      QUIZ_DATA.forEach(q => {
+        if (appState.quizAnswers[q.id] === q.ans) score++;
+      });
+      const txt = `RINGKASAN BELAJAR BAB 3: ALGORITMA PEMROGRAMAN (KKA FASE E KELAS 10 SMK)
+======================================================================
+Sub-bab Selesai: ${appState.completedChapters.join(', ') || 'Belum ada'} (${appState.completedChapters.length}/4)
+Misi Debugging Selesai: ${appState.debugSolved.length}/3
+Skor Kuis Diagnostik: ${score}/${QUIZ_DATA.length}
+
+JURNAL REFLEKSI PEMBELAJARAN MENDALAM
+1. Mindful (Wawasan Kunci):
+${appState.notes.mindful || '-'}
+
+2. Meaningful (Rencana Aplikasi SMK):
+${appState.notes.meaningful || '-'}
+
+3. Joyful (Pengalaman Praktik Terbaik):
+${appState.notes.joyful || '-'}
+
+KODE PYTHON TERAKHIR DI SANDBOX:
+${appState.pythonCode || '-'}
+`;
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: txt,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'ringkasan-bab3-kka-smk.txt'
+        });
+      }
+    }
+
+    /* =========================================================================
+       INITIALIZATION
+       ========================================================================= */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.completedChapters)) appState.completedChapters = saved.completedChapters;
+            if (Array.isArray(saved.debugSolved)) appState.debugSolved = saved.debugSolved;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+            if (saved.notes && typeof saved.notes === 'object') appState.notes = saved.notes;
+            if (typeof saved.pythonCode === 'string' && saved.pythonCode.trim()) appState.pythonCode = saved.pythonCode;
+            if (Array.isArray(saved.readmeChecks)) appState.readmeChecks = saved.readmeChecks;
+          }
+        }
+      } catch (e) {
+        // Fallback smoothly if host shim is absent
+      }
+
+      // Hydrate UI
+      updateProgressUI();
+      resetSortLab();
+      initSearchLab();
+
+      const pyEd = document.getElementById('py-editor');
+      if (pyEd) pyEd.value = appState.pythonCode || PY_PRESETS.kasir;
+
+      selectDebugMission(1);
+      updateDebugSolvedDisplay();
+      applyGuiTemplate();
+      setGitStage(1);
+
+      for (let i = 1; i <= 3; i++) {
+        const chk = document.getElementById(`chk-rel-${i}`);
+        if (chk) chk.checked = Boolean(appState.readmeChecks[i - 1]);
+      }
+      updateReadmeBuilder();
+
+      const m = document.getElementById('ref-mindful');
+      const me = document.getElementById('ref-meaningful');
+      const j = document.getElementById('ref-joyful');
+      if (m) m.value = appState.notes.mindful || ``;
+      if (me) me.value = appState.notes.meaningful || ``;
+      if (j) j.value = appState.notes.joyful || ``;
+
+      renderQuiz();
+
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        // Ignore
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

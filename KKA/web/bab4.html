@@ -1,0 +1,3383 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>BAB 4: Analisis Data — Koding dan Kecerdasan Artifisial Fase E SMK</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Bauhaus style tokens */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      --font-headline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Grotesk', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --border-thin: 1px solid var(--outline-variant);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* 2. Shared semantic, code, and layout tokens */
+      --positive: #0f6b32;
+      --positive-bg: #dff5e6;
+      --warning: #9a7300;
+      --warning-bg: #fff3cd;
+      --error-bg: #fde8e8;
+      --focus: #0055ff;
+
+      --code-bg: #1a1a1a;
+      --code-fg: #f5f0e8;
+      --code-kw: #ffcc00;
+      --code-str: #8ce99a;
+      --code-num: #74c0fc;
+      --code-err: #ff8389;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.6vw, 4.25rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+    p + p {
+      margin-top: var(--space-md);
+    }
+    code, pre, .mono {
+      font-family: var(--font-mono);
+    }
+    .inline-code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: var(--surface-container-high);
+      padding: 0.1em 0.35em;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+
+    /* Masthead / Header */
+    .masthead {
+      border-top: var(--rule-heavy);
+      border-bottom: var(--border-thick);
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--border-medium);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .meta-strip-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .tag-blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .tag-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag-black {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      max-width: 18ch;
+    }
+    .title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-xs);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .hero-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+    }
+
+    /* Bauhaus Block */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+    .block-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .block-blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .block-blue h3, .block-blue p, .block-blue .kicker-inline {
+      color: var(--on-primary);
+    }
+    .block-flat {
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      padding: var(--space-md);
+    }
+
+    /* Progress & Quick Jump */
+    .progress-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .progress-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .progress-bar-track {
+      height: 18px;
+      border: var(--border-medium);
+      background: var(--background);
+      position: relative;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .chapter-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .nav-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      box-shadow: var(--offset-shadow-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+      min-height: 44px;
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .nav-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--offset-shadow);
+      background: var(--primary-container);
+    }
+    .nav-card.is-done {
+      border-color: var(--outline);
+      background: var(--positive-bg);
+    }
+    .nav-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .nav-card-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1.25;
+    }
+
+    /* Deep Learning 3 Pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: var(--space-lg);
+    }
+    .pillar-num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 2.25rem;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Buttons */
+    button, .btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      background: var(--background);
+      color: var(--on-surface);
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-danger {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    button:hover:not(:disabled), .btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-1px, -1px);
+    }
+    button:active:not(:disabled), .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+    button:disabled, .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .btn-done-active {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Section Openings (Defining Treatment 3) */
+    .section-open {
+      --accent: var(--tertiary);
+      border-top: var(--space-sm) solid var(--accent);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-accent-blue { --accent: var(--tertiary); }
+    .section-accent-red { --accent: var(--secondary); }
+    .section-accent-yellow { --accent: var(--primary-container); }
+    .section-accent-black { --accent: var(--primary); }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      margin-bottom: var(--space-sm);
+    }
+    .kicker-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+    .kicker-blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      max-width: 28ch;
+    }
+    .divider {
+      border: 0;
+      border-top: var(--rule-heavy);
+      margin-block: var(--space-md);
+    }
+
+    /* Two-column Asymmetric Content Grids */
+    .asymmetric-2col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .asymmetric-2col-rev {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Pedagogical Deep Learning Callout */
+    .mindful-note {
+      border-left: 6px solid var(--tertiary);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-top: var(--border-medium);
+      border-right: var(--border-medium);
+      border-bottom: var(--border-medium);
+    }
+    .mindful-note-danger {
+      border-left-color: var(--error);
+      background: var(--error-bg);
+    }
+    .mindful-note-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border-thick);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-align: left;
+      background: var(--surface-container-high);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-thick);
+      white-space: nowrap;
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-thin);
+      vertical-align: top;
+    }
+    tr:last-child td {
+      border-bottom: 0;
+    }
+    .num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    tr.row-clickable {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    tr.row-clickable:hover {
+      background: var(--surface-container);
+    }
+    tr.row-selected {
+      background: var(--primary-container) !important;
+      font-weight: 600;
+    }
+    tr.row-danger-preview {
+      background: var(--error-bg) !important;
+      color: var(--error);
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+    }
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      width: 100%;
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    input:focus-visible, select:focus-visible, textarea:focus-visible {
+      border-color: var(--tertiary);
+      outline: 3px solid var(--focus);
+      outline-offset: 1px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    /* Status / Feedback Banners */
+    .feedback-box {
+      border: var(--border-medium);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .feedback-ok {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .feedback-err {
+      background: var(--error-bg);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .feedback-warn {
+      background: var(--warning-bg);
+      color: var(--on-surface);
+      border-color: var(--warning);
+    }
+
+    /* Code Blocks & Live SQL Console */
+    .code-console {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      border: var(--border-thick);
+      padding: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+    .code-kw { color: var(--code-kw); font-weight: 700; }
+    .code-str { color: var(--code-str); }
+    .code-num { color: var(--code-num); }
+    .sql-textarea {
+      font-family: var(--font-mono) !important;
+      background: var(--code-bg) !important;
+      color: var(--code-fg) !important;
+      border: var(--border-thick) !important;
+      min-height: 108px;
+      line-height: 1.5;
+    }
+
+    /* Lab 1: Interactive Schema & PK/FK Relation Explorer */
+    .schema-container {
+      container-type: inline-size;
+    }
+    .schema-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    @container (max-width: 760px) {
+      .schema-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .schema-table-card {
+      border: var(--border-thick);
+      background: var(--background);
+    }
+    .schema-table-head {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .schema-table-head.is-linked {
+      background: var(--tertiary);
+    }
+    .schema-col-btn {
+      width: 100%;
+      border: 0;
+      border-bottom: var(--border-thin);
+      border-radius: 0;
+      box-shadow: none;
+      text-align: left;
+      justify-content: space-between;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      text-transform: none;
+      letter-spacing: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      min-height: 44px;
+    }
+    .schema-col-btn:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: none;
+    }
+    .schema-col-btn.is-active {
+      background: var(--primary-container);
+      font-weight: 700;
+    }
+    .key-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.4rem;
+      border: var(--border-medium);
+    }
+    .key-pk {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .key-fk {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    /* Lab 2: Execution Step Trace */
+    .trace-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .trace-chip {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+      background: var(--background);
+      color: var(--on-surface-variant);
+    }
+    .trace-chip.is-used {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+
+    /* Lab 4: Spreadsheet Mini-App */
+    .excel-toolbar {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+      background: var(--surface-container-high);
+      border: var(--border-thick);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .excel-grid-wrap {
+      overflow-x: auto;
+      border-left: var(--border-thick);
+      border-right: var(--border-thick);
+      border-bottom: var(--border-thick);
+      background: var(--background);
+    }
+    .excel-table th.col-hdr {
+      text-align: center;
+      background: var(--surface-container-high);
+      border-right: var(--border-thin);
+      font-family: var(--font-mono);
+    }
+    .excel-table td.row-hdr {
+      text-align: center;
+      background: var(--surface-container-high);
+      border-right: var(--border-medium);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      width: 44px;
+    }
+    .excel-cell {
+      border-right: var(--border-thin);
+      border-bottom: var(--border-thin);
+      padding: 0;
+      min-width: 110px;
+    }
+    .excel-cell-btn {
+      width: 100%;
+      min-height: 44px;
+      border: 0;
+      box-shadow: none;
+      border-radius: 0;
+      background: transparent;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
+      justify-content: flex-start;
+      padding: var(--space-xs) var(--space-sm);
+      text-align: left;
+    }
+    .excel-cell-btn.is-num {
+      font-family: var(--font-mono);
+      justify-content: flex-end;
+      text-align: right;
+    }
+    .excel-cell-btn.is-formula {
+      background: var(--surface-container-low);
+      font-weight: 600;
+    }
+    .excel-cell-btn.is-selected {
+      outline: 3px solid var(--tertiary);
+      outline-offset: -3px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .excel-cell-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      transform: none;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .kpi-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.65rem;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      margin-top: var(--space-xs);
+    }
+    .chart-box {
+      border: var(--border-thick);
+      background: var(--background);
+      padding: var(--space-md);
+      min-height: 250px;
+    }
+
+    /* Quiz Options */
+    .quiz-card {
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      box-shadow: var(--offset-shadow-sm);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      justify-content: flex-start;
+      text-align: left;
+      text-transform: none;
+      letter-spacing: 0;
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 0.95rem;
+      background: var(--background);
+      box-shadow: none;
+      border: var(--border-medium);
+    }
+    .quiz-opt-btn.is-picked {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      border-width: 3px;
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-bg);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateX(-12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 860px) {
+      .hero-split,
+      .pillars-grid,
+      .asymmetric-2col,
+      .asymmetric-2col-rev {
+        grid-template-columns: 1fr;
+      }
+      .excel-toolbar {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .block {
+        padding: var(--space-md);
+        box-shadow: var(--offset-shadow-sm);
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD & PENGANTAR -->
+    <header class="masthead">
+      <div class="meta-strip">
+        <span>KODING &amp; KECERDASAN ARTIFISIAL — FASE E KELAS 10 SMK</span>
+        <div class="meta-strip-badges">
+          <span class="tag tag-yellow">BAB 4: ANALISIS DATA</span>
+          <span class="tag">CAPAIAN PEMBELAJARAN 3.4</span>
+          <span class="tag tag-black">2 JP / MINGGU</span>
+        </div>
+      </div>
+
+      <h1 class="title">Menguasai <mark>Analisis Data</mark> dari Basis Data hingga Aplikasi Excel.</h1>
+
+      <div class="hero-split">
+        <div>
+          <p class="lede">
+            Berdasarkan Capaian Pembelajaran Koding dan Kecerdasan Artifisial Fase E (BSKAP No. 46 Tahun 2025), siswa SMK dituntut memahami konsep dasar basis data dan menerapkan pengolahan data secara sistematis. Di modul interaktif ini, kamu tidak sekadar membaca teori—kamu langsung mempraktikkan skema relasional, menulis kueri SQL, menjalankan aplikasi CRUD inventaris, hingga membangun aplikasi kasir spreadsheet.
+          </p>
+        </div>
+        <aside class="block block-yellow">
+          <div class="kicker">TARGET KOMPETENSI BAB 4</div>
+          <p><strong>Setelah menyelesaikan bab ini, kamu mampu:</strong></p>
+          <ul style="margin: var(--space-sm) 0 0 var(--space-md); padding: 0;">
+            <li>Merancang tabel, Primary Key, dan Foreign Key pada basis data relasional.</li>
+            <li>Menjalankan perintah SQL dasar (DDL &amp; DQL) untuk menyaring dan menghitung data.</li>
+            <li>Mengelola siklus data menengah melalui operasi CRUD secara aman dan presisi.</li>
+            <li>Membuat aplikasi pengolah data otomatis menggunakan rumus dan grafik Excel.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- 3 Pilar Pembelajaran Mendalam -->
+      <div class="pillars-grid">
+        <div class="block">
+          <div class="pillar-num">01</div>
+          <div class="kicker kicker-blue">MINDFUL LEARNING</div>
+          <h3>Sadar Makna &amp; Integritas Data</h3>
+          <p>Melatih ketelitian sebelum bertindak: menyadari mengapa satu kesalahan tipe data atau lupa klausa <code class="inline-code">WHERE</code> dapat merusak keutuhan data perusahaan.</p>
+        </div>
+        <div class="block">
+          <div class="pillar-num">02</div>
+          <div class="kicker">MEANINGFUL LEARNING</div>
+          <h3>Kontekstual Dunia Kerja SMK</h3>
+          <p>Seluruh simulasi memakai kasus nyata SMK: skema transaksi Koperasi Siswa, inventaris perangkat Lab RPL/TKJ, dan aplikasi rekap penjualan produk siswa.</p>
+        </div>
+        <div class="block">
+          <div class="pillar-num">03</div>
+          <div class="kicker kicker-yellow">JOYFUL LEARNING</div>
+          <h3>Eksperimen Langsung &amp; Interaktif</h3>
+          <p>Belajar sambil bermain peran sebagai <em>Data Engineer</em> mini lewat SQL Sandbox, simulator CRUD dua arah, dan spreadsheet hidup langsung di halaman ini.</p>
+        </div>
+      </div>
+
+      <!-- Pelacak Progres & Peta Sub-bab -->
+      <section class="block progress-panel" aria-label="Kemajuan Belajar dan Navigasi Sub-bab">
+        <div class="progress-header">
+          <div>
+            <div class="kicker">PETA PERJALANAN &amp; PROGRES BELAJAR</div>
+            <h2 id="progress-summary-text" style="font-size: var(--subhead-size);">0 dari 4 Sub-bab Diselesaikan • 0/4 Misi SQL</h2>
+          </div>
+          <div class="btn-row">
+            <span class="tag" id="quiz-score-badge">Skor Evaluasi: Belum Dikerjakan</span>
+            <button type="button" id="btn-reset-all" onclick="resetAllProgress(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span>Reset Progres</span>
+            </button>
+          </div>
+        </div>
+        <div class="progress-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+
+        <nav class="chapter-nav" aria-label="Lompat ke Sub-bab">
+          <a href="#subbab-1" class="nav-card" id="nav-card-bab1">
+            <div class="nav-card-top">
+              <span>SUB-BAB 01</span>
+              <span id="status-bab1">BELUM</span>
+            </div>
+            <div class="nav-card-title">Konsep Basis Data &amp; Relasi Tabel</div>
+          </a>
+          <a href="#subbab-2" class="nav-card" id="nav-card-bab2">
+            <div class="nav-card-top">
+              <span>SUB-BAB 02</span>
+              <span id="status-bab2">BELUM</span>
+            </div>
+            <div class="nav-card-title">Perintah SQL Dasar (DDL &amp; DQL)</div>
+          </a>
+          <a href="#subbab-3" class="nav-card" id="nav-card-bab3">
+            <div class="nav-card-top">
+              <span>SUB-BAB 03</span>
+              <span id="status-bab3">BELUM</span>
+            </div>
+            <div class="nav-card-title">Pengolahan Data Menengah (CRUD)</div>
+          </a>
+          <a href="#subbab-4" class="nav-card" id="nav-card-bab4">
+            <div class="nav-card-top">
+              <span>SUB-BAB 04</span>
+              <span id="status-bab4">BELUM</span>
+            </div>
+            <div class="nav-card-title">Aplikasi Pengolah Data Excel</div>
+          </a>
+        </nav>
+      </section>
+    </header>
+
+    <!-- ============================================================ -->
+    <!-- SUB-BAB 1: KONSEP BASIS DATA -->
+    <!-- ============================================================ -->
+    <section id="subbab-1" class="section-open section-accent-blue reveal">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker kicker-blue">SUB-BAB 01 • KONSEP BASIS DATA</span>
+          <h2 class="section-title">Dari Catatan Lepas ke Basis Data Relasional</h2>
+        </div>
+        <button type="button" id="btn-complete-bab1" onclick="toggleSubbabComplete('bab1')">
+          <i data-lucide="check-square" aria-hidden="true"></i>
+          <span>Tandai Sub-bab 1 Selesai</span>
+        </button>
+      </div>
+
+      <div class="asymmetric-2col">
+        <div>
+          <p>
+            Bayangkan Koperasi Siswa SMK mencatat ratusan transaksi setiap hari dalam satu lembar catatan biasa. Jika harga buku tulis berubah, petugas harus mengubahnya satu per satu di ratusan baris catatan. Jika terlewat satu baris saja, laporan keuangan langsung selisih. Masalah duplikasi dan ketidakkonsistenan data inilah yang diselesaikan oleh <strong>Basis Data (Database)</strong>.
+          </p>
+          <p>
+            <strong>Basis Data</strong> adalah kumpulan data terorganisir yang saling terhubung dan disimpan secara elektronik sehingga mudah dicari, diperbarui, dan dianalisis. Perangkat lunak yang mengelolanya disebut <strong>DBMS (Database Management System)</strong>, seperti MySQL, PostgreSQL, dan SQLite.
+          </p>
+          <div class="mindful-note" style="margin-top: var(--space-md);">
+            <div class="mindful-note-label">
+              <i data-lucide="compass" aria-hidden="true"></i>
+              <span>Fokus Mindful: Tiga Istilah Kunci Anatomi Tabel</span>
+            </div>
+            <ul style="margin: var(--space-xs) 0 0 var(--space-md); padding: 0;">
+              <li><strong>Tabel (Entitas):</strong> Wadah satu jenis objek nyata, misalnya <code class="inline-code">tbl_produk</code> atau <code class="inline-code">tbl_kategori</code>.</li>
+              <li><strong>Kolom / Field (Atribut):</strong> Ciri spesifik dari objek beserta tipe datanya (<code class="inline-code">INT</code> untuk bilangan bulat, <code class="inline-code">VARCHAR</code> untuk teks, <code class="inline-code">DECIMAL</code> untuk angka desimal/uang, <code class="inline-code">DATE</code> untuk tanggal).</li>
+              <li><strong>Baris / Record (Tuple):</strong> Satu unit rekaman data lengkap, misalnya satu produk beserta harga dan stoknya.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="kicker">KUNCI RELASI &amp; KARDINALITAS</div>
+          <h3 style="margin-bottom: var(--space-sm);">Primary Key vs Foreign Key</h3>
+          <p>Agar antar tabel dapat terhubung tanpa mengulang-ulang nama yang sama, basis data relasional memakai dua kunci utama:</p>
+          <div class="block-flat" style="margin-top: var(--space-md);">
+            <p><span class="key-pill key-pk">PK</span> <strong>Primary Key:</strong> Identitas unik untuk setiap baris dalam sebuah tabel. Tidak boleh kembar dan tidak boleh kosong (<code class="inline-code">NOT NULL</code>). Contoh: <code class="inline-code">id_produk</code>.</p>
+          </div>
+          <div class="block-flat" style="margin-top: var(--space-sm);">
+            <p><span class="key-pill key-fk">FK</span> <strong>Foreign Key:</strong> Kolom di tabel lain yang merujuk ke Primary Key tabel induk. Contoh: kolom <code class="inline-code">id_produk</code> pada <code class="inline-code">tbl_transaksi</code>.</p>
+          </div>
+          <p style="margin-top: var(--space-md); font-size: 0.92rem; color: var(--on-surface-variant);">
+            <strong>Kardinalitas Umum:</strong> <em>One-to-One (1:1)</em> (1 siswa punya 1 NISN), <em>One-to-Many (1:N)</em> (1 kategori memiliki banyak produk), dan <em>Many-to-Many (M:N)</em> (banyak siswa meminjam banyak buku lewat tabel perantara).
+          </p>
+        </div>
+      </div>
+
+      <!-- LAB INTERAKTIF 1: EKSPLORER SKEMA & RELASI KOPERASI SMK -->
+      <div class="block schema-container">
+        <div class="progress-header" style="margin-bottom: var(--space-md);">
+          <div>
+            <span class="kicker kicker-yellow">LAB INTERAKTIF 01 • EKSPLORER SKEMA RELASIONAL</span>
+            <h3>Klik Kolom atau Baris Transaksi untuk Melacak Relasi PK &amp; FK</h3>
+          </div>
+          <span class="tag tag-blue">STUDI KASUS: KOPERASI SMK</span>
+        </div>
+
+        <div class="schema-grid" id="schema-grid">
+          <!-- Tabel 1: tbl_kategori -->
+          <div class="schema-table-card">
+            <div class="schema-table-head" id="head-tbl-kategori">
+              <span>tbl_kategori</span>
+              <span>1 (Induk)</span>
+            </div>
+            <button type="button" class="schema-col-btn is-active" onclick="inspectSchemaCol('tbl_kategori', 'id_kategori', this)">
+              <span>id_kategori <small style="color:var(--on-surface-variant)">VARCHAR(5)</small></span>
+              <span class="key-pill key-pk">PK</span>
+            </button>
+            <button type="button" class="schema-col-btn" onclick="inspectSchemaCol('tbl_kategori', 'nama_kategori', this)">
+              <span>nama_kategori <small style="color:var(--on-surface-variant)">VARCHAR(30)</small></span>
+              <span>ATRIBUT</span>
+            </button>
+            <button type="button" class="schema-col-btn" onclick="inspectSchemaCol('tbl_kategori', 'rak_simpan', this)">
+              <span>rak_simpan <small style="color:var(--on-surface-variant)">VARCHAR(10)</small></span>
+              <span>ATRIBUT</span>
+            </button>
+          </div>
+
+          <!-- Tabel 2: tbl_produk -->
+          <div class="schema-table-card">
+            <div class="schema-table-head" id="head-tbl-produk">
+              <span>tbl_produk</span>
+              <span>N (Anak / Induk)</span>
+            </div>
+            <button type="button" class="schema-col-btn" onclick="inspectSchemaCol('tbl_produk', 'id_produk', this)">
+              <span>id_produk <small style="color:var(--on-surface-variant)">INT</small></span>
+              <span class="key-pill key-pk">PK</span>
+            </button>
+            <button type="button" class="schema-col-btn" onclick="inspectSchemaCol('tbl_produk', 'id_kategori', this)">
+              <span>id_kategori <small style="color:var(--on-surface-variant)">VARCHAR(5)</small></span>
+              <span class="key-pill key-fk">FK</span>
+            </button>
+            <button type="button" class="schema-col-btn" onclick="inspectSchemaCol('tbl_produk', 'nama_produk', this)">
+              <span>nama_produk <small style="color:var(--on-surface-variant)">VARCHAR(50)</small></span>
+              <span>ATRIBUT</span>
+            </button>
+            <button type="button" class="schema-col-btn" onclick="inspectSchemaCol('tbl_produk', 'harga_satuan', this)">
+              <span>harga_satuan <small style="color:var(--on-surface-variant)">INT</small></span>
+              <span>ATRIBUT</span>
+            </button>
+          </div>
+
+          <!-- Tabel 3: tbl_transaksi -->
+          <div class="schema-table-card">
+            <div class="schema-table-head" id="head-tbl-transaksi">
+              <span>tbl_transaksi</span>
+              <span>N (Transaksi)</span>
+            </div>
+            <button type="button" class="schema-col-btn" onclick="inspectSchemaCol('tbl_transaksi', 'id_trx', this)">
+              <span>id_trx <small style="color:var(--on-surface-variant)">INT</small></span>
+              <span class="key-pill key-pk">PK</span>
+            </button>
+            <button type="button" class="schema-col-btn" onclick="inspectSchemaCol('tbl_transaksi', 'id_produk', this)">
+              <span>id_produk <small style="color:var(--on-surface-variant)">INT</small></span>
+              <span class="key-pill key-fk">FK</span>
+            </button>
+            <button type="button" class="schema-col-btn" onclick="inspectSchemaCol('tbl_transaksi', 'qty', this)">
+              <span>qty <small style="color:var(--on-surface-variant)">INT</small></span>
+              <span>ATRIBUT</span>
+            </button>
+            <button type="button" class="schema-col-btn" onclick="inspectSchemaCol('tbl_transaksi', 'tgl_trx', this)">
+              <span>tgl_trx <small style="color:var(--on-surface-variant)">DATE</small></span>
+              <span>ATRIBUT</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="schema-inspector-msg" class="feedback-box feedback-warn" style="margin-top: var(--space-md);">
+          <i data-lucide="info" aria-hidden="true"></i>
+          <div><strong>tbl_kategori.id_kategori (Primary Key):</strong> Pengenal unik untuk tiap kategori barang. Menjadi acuan (parent) bagi kolom <code class="inline-code">id_kategori</code> di <code class="inline-code">tbl_produk</code> dalam relasi 1-to-Many (1 kategori menaungi banyak produk).</div>
+        </div>
+
+        <!-- Simulasi Pelacakan Baris Relasional -->
+        <div style="margin-top: var(--space-lg);">
+          <h4 style="margin-bottom: var(--space-sm);">Simulasi Pelacakan Data (Klik satu baris transaksi di bawah):</h4>
+          <div class="asymmetric-2col">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>id_trx (PK)</th>
+                    <th>id_produk (FK)</th>
+                    <th class="num">qty</th>
+                    <th>tgl_trx</th>
+                  </tr>
+                </thead>
+                <tbody id="trx-preview-body">
+                  <tr class="row-clickable row-selected" onclick="traceTransaction(101, this)">
+                    <td class="mono">101</td>
+                    <td class="mono">P02</td>
+                    <td class="num">3</td>
+                    <td class="mono">2026-10-12</td>
+                  </tr>
+                  <tr class="row-clickable" onclick="traceTransaction(102, this)">
+                    <td class="mono">102</td>
+                    <td class="mono">P03</td>
+                    <td class="num">2</td>
+                    <td class="mono">2026-10-12</td>
+                  </tr>
+                  <tr class="row-clickable" onclick="traceTransaction(103, this)">
+                    <td class="mono">103</td>
+                    <td class="mono">P01</td>
+                    <td class="num">5</td>
+                    <td class="mono">2026-10-13</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div id="trx-trace-result" class="block-flat">
+              <div class="kicker kicker-blue">HASIL GABUNGAN RELASI (JOIN)</div>
+              <p><strong>Transaksi #101</strong> merujuk FK <code class="inline-code">P02</code> &rarr; <strong>Pulpen Gel Hitam</strong> (Harga Rp4.000) &rarr; FK <code class="inline-code">K01</code> &rarr; Kategori <strong>Alat Tulis Kantor</strong> (Rak A1). Total bayar otomatis: <strong>Rp12.000</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Cek Pemahaman Sub-bab 1 -->
+        <div style="margin-top: var(--space-lg); border-top: var(--border-medium); padding-top: var(--space-md);">
+          <h4 style="margin-bottom: var(--space-sm);">Cek Pemahaman Cepat: Uji Intuisi Basis Data</h4>
+          <div class="card-grid">
+            <div class="block-flat">
+              <p><strong>1. Mengapa kolom <code class="inline-code">nama_siswa</code> tidak layak dijadikan Primary Key pada tabel data siswa SMK?</strong></p>
+              <div class="btn-row" style="margin-top: var(--space-sm);">
+                <button type="button" onclick="checkMiniConcept(1, 'a')">Karena bisa ada dua siswa bernama sama</button>
+                <button type="button" onclick="checkMiniConcept(1, 'b')">Karena teks tidak bisa disimpan</button>
+              </div>
+              <div id="mini-fb-1" style="margin-top: var(--space-sm);"></div>
+            </div>
+            <div class="block-flat">
+              <p><strong>2. Jika harga Pulpen di <code class="inline-code">tbl_produk</code> naik menjadi Rp5.000, berapa baris di <code class="inline-code">tbl_produk</code> yang harus diubah?</strong></p>
+              <div class="btn-row" style="margin-top: var(--space-sm);">
+                <button type="button" onclick="checkMiniConcept(2, 'a')">Cukup 1 baris produk P02 saja</button>
+                <button type="button" onclick="checkMiniConcept(2, 'b')">Semua baris di tbl_transaksi</button>
+              </div>
+              <div id="mini-fb-2" style="margin-top: var(--space-sm);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ============================================================ -->
+    <!-- SUB-BAB 2: PERINTAH SQL DASAR -->
+    <!-- ============================================================ -->
+    <section id="subbab-2" class="section-open section-accent-red reveal">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker">SUB-BAB 02 • PERINTAH SQL DASAR</span>
+          <h2 class="section-title">Berbicara dengan Basis Data via Structured Query Language</h2>
+        </div>
+        <button type="button" id="btn-complete-bab2" onclick="toggleSubbabComplete('bab2')">
+          <i data-lucide="check-square" aria-hidden="true"></i>
+          <span>Tandai Sub-bab 2 Selesai</span>
+        </button>
+      </div>
+
+      <div class="asymmetric-2col-rev">
+        <div class="code-console" aria-label="Contoh sintaks DDL SQL">
+          <div style="color: var(--code-kw); margin-bottom: var(--space-xs);">-- Contoh DDL: Mendefinisikan Struktur Tabel</div>
+          <pre style="margin:0; white-space: pre-wrap;"><span class="code-kw">CREATE TABLE</span> produk (
+  id <span class="code-kw">INT PRIMARY KEY</span>,
+  nama <span class="code-kw">VARCHAR</span>(<span class="code-num">60</span>) <span class="code-kw">NOT NULL</span>,
+  kategori <span class="code-kw">VARCHAR</span>(<span class="code-num">30</span>),
+  stok <span class="code-kw">INT DEFAULT</span> <span class="code-num">0</span>,
+  harga <span class="code-kw">INT</span>,
+  kondisi <span class="code-kw">VARCHAR</span>(<span class="code-num">20</span>)
+);</pre>
+        </div>
+
+        <div>
+          <p>
+            <strong>SQL (Structured Query Language)</strong> adalah bahasa standar untuk mendefinisikan struktur dan mengambil informasi dari basis data relasional. Pada tingkat dasar, dua kelompok perintah yang wajib dikuasai siswa SMK adalah <strong>DDL</strong> dan <strong>DQL</strong>.
+          </p>
+          <div class="table-wrap" style="margin-top: var(--space-md);">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kelompok</th>
+                  <th>Perintah Utama</th>
+                  <th>Fungsi Praktis</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>DDL</strong><br><small>Data Definition</small></td>
+                  <td class="mono">CREATE, ALTER, DROP</td>
+                  <td>Membuat, mengubah kolom, atau menghapus struktur tabel.</td>
+                </tr>
+                <tr>
+                  <td><strong>DQL</strong><br><small>Data Query</small></td>
+                  <td class="mono">SELECT ... FROM</td>
+                  <td>Mengambil kolom tertentu atau semua kolom (<code class="inline-code">*</code>) dari tabel.</td>
+                </tr>
+                <tr>
+                  <td><strong>Penyaring</strong></td>
+                  <td class="mono">WHERE, ORDER BY, LIMIT</td>
+                  <td>Menyaring kondisi (<code class="inline-code">=, &lt;, &gt;, LIKE</code>), mengurutkan (<code class="inline-code">ASC/DESC</code>), dan membatasi jumlah baris.</td>
+                </tr>
+                <tr>
+                  <td><strong>Agregasi</strong></td>
+                  <td class="mono">COUNT, SUM, AVG, GROUP BY</td>
+                  <td>Menghitung total baris, menjumlahkan stok/omzet, atau mencari rata-rata per kelompok.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB INTERAKTIF 2: SQL SANDBOX & 4 MISI TANTANGAN -->
+      <div class="block">
+        <div class="progress-header" style="margin-bottom: var(--space-md);">
+          <div>
+            <span class="kicker kicker-yellow">LAB INTERAKTIF 02 • SQL SANDBOX &amp; MISI TANTANGAN</span>
+            <h3>Tulis &amp; Jalankan Perintah SQL pada Tabel <code class="inline-code">produk</code> Lab SMK</h3>
+          </div>
+          <span class="tag tag-black" id="sql-mission-counter">0 / 4 MISI SELESAI</span>
+        </div>
+
+        <div class="asymmetric-2col">
+          <div style="display: grid; gap: var(--space-md);">
+            <div>
+              <div class="kicker" style="margin-bottom: var(--space-xs);">KLIK PRESET UNTUK BELAJAR POLA QUERY</div>
+              <div class="btn-row">
+                <button type="button" onclick="loadSqlPreset(1)">Semua Produk</button>
+                <button type="button" onclick="loadSqlPreset(2)">Stok Kritis (&lt; 10)</button>
+                <button type="button" onclick="loadSqlPreset(3)">Kategori Jaringan</button>
+                <button type="button" onclick="loadSqlPreset(4)">Hitung Total &amp; SUM</button>
+                <button type="button" onclick="loadSqlPreset(5)">GROUP BY Kategori</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="sql-editor">Editor Kueri SQL (Tabel tersedia: produk)</label>
+              <textarea id="sql-editor" class="sql-textarea">SELECT id, nama, kategori, stok, harga, kondisi FROM produk ORDER BY stok ASC;</textarea>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn-primary" onclick="runSqlSandbox()">
+                <i data-lucide="play" aria-hidden="true"></i>
+                <span>Jalankan Query</span>
+              </button>
+              <button type="button" onclick="clearSqlEditor()">
+                <i data-lucide="eraser" aria-hidden="true"></i>
+                <span>Bersihkan Editor</span>
+              </button>
+            </div>
+
+            <div>
+              <div style="font-family: var(--font-label); font-size: var(--label-size); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: var(--space-xs);">
+                Alur Eksekusi Mesin SQL (Mindful Execution Trace):
+              </div>
+              <div class="trace-steps" id="sql-trace-steps">
+                <span class="trace-chip is-used">1. FROM produk</span>
+                <span class="trace-chip">2. WHERE</span>
+                <span class="trace-chip">3. GROUP BY</span>
+                <span class="trace-chip is-used">4. SELECT</span>
+                <span class="trace-chip is-used">5. ORDER BY</span>
+                <span class="trace-chip">6. LIMIT</span>
+              </div>
+            </div>
+
+            <div id="sql-feedback-msg"></div>
+
+            <div class="table-wrap" id="sql-result-wrap">
+              <table id="sql-result-table">
+                <thead></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 4 Misi Tantangan Joyful -->
+          <aside class="block-flat" style="display: grid; gap: var(--space-sm);">
+            <div class="kicker kicker-blue">4 MISI TANTANGAN JOYFUL</div>
+            <p style="font-size: 0.92rem;">Tulis kueri SQL di editor lalu klik <strong>Jalankan Query</strong> untuk menuntaskan keempat misi berikut:</p>
+
+            <div class="block-flat" style="background: var(--background);" id="mission-card-m1">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+                <strong>Misi 1: Cek Stok Menipis</strong>
+                <span class="tag" id="mission-badge-m1">BELUM</span>
+              </div>
+              <p style="font-size:0.88rem; margin-top:var(--space-xs);">Tampilkan seluruh data dari tabel <code class="inline-code">produk</code> yang memiliki <code class="inline-code">stok &lt;= 5</code>.</p>
+            </div>
+
+            <div class="block-flat" style="background: var(--background);" id="mission-card-m2">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+                <strong>Misi 2: Urutkan Harga Komponen</strong>
+                <span class="tag" id="mission-badge-m2">BELUM</span>
+              </div>
+              <p style="font-size:0.88rem; margin-top:var(--space-xs);">Tampilkan kolom <code class="inline-code">nama, harga</code> dengan <code class="inline-code">kategori = 'Komponen'</code>, urutkan dari termurah (<code class="inline-code">ORDER BY harga ASC</code>).</p>
+            </div>
+
+            <div class="block-flat" style="background: var(--background);" id="mission-card-m3">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+                <strong>Misi 3: Agregasi Total Stok</strong>
+                <span class="tag" id="mission-badge-m3">BELUM</span>
+              </div>
+              <p style="font-size:0.88rem; margin-top:var(--space-xs);">Hitung total stok seluruh barang memakai <code class="inline-code">SELECT SUM(stok) FROM produk</code>.</p>
+            </div>
+
+            <div class="block-flat" style="background: var(--background);" id="mission-card-m4">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+                <strong>Misi 4: Audit Kondisi Perangkat</strong>
+                <span class="tag" id="mission-badge-m4">BELUM</span>
+              </div>
+              <p style="font-size:0.88rem; margin-top:var(--space-xs);">Tampilkan <code class="inline-code">nama, kondisi</code> untuk barang dengan <code class="inline-code">kondisi = 'Perlu Servis'</code>.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ============================================================ -->
+    <!-- SUB-BAB 3: PENGOLAHAN DATA MENENGAH DENGAN CRUD -->
+    <!-- ============================================================ -->
+    <section id="subbab-3" class="section-open section-accent-yellow reveal">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker kicker-yellow">SUB-BAB 03 • PENGOLAHAN DATA CRUD</span>
+          <h2 class="section-title">Mengelola Siklus Hidup Data: Create, Read, Update, dan Delete</h2>
+        </div>
+        <button type="button" id="btn-complete-bab3" onclick="toggleSubbabComplete('bab3')">
+          <i data-lucide="check-square" aria-hidden="true"></i>
+          <span>Tandai Sub-bab 3 Selesai</span>
+        </button>
+      </div>
+
+      <div class="card-grid">
+        <div class="block">
+          <div class="kicker kicker-blue">C — CREATE (INSERT)</div>
+          <h3>Menambah Rekaman Baru</h3>
+          <p>Digunakan saat kasir mendaftarkan produk baru atau petugas lab mencatat perangkat yang baru dibeli.</p>
+          <div class="code-console" style="margin-top: var(--space-sm); font-size: 0.8rem;">
+            <span class="code-kw">INSERT INTO</span> inventaris (kode, nama, kategori, stok, kondisi)<br>
+            <span class="code-kw">VALUES</span> (<span class="code-str">'INV-06'</span>, <span class="code-str">'Tang Crimping'</span>, <span class="code-str">'Jaringan'</span>, <span class="code-num">8</span>, <span class="code-str">'Baik'</span>);
+          </div>
+        </div>
+        <div class="block">
+          <div class="kicker">R — READ (SELECT)</div>
+          <h3>Membaca &amp; Memfilter</h3>
+          <p>Menampilkan daftar barang kepada pengguna, sering dipadukan dengan kata kunci pencarian (<code class="inline-code">LIKE</code>) dan filter kategori.</p>
+          <div class="code-console" style="margin-top: var(--space-sm); font-size: 0.8rem;">
+            <span class="code-kw">SELECT</span> * <span class="code-kw">FROM</span> inventaris<br>
+            <span class="code-kw">WHERE</span> kategori = <span class="code-str">'Jaringan'</span> <span class="code-kw">AND</span> nama <span class="code-kw">LIKE</span> <span class="code-str">'%Router%'</span>;
+          </div>
+        </div>
+        <div class="block">
+          <div class="kicker kicker-yellow">U — UPDATE</div>
+          <h3>Memperbarui Nilai Data</h3>
+          <p>Mengubah jumlah stok setelah peminjaman atau memperbarui status kondisi perangkat yang selesai diservis.</p>
+          <div class="code-console" style="margin-top: var(--space-sm); font-size: 0.8rem;">
+            <span class="code-kw">UPDATE</span> inventaris<br>
+            <span class="code-kw">SET</span> stok = <span class="code-num">12</span>, kondisi = <span class="code-str">'Baik'</span><br>
+            <span class="code-kw">WHERE</span> kode = <span class="code-str">'INV-02'</span>;
+          </div>
+        </div>
+        <div class="block">
+          <div class="kicker" style="background: var(--error); color: var(--on-error);">D — DELETE</div>
+          <h3>Menghapus Baris Terpilih</h3>
+          <p>Menghapus data usang secara permanen. Wajib mengunci baris target menggunakan <code class="inline-code">WHERE</code> pada Primary Key.</p>
+          <div class="code-console" style="margin-top: var(--space-sm); font-size: 0.8rem;">
+            <span class="code-kw">DELETE FROM</span> inventaris<br>
+            <span class="code-kw">WHERE</span> kode = <span class="code-str">'INV-04'</span>;
+          </div>
+        </div>
+      </div>
+
+      <div class="mindful-note mindful-note-danger">
+        <div class="mindful-note-label">
+          <i data-lucide="alert-triangle" aria-hidden="true"></i>
+          <span>Peringatan Mindful: Bahaya Fatal Lupa Klausa WHERE</span>
+        </div>
+        <p>Jika seorang developer menjalankan <code class="inline-code">UPDATE inventaris SET stok = 0;</code> atau <code class="inline-code">DELETE FROM inventaris;</code> tanpa klausa <code class="inline-code">WHERE</code>, database akan mengeksekusinya pada <strong>SELURUH BARIS</strong> sekaligus! Selalu periksa target <code class="inline-code">WHERE</code> dengan perintah <code class="inline-code">SELECT</code> terlebih dahulu sebelum mengubah atau menghapus data produksi.</p>
+      </div>
+
+      <!-- LAB INTERAKTIF 3: SIMULATOR CRUD INVENTARIS LAB SMK + SQL LIVE LOG -->
+      <div class="block">
+        <div class="progress-header" style="margin-bottom: var(--space-md);">
+          <div>
+            <span class="kicker kicker-blue">LAB INTERAKTIF 03 • SIMULATOR APLIKASI CRUD INVENTARIS LAB SMK</span>
+            <h3>Kelola Data lewat Form &amp; Amati Perintah SQL yang Berjalan di Balik Layar</h3>
+          </div>
+          <button type="button" id="btn-reset-crud" onclick="resetCrudData(this)">
+            <i data-lucide="refresh-cw" aria-hidden="true"></i>
+            <span>Reset Inventaris Awal</span>
+          </button>
+        </div>
+
+        <div class="asymmetric-2col-rev">
+          <!-- Kolom Form (Create / Update / Search / Danger Demo) -->
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="block-flat" style="background: var(--background);">
+              <h4 id="crud-form-title" style="margin-bottom: var(--space-sm);">Tambah Data Baru (CREATE)</h4>
+              <div style="display: grid; gap: var(--space-sm);">
+                <div class="field-group">
+                  <label for="crud-nama">Nama Perangkat</label>
+                  <input type="text" id="crud-nama" placeholder="Contoh: Switch 24 Port">
+                </div>
+                <div class="form-grid">
+                  <div class="field-group">
+                    <label for="crud-kategori">Kategori</label>
+                    <select id="crud-kategori">
+                      <option value="Jaringan">Jaringan</option>
+                      <option value="Perangkat Keras">Perangkat Keras</option>
+                      <option value="Komponen">Komponen</option>
+                      <option value="Aksesoris">Aksesoris</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label for="crud-stok">Jumlah Stok</label>
+                    <input type="number" id="crud-stok" min="0" value="5">
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="crud-kondisi">Kondisi</label>
+                  <select id="crud-kondisi">
+                    <option value="Baik">Baik</option>
+                    <option value="Perlu Servis">Perlu Servis</option>
+                    <option value="Rusak">Rusak</option>
+                  </select>
+                </div>
+                <div id="crud-form-msg"></div>
+                <div class="btn-row">
+                  <button type="button" class="btn-primary" id="btn-crud-submit" onclick="submitCrudForm()">
+                    <i data-lucide="plus-circle" aria-hidden="true"></i>
+                    <span>Simpan Data (INSERT)</span>
+                  </button>
+                  <button type="button" id="btn-crud-cancel" onclick="cancelCrudEdit()" style="display:none;">
+                    <span>Batal Edit</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Read / Filter -->
+            <div class="block-flat" style="background: var(--background);">
+              <h4 style="margin-bottom: var(--space-sm);">Cari &amp; Saring Data (READ)</h4>
+              <div class="form-grid">
+                <div class="field-group">
+                  <label for="crud-search">Cari Nama / Kode</label>
+                  <input type="text" id="crud-search" oninput="renderCrudTable(true)" placeholder="Ketik kata kunci...">
+                </div>
+                <div class="field-group">
+                  <label for="crud-filter-kat">Filter Kategori</label>
+                  <select id="crud-filter-kat" onchange="renderCrudTable(true)">
+                    <option value="SEMUA">Semua Kategori</option>
+                    <option value="Jaringan">Jaringan</option>
+                    <option value="Perangkat Keras">Perangkat Keras</option>
+                    <option value="Komponen">Komponen</option>
+                    <option value="Aksesoris">Aksesoris</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Simulasi Lupa WHERE -->
+            <div class="block-flat" style="background: var(--error-bg); border-color: var(--error);">
+              <h4 style="color: var(--error); margin-bottom: var(--space-xs);">Simulasi Edukatif: Lupa Klausa WHERE</h4>
+              <p style="font-size: 0.88rem; margin-bottom: var(--space-sm);">Lihat apa yang terjadi jika <code class="inline-code">DELETE FROM inventaris;</code> dijalankan tanpa <code class="inline-code">WHERE</code> (mode pratinjau aman).</p>
+              <button type="button" class="btn-danger" id="btn-danger-preview" onclick="toggleDangerPreview()">
+                <i data-lucide="shield-alert" aria-hidden="true"></i>
+                <span>Simulasi DELETE Tanpa WHERE</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Kolom Tabel Live + Log SQL -->
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Kode</th>
+                    <th>Nama Perangkat</th>
+                    <th>Kategori</th>
+                    <th class="num">Stok</th>
+                    <th>Kondisi</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="crud-table-body"></tbody>
+              </table>
+            </div>
+
+            <div>
+              <div style="font-family: var(--font-label); font-size: var(--label-size); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: var(--space-xs);">
+                Log Perintah SQL Real-Time (Dihasilkan dari Aksimu):
+              </div>
+              <div class="code-console" id="crud-sql-log" style="min-height: 112px;">
+                <span class="code-kw">SELECT</span> * <span class="code-kw">FROM</span> inventaris <span class="code-kw">ORDER BY</span> kode <span class="code-kw">ASC</span>;
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ============================================================ -->
+    <!-- SUB-BAB 4: MEMBUAT APLIKASI PENGOLAH DATA EXCEL -->
+    <!-- ============================================================ -->
+    <section id="subbab-4" class="section-open section-accent-black reveal">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker">SUB-BAB 04 • APLIKASI PENGOLAH DATA EXCEL</span>
+          <h2 class="section-title">Merancang Aplikasi Pengolah Data &amp; Analisis Otomatis di Excel</h2>
+        </div>
+        <button type="button" id="btn-complete-bab4" onclick="toggleSubbabComplete('bab4')">
+          <i data-lucide="check-square" aria-hidden="true"></i>
+          <span>Tandai Sub-bab 4 Selesai</span>
+        </button>
+      </div>
+
+      <div class="asymmetric-2col">
+        <div>
+          <p>
+            Di dunia kerja perkantoran, ritel, maupun bengkel jasa, data dari basis data sering diekspor ke dalam aplikasi spreadsheet (seperti Microsoft Excel atau LibreOffice Calc) untuk dihitung cepat, dibuatkan laporan, dan divisualisasikan. Agar spreadsheet berfungsi sebagai <strong>aplikasi pengolah data</strong>—bukan sekadar kalkulator manual—kamu harus memisahkan kolom input dari kolom rumus otomatis.
+          </p>
+          <p>
+            Setiap sel diidentifikasi oleh koordinat kolom huruf dan baris angka (misal <code class="inline-code">D2</code>), dan kumpulan sel disebut <em>Range</em> (misal <code class="inline-code">F2:F6</code>). Setiap rumus wajib diawali tanda sama dengan (<code class="inline-code">=</code>).
+          </p>
+        </div>
+        <div class="block">
+          <div class="kicker kicker-yellow">6 FUNGSI ESENSIAL EXCEL</div>
+          <ul style="margin: var(--space-xs) 0 0 var(--space-md); padding: 0; font-size: 0.9375rem;">
+            <li><code class="inline-code">=SUM(F2:F6)</code> &rarr; Menjumlahkan seluruh nilai pada rentang sel.</li>
+            <li><code class="inline-code">=AVERAGE(E2:E6)</code> &rarr; Menghitung nilai rata-rata.</li>
+            <li><code class="inline-code">=COUNTIF(C2:C6,"ATK")</code> &rarr; Menghitung banyaknya sel yang memenuhi kriteria.</li>
+            <li><code class="inline-code">=SUMIF(C2:C6,"ATK",F2:F6)</code> &rarr; Menjumlahkan nilai berdasarkan kriteria kategori.</li>
+            <li><code class="inline-code">=IF(E2>=20,"Laris","Normal")</code> &rarr; Pengambilan keputusan logika otomatis.</li>
+            <li><code class="inline-code">=VLOOKUP(kunci, tabel, kolom, FALSE)</code> &rarr; Mencari data otomatis dari tabel referensi, konsepnya mirip <em>Foreign Key</em> di basis data!</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- LAB INTERAKTIF 4: MINI-APP SPREADSHEET EXCEL & VLOOKUP -->
+      <div class="block">
+        <div class="progress-header" style="margin-bottom: var(--space-md);">
+          <div>
+            <span class="kicker kicker-blue">LAB INTERAKTIF 04 • MINI-APP SPREADSHEET REKAP PENJUALAN KOPERASI SMK</span>
+            <h3>Klik Sel, Ubah Jumlah Terjual atau Rumus di Formula Bar, lalu Lihat Grafik Bergerak Real-Time</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-blue" onclick="exportExcelCsv()">
+              <i data-lucide="download" aria-hidden="true"></i>
+              <span>Unduh CSV untuk Excel</span>
+            </button>
+            <button type="button" onclick="resetSpreadsheet(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span>Reset Tabel</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Formula Bar -->
+        <div class="excel-toolbar">
+          <div class="field-group">
+            <label for="excel-cell-ref">Sel Aktif</label>
+            <input type="text" id="excel-cell-ref" value="F2" readonly style="font-family: var(--font-mono); font-weight:700; text-align:center;">
+          </div>
+          <div class="field-group">
+            <label for="excel-formula-input">Formula Bar (Ketik angka, teks, atau rumus diawali = lalu tekan Terapkan)</label>
+            <input type="text" id="excel-formula-input" value="=D2*E2" style="font-family: var(--font-mono);">
+          </div>
+          <button type="button" class="btn-primary" onclick="applyCellEdit()">
+            <i data-lucide="check" aria-hidden="true"></i>
+            <span>Terapkan</span>
+          </button>
+        </div>
+
+        <div id="excel-feedback" style="margin-top: var(--space-sm);"></div>
+
+        <!-- Spreadsheet Grid -->
+        <div class="excel-grid-wrap" style="margin-top: var(--space-sm);">
+          <table class="excel-table" id="excel-grid-table">
+            <thead>
+              <tr>
+                <th class="col-hdr">#</th>
+                <th class="col-hdr">A</th>
+                <th class="col-hdr">B</th>
+                <th class="col-hdr">C</th>
+                <th class="col-hdr">D</th>
+                <th class="col-hdr">E</th>
+                <th class="col-hdr">F</th>
+                <th class="col-hdr">G</th>
+              </tr>
+            </thead>
+            <tbody id="excel-grid-body"></tbody>
+          </table>
+        </div>
+
+        <!-- Ringkasan Rumus Analisis + KPI + Grafik Live -->
+        <div class="asymmetric-2col" style="margin-top: var(--space-lg);">
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="kpi-grid" id="excel-kpi-grid">
+              <div class="kpi-tile">
+                <div class="kpi-label">Total Omzet =SUM(F2:F6)</div>
+                <div class="kpi-val" id="kpi-total-omzet">Rp0</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-label">Rata-rata Terjual =AVERAGE(E2:E6)</div>
+                <div class="kpi-val" id="kpi-avg-qty">0</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-label">Produk ATK =COUNTIF(C2:C6,"ATK")</div>
+                <div class="kpi-val" id="kpi-count-atk">0</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-label">Omzet Konsumsi =SUMIF(...)</div>
+                <div class="kpi-val" id="kpi-sum-konsumsi">Rp0</div>
+              </div>
+            </div>
+
+            <!-- Simulator VLOOKUP -->
+            <div class="block-flat" style="background: var(--background);">
+              <div class="kicker kicker-yellow">SIMULATOR FUNGSI VLOOKUP</div>
+              <p style="font-size: 0.9rem; margin-bottom: var(--space-sm);">Pilih Kode Produk untuk melihat bagaimana <code class="inline-code">VLOOKUP</code> mengambil Nama dan Harga otomatis dari tabel:</p>
+              <div class="form-grid">
+                <div class="field-group">
+                  <label for="vlookup-key">Kunci Pencarian (Kode)</label>
+                  <select id="vlookup-key" onchange="updateVlookupSim()">
+                    <option value="BRG-01">BRG-01</option>
+                    <option value="BRG-02">BRG-02</option>
+                    <option value="BRG-03">BRG-03</option>
+                    <option value="BRG-04">BRG-04</option>
+                    <option value="BRG-05">BRG-05</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="vlookup-col">Indeks Kolom</label>
+                  <select id="vlookup-col" onchange="updateVlookupSim()">
+                    <option value="2">2 (Nama Produk)</option>
+                    <option value="3">3 (Kategori)</option>
+                    <option value="4" selected>4 (Harga Satuan)</option>
+                    <option value="6">6 (Subtotal)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="code-console" id="vlookup-output" style="margin-top: var(--space-sm); font-size: 0.85rem;"></div>
+            </div>
+          </div>
+
+          <!-- Grafik Batang SVG Live -->
+          <div class="chart-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs); margin-bottom: var(--space-sm);">
+              <div>
+                <div class="kicker" style="margin-bottom:0;">VISUALISASI DATA OTOMATIS</div>
+                <h4 style="margin-top:var(--space-xs);">Perbandingan Subtotal Omzet per Produk (Rp)</h4>
+              </div>
+              <span class="mono" style="font-size:0.78rem; color:var(--on-surface-variant);">Update Live dari Kolom F</span>
+            </div>
+            <div id="excel-chart-container" style="min-height: 210px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ============================================================ -->
+    <!-- ASESMEN FORMATIF & REFLEKSI PEMBELAJARAN MENDALAM -->
+    <!-- ============================================================ -->
+    <section id="asesmen" class="section-open section-accent-blue reveal">
+      <div>
+        <span class="kicker kicker-blue">EVALUASI &amp; REFLEKSI • PEMBELAJARAN MENDALAM</span>
+        <h2 class="section-title">Uji Pemahaman Kasus Industri SMK &amp; Jurnal Refleksi Diri</h2>
+      </div>
+
+      <div class="asymmetric-2col">
+        <!-- 6 Soal HOTS -->
+        <div style="display: grid; gap: var(--space-md);" id="quiz-container"></div>
+
+        <!-- Panel Skor & Refleksi 3 Pilar -->
+        <aside style="display: grid; gap: var(--space-lg);">
+          <div class="block block-yellow">
+            <div class="kicker">RINGKASAN HASIL EVALUASI</div>
+            <div class="kpi-val" id="quiz-final-score" style="font-size: 2.5rem;">0 / 100</div>
+            <p id="quiz-final-desc" style="margin-top: var(--space-xs);">Jawab semua 6 soal di samping untuk melihat tingkat penguasaanmu pada BAB 4 Analisis Data.</p>
+          </div>
+
+          <div class="block" style="display: grid; gap: var(--space-md);">
+            <div>
+              <span class="kicker kicker-blue">JURNAL REFLEKSI PEMBELAJARAN MENDALAM</span>
+              <h3>Tulis Kesimpulan Belajarmu</h3>
+            </div>
+
+            <div class="field-group">
+              <label for="refl-mindful">1. Mindful (Kesadaran Proses): Hal kritis apa yang wajib dijaga agar data tidak rusak?</label>
+              <textarea id="refl-mindful" rows="2" placeholder="Contoh: Selalu mengecek klausa WHERE sebelum UPDATE atau DELETE..."></textarea>
+            </div>
+
+            <div class="field-group">
+              <label for="refl-meaningful">2. Meaningful (Makna untuk Karier SMK): Bagaimana SQL, CRUD, dan Excel terpakai di dunia kerja nanti?</label>
+              <textarea id="refl-meaningful" rows="2" placeholder="Contoh: Membantu saya saat PKL mengelola stok gudang atau kasir..."></textarea>
+            </div>
+
+            <div class="field-group">
+              <label for="refl-joyful">3. Joyful (Pengalaman Eksperimen): Bagian praktik mana yang paling menarik bagimu?</label>
+              <textarea id="refl-joyful" rows="2" placeholder="Contoh: Menjalankan query SQL langsung dan melihat grafik Excel bergerak..."></textarea>
+            </div>
+
+            <div id="refl-save-msg"></div>
+
+            <div class="btn-row">
+              <button type="button" class="btn-primary" onclick="saveReflection()">
+                <i data-lucide="save" aria-hidden="true"></i>
+                <span>Simpan Jurnal Refleksi</span>
+              </button>
+              <button type="button" class="btn-blue" onclick="downloadLearningSummary()">
+                <i data-lucide="file-text" aria-hidden="true"></i>
+                <span>Unduh Rangkuman (.TXT)</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- FOOTER / SUMBER KURIKULUM -->
+    <footer style="border-top: var(--rule-heavy); padding-top: var(--space-lg); padding-bottom: var(--space-2xl); display: grid; gap: var(--space-sm);">
+      <div class="kicker">SUMBER RUJUKAN KURIKULUM &amp; PEDAGOGI</div>
+      <p style="font-size: 0.9rem; color: var(--on-surface-variant); max-width: 78ch;">
+        Materi disusun selaras dengan Permendikdasmen Nomor 13 Tahun 2025 tentang Struktur Kurikulum Mata Pelajaran Pilihan Koding dan Kecerdasan Artifisial (KKA), Keputusan Kepala BSKAP Nomor 46 Tahun 2025 tentang Capaian Pembelajaran Fase E Kelas 10 SMK (Elemen 3.4 Analisis Data), Modul Ajar KKA Fase E Ruang GTK Kemendikdasmen, serta kerangka Alur Tujuan Pembelajaran (ATP) berbasis Pembelajaran Mendalam (<em>Mindful, Meaningful, and Joyful Learning</em>).
+      </p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ================================================================
+       DATA & STATE INISIALISASI
+       ================================================================ */
+    const SCHEMA_DOCS = {
+      'tbl_kategori.id_kategori': {
+        tone: 'warn',
+        text: `<strong>tbl_kategori.id_kategori (Primary Key):</strong> Pengenal unik untuk tiap kategori barang. Menjadi acuan (parent) bagi kolom <code class="inline-code">id_kategori</code> di <code class="inline-code">tbl_produk</code> dalam relasi 1-to-Many.`
+      },
+      'tbl_kategori.nama_kategori': {
+        tone: 'warn',
+        text: `<strong>tbl_kategori.nama_kategori:</strong> Menyimpan nama kategori seperti <em>Alat Tulis Kantor</em> atau <em>Makanan Ringan</em> cukup satu kali di tabel kategori agar tidak diulang ribuan kali di tabel produk.`
+      },
+      'tbl_kategori.rak_simpan': {
+        tone: 'warn',
+        text: `<strong>tbl_kategori.rak_simpan:</strong> Lokasi fisik penyimpanan di koperasi sekolah (misal <em>Rak A1</em>). Atribut pendukung milik entitas kategori.`
+      },
+      'tbl_produk.id_produk': {
+        tone: 'warn',
+        text: `<strong>tbl_produk.id_produk (Primary Key):</strong> Identitas unik setiap produk. Dirujuk sebagai Foreign Key oleh tabel transaksi penjualan.`
+      },
+      'tbl_produk.id_kategori': {
+        tone: 'ok',
+        text: `<strong>tbl_produk.id_kategori (Foreign Key):</strong> Mengaitkan produk dengan satu kategori pada <code class="inline-code">tbl_kategori</code>. Mencegah salah ketik nama kategori (integritas referensial).`
+      },
+      'tbl_produk.nama_produk': {
+        tone: 'warn',
+        text: `<strong>tbl_produk.nama_produk:</strong> Atribut teks dengan panjang hingga 50 karakter untuk menyimpan nama produk koperasi.`
+      },
+      'tbl_produk.harga_satuan': {
+        tone: 'warn',
+        text: `<strong>tbl_produk.harga_satuan:</strong> Tipe data <code class="inline-code">INT</code> sehingga bisa dihitung dengan operasi aritmetika (perkalian, penjumlahan, rata-rata).`
+      },
+      'tbl_transaksi.id_trx': {
+        tone: 'warn',
+        text: `<strong>tbl_transaksi.id_trx (Primary Key):</strong> Nomor bukti transaksi unik setiap kali terjadi pembelian di koperasi SMK.`
+      },
+      'tbl_transaksi.id_produk': {
+        tone: 'ok',
+        text: `<strong>tbl_transaksi.id_produk (Foreign Key):</strong> Menautkan baris transaksi ke baris yang tepat di <code class="inline-code">tbl_produk</code> agar harga &amp; nama produk selalu akurat.`
+      },
+      'tbl_transaksi.qty': {
+        tone: 'warn',
+        text: `<strong>tbl_transaksi.qty:</strong> Jumlah unit barang yang dibeli dalam transaksi tersebut.`
+      },
+      'tbl_transaksi.tgl_trx': {
+        tone: 'warn',
+        text: `<strong>tbl_transaksi.tgl_trx:</strong> Tipe data <code class="inline-code">DATE</code> (YYYY-MM-DD) agar mudah disaring berdasarkan hari atau bulan laporan.`
+      }
+    };
+
+    const TRX_TRACE_DATA = {
+      101: {
+        produk: `Pulpen Gel Hitam`,
+        kodeProduk: `P02`,
+        harga: 4000,
+        qty: 3,
+        kodeKat: `K01`,
+        kategori: `Alat Tulis Kantor`,
+        rak: `Rak A1`
+      },
+      102: {
+        produk: `Teh Kotak Melati`,
+        kodeProduk: `P03`,
+        harga: 5000,
+        qty: 2,
+        kodeKat: `K02`,
+        kategori: `Konsumsi &amp; Minuman`,
+        rak: `Kulkas B2`
+      },
+      103: {
+        produk: `Buku Tulis 58 Lbr`,
+        kodeProduk: `P01`,
+        harga: 6500,
+        qty: 5,
+        kodeKat: `K01`,
+        kategori: `Alat Tulis Kantor`,
+        rak: `Rak A1`
+      }
+    };
+
+    const SQL_PRODUK_DATA = [
+      { id: 1, nama: `MikroTik RB750Gr3`, kategori: `Jaringan`, stok: 4, harga: 920000, kondisi: `Baik` },
+      { id: 2, nama: `Kabel UTP Cat6 (Box)`, kategori: `Jaringan`, stok: 12, harga: 1250000, kondisi: `Baik` },
+      { id: 3, nama: `Tang Crimping RJ45`, kategori: `Jaringan`, stok: 3, harga: 145000, kondisi: `Perlu Servis` },
+      { id: 4, nama: `Arduino Uno R3`, kategori: `Komponen`, stok: 18, harga: 115000, kondisi: `Baik` },
+      { id: 5, nama: `Sensor Ultrasonik`, kategori: `Komponen`, stok: 25, harga: 28000, kondisi: `Baik` },
+      { id: 6, nama: `Multimeter Digital`, kategori: `Komponen`, stok: 5, harga: 185000, kondisi: `Perlu Servis` },
+      { id: 7, nama: `SSD NVMe 256GB`, kategori: `Perangkat Keras`, stok: 9, harga: 390000, kondisi: `Baik` },
+      { id: 8, nama: `RAM DDR4 8GB`, kategori: `Perangkat Keras`, stok: 14, harga: 320000, kondisi: `Baik` }
+    ];
+
+    const DEFAULT_CRUD_RECORDS = [
+      { kode: `INV-01`, nama: `Router MikroTik hEX`, kategori: `Jaringan`, stok: 6, kondisi: `Baik` },
+      { kode: `INV-02`, nama: `LAN Tester Digital`, kategori: `Jaringan`, stok: 4, kondisi: `Perlu Servis` },
+      { kode: `INV-03`, nama: `ESP32 DevKit Board`, kategori: `Komponen`, stok: 20, kondisi: `Baik` },
+      { kode: `INV-04`, nama: `SSD SATA 240GB`, kategori: `Perangkat Keras`, stok: 11, kondisi: `Baik` },
+      { kode: `INV-05`, nama: `Webcam HD Lab`, kategori: `Aksesoris`, stok: 7, kondisi: `Rusak` }
+    ];
+
+    const DEFAULT_SHEET_DATA = {
+      A1: `Kode`, B1: `Nama Produk`, C1: `Kategori`, D1: `Harga (Rp)`, E1: `Terjual`, F1: `Subtotal (Rp)`, G1: `Status Target`,
+      A2: `BRG-01`, B2: `Buku Tulis 58 Lbr`, C2: `ATK`, D2: `6500`, E2: `32`, F2: `=D2*E2`, G2: `=IF(E2>=20,"Laris","Normal")`,
+      A3: `BRG-02`, B3: `Pulpen Gel Hitam`, C3: `ATK`, D3: `4000`, E3: `45`, F3: `=D3*E3`, G3: `=IF(E3>=20,"Laris","Normal")`,
+      A4: `BRG-03`, B4: `Teh Kotak Melati`, C4: `Konsumsi`, D4: `5000`, E4: `28`, F4: `=D4*E4`, G4: `=IF(E4>=20,"Laris","Normal")`,
+      A5: `BRG-04`, B5: `Roti Cokelat Keju`, C5: `Konsumsi`, D5: `7500`, E5: `15`, F5: `=D5*E5`, G5: `=IF(E5>=20,"Laris","Normal")`,
+      A6: `BRG-05`, B6: `Flashdisk 32GB`, C6: `Elektronik`, D6: `65000`, E6: `6`, F6: `=D6*E6`, G6: `=IF(E6>=20,"Laris","Normal")`,
+      A7: `TOTAL`, B7: `Ringkasan Otomatis`, C7: `=COUNTIF(C2:C6,"ATK")`, D7: `=AVERAGE(D2:D6)`, E7: `=SUM(E2:E6)`, F7: `=SUM(F2:F6)`, G7: `=IF(F7>=800000,"Target Tercapai","Evaluasi")`
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        topic: `Konsep Basis Data`,
+        question: `1. Di sistem informasi bengkel SMK, satu pelanggan dapat membawa lebih dari satu sepeda motor untuk diservis. Kolom apa yang sebaiknya diletakkan di tabel servis agar tidak perlu mengetik ulang alamat dan nomor HP pelanggan?`,
+        options: [
+          `Menyalin seluruh alamat ke tabel servis setiap kali datang`,
+          `Menyimpan Foreign Key id_pelanggan yang merujuk ke Primary Key tabel pelanggan`,
+          `Menjadikan nama_pelanggan sebagai Primary Key di tabel servis`,
+          `Menggabungkan seluruh data bengkel ke satu file teks tanpa kolom`
+        ],
+        correct: 1,
+        explanation: `Foreign Key id_pelanggan menjaga relasi 1-to-Many secara efisien tanpa duplikasi data.`
+      },
+      {
+        id: `q2`,
+        topic: `Perintah SQL Dasar`,
+        question: `2. Manakah perintah SQL yang tepat untuk menampilkan nama dan harga perangkat dari tabel produk dengan kategori 'Jaringan' yang diurutkan dari harga termahal?`,
+        options: [
+          `SELECT nama, harga FROM produk WHERE kategori = 'Jaringan' ORDER BY harga DESC;`,
+          `INSERT nama, harga FROM produk WHERE kategori = 'Jaringan' ORDER BY harga ASC;`,
+          `SELECT * FROM produk GROUP BY harga LIMIT 1;`,
+          `UPDATE produk SET harga DESC WHERE kategori = 'Jaringan';`
+        ],
+        correct: 0,
+        explanation: `SELECT memilih kolom, WHERE menyaring kategori 'Jaringan', dan ORDER BY harga DESC mengurutkan dari nilai terbesar ke terkecil.`
+      },
+      {
+        id: `q3`,
+        topic: `Perintah SQL Dasar (Agregasi)`,
+        question: `3. Kepala Lab ingin mengetahui total unit stok semua barang yang ada di tabel produk dalam satu angka saja. Fungsi SQL manakah yang digunakan?`,
+        options: [
+          `COUNT(nama)`,
+          `AVERAGE(stok)`,
+          `SUM(stok)`,
+          `ORDER BY stok`
+        ],
+        correct: 2,
+        explanation: `SUM(stok) menjumlahkan seluruh nilai numerik pada kolom stok; COUNT menghitung jumlah barisnya.`
+      },
+      {
+        id: `q4`,
+        topic: `CRUD & Integritas Data`,
+        question: `4. Seorang siswa magang menjalankan perintah: DELETE FROM inventaris; tanpa menuliskan klausa WHERE. Apa dampak paling fatal dari perintah tersebut?`,
+        options: [
+          `Hanya baris pertama yang terhapus`,
+          `Seluruh baris data di tabel inventaris akan terhapus`,
+          `Database otomatis membatalkan perintah dan menutup aplikasi`,
+          `Hanya kolom stok yang berubah menjadi angka nol`
+        ],
+        correct: 1,
+        explanation: `Tanpa klausa WHERE sebagai pengunci baris target, DELETE FROM akan menghapus seluruh isi tabel.`
+      },
+      {
+        id: `q5`,
+        topic: `Aplikasi Excel (Fungsi Logika & Kondisi)`,
+        question: `5. Pada aplikasi rekap penjualan Excel, sel C2:C6 berisi kategori barang dan F2:F6 berisi total omzet. Rumus mana yang menghitung total omzet khusus kategori "ATK"?`,
+        options: [
+          `=COUNTIF(C2:C6,"ATK")`,
+          `=SUMIF(C2:C6,"ATK",F2:F6)`,
+          `=IF(C2="ATK",F2,0)`,
+          `=AVERAGE(F2:F6)`
+        ],
+        correct: 1,
+        explanation: `SUMIF(range_kriteria, kriteria, range_jumlah) menjumlahkan nilai pada F2:F6 hanya untuk baris yang kolom C-nya bernilai "ATK".`
+      },
+      {
+        id: `q6`,
+        topic: `Aplikasi Excel (VLOOKUP)`,
+        question: `6. Mengapa penggunaan fungsi =VLOOKUP(A2, TabelMaster!A2:D20, 3, FALSE) di Excel memiliki logika kerja yang mirip dengan relasi Foreign Key di basis data?`,
+        options: [
+          `Karena keduanya menghapus data lama secara otomatis`,
+          `Karena keduanya menggunakan kunci unik di satu tabel untuk menarik informasi akurat dari tabel referensi`,
+          `Karena keduanya hanya bisa dipakai untuk data angka desimal`,
+          `Karena keduanya mengubah warna grafik secara otomatis`
+        ],
+        correct: 1,
+        explanation: `VLOOKUP mencocokkan kunci pencarian (EXACT MATCH = FALSE) terhadap tabel master agar tidak ada salah ketik harga atau nama produk.`
+      }
+    ];
+
+    /* ================================================================
+       STATE APLIKASI
+       ================================================================ */
+    let appState = {
+      completedSubbabs: [],
+      sqlMissionsSolved: [],
+      crudRecords: JSON.parse(JSON.stringify(DEFAULT_CRUD_RECORDS)),
+      crudNextNum: 6,
+      crudEditKode: null,
+      crudDangerPreview: false,
+      sheetCells: Object.assign({}, DEFAULT_SHEET_DATA),
+      selectedExcelCell: `F2`,
+      quizAnswers: {},
+      reflections: {
+        mindful: ``,
+        meaningful: ``,
+        joyful: ``
+      }
+    };
+
+    /* ================================================================
+       PERSISTENCE VIA NOTEBOOK APP API
+       ================================================================ */
+    async function savePersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            completedSubbabs: appState.completedSubbabs,
+            sqlMissionsSolved: appState.sqlMissionsSolved,
+            crudRecords: appState.crudRecords,
+            crudNextNum: appState.crudNextNum,
+            sheetCells: appState.sheetCells,
+            selectedExcelCell: appState.selectedExcelCell,
+            quizAnswers: appState.quizAnswers,
+            reflections: appState.reflections
+          });
+        }
+      } catch (err) {
+        // Diamkan bila berjalan di luar host
+      }
+    }
+
+    async function loadPersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.completedSubbabs)) appState.completedSubbabs = saved.completedSubbabs;
+            if (Array.isArray(saved.sqlMissionsSolved)) appState.sqlMissionsSolved = saved.sqlMissionsSolved;
+            if (Array.isArray(saved.crudRecords) && saved.crudRecords.length > 0) appState.crudRecords = saved.crudRecords;
+            if (typeof saved.crudNextNum === `number`) appState.crudNextNum = saved.crudNextNum;
+            if (saved.sheetCells && typeof saved.sheetCells === `object`) {
+              appState.sheetCells = Object.assign({}, DEFAULT_SHEET_DATA, saved.sheetCells);
+            }
+            if (typeof saved.selectedExcelCell === `string`) appState.selectedExcelCell = saved.selectedExcelCell;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+            if (saved.reflections && typeof saved.reflections === `object`) {
+              appState.reflections = Object.assign({ mindful: ``, meaningful: ``, joyful: `` }, saved.reflections);
+            }
+          }
+        }
+      } catch (err) {
+        // Abaikan bila offline
+      }
+    }
+
+    /* ================================================================
+       PROGRESS & NAVIGASI UMUM
+       ================================================================ */
+    function toggleSubbabComplete(id) {
+      const idx = appState.completedSubbabs.indexOf(id);
+      if (idx === -1) {
+        appState.completedSubbabs.push(id);
+      } else {
+        appState.completedSubbabs.splice(idx, 1);
+      }
+      renderProgressUI();
+      savePersistedState();
+    }
+
+    function renderProgressUI() {
+      const ids = [`bab1`, `bab2`, `bab3`, `bab4`];
+      const count = appState.completedSubbabs.length;
+      const missions = appState.sqlMissionsSolved.length;
+
+      const summaryEl = document.getElementById(`progress-summary-text`);
+      if (summaryEl) {
+        summaryEl.textContent = `${count} dari 4 Sub-bab Diselesaikan • ${missions}/4 Misi SQL`;
+      }
+
+      const pct = Math.round(((count + (missions * 0.25)) / 5) * 100);
+      const cappedPct = Math.min(100, pct);
+      const fillEl = document.getElementById(`progress-fill`);
+      const trackEl = document.getElementById(`progress-track`);
+      if (fillEl) fillEl.style.width = `${cappedPct}%`;
+      if (trackEl) trackEl.setAttribute(`aria-valuenow`, String(cappedPct));
+
+      for (let i = 0; i < ids.length; i++) {
+        const subId = ids[i];
+        const done = appState.completedSubbabs.indexOf(subId) !== -1;
+        const navCard = document.getElementById(`nav-card-${subId}`);
+        const statusLabel = document.getElementById(`status-${subId}`);
+        const btn = document.getElementById(`btn-complete-${subId}`);
+
+        if (navCard) {
+          if (done) navCard.classList.add(`is-done`);
+          else navCard.classList.remove(`is-done`);
+        }
+        if (statusLabel) {
+          statusLabel.textContent = done ? `SELESAI` : `BELUM`;
+        }
+        if (btn) {
+          if (done) {
+            btn.classList.add(`btn-done-active`);
+            btn.innerHTML = `<i data-lucide="check-circle-2" aria-hidden="true"></i><span>Sub-bab Selesai</span>`;
+          } else {
+            btn.classList.remove(`btn-done-active`);
+            btn.innerHTML = `<i data-lucide="check-square" aria-hidden="true"></i><span>Tandai Sub-bab ${i + 1} Selesai</span>`;
+          }
+        }
+      }
+      refreshIcons();
+    }
+
+    function resetAllProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-circle" aria-hidden="true"></i><span>Klik Lagi untuk Reset Semua</span>`;
+        refreshIcons();
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Reset Progres</span>`;
+
+      appState.completedSubbabs = [];
+      appState.sqlMissionsSolved = [];
+      appState.crudRecords = JSON.parse(JSON.stringify(DEFAULT_CRUD_RECORDS));
+      appState.crudNextNum = 6;
+      appState.crudEditKode = null;
+      appState.crudDangerPreview = false;
+      appState.sheetCells = Object.assign({}, DEFAULT_SHEET_DATA);
+      appState.selectedExcelCell = `F2`;
+      appState.quizAnswers = {};
+      appState.reflections = { mindful: ``, meaningful: ``, joyful: `` };
+
+      renderProgressUI();
+      renderMissionBadges();
+      renderCrudTable(false);
+      renderExcelGrid();
+      renderQuiz();
+      restoreReflectionInputs();
+      savePersistedState();
+      refreshIcons();
+    }
+
+    /* ================================================================
+       LAB 1: EKSPLORER SKEMA & RELASI
+       ================================================================ */
+    function inspectSchemaCol(table, col, triggerBtn) {
+      const key = `${table}.${col}`;
+      const info = SCHEMA_DOCS[key];
+      const msgEl = document.getElementById(`schema-inspector-msg`);
+
+      const allBtns = document.querySelectorAll(`.schema-col-btn`);
+      for (let i = 0; i < allBtns.length; i++) {
+        allBtns[i].classList.remove(`is-active`);
+      }
+      if (triggerBtn) {
+        triggerBtn.classList.add(`is-active`);
+      }
+
+      const heads = [`head-tbl-kategori`, `head-tbl-produk`, `head-tbl-transaksi`];
+      for (let h = 0; h < heads.length; h++) {
+        const hel = document.getElementById(heads[h]);
+        if (hel) hel.classList.remove(`is-linked`);
+      }
+      if (col === `id_kategori`) {
+        const h1 = document.getElementById(`head-tbl-kategori`);
+        const h2 = document.getElementById(`head-tbl-produk`);
+        if (h1) h1.classList.add(`is-linked`);
+        if (h2) h2.classList.add(`is-linked`);
+      } else if (col === `id_produk`) {
+        const h2 = document.getElementById(`head-tbl-produk`);
+        const h3 = document.getElementById(`head-tbl-transaksi`);
+        if (h2) h2.classList.add(`is-linked`);
+        if (h3) h3.classList.add(`is-linked`);
+      }
+
+      if (msgEl && info) {
+        msgEl.className = info.tone === `ok` ? `feedback-box feedback-ok` : `feedback-box feedback-warn`;
+        msgEl.innerHTML = `<i data-lucide="info" aria-hidden="true"></i><div>${info.text}</div>`;
+        refreshIcons();
+      }
+    }
+
+    function traceTransaction(trxId, rowEl) {
+      const data = TRX_TRACE_DATA[trxId];
+      const tbody = document.getElementById(`trx-preview-body`);
+      const outEl = document.getElementById(`trx-trace-result`);
+      if (tbody) {
+        const rows = tbody.querySelectorAll(`tr`);
+        for (let i = 0; i < rows.length; i++) {
+          rows[i].classList.remove(`row-selected`);
+        }
+        if (rowEl) {
+          rowEl.classList.add(`row-selected`);
+        }
+      }
+      if (outEl && data) {
+        const total = data.harga * data.qty;
+        outEl.innerHTML = `
+          <div class="kicker kicker-blue">HASIL GABUNGAN RELASI (JOIN)</div>
+          <p><strong>Transaksi #${trxId}</strong> merujuk FK <code class="inline-code">${data.kodeProduk}</code> &rarr; <strong>${data.produk}</strong> (Harga Rp${formatIdr(data.harga)}) &rarr; FK <code class="inline-code">${data.kodeKat}</code> &rarr; Kategori <strong>${data.kategori}</strong> (${data.rak}). Total bayar otomatis: <strong>Rp${formatIdr(total)}</strong>.</p>
+        `;
+      }
+    }
+
+    function checkMiniConcept(qNum, choice) {
+      const fb = document.getElementById(`mini-fb-${qNum}`);
+      if (!fb) return;
+      if (qNum === 1) {
+        if (choice === `a`) {
+          fb.innerHTML = `<div class="feedback-box feedback-ok"><span><strong>Tepat!</strong> Primary Key wajib unik. Gunakan NISN atau ID Siswa yang dijamin berbeda untuk setiap murid.</span></div>`;
+        } else {
+          fb.innerHTML = `<div class="feedback-box feedback-err"><span><strong>Kurang tepat.</strong> Teks bisa disimpan, tetapi nama orang sering kembar sehingga gagal memenuhi syarat unik Primary Key.</span></div>`;
+        }
+      } else if (qNum === 2) {
+        if (choice === `a`) {
+          fb.innerHTML = `<div class="feedback-box feedback-ok"><span><strong>Tepat!</strong> Itulah kekuatan basis data relasional: ubah harga satu kali di tabel master produk, seluruh transaksi baru otomatis mengikuti.</span></div>`;
+        } else {
+          fb.innerHTML = `<div class="feedback-box feedback-err"><span><strong>Kurang tepat.</strong> Jika disimpan relasional dengan Foreign Key, harga cukup diperbarui di 1 baris tabel master <code class="inline-code">tbl_produk</code>.</span></div>`;
+        }
+      }
+    }
+
+    /* ================================================================
+       LAB 2: SQL SANDBOX ENGINE & MISI TANTANGAN
+       ================================================================ */
+    function loadSqlPreset(num) {
+      const ed = document.getElementById(`sql-editor`);
+      if (!ed) return;
+      const presets = {
+        1: `SELECT * FROM produk;`,
+        2: `SELECT nama, stok, harga FROM produk WHERE stok < 10 ORDER BY stok ASC;`,
+        3: `SELECT nama, harga, kondisi FROM produk WHERE kategori = 'Jaringan' ORDER BY harga DESC;`,
+        4: `SELECT COUNT(*) AS total_item, SUM(stok) AS total_stok FROM produk;`,
+        5: `SELECT kategori, COUNT(*) AS jumlah_jenis, AVG(harga) AS rata_harga FROM produk GROUP BY kategori;`
+      };
+      ed.value = presets[num] || presets[1];
+      runSqlSandbox();
+    }
+
+    function clearSqlEditor() {
+      const ed = document.getElementById(`sql-editor`);
+      if (ed) {
+        ed.value = ``;
+        ed.focus();
+      }
+    }
+
+    function parseWhereCondition(row, whereClause) {
+      const trimmed = whereClause.trim();
+      const andParts = trimmed.split(/\s+AND\s+/i);
+      for (let i = 0; i < andParts.length; i++) {
+        const part = andParts[i].trim();
+        const match = part.match(/^([a-zA-Z_][a-zA-Z0-9_]*)\s*(=|!=|<>|<=|>=|<|>|LIKE)\s*(.+)$/i);
+        if (!match) {
+          throw new Error(`Format kondisi WHERE tidak dikenali: "${part}". Gunakan contoh: stok <= 5 atau kategori = 'Komponen'`);
+        }
+        const col = match[1].toLowerCase();
+        const op = match[2].toUpperCase();
+        let valRaw = match[3].trim();
+        if (!(col in row)) {
+          throw new Error(`Kolom "${col}" tidak ditemukan pada tabel produk.`);
+        }
+        const isQuoted = (valRaw.startsWith(`'`) && valRaw.endsWith(`'`)) || (valRaw.startsWith(`"`) && valRaw.endsWith(`"`));
+        const valStr = isQuoted ? valRaw.slice(1, -1) : valRaw;
+        const cellVal = row[col];
+
+        if (op === `LIKE`) {
+          const pattern = valStr.replace(/%/g, `.*`).replace(/_/g, `.`);
+          const re = new RegExp(`^${pattern}$`, `i`);
+          if (!re.test(String(cellVal))) return false;
+        } else if (typeof cellVal === `number` && !isNaN(Number(valStr))) {
+          const numVal = Number(valStr);
+          if (op === `=` && cellVal !== numVal) return false;
+          if ((op === `!=` || op === `<>`) && cellVal === numVal) return false;
+          if (op === `<` && !(cellVal < numVal)) return false;
+          if (op === `>` && !(cellVal > numVal)) return false;
+          if (op === `<=` && !(cellVal <= numVal)) return false;
+          if (op === `>=` && !(cellVal >= numVal)) return false;
+        } else {
+          const left = String(cellVal).toLowerCase();
+          const right = valStr.toLowerCase();
+          if (op === `=` && left !== right) return false;
+          if ((op === `!=` || op === `<>`) && left === right) return false;
+        }
+      }
+      return true;
+    }
+
+    function computeAggField(expr, rows) {
+      const clean = expr.trim();
+      const aliasMatch = clean.match(/^(.+?)\s+AS\s+([a-zA-Z_][a-zA-Z0-9_]*)$/i);
+      const coreExpr = aliasMatch ? aliasMatch[1].trim() : clean;
+      const aliasName = aliasMatch ? aliasMatch[2].trim() : coreExpr;
+
+      const fnMatch = coreExpr.match(/^(COUNT|SUM|AVG|MIN|MAX)\s*\(\s*(\*|[a-zA-Z_][a-zA-Z0-9_]*)\s*\)$/i);
+      if (fnMatch) {
+        const fn = fnMatch[1].toUpperCase();
+        const arg = fnMatch[2].toLowerCase();
+        if (fn === `COUNT`) {
+          return { key: aliasName, val: rows.length, isAgg: true };
+        }
+        const nums = rows.map(function (r) { return Number(r[arg]); }).filter(function (n) { return !isNaN(n); });
+        if (nums.length === 0) return { key: aliasName, val: 0, isAgg: true };
+        let res = 0;
+        if (fn === `SUM`) {
+          res = nums.reduce(function (a, b) { return a + b; }, 0);
+        } else if (fn === `AVG`) {
+          res = Math.round(nums.reduce(function (a, b) { return a + b; }, 0) / nums.length);
+        } else if (fn === `MIN`) {
+          res = Math.min.apply(null, nums);
+        } else if (fn === `MAX`) {
+          res = Math.max.apply(null, nums);
+        }
+        return { key: aliasName, val: res, isAgg: true };
+      }
+      return { key: aliasName, col: coreExpr.toLowerCase(), isAgg: false };
+    }
+
+    function executeMiniSql(rawSql) {
+      const sql = rawSql.replace(/;\s*$/, ``).replace(/\s+/g, ` `).trim();
+      if (!sql) throw new Error(`Editor SQL masih kosong. Ketik perintah SELECT terlebih dahulu.`);
+
+      const m = sql.match(/^SELECT\s+(.+?)\s+FROM\s+([a-zA-Z_][a-zA-Z0-9_]*)(?:\s+WHERE\s+(.+?))?(?:\s+GROUP\s+BY\s+([a-zA-Z_][a-zA-Z0-9_]*))?(?:\s+ORDER\s+BY\s+([a-zA-Z_][a-zA-Z0-9_]*)(?:\s+(ASC|DESC))?)?(?:\s+LIMIT\s+(\d+))?$/i);
+      if (!m) {
+        throw new Error(`Sintaks SQL belum sesuai pola dasar. Contoh: SELECT nama, stok FROM produk WHERE stok <= 5 ORDER BY stok ASC;`);
+      }
+
+      const selectPart = m[1].trim();
+      const tableName = m[2].toLowerCase();
+      const wherePart = m[3] ? m[3].trim() : null;
+      const groupPart = m[4] ? m[4].trim().toLowerCase() : null;
+      const orderCol = m[5] ? m[5].trim().toLowerCase() : null;
+      const orderDir = m[6] ? m[6].trim().toUpperCase() : `ASC`;
+      const limitNum = m[7] ? parseInt(m[7], 10) : null;
+
+      if (tableName !== `produk`) {
+        throw new Error(`Tabel "${tableName}" tidak ada di sandbox ini. Gunakan tabel produk.`);
+      }
+
+      let rows = SQL_PRODUK_DATA.slice();
+      if (wherePart) {
+        rows = rows.filter(function (r) { return parseWhereCondition(r, wherePart); });
+      }
+
+      const selectItems = selectPart === `*`
+        ? [`id`, `nama`, `kategori`, `stok`, `harga`, `kondisi`]
+        : selectPart.split(`,`).map(function (s) { return s.trim(); });
+
+      const hasAgg = selectItems.some(function (s) {
+        return /^(COUNT|SUM|AVG|MIN|MAX)\s*\(/i.test(s);
+      });
+
+      let headers = [];
+      let outRows = [];
+
+      if (groupPart) {
+        const groups = {};
+        for (let i = 0; i < rows.length; i++) {
+          const gVal = String(rows[i][groupPart]);
+          if (!groups[gVal]) groups[gVal] = [];
+          groups[gVal].push(rows[i]);
+        }
+        const gKeys = Object.keys(groups);
+        for (let g = 0; g < gKeys.length; g++) {
+          const gRows = groups[gKeys[g]];
+          const obj = {};
+          for (let s = 0; s < selectItems.length; s++) {
+            const parsed = computeAggField(selectItems[s], gRows);
+            if (g === 0) headers.push(parsed.key);
+            obj[parsed.key] = parsed.isAgg ? parsed.val : gRows[0][parsed.col];
+          }
+          outRows.push(obj);
+        }
+      } else if (hasAgg) {
+        const obj = {};
+        for (let s = 0; s < selectItems.length; s++) {
+          const parsed = computeAggField(selectItems[s], rows);
+          headers.push(parsed.key);
+          obj[parsed.key] = parsed.isAgg ? parsed.val : (rows[0] ? rows[0][parsed.col] : ``);
+        }
+        outRows.push(obj);
+      } else {
+        if (orderCol) {
+          rows.sort(function (a, b) {
+            if (a[orderCol] < b[orderCol]) return orderDir === `DESC` ? 1 : -1;
+            if (a[orderCol] > b[orderCol]) return orderDir === `DESC` ? -1 : 1;
+            return 0;
+          });
+        }
+        if (limitNum !== null) {
+          rows = rows.slice(0, limitNum);
+        }
+        headers = selectItems.map(function (s) {
+          const aliasMatch = s.match(/^(.+?)\s+AS\s+([a-zA-Z_][a-zA-Z0-9_]*)$/i);
+          return aliasMatch ? aliasMatch[2].trim() : s.toLowerCase();
+        });
+        outRows = rows.map(function (r) {
+          const obj = {};
+          for (let s = 0; s < selectItems.length; s++) {
+            const rawCol = selectItems[s].replace(/\s+AS\s+.+$/i, ``).trim().toLowerCase();
+            if (!(rawCol in r)) {
+              throw new Error(`Kolom "${rawCol}" tidak tersedia di tabel produk.`);
+            }
+            obj[headers[s]] = r[rawCol];
+          }
+          return obj;
+        });
+      }
+
+      return {
+        headers: headers,
+        rows: outRows,
+        trace: {
+          hasWhere: Boolean(wherePart),
+          hasGroup: Boolean(groupPart),
+          hasOrder: Boolean(orderCol),
+          hasLimit: limitNum !== null
+        },
+        meta: { sql: sql, orderCol: orderCol, orderDir: orderDir, headers: headers }
+      };
+    }
+
+    function runSqlSandbox() {
+      const ed = document.getElementById(`sql-editor`);
+      const fbEl = document.getElementById(`sql-feedback-msg`);
+      const tableEl = document.getElementById(`sql-result-table`);
+      const traceEl = document.getElementById(`sql-trace-steps`);
+      if (!ed || !fbEl || !tableEl) return;
+
+      try {
+        const res = executeMiniSql(ed.value);
+
+        if (traceEl) {
+          traceEl.innerHTML = `
+            <span class="trace-chip is-used">1. FROM produk</span>
+            <span class="trace-chip ${res.trace.hasWhere ? `is-used` : ``}">2. WHERE</span>
+            <span class="trace-chip ${res.trace.hasGroup ? `is-used` : ``}">3. GROUP BY</span>
+            <span class="trace-chip is-used">4. SELECT</span>
+            <span class="trace-chip ${res.trace.hasOrder ? `is-used` : ``}">5. ORDER BY</span>
+            <span class="trace-chip ${res.trace.hasLimit ? `is-used` : ``}">6. LIMIT</span>
+          `;
+        }
+
+        const thead = tableEl.querySelector(`thead`);
+        const tbody = tableEl.querySelector(`tbody`);
+        if (thead && tbody) {
+          thead.innerHTML = `<tr>${res.headers.map(function (h) { return `<th>${escapeHtml(h)}</th>`; }).join(``)}</tr>`;
+          if (res.rows.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="${res.headers.length}" style="text-align:center; color:var(--on-surface-variant);">Tidak ada baris yang memenuhi kondisi WHERE tersebut.</td></tr>`;
+          } else {
+            tbody.innerHTML = res.rows.map(function (row) {
+              return `<tr>${res.headers.map(function (h) {
+                const val = row[h];
+                const isNum = typeof val === `number`;
+                const disp = isNum && h.indexOf(`harga`) !== -1 ? `Rp${formatIdr(val)}` : String(val);
+                return `<td class="${isNum ? `num` : ``}">${escapeHtml(disp)}</td>`;
+              }).join(``)}</tr>`;
+            }).join(``);
+          }
+        }
+
+        const unlocked = checkSqlMissions(res);
+        const msgExtra = unlocked.length > 0 ? ` <strong>Misi selesai: ${unlocked.join(`, `)}!</strong>` : ``;
+        fbEl.innerHTML = `<div class="feedback-box feedback-ok"><i data-lucide="check-circle" aria-hidden="true"></i><span>Query berhasil dijalankan: menampilkan ${res.rows.length} baris.${msgExtra}</span></div>`;
+        refreshIcons();
+      } catch (err) {
+        fbEl.innerHTML = `<div class="feedback-box feedback-err"><i data-lucide="x-circle" aria-hidden="true"></i><span><strong>Kesalahan Sintaks:</strong> ${escapeHtml(err.message)}</span></div>`;
+        refreshIcons();
+      }
+    }
+
+    function checkSqlMissions(res) {
+      const unlocked = [];
+      const rowCount = res.rows.length;
+      const lowerHeaders = res.headers.map(function (h) { return h.toLowerCase(); });
+
+      // Misi 1: stok <= 5 (3 item: id 1, 3, 6)
+      if (rowCount === 3 && res.rows.every(function (r) { return (`stok` in r) ? r.stok <= 5 : false; })) {
+        if (appState.sqlMissionsSolved.indexOf(`m1`) === -1) {
+          appState.sqlMissionsSolved.push(`m1`);
+          unlocked.push(`Misi 1`);
+        }
+      }
+      // Misi 2: nama, harga kategori Komponen urut ASC (Sensor 28000, Arduino 115000, Multimeter 185000)
+      if (
+        rowCount === 3 &&
+        lowerHeaders.indexOf(`nama`) !== -1 &&
+        lowerHeaders.indexOf(`harga`) !== -1 &&
+        res.rows[0].nama === `Sensor Ultrasonik` &&
+        res.rows[2].nama === `Multimeter Digital`
+      ) {
+        if (appState.sqlMissionsSolved.indexOf(`m2`) === -1) {
+          appState.sqlMissionsSolved.push(`m2`);
+          unlocked.push(`Misi 2`);
+        }
+      }
+      // Misi 3: SUM(stok) = 90
+      if (rowCount === 1) {
+        const vals = Object.values(res.rows[0]);
+        if (vals.indexOf(90) !== -1) {
+          if (appState.sqlMissionsSolved.indexOf(`m3`) === -1) {
+            appState.sqlMissionsSolved.push(`m3`);
+            unlocked.push(`Misi 3`);
+          }
+        }
+      }
+      // Misi 4: kondisi = 'Perlu Servis' (2 item: Tang Crimping, Multimeter Digital)
+      if (
+        rowCount === 2 &&
+        lowerHeaders.indexOf(`nama`) !== -1 &&
+        lowerHeaders.indexOf(`kondisi`) !== -1 &&
+        res.rows.every(function (r) { return r.kondisi === `Perlu Servis`; })
+      ) {
+        if (appState.sqlMissionsSolved.indexOf(`m4`) === -1) {
+          appState.sqlMissionsSolved.push(`m4`);
+          unlocked.push(`Misi 4`);
+        }
+      }
+
+      if (unlocked.length > 0) {
+        renderMissionBadges();
+        renderProgressUI();
+        savePersistedState();
+      }
+      return unlocked;
+    }
+
+    function renderMissionBadges() {
+      const ids = [`m1`, `m2`, `m3`, `m4`];
+      for (let i = 0; i < ids.length; i++) {
+        const id = ids[i];
+        const solved = appState.sqlMissionsSolved.indexOf(id) !== -1;
+        const badge = document.getElementById(`mission-badge-${id}`);
+        const card = document.getElementById(`mission-card-${id}`);
+        if (badge) {
+          badge.textContent = solved ? `TERCAPAI` : `BELUM`;
+          badge.className = solved ? `tag tag-yellow` : `tag`;
+        }
+        if (card) {
+          card.style.background = solved ? `var(--positive-bg)` : `var(--background)`;
+        }
+      }
+      const counter = document.getElementById(`sql-mission-counter`);
+      if (counter) {
+        counter.textContent = `${appState.sqlMissionsSolved.length} / 4 MISI SELESAI`;
+      }
+    }
+
+    /* ================================================================
+       LAB 3: SIMULATOR CRUD INVENTARIS LAB SMK
+       ================================================================ */
+    function renderCrudTable(fromSearch) {
+      const tbody = document.getElementById(`crud-table-body`);
+      const searchEl = document.getElementById(`crud-search`);
+      const katEl = document.getElementById(`crud-filter-kat`);
+      const logEl = document.getElementById(`crud-sql-log`);
+      if (!tbody) return;
+
+      const keyword = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const kat = katEl ? katEl.value : `SEMUA`;
+
+      const filtered = appState.crudRecords.filter(function (item) {
+        const matchKat = kat === `SEMUA` || item.kategori === kat;
+        const matchKey = !keyword || item.nama.toLowerCase().indexOf(keyword) !== -1 || item.kode.toLowerCase().indexOf(keyword) !== -1;
+        return matchKat && matchKey;
+      });
+
+      if (fromSearch && logEl) {
+        const conds = [];
+        if (kat !== `SEMUA`) conds.push(`kategori = '${kat}'`);
+        if (keyword) conds.push(`nama LIKE '%${keyword}%'`);
+        const whereSql = conds.length > 0 ? ` WHERE ${conds.join(` AND `)}` : ``;
+        logEl.innerHTML = `<span class="code-kw">SELECT</span> * <span class="code-kw">FROM</span> inventaris${escapeHtml(whereSql)};`;
+      }
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:var(--space-lg); color:var(--on-surface-variant);">Data tidak ditemukan untuk filter tersebut. Coba ubah kata kunci atau tambahkan data baru.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(function (item) {
+        const dangerCls = appState.crudDangerPreview ? `row-danger-preview` : ``;
+        return `
+          <tr class="${dangerCls}">
+            <td class="mono">${escapeHtml(item.kode)}</td>
+            <td><strong>${escapeHtml(item.nama)}</strong></td>
+            <td>${escapeHtml(item.kategori)}</td>
+            <td class="num">${item.stok}</td>
+            <td><span class="tag ${item.kondisi === `Baik` ? `tag-yellow` : ``}">${escapeHtml(item.kondisi)}</span></td>
+            <td>
+              <div class="btn-row">
+                <button type="button" style="min-height:44px; padding:var(--space-xs) var(--space-sm);" onclick="startCrudEdit('${escapeHtml(item.kode)}')">Edit</button>
+                <button type="button" class="btn-danger" style="min-height:44px; padding:var(--space-xs) var(--space-sm);" onclick="deleteCrudRow('${escapeHtml(item.kode)}', this)">Hapus</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function submitCrudForm() {
+      const namaEl = document.getElementById(`crud-nama`);
+      const katEl = document.getElementById(`crud-kategori`);
+      const stokEl = document.getElementById(`crud-stok`);
+      const kondEl = document.getElementById(`crud-kondisi`);
+      const msgEl = document.getElementById(`crud-form-msg`);
+      const logEl = document.getElementById(`crud-sql-log`);
+      if (!namaEl || !katEl || !stokEl || !kondEl || !msgEl) return;
+
+      const nama = namaEl.value.trim();
+      const kategori = katEl.value;
+      const stok = parseInt(stokEl.value, 10);
+      const kondisi = kondEl.value;
+
+      if (nama.length < 3) {
+        msgEl.innerHTML = `<div class="feedback-box feedback-err"><span>Nama perangkat minimal 3 karakter agar data bermakna.</span></div>`;
+        return;
+      }
+      if (isNaN(stok) || stok < 0) {
+        msgEl.innerHTML = `<div class="feedback-box feedback-err"><span>Jumlah stok harus berupa angka 0 atau lebih.</span></div>`;
+        return;
+      }
+
+      appState.crudDangerPreview = false;
+
+      if (appState.crudEditKode) {
+        const targetKode = appState.crudEditKode;
+        for (let i = 0; i < appState.crudRecords.length; i++) {
+          if (appState.crudRecords[i].kode === targetKode) {
+            appState.crudRecords[i].nama = nama;
+            appState.crudRecords[i].kategori = kategori;
+            appState.crudRecords[i].stok = stok;
+            appState.crudRecords[i].kondisi = kondisi;
+            break;
+          }
+        }
+        if (logEl) {
+          logEl.innerHTML = `<span class="code-kw">UPDATE</span> inventaris<br><span class="code-kw">SET</span> nama = <span class="code-str">'${escapeHtml(nama)}'</span>, kategori = <span class="code-str">'${escapeHtml(kategori)}'</span>, stok = <span class="code-num">${stok}</span>, kondisi = <span class="code-str">'${escapeHtml(kondisi)}'</span><br><span class="code-kw">WHERE</span> kode = <span class="code-str">'${escapeHtml(targetKode)}'</span>;`;
+        }
+        msgEl.innerHTML = `<div class="feedback-box feedback-ok"><span>Data <strong>${escapeHtml(targetKode)}</strong> berhasil diperbarui dengan klausa WHERE!</span></div>`;
+        cancelCrudEdit(true);
+      } else {
+        const kodeBaru = `INV-${String(appState.crudNextNum).padStart(2, `0`)}`;
+        appState.crudNextNum += 1;
+        appState.crudRecords.push({
+          kode: kodeBaru,
+          nama: nama,
+          kategori: kategori,
+          stok: stok,
+          kondisi: kondisi
+        });
+        if (logEl) {
+          logEl.innerHTML = `<span class="code-kw">INSERT INTO</span> inventaris (kode, nama, kategori, stok, kondisi)<br><span class="code-kw">VALUES</span> (<span class="code-str">'${kodeBaru}'</span>, <span class="code-str">'${escapeHtml(nama)}'</span>, <span class="code-str">'${escapeHtml(kategori)}'</span>, <span class="code-num">${stok}</span>, <span class="code-str">'${escapeHtml(kondisi)}'</span>);`;
+        }
+        msgEl.innerHTML = `<div class="feedback-box feedback-ok"><span>Berhasil menambah <strong>${escapeHtml(nama)}</strong> (${kodeBaru}) ke basis data.</span></div>`;
+        namaEl.value = ``;
+        stokEl.value = `5`;
+      }
+
+      renderCrudTable(false);
+      savePersistedState();
+    }
+
+    function startCrudEdit(kode) {
+      const item = appState.crudRecords.find(function (r) { return r.kode === kode; });
+      if (!item) return;
+      appState.crudEditKode = kode;
+
+      const titleEl = document.getElementById(`crud-form-title`);
+      const namaEl = document.getElementById(`crud-nama`);
+      const katEl = document.getElementById(`crud-kategori`);
+      const stokEl = document.getElementById(`crud-stok`);
+      const kondEl = document.getElementById(`crud-kondisi`);
+      const submitBtn = document.getElementById(`btn-crud-submit`);
+      const cancelBtn = document.getElementById(`btn-crud-cancel`);
+      const msgEl = document.getElementById(`crud-form-msg`);
+
+      if (titleEl) titleEl.textContent = `Ubah Data ${kode} (UPDATE)`;
+      if (namaEl) namaEl.value = item.nama;
+      if (katEl) katEl.value = item.kategori;
+      if (stokEl) stokEl.value = String(item.stok);
+      if (kondEl) kondEl.value = item.kondisi;
+      if (submitBtn) submitBtn.innerHTML = `<i data-lucide="save" aria-hidden="true"></i><span>Simpan Perubahan (UPDATE)</span>`;
+      if (cancelBtn) cancelBtn.style.display = `inline-flex`;
+      if (msgEl) msgEl.innerHTML = ``;
+      refreshIcons();
+    }
+
+    function cancelCrudEdit(keepMessage) {
+      appState.crudEditKode = null;
+      const titleEl = document.getElementById(`crud-form-title`);
+      const namaEl = document.getElementById(`crud-nama`);
+      const stokEl = document.getElementById(`crud-stok`);
+      const submitBtn = document.getElementById(`btn-crud-submit`);
+      const cancelBtn = document.getElementById(`btn-crud-cancel`);
+      const msgEl = document.getElementById(`crud-form-msg`);
+
+      if (titleEl) titleEl.textContent = `Tambah Data Baru (CREATE)`;
+      if (namaEl) namaEl.value = ``;
+      if (stokEl) stokEl.value = `5`;
+      if (submitBtn) submitBtn.innerHTML = `<i data-lucide="plus-circle" aria-hidden="true"></i><span>Simpan Data (INSERT)</span>`;
+      if (cancelBtn) cancelBtn.style.display = `none`;
+      if (!keepMessage && msgEl) msgEl.innerHTML = ``;
+      refreshIcons();
+    }
+
+    function deleteCrudRow(kode, btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Yakin?`;
+        return;
+      }
+      appState.crudRecords = appState.crudRecords.filter(function (r) { return r.kode !== kode; });
+      if (appState.crudEditKode === kode) cancelCrudEdit(false);
+
+      const logEl = document.getElementById(`crud-sql-log`);
+      if (logEl) {
+        logEl.innerHTML = `<span class="code-kw">DELETE FROM</span> inventaris <span class="code-kw">WHERE</span> kode = <span class="code-str">'${escapeHtml(kode)}'</span>;`;
+      }
+      renderCrudTable(false);
+      savePersistedState();
+    }
+
+    function toggleDangerPreview() {
+      appState.crudDangerPreview = !appState.crudDangerPreview;
+      const btn = document.getElementById(`btn-danger-preview`);
+      const logEl = document.getElementById(`crud-sql-log`);
+      const msgEl = document.getElementById(`crud-form-msg`);
+      if (appState.crudDangerPreview) {
+        if (btn) btn.innerHTML = `<i data-lucide="shield-check" aria-hidden="true"></i><span>Batalkan Simulasi (Pulihkan)</span>`;
+        if (logEl) {
+          logEl.innerHTML = `<span style="color:var(--code-kw);">-- PERINGATAN BAHAYA! TIDAK ADA KLAUSA WHERE:</span><br><span class="code-kw">DELETE FROM</span> inventaris; <span style="color:var(--code-err);">-- ${appState.crudRecords.length} baris ditandai terhapus!</span>`;
+        }
+        if (msgEl) {
+          msgEl.innerHTML = `<div class="feedback-box feedback-err"><span><strong>Bahaya!</strong> Seluruh ${appState.crudRecords.length} baris pada tabel disorot merah karena <code class="inline-code">DELETE</code> dijalankan tanpa <code class="inline-code">WHERE</code>. Klik Batalkan Simulasi untuk memulihkan.</span></div>`;
+        }
+      } else {
+        if (btn) btn.innerHTML = `<i data-lucide="shield-alert" aria-hidden="true"></i><span>Simulasi DELETE Tanpa WHERE</span>`;
+        if (logEl) {
+          logEl.innerHTML = `<span class="code-kw">ROLLBACK</span>; <span style="color:var(--code-str);">-- Simulasi dibatalkan dengan aman</span>`;
+        }
+        if (msgEl) msgEl.innerHTML = ``;
+      }
+      renderCrudTable(false);
+      refreshIcons();
+    }
+
+    function resetCrudData(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-circle" aria-hidden="true"></i><span>Klik Lagi untuk Reset</span>`;
+        refreshIcons();
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="refresh-cw" aria-hidden="true"></i><span>Reset Inventaris Awal</span>`;
+      appState.crudRecords = JSON.parse(JSON.stringify(DEFAULT_CRUD_RECORDS));
+      appState.crudNextNum = 6;
+      appState.crudDangerPreview = false;
+      cancelCrudEdit(false);
+      const logEl = document.getElementById(`crud-sql-log`);
+      if (logEl) logEl.innerHTML = `<span class="code-kw">SELECT</span> * <span class="code-kw">FROM</span> inventaris;`;
+      renderCrudTable(false);
+      savePersistedState();
+      refreshIcons();
+    }
+
+    /* ================================================================
+       LAB 4: INTERACTIVE EXCEL SPREADSHEET EVALUATOR & CHART
+       ================================================================ */
+    function colLetterToIndex(letter) {
+      return letter.toUpperCase().charCodeAt(0) - 65;
+    }
+    function indexToColLetter(idx) {
+      return String.fromCharCode(65 + idx);
+    }
+
+    function expandRange(rangeStr) {
+      const m = rangeStr.trim().match(/^([A-G])(\d+):([A-G])(\d+)$/i);
+      if (!m) return [];
+      const c1 = colLetterToIndex(m[1]);
+      const r1 = parseInt(m[2], 10);
+      const c2 = colLetterToIndex(m[3]);
+      const r2 = parseInt(m[4], 10);
+      const list = [];
+      for (let c = Math.min(c1, c2); c <= Math.max(c1, c2); c++) {
+        for (let r = Math.min(r1, r2); r <= Math.max(r1, r2); r++) {
+          list.push(`${indexToColLetter(c)}${r}`);
+        }
+      }
+      return list;
+    }
+
+    function evalExcelCell(ref, depth) {
+      if (depth > 10) return `#CYCLE!`;
+      const raw = appState.sheetCells[ref];
+      if (raw === undefined || raw === null) return ``;
+      const str = String(raw).trim();
+      if (!str.startsWith(`=`)) {
+        const num = Number(str);
+        return (str !== `` && !isNaN(num)) ? num : str;
+      }
+
+      const expr = str.slice(1).trim();
+
+      // SUM / AVERAGE / COUNT / COUNTA / MIN / MAX
+      const aggMatch = expr.match(/^(SUM|AVERAGE|COUNT|COUNTA|MIN|MAX)\(\s*([A-G]\d+:[A-G]\d+)\s*\)$/i);
+      if (aggMatch) {
+        const fn = aggMatch[1].toUpperCase();
+        const refs = expandRange(aggMatch[2]);
+        const vals = refs.map(function (r) { return evalExcelCell(r, depth + 1); });
+        const nums = vals.filter(function (v) { return typeof v === `number` && !isNaN(v); });
+        if (fn === `SUM`) return nums.reduce(function (a, b) { return a + b; }, 0);
+        if (fn === `AVERAGE`) return nums.length ? Math.round(nums.reduce(function (a, b) { return a + b; }, 0) / nums.length) : 0;
+        if (fn === `COUNT`) return nums.length;
+        if (fn === `COUNTA`) return vals.filter(function (v) { return String(v).trim() !== ``; }).length;
+        if (fn === `MIN`) return nums.length ? Math.min.apply(null, nums) : 0;
+        if (fn === `MAX`) return nums.length ? Math.max.apply(null, nums) : 0;
+      }
+
+      // COUNTIF(range, "criteria")
+      const countIfMatch = expr.match(/^COUNTIF\(\s*([A-G]\d+:[A-G]\d+)\s*,\s*"([^"]*)"\s*\)$/i);
+      if (countIfMatch) {
+        const refs = expandRange(countIfMatch[1]);
+        const crit = countIfMatch[2].toLowerCase();
+        let cnt = 0;
+        for (let i = 0; i < refs.length; i++) {
+          const val = String(evalExcelCell(refs[i], depth + 1)).toLowerCase();
+          if (val === crit) cnt++;
+        }
+        return cnt;
+      }
+
+      // SUMIF(range, "criteria", sum_range)
+      const sumIfMatch = expr.match(/^SUMIF\(\s*([A-G]\d+:[A-G]\d+)\s*,\s*"([^"]*)"\s*,\s*([A-G]\d+:[A-G]\d+)\s*\)$/i);
+      if (sumIfMatch) {
+        const critRefs = expandRange(sumIfMatch[1]);
+        const crit = sumIfMatch[2].toLowerCase();
+        const sumRefs = expandRange(sumIfMatch[3]);
+        let sum = 0;
+        for (let i = 0; i < critRefs.length && i < sumRefs.length; i++) {
+          if (String(evalExcelCell(critRefs[i], depth + 1)).toLowerCase() === crit) {
+            const v = Number(evalExcelCell(sumRefs[i], depth + 1));
+            if (!isNaN(v)) sum += v;
+          }
+        }
+        return sum;
+      }
+
+      // IF(cell OP val, "trueVal", "falseVal")
+      const ifMatch = expr.match(/^IF\(\s*([A-G]\d+)\s*(>=|<=|=|>|<)\s*([0-9.]+)\s*,\s*"([^"]*)"\s*,\s*"([^"]*)"\s*\)$/i);
+      if (ifMatch) {
+        const lhs = Number(evalExcelCell(ifMatch[1].toUpperCase(), depth + 1));
+        const op = ifMatch[2];
+        const rhs = Number(ifMatch[3]);
+        let cond = false;
+        if (op === `>=`) cond = lhs >= rhs;
+        else if (op === `<=`) cond = lhs <= rhs;
+        else if (op === `=`) cond = lhs === rhs;
+        else if (op === `>`) cond = lhs > rhs;
+        else if (op === `<`) cond = lhs < rhs;
+        return cond ? ifMatch[4] : ifMatch[5];
+      }
+
+      // Simple Arithmetic (e.g. D2*E2, F2+F3) via safe parser
+      const arith = expr.replace(/\b([A-G][1-7])\b/gi, function (match, cellRef) {
+        const v = evalExcelCell(cellRef.toUpperCase(), depth + 1);
+        return typeof v === `number` ? String(v) : `0`;
+      });
+      if (/^[0-9+\-*/().\s]+$/.test(arith)) {
+        const val = evalSafeArithmetic(arith);
+        return typeof val === `number` && isFinite(val) ? Math.round(val) : `#ERR!`;
+      }
+
+      return `#RUMUS?`;
+    }
+
+    function evalSafeArithmetic(expr) {
+      let pos = 0;
+      const str = String(expr).replace(/\s+/g, ``);
+      function parseExpr() {
+        let left = parseTerm();
+        while (pos < str.length && (str[pos] === `+` || str[pos] === `-`)) {
+          const op = str[pos++];
+          const right = parseTerm();
+          left = op === `+` ? left + right : left - right;
+        }
+        return left;
+      }
+      function parseTerm() {
+        let left = parseFactor();
+        while (pos < str.length && (str[pos] === `*` || str[pos] === `/`)) {
+          const op = str[pos++];
+          const right = parseFactor();
+          left = op === `*` ? left * right : (right === 0 ? NaN : left / right);
+        }
+        return left;
+      }
+      function parseFactor() {
+        if (str[pos] === `+`) { pos++; return parseFactor(); }
+        if (str[pos] === `-`) { pos++; return -parseFactor(); }
+        if (str[pos] === `(`) {
+          pos++;
+          const val = parseExpr();
+          if (str[pos] !== `)`) return NaN;
+          pos++;
+          return val;
+        }
+        const m = str.slice(pos).match(/^(?:\d+\.?\d*|\.\d+)/);
+        if (!m) return NaN;
+        pos += m[0].length;
+        return parseFloat(m[0]);
+      }
+      const res = parseExpr();
+      return pos === str.length ? res : NaN;
+    }
+
+    function renderExcelGrid() {
+      const tbody = document.getElementById(`excel-grid-body`);
+      if (!tbody) return;
+      const cols = [`A`, `B`, `C`, `D`, `E`, `F`, `G`];
+      let html = ``;
+
+      for (let r = 1; r <= 7; r++) {
+        html += `<tr><td class="row-hdr">${r}</td>`;
+        for (let c = 0; c < cols.length; c++) {
+          const ref = `${cols[c]}${r}`;
+          const raw = appState.sheetCells[ref] || ``;
+          const isFormula = String(raw).trim().startsWith(`=`);
+          const evaluated = evalExcelCell(ref, 0);
+          const isNum = typeof evaluated === `number`;
+          const isMoney = isNum && (c === 3 || c === 5) && r >= 2;
+          const displayVal = isMoney ? `Rp${formatIdr(evaluated)}` : (isNum ? formatIdr(evaluated) : String(evaluated));
+          const isSelected = appState.selectedExcelCell === ref;
+
+          html += `
+            <td class="excel-cell">
+              <button type="button"
+                class="excel-cell-btn ${isNum ? `is-num` : ``} ${isFormula ? `is-formula` : ``} ${isSelected ? `is-selected` : ``}"
+                onclick="selectExcelCell('${ref}')">${escapeHtml(displayVal)}</button>
+            </td>
+          `;
+        }
+        html += `</tr>`;
+      }
+      tbody.innerHTML = html;
+
+      const refInput = document.getElementById(`excel-cell-ref`);
+      const formulaInput = document.getElementById(`excel-formula-input`);
+      if (refInput) refInput.value = appState.selectedExcelCell;
+      if (formulaInput) formulaInput.value = appState.sheetCells[appState.selectedExcelCell] || ``;
+
+      updateExcelKpisAndChart();
+      updateVlookupSim();
+    }
+
+    function selectExcelCell(ref) {
+      appState.selectedExcelCell = ref;
+      const fb = document.getElementById(`excel-feedback`);
+      if (fb) fb.innerHTML = ``;
+      renderExcelGrid();
+    }
+
+    function applyCellEdit() {
+      const ref = appState.selectedExcelCell;
+      const formulaInput = document.getElementById(`excel-formula-input`);
+      const fb = document.getElementById(`excel-feedback`);
+      if (!formulaInput) return;
+
+      if (ref.endsWith(`1`)) {
+        if (fb) fb.innerHTML = `<div class="feedback-box feedback-warn"><span>Baris 1 adalah header kolom. Pilih baris 2 sampai 7 untuk mengubah angka atau rumus.</span></div>`;
+        return;
+      }
+
+      const newVal = formulaInput.value.trim();
+      appState.sheetCells[ref] = newVal;
+      renderExcelGrid();
+      savePersistedState();
+
+      if (fb) {
+        fb.innerHTML = `<div class="feedback-box feedback-ok"><span>Sel <strong>${ref}</strong> diperbarui menjadi <code class="inline-code">${escapeHtml(newVal)}</code>. KPI &amp; grafik langsung dihitung ulang.</span></div>`;
+      }
+    }
+
+    function updateExcelKpisAndChart() {
+      let totalOmzet = 0;
+      let totalQty = 0;
+      let countAtk = 0;
+      let sumKonsumsi = 0;
+      const chartItems = [];
+
+      for (let r = 2; r <= 6; r++) {
+        const nama = String(evalExcelCell(`B${r}`, 0));
+        const kat = String(evalExcelCell(`C${r}`, 0));
+        const qty = Number(evalExcelCell(`E${r}`, 0)) || 0;
+        const sub = Number(evalExcelCell(`F${r}`, 0)) || 0;
+        totalOmzet += sub;
+        totalQty += qty;
+        if (kat.toLowerCase() === `atk`) countAtk++;
+        if (kat.toLowerCase() === `konsumsi`) sumKonsumsi += sub;
+        chartItems.push({ nama: nama, sub: sub, kat: kat });
+      }
+
+      const elOmzet = document.getElementById(`kpi-total-omzet`);
+      const elAvg = document.getElementById(`kpi-avg-qty`);
+      const elAtk = document.getElementById(`kpi-count-atk`);
+      const elKon = document.getElementById(`kpi-sum-konsumsi`);
+      if (elOmzet) elOmzet.textContent = `Rp${formatIdr(totalOmzet)}`;
+      if (elAvg) elAvg.textContent = String((totalQty / 5).toFixed(1));
+      if (elAtk) elAtk.textContent = `${countAtk} item`;
+      if (elKon) elKon.textContent = `Rp${formatIdr(sumKonsumsi)}`;
+
+      renderExcelSvgChart(chartItems);
+    }
+
+    function renderExcelSvgChart(items) {
+      const container = document.getElementById(`excel-chart-container`);
+      if (!container) return;
+
+      const maxVal = Math.max.apply(null, items.map(function (it) { return it.sub; }).concat([100000]));
+      const width = 560;
+      const height = 210;
+      const padLeft = 18;
+      const padBottom = 38;
+      const padTop = 26;
+      const plotW = width - padLeft * 2;
+      const plotH = height - padTop - padBottom;
+      const barGap = 16;
+      const barW = (plotW - barGap * (items.length - 1)) / items.length;
+
+      let barsSvg = ``;
+      for (let i = 0; i < items.length; i++) {
+        const it = items[i];
+        const barH = Math.max(4, Math.round((it.sub / maxVal) * plotH));
+        const x = padLeft + i * (barW + barGap);
+        const y = padTop + plotH - barH;
+        const fillToken = i === 0 ? `var(--data-1)` : (i === 1 ? `var(--data-2)` : (i === 4 ? `var(--data-4)` : `var(--data-3)`));
+        const shortName = it.nama.split(` `).slice(0, 2).join(` `);
+        const labelMoney = `${Math.round(it.sub / 1000)}rb`;
+
+        barsSvg += `
+          <rect x="${x}" y="${y}" width="${barW}" height="${barH}" fill="${fillToken}" stroke="var(--outline)" stroke-width="2" />
+          <text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="var(--on-surface)">${escapeHtml(labelMoney)}</text>
+          <text x="${x + barW / 2}" y="${height - 14}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">${escapeHtml(shortName)}</text>
+        `;
+      }
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${width} ${height}" width="100%" height="210" role="img" aria-label="Grafik Batang Subtotal Omzet Produk Koperasi">
+          <line x1="${padLeft}" y1="${padTop + plotH}" x2="${width - padLeft}" y2="${padTop + plotH}" stroke="var(--outline)" stroke-width="2" />
+          ${barsSvg}
+        </svg>
+      `;
+    }
+
+    function updateVlookupSim() {
+      const keyEl = document.getElementById(`vlookup-key`);
+      const colEl = document.getElementById(`vlookup-col`);
+      const outEl = document.getElementById(`vlookup-output`);
+      if (!keyEl || !colEl || !outEl) return;
+
+      const key = keyEl.value;
+      const colIdx = parseInt(colEl.value, 10);
+      const colLetter = indexToColLetter(colIdx - 1);
+      let foundVal = `Tidak ditemukan`;
+
+      for (let r = 2; r <= 6; r++) {
+        if (String(evalExcelCell(`A${r}`, 0)) === key) {
+          const v = evalExcelCell(`${colLetter}${r}`, 0);
+          foundVal = typeof v === `number` ? `Rp${formatIdr(v)}` : String(v);
+          break;
+        }
+      }
+
+      outEl.innerHTML = `<span class="code-kw">=VLOOKUP</span>(<span class="code-str">"${escapeHtml(key)}"</span>, A2:F6, <span class="code-num">${colIdx}</span>, <span class="code-kw">FALSE</span>)<br><span style="color:var(--code-str);">&rarr; Hasil dikembalikan: <strong>${escapeHtml(foundVal)}</strong></span>`;
+    }
+
+    function resetSpreadsheet(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-circle" aria-hidden="true"></i><span>Klik Lagi untuk Reset</span>`;
+        refreshIcons();
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Reset Tabel</span>`;
+      appState.sheetCells = Object.assign({}, DEFAULT_SHEET_DATA);
+      appState.selectedExcelCell = `F2`;
+      renderExcelGrid();
+      savePersistedState();
+      refreshIcons();
+    }
+
+    function exportExcelCsv() {
+      const cols = [`A`, `B`, `C`, `D`, `E`, `F`, `G`];
+      const lines = [];
+      for (let r = 1; r <= 7; r++) {
+        const rowVals = cols.map(function (c) {
+          const val = evalExcelCell(`${c}${r}`, 0);
+          const str = String(val).replace(/"/g, `""`);
+          return `"${str}"`;
+        });
+        lines.push(rowVals.join(`,`));
+      }
+      const csvContent = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `rekap_penjualan_koperasi_smk.csv`
+        });
+      } else {
+        const fb = document.getElementById(`excel-feedback`);
+        if (fb) {
+          fb.innerHTML = `<div class="feedback-box feedback-warn"><span>Data CSV siap diekspor (fitur unduh aktif di lingkungan Notebook).</span></div>`;
+        }
+      }
+    }
+
+    /* ================================================================
+       EVALUASI FORMATIF & REFLEKSI
+       ================================================================ */
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      let html = ``;
+      let correctCount = 0;
+      let answeredCount = 0;
+
+      for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        const q = QUIZ_QUESTIONS[i];
+        const picked = appState.quizAnswers[q.id];
+        const hasPicked = typeof picked === `number`;
+        if (hasPicked) {
+          answeredCount++;
+          if (picked === q.correct) correctCount++;
+        }
+
+        const optsHtml = q.options.map(function (opt, idx) {
+          let cls = `quiz-opt-btn`;
+          if (hasPicked) {
+            if (idx === q.correct) cls += ` is-correct`;
+            else if (idx === picked) cls += ` is-wrong`;
+          }
+          return `<button type="button" class="${cls}" onclick="answerQuiz('${q.id}', ${idx})">${String.fromCharCode(65 + idx)}. ${escapeHtml(opt)}</button>`;
+        }).join(``);
+
+        let fbHtml = ``;
+        if (hasPicked) {
+          const isOk = picked === q.correct;
+          fbHtml = `
+            <div class="feedback-box ${isOk ? `feedback-ok` : `feedback-err`}">
+              <span><strong>${isOk ? `Jawaban Tepat!` : `Belum Tepat.`}</strong> ${escapeHtml(q.explanation)}</span>
+            </div>
+          `;
+        }
+
+        html += `
+          <article class="quiz-card">
+            <div class="kicker kicker-yellow" style="width:fit-content;">${escapeHtml(q.topic)}</div>
+            <p><strong>${escapeHtml(q.question)}</strong></p>
+            <div class="quiz-options">${optsHtml}</div>
+            ${fbHtml}
+          </article>
+        `;
+      }
+      container.innerHTML = html;
+
+      const score = Math.round((correctCount / QUIZ_QUESTIONS.length) * 100);
+      const scoreEl = document.getElementById(`quiz-final-score`);
+      const descEl = document.getElementById(`quiz-final-desc`);
+      const badgeEl = document.getElementById(`quiz-score-badge`);
+
+      if (scoreEl) scoreEl.textContent = `${score} / 100`;
+      if (badgeEl) {
+        badgeEl.textContent = answeredCount === 0
+          ? `Skor Evaluasi: Belum Dikerjakan`
+          : `Skor Evaluasi: ${score}/100 (${answeredCount}/6)`;
+      }
+      if (descEl) {
+        if (answeredCount === 0) {
+          descEl.textContent = `Jawab semua 6 soal di samping untuk melihat tingkat penguasaanmu pada BAB 4 Analisis Data.`;
+        } else if (answeredCount < QUIZ_QUESTIONS.length) {
+          descEl.textContent = `Kamu sudah menjawab ${answeredCount} dari 6 soal (${correctCount} benar). Lanjutkan hingga selesai!`;
+        } else if (score >= 80) {
+          descEl.textContent = `Luar biasa! Kamu menguasai konsep basis data, SQL, CRUD, dan rumus aplikasi Excel dengan sangat baik.`;
+        } else {
+          descEl.textContent = `Skor akhir ${score}/100. Ulas kembali pembahasan di atas dan coba ulangi lab interaktif untuk memperdalam pemahaman.`;
+        }
+      }
+    }
+
+    function answerQuiz(qId, idx) {
+      appState.quizAnswers[qId] = idx;
+      renderQuiz();
+      savePersistedState();
+    }
+
+    function restoreReflectionInputs() {
+      const m = document.getElementById(`refl-mindful`);
+      const n = document.getElementById(`refl-meaningful`);
+      const j = document.getElementById(`refl-joyful`);
+      if (m) m.value = appState.reflections.mindful || ``;
+      if (n) n.value = appState.reflections.meaningful || ``;
+      if (j) j.value = appState.reflections.joyful || ``;
+    }
+
+    function saveReflection() {
+      const m = document.getElementById(`refl-mindful`);
+      const n = document.getElementById(`refl-meaningful`);
+      const j = document.getElementById(`refl-joyful`);
+      const msg = document.getElementById(`refl-save-msg`);
+
+      appState.reflections = {
+        mindful: m ? m.value.trim() : ``,
+        meaningful: n ? n.value.trim() : ``,
+        joyful: j ? j.value.trim() : ``
+      };
+      savePersistedState();
+
+      if (msg) {
+        msg.innerHTML = `<div class="feedback-box feedback-ok"><span>Jurnal refleksi Pembelajaran Mendalam berhasil disimpan!</span></div>`;
+      }
+    }
+
+    function downloadLearningSummary() {
+      saveReflection();
+      let correct = 0;
+      for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        if (appState.quizAnswers[QUIZ_QUESTIONS[i].id] === QUIZ_QUESTIONS[i].correct) correct++;
+      }
+      const score = Math.round((correct / QUIZ_QUESTIONS.length) * 100);
+      const txt = [
+        `RANGKUMAN BELAJAR BAB 4: ANALISIS DATA (KKA FASE E KELAS 10 SMK)`,
+        `================================================================`,
+        `Sub-bab Selesai : ${appState.completedSubbabs.length} / 4`,
+        `Misi SQL Tercapai: ${appState.sqlMissionsSolved.length} / 4`,
+        `Skor Evaluasi    : ${score} / 100`,
+        ``,
+        `--- JURNAL REFLEKSI PEMBELAJARAN MENDALAM ---`,
+        `1. Mindful (Kesadaran Proses):`,
+        appState.reflections.mindful || `(Belum diisi)`,
+        ``,
+        `2. Meaningful (Makna untuk Karier SMK):`,
+        appState.reflections.meaningful || `(Belum diisi)`,
+        ``,
+        `3. Joyful (Pengalaman Eksperimen):`,
+        appState.reflections.joyful || `(Belum diisi)`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: txt,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `rangkuman_bab4_analisis_data_smk.txt`
+        });
+      }
+    }
+
+    /* ================================================================
+       UTILITAS & INISIALISASI HALAMAN
+       ================================================================ */
+    function formatIdr(num) {
+      return Number(num).toLocaleString(`id-ID`);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function setupScrollReveal() {
+      const els = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        for (let i = 0; i < els.length; i++) els[i].classList.add(`is-visible`);
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries) {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add(`is-visible`);
+            obs.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.08 });
+      for (let i = 0; i < els.length; i++) obs.observe(els[i]);
+    }
+
+    async function initApp() {
+      await loadPersistedState();
+      renderProgressUI();
+      renderMissionBadges();
+      runSqlSandbox();
+      renderCrudTable(false);
+      renderExcelGrid();
+      renderQuiz();
+      restoreReflectionInputs();
+      setupScrollReveal();
+      refreshIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

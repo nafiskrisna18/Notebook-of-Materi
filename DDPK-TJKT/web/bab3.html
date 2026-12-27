@@ -1,0 +1,2599 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="bauhaus">
+<title>BAB 3 TJKT Kelas X SMK — Profesi, Kewirausahaan, &amp; K3LH 5R</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Bauhaus style tokens */
+  --background: #f5f0e8;
+  --surface-container-low: #f2ede5;
+  --surface-container: #eee9e0;
+  --surface-container-high: #e8e3da;
+  --surface-white: #ffffff;
+
+  --on-surface: #1a1a1a;
+  --on-surface-variant: #4a4a4a;
+
+  --outline: #1a1a1a;
+  --outline-variant: #d0cbc3;
+
+  --primary: #1a1a1a;
+  --on-primary: #ffffff;
+  --primary-container: #ffcc00;
+  --on-primary-container: #1a1a1a;
+  --secondary: #e63b2e;
+  --tertiary: #0055ff;
+  --on-tertiary: #ffffff;
+  --error: #cc0000;
+  --on-error: #ffffff;
+  --error-container: #fde8e8;
+
+  --data-1: #e63b2e;
+  --data-2: #0055ff;
+  --data-3: #1a1a1a;
+  --data-4: #9a7300;
+  --data-context: #b5afa5;
+
+  --font-headline: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-label: 'Space Grotesk', sans-serif;
+
+  --rounded: 0.125rem;
+  --rounded-lg: 0.25rem;
+  --rounded-full: 0.75rem;
+
+  --border-thick: 3px solid var(--outline);
+  --border-medium: 2px solid var(--outline);
+  --offset-shadow: 5px 5px 0 var(--outline);
+  --offset-shadow-sm: 3px 3px 0 var(--outline);
+  --rule-heavy: 6px solid var(--outline);
+
+  /* 2. Shared design foundation tokens */
+  --positive: #136f3a;
+  --on-positive: #ffffff;
+  --positive-container: #dcf4e4;
+  --warning: #8f6800;
+  --warning-container: #fff4cc;
+  --focus: var(--tertiary);
+
+  /* Type scale (Narrative + Bauhaus display push) */
+  --display-size: clamp(2.5rem, 1.4rem + 4.4vw, 4.75rem);
+  --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+  --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; margin: 0; padding: 0; }
+body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  padding: var(--space-lg);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.page-grid * { min-width: 0; }
+
+/* Focus rings */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Typography utilities */
+.label-voice {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Masthead & Navigation */
+.top-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  border-bottom: var(--border-thick);
+  padding-bottom: var(--space-sm);
+}
+.strip-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+.kicker-pill {
+  display: inline-block;
+  background: var(--primary);
+  color: var(--on-primary);
+  padding: var(--space-xs) var(--space-sm);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  border-radius: var(--rounded);
+}
+.kicker-pill--yellow {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border: var(--border-medium);
+}
+.kicker-pill--blue {
+  background: var(--tertiary);
+  color: var(--on-tertiary);
+}
+.kicker-pill--positive {
+  background: var(--positive);
+  color: var(--on-positive);
+}
+
+.progress-readout {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.progress-track {
+  width: 120px;
+  height: 12px;
+  background: var(--surface-container-high);
+  border: var(--border-medium);
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--tertiary);
+  transition: width var(--dur-short) var(--ease-out);
+}
+
+.hero-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--display-size);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  margin: var(--space-lg) 0 var(--space-md) 0;
+  color: var(--on-surface);
+  max-width: 18ch;
+}
+.hero-title mark {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  padding-inline: var(--space-xs);
+  box-decoration-break: clone;
+}
+
+.asymmetric-2-1 {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+.asymmetric-1-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+.split-1-1 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.lede {
+  font-size: var(--subhead-size);
+  line-height: 1.45;
+  max-width: 58ch;
+  margin: 0 0 var(--space-lg) 0;
+}
+.prose {
+  max-width: 65ch;
+  margin: 0 0 var(--space-md) 0;
+}
+
+/* Chapter Jump Nav */
+.chapter-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  min-height: 44px;
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  text-decoration: none;
+  border: var(--border-thick);
+  border-radius: var(--rounded);
+  box-shadow: var(--offset-shadow-sm);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.nav-link:hover {
+  background: var(--primary-container);
+  transform: translate(-2px, -2px);
+  box-shadow: var(--offset-shadow);
+}
+.nav-link:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+/* Bauhaus Blocks & Cards */
+.block {
+  border: var(--border-thick);
+  border-radius: var(--rounded);
+  box-shadow: var(--offset-shadow);
+  background: var(--surface-container-low);
+  padding: var(--space-lg);
+}
+.block--yellow {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.block--blue {
+  background: var(--tertiary);
+  color: var(--on-tertiary);
+}
+.block--white {
+  background: var(--surface-white);
+}
+.block--ink {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+/* Stat Row */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+.stat-tile {
+  border: var(--border-thick);
+  background: var(--surface-white);
+  padding: var(--space-md);
+  box-shadow: var(--offset-shadow-sm);
+}
+.stat-tile--yellow {
+  background: var(--primary-container);
+}
+.stat-value {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  margin: var(--space-xs) 0;
+}
+.stat-caption {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  margin: 0;
+  line-height: 1.35;
+}
+
+/* Section Openings (One-Accent Rule) */
+.section-block {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+}
+.section-open {
+  border-top: var(--space-sm) solid var(--section-accent, var(--tertiary));
+  padding-top: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+.section-open--blue { --section-accent: var(--tertiary); }
+.section-open--yellow { --section-accent: var(--primary-container); }
+.section-open--red { --section-accent: var(--secondary); }
+.section-open--ink { --section-accent: var(--primary); }
+
+.section-heading {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--headline-size);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  margin: var(--space-sm) 0 var(--space-sm) 0;
+  max-width: 26ch;
+}
+.sub-heading {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin: 0 0 var(--space-sm) 0;
+}
+.divider-heavy {
+  border: 0;
+  border-top: var(--rule-heavy);
+  margin-block: var(--space-xl);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-thick);
+  border-radius: var(--rounded);
+  box-shadow: var(--offset-shadow-sm);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.btn--primary {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.btn--blue {
+  background: var(--tertiary);
+  color: var(--on-tertiary);
+}
+.btn:hover:not(:disabled) {
+  background: var(--primary);
+  color: var(--on-primary);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--offset-shadow);
+}
+.btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+.btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.btn.is-active {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+/* Form controls */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.field-label {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--on-surface);
+}
+.field-input, .field-select, .field-textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-white);
+  border: var(--border-medium);
+  border-radius: var(--rounded);
+  font-size: 1rem;
+  color: var(--on-surface);
+}
+.field-select {
+  padding-right: var(--space-xl);
+}
+.field-input:focus-visible, .field-select:focus-visible, .field-textarea:focus-visible {
+  border-color: var(--tertiary);
+  outline: 3px solid var(--tertiary);
+  outline-offset: 2px;
+}
+.range-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 110px;
+  gap: var(--space-md);
+  align-items: end;
+}
+.field-range {
+  width: 100%;
+  accent-color: var(--primary);
+  min-height: 44px;
+  cursor: pointer;
+}
+
+/* Adaptive Card Grids */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.card-wrapper { container-type: inline-size; }
+
+/* Job Explorer */
+.job-selector-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.job-tab-btn {
+  width: 100%;
+  text-align: left;
+  justify-content: space-between;
+  padding: var(--space-md);
+  background: var(--surface-white);
+}
+.job-tab-btn.is-active {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+/* Tables */
+.data-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: var(--border-thick);
+  background: var(--surface-white);
+  box-shadow: var(--offset-shadow);
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.data-table th {
+  background: var(--surface-container-high);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: var(--space-md);
+  border-bottom: var(--border-thick);
+}
+.data-table td {
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: top;
+}
+.data-table tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Checklist items */
+.check-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: var(--surface-white);
+  border: var(--border-medium);
+  cursor: pointer;
+  min-height: 44px;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.check-item:hover {
+  background: var(--surface-container);
+}
+.check-item.is-checked {
+  background: var(--positive-container);
+}
+.check-box {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+/* SWOT Quadrant Grid */
+.swot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+.swot-cell {
+  border: var(--border-thick);
+  background: var(--surface-white);
+  padding: var(--space-md);
+}
+.swot-cell--s { border-top: 8px solid var(--tertiary); }
+.swot-cell--w { border-top: 8px solid var(--secondary); }
+.swot-cell--o { border-top: 8px solid var(--primary-container); }
+.swot-cell--t { border-top: 8px solid var(--primary); }
+
+.swot-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+}
+.swot-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  min-height: 36px;
+  border: var(--border-medium);
+  background: var(--surface-container-low);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.swot-chip.is-selected {
+  background: var(--primary-container);
+  font-weight: 600;
+}
+.swot-add-row {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr) auto;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  align-items: end;
+}
+
+/* ANSI Z535 Sign Grid */
+.sign-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.sign-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: var(--surface-white);
+  border: var(--border-thick);
+  box-shadow: var(--offset-shadow-sm);
+  text-align: left;
+  cursor: pointer;
+  min-height: 44px;
+}
+.sign-card.is-active {
+  background: var(--primary-container);
+}
+.sign-card:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--offset-shadow);
+}
+
+/* 5R Interactive Pillars */
+.pillar-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+.pillar-btn {
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: var(--space-md);
+  min-height: 88px;
+}
+
+/* Interactive Lab Audit hotspots */
+.audit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+.audit-card {
+  border: var(--border-thick);
+  background: var(--surface-white);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.audit-card.is-fixed {
+  background: var(--positive-container);
+}
+
+/* Feedback Banner */
+.feedback-box {
+  border: var(--border-thick);
+  padding: var(--space-md);
+  margin-top: var(--space-md);
+  background: var(--surface-white);
+}
+.feedback-box--ok {
+  background: var(--positive-container);
+  border-left: 8px solid var(--positive);
+}
+.feedback-box--err {
+  background: var(--error-container);
+  border-left: 8px solid var(--error);
+}
+.feedback-box--warn {
+  background: var(--warning-container);
+  border-left: 8px solid var(--warning);
+}
+
+/* Quiz Options */
+.quiz-card {
+  border: var(--border-thick);
+  background: var(--surface-white);
+  box-shadow: var(--offset-shadow);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+.quiz-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.quiz-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  width: 100%;
+  text-align: left;
+  padding: var(--space-md);
+  min-height: 44px;
+  border: var(--border-medium);
+  background: var(--surface-container-low);
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1.45;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.quiz-opt:hover:not(:disabled) {
+  background: var(--primary-container);
+}
+.quiz-opt.is-correct {
+  background: var(--positive-container);
+  border-color: var(--positive);
+  font-weight: 600;
+}
+.quiz-opt.is-wrong {
+  background: var(--error-container);
+  border-color: var(--error);
+}
+.opt-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+}
+
+/* Inline Bauhaus Charts */
+.chart-frame {
+  border: var(--border-thick);
+  background: var(--surface-white);
+  padding: var(--space-md);
+  min-height: 220px;
+}
+.bar-row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 90px;
+  gap: var(--space-sm);
+  align-items: center;
+  margin-bottom: var(--space-sm);
+}
+.bar-track {
+  height: 26px;
+  background: var(--surface-container);
+  border: var(--border-medium);
+  position: relative;
+}
+.bar-fill {
+  height: 100%;
+  transition: width var(--dur-short) var(--ease-out);
+}
+.bar-fill--blue { background: var(--data-2); }
+.bar-fill--red { background: var(--data-1); }
+.bar-fill--ink { background: var(--data-3); }
+.bar-fill--ochre { background: var(--data-4); }
+
+/* SVG Tower Illustration container */
+.tower-stage {
+  border: var(--border-thick);
+  background: var(--surface-white);
+  padding: var(--space-md);
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Collapsible details */
+details.merdeka-box {
+  border: var(--border-thick);
+  background: var(--surface-white);
+  padding: var(--space-md);
+}
+details.merdeka-box summary {
+  cursor: pointer;
+  font-family: var(--font-label);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: var(--label-size);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Footer */
+.site-footer {
+  border-top: var(--rule-heavy);
+  padding-top: var(--space-lg);
+  margin-top: var(--space-2xl);
+  padding-bottom: var(--space-2xl);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+  .asymmetric-2-1,
+  .asymmetric-1-2,
+  .split-1-1,
+  .swot-grid,
+  .audit-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pillar-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md);
+    gap: var(--space-lg);
+  }
+  .stat-grid,
+  .pillar-row,
+  .range-pair,
+  .swot-add-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bar-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .block {
+    padding: var(--space-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-grid">
+
+  <!-- HERO & WAYFINDING -->
+  <header>
+    <div class="top-strip">
+      <div class="strip-badges">
+        <span class="kicker-pill">Kelas X SMK · Fase E</span>
+        <span class="kicker-pill kicker-pill--yellow">Dasar-Dasar TJKT · Bab 3 &amp; K3LH</span>
+      </div>
+      <div class="progress-readout">
+        <span class="label-voice tabular" id="progress-label">Progres: 0%</span>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <h1 class="hero-title">Profesi, Usaha, &amp; <mark>Keselamatan</mark> di Dunia TJKT</h1>
+
+    <div class="asymmetric-2-1">
+      <div>
+        <p class="lede">
+          Fondasi sebelum memilih konsentrasi keahlian <strong>Teknik Komputer dan Jaringan (TKJ)</strong> atau <strong>Teknik Jaringan Akses Telekomunikasi (TJAT)</strong> di Fase F: pahami peta profesi, rancang peluang bisnis teknologi, dan kuasai prosedur keselamatan kerja serta budaya 5R.
+        </p>
+        <nav class="chapter-nav" aria-label="Navigasi Materi Bab 3">
+          <a class="nav-link" href="#bagian-1">01 · Profesi &amp; Sertifikasi</a>
+          <a class="nav-link" href="#bagian-2">02 · Technopreneur &amp; SWOT</a>
+          <a class="nav-link" href="#bagian-3">03 · K3LH, Pemanjatan, &amp; 5R</a>
+          <a class="nav-link" href="#bagian-4">04 · Kuis Kompetensi (10 Soal)</a>
+        </nav>
+      </div>
+
+      <aside class="stat-grid" aria-label="Ringkasan Modul">
+        <div class="stat-tile stat-tile--yellow">
+          <span class="label-voice">Job Profile</span>
+          <p class="stat-value">7</p>
+          <p class="stat-caption">Profesi utama bidang TJKT &amp; kompetensinya</p>
+        </div>
+        <div class="stat-tile">
+          <span class="label-voice">Sertifikasi</span>
+          <p class="stat-value">4</p>
+          <p class="stat-caption">Jalur standar industri global &amp; nasional</p>
+        </div>
+        <div class="stat-tile">
+          <span class="label-voice">Budaya Kerja</span>
+          <p class="stat-value">5R</p>
+          <p class="stat-caption">Ringkas, Rapi, Resik, Rawat, Rajin</p>
+        </div>
+        <div class="stat-tile">
+          <span class="label-voice">Skor Kuis</span>
+          <p class="stat-value" id="hero-quiz-score">0/10</p>
+          <p class="stat-caption">Evaluasi mandiri capaian belajar</p>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =================================================================== -->
+    <!-- BAGIAN 1: PROFESI, SERTIFIKASI, & PERSONAL BRANDING                 -->
+    <!-- =================================================================== -->
+    <section id="bagian-1" class="section-block" aria-labelledby="h-bagian-1">
+      <div class="section-open section-open--blue">
+        <span class="kicker-pill">Bagian 01 · Job Profile, Sertifikasi, &amp; Personal Branding</span>
+        <h2 id="h-bagian-1" class="section-heading">Pekerjaan Biasa Tidak Sama dengan Profesi: Peta Karier Lulusan TJKT</h2>
+        <p class="prose">
+          Tidak semua pekerjaan di bidang komputer tergolong <strong>profesi</strong>. Seorang staf operator yang sekadar mengentri data dapat berasal dari latar belakang pendidikan apa saja. Sebaliknya, profesi TJKT seperti <em>Network Administrator</em> menuntut pendidikan khusus, keahlian terukur, pengalaman lapangan, dan pembaruan kompetensi terus-menerus mengikuti perkembangan teknologi jaringan.
+        </p>
+      </div>
+
+      <div class="asymmetric-2-1" style="margin-bottom: var(--space-xl);">
+        <div class="block block--white">
+          <span class="kicker-pill kicker-pill--blue">Perbedaan Kunci</span>
+          <h3 class="sub-heading" style="margin-top: var(--space-sm);">Pekerjaan Umum vs Profesi TJKT</h3>
+          <div class="split-1-1" style="margin-top: var(--space-md);">
+            <div style="border-left: 4px solid var(--outline-variant); padding-left: var(--space-md);">
+              <span class="label-voice">Pekerjaan Umum</span>
+              <p style="margin: var(--space-xs) 0 0 0;">Contoh: operator entri data komputer. Bisa dikerjakan tanpa pendidikan kejuruan jaringan khusus dan tidak selalu menuntut sertifikasi keahlian berkelanjutan.</p>
+            </div>
+            <div style="border-left: 4px solid var(--tertiary); padding-left: var(--space-md);">
+              <span class="label-voice">Profesi Bidang TJKT</span>
+              <p style="margin: var(--space-xs) 0 0 0;">Contoh: <em>Network Administrator</em> atau <em>Security Engineer</em>. Menuntut pengetahuan mendalam, keterampilan teknis terstandar, pengalaman, serta pembaruan kompetensi berkala.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="block block--yellow">
+          <span class="kicker-pill">Personal Branding</span>
+          <h3 class="sub-heading" style="margin-top: var(--space-sm);">Membangun Citra Profesional Sejak Kelas X</h3>
+          <p style="margin: 0;">
+            <em>Personal branding</em> bukan sekadar tampil di media sosial, melainkan bukti nyata rekam jejak keahlian: dokumentasi topologi simulasi jaringan, laporan praktik instalasi kabel, sertifikasi kompetensi, dan etos kerja 4C (komunikasi, berpikir kritis, kolaborasi, kreativitas).
+          </p>
+        </div>
+      </div>
+
+      <!-- INTERAKTIF 1A: Eksplorasi 7 Job Profile -->
+      <div class="block" style="margin-bottom: var(--space-xl);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <span class="kicker-pill kicker-pill--blue">Simulasi 1A · Eksplorasi Job Profile</span>
+            <h3 class="sub-heading" style="margin-top: var(--space-xs); margin-bottom: 0;">Pilih 1 dari 7 Profesi Utama TJKT (Tabel 3.2)</h3>
+          </div>
+          <span class="label-voice" id="job-explored-count">Dieksplorasi: 1/7</span>
+        </div>
+
+        <div class="asymmetric-1-2">
+          <div class="job-selector-list" id="job-selector-list" role="tablist" aria-label="Daftar Profesi TJKT">
+            <!-- Diisi JS -->
+          </div>
+
+          <div class="block block--white" id="job-detail-panel" role="tabpanel">
+            <!-- Diisi JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- TABEL SERTIFIKASI INTERAKTIF -->
+      <div style="margin-bottom: var(--space-xl);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <span class="kicker-pill">Standar Industri · Tabel 3.3</span>
+            <h3 class="sub-heading" style="margin-top: var(--space-xs); margin-bottom: 0;">Sertifikasi Profesi Internasional &amp; Nasional TJKT</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="Filter Lembaga Sertifikasi">
+            <button type="button" class="btn is-active" id="cert-filter-all" onclick="filterCerts('all')">Semua</button>
+            <button type="button" class="btn" id="cert-filter-mikrotik" onclick="filterCerts('Mikrotik')">MikroTik</button>
+            <button type="button" class="btn" id="cert-filter-cisco" onclick="filterCerts('Cisco')">Cisco</button>
+            <button type="button" class="btn" id="cert-filter-juniper" onclick="filterCerts('Juniper')">Juniper</button>
+          </div>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Lembaga</th>
+                <th>Jenjang Sertifikasi</th>
+                <th>Kompetensi yang Diujikan</th>
+                <th>Jalur Profesi Relevan</th>
+              </tr>
+            </thead>
+            <tbody id="cert-table-body">
+              <!-- Diisi JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- INTERAKTIF 1B: Personal Branding Checklist & Studi Kasus -->
+      <div class="split-1-1">
+        <div class="block block--white">
+          <span class="kicker-pill kicker-pill--yellow">Latihan 1B · Ceklis Personal Branding</span>
+          <h3 class="sub-heading" style="margin-top: var(--space-sm);">Portofolio Awal Siswa SMK Kelas X</h3>
+          <p class="prose" style="font-size: 0.95rem;">Tandai langkah yang sudah atau siap kamu kerjakan semester ini untuk membangun <em>personal branding</em> di bidang TJKT:</p>
+          <div class="check-list" id="branding-checklist">
+            <!-- Diisi JS -->
+          </div>
+          <p class="label-voice tabular" id="branding-score-text" style="margin-top: var(--space-md); margin-bottom: 0;">Kesiapan Portofolio: 0/5 langkah</p>
+        </div>
+
+        <div class="block block--white">
+          <span class="kicker-pill kicker-pill--blue">Latihan Kasus Profesi</span>
+          <h3 class="sub-heading" style="margin-top: var(--space-sm);">Tentukan Profesi &amp; Sertifikasi yang Tepat</h3>
+          <p class="prose" style="font-size: 0.95rem;">
+            <strong>Skenario:</strong> Sebuah perusahaan ISP lokal membutuhkan tenaga ahli untuk mengelola perangkat <em>routing</em> MikroTik milik pelanggan sekaligus merancang keamanan arsitektur jaringan agar terhindar dari kebocoran data.
+          </p>
+          <div class="field-group" style="margin-bottom: var(--space-md);">
+            <label class="field-label" for="case-profesi-select">Pilih Kombinasi Profesi Utama:</label>
+            <select class="field-select" id="case-profesi-select" onchange="checkProfesiCase()">
+              <option value="">-- Pilih jawaban --</option>
+              <option value="op">Staf Operator Komputer &amp; Desain Grafis</option>
+              <option value="sec-net">Security Engineer &amp; Administrator Jaringan (MTCNA/MTCRE)</option>
+              <option value="fo-only">Teknisi Instalasi Fiber Optik saja</option>
+            </select>
+          </div>
+          <div id="case-profesi-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider-heavy">
+
+    <!-- =================================================================== -->
+    <!-- BAGIAN 2: KEWIRAUSAHAAN, TECHNOPRENEURSHIP, VISION & PASSION        -->
+    <!-- =================================================================== -->
+    <section id="bagian-2" class="section-block" aria-labelledby="h-bagian-2">
+      <div class="section-open section-open--yellow">
+        <span class="kicker-pill kicker-pill--yellow">Bagian 02 · Technopreneurship, Vision &amp; Passion, &amp; SWOT</span>
+        <h2 id="h-bagian-2" class="section-heading">Dari Passion Teknis Menjadi Usaha Digital yang Terukur</h2>
+        <p class="prose">
+          <strong>Technopreneurship</strong> adalah konsep kewirausahaan yang memadukan ilmu pengetahuan dan teknologi informasi ke dalam proses bisnis untuk menciptakan efisiensi, nilai tambah, dan peluang pasar baru. Lulusan TJKT tidak hanya siap bekerja di industri (IDUKA), tetapi juga mampu merintis usaha jasa jaringan, distribusi internet, atau layanan IT secara mandiri dengan etika bisnis yang kuat.
+        </p>
+      </div>
+
+      <!-- Vision & Passion Explorer -->
+      <div class="asymmetric-1-2" style="margin-bottom: var(--space-xl);">
+        <div class="block block--ink">
+          <span class="kicker-pill kicker-pill--yellow">Aktivitas 3.1 · Refleksi Diri</span>
+          <h3 class="sub-heading" style="margin-top: var(--space-sm); color: var(--on-primary);">Membangun Vision &amp; Passion</h3>
+          <p style="margin: 0 0 var(--space-md) 0; color: var(--on-primary);">
+            Dalam buku ajar TJKT, menemukan <em>vision</em> dimulai dari tiga pertanyaan jujur: (1) Aktivitas apa yang membuatmu bahagia? (2) Topik teknis apa yang paling sering kamu bicarakan? (3) Kekuatan apa yang kamu miliki?
+          </p>
+          <p class="label-voice" style="color: var(--primary-container); margin: 0;">Simpan pernyataan visimu di panel samping</p>
+        </div>
+
+        <div class="block block--white">
+          <span class="kicker-pill">Kanvas Vision &amp; Passion Pribadi</span>
+          <div class="field-group" style="margin-top: var(--space-md); margin-bottom: var(--space-md);">
+            <label class="field-label" for="passion-focus-select">1. Minat Teknis Utama di TJKT:</label>
+            <select class="field-select" id="passion-focus-select" onchange="saveVisionState()">
+              <option value="infrastruktur">Instalasi Infrastruktur &amp; RT/RW Net (MikroTik / Fiber Optik)</option>
+              <option value="keamanan">Keamanan Jaringan &amp; Monitoring Server</option>
+              <option value="support">Perakitan Hardware, Troubleshooting &amp; Layanan Pelanggan</option>
+              <option value="iot">Smart Home, IoT &amp; Solusi Jaringan UMKM</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="vision-statement-input">2. Kalimat Visi Usahaku (2–3 Tahun Setelah Lulus):</label>
+            <textarea class="field-textarea" id="vision-statement-input" rows="2" placeholder="Contoh: Membangun jasa penyedia internet desa dan pemasangan jaringan kantor kecil yang andal." oninput="saveVisionState()"></textarea>
+          </div>
+          <p class="stat-caption" id="vision-save-status" style="margin-top: var(--space-xs);">Tersimpan otomatis saat kamu mengetik.</p>
+        </div>
+      </div>
+
+      <!-- INTERAKTIF 2: Simulator Ide Usaha & Analisis SWOT -->
+      <div class="block block--white" style="margin-bottom: var(--space-xl);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-md); margin-bottom: var(--space-lg); border-bottom: var(--border-thick); padding-bottom: var(--space-md);">
+          <div>
+            <span class="kicker-pill kicker-pill--yellow">Simulasi 2 · Simulator Ide Usaha &amp; SWOT</span>
+            <h3 class="sub-heading" style="margin-top: var(--space-xs); margin-bottom: 0;">Rancang Model Bisnis TJKT &amp; Analisis Kelayakannya</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="Pilih Preset Ide Usaha">
+            <button type="button" class="btn is-active" id="preset-voucher" onclick="loadBizPreset('voucher')">Internet Kode Voucer</button>
+            <button type="button" class="btn" id="preset-fo" onclick="loadBizPreset('fo')">Instalasi Wi-Fi &amp; CCTV</button>
+            <button type="button" class="btn" id="preset-service" onclick="loadBizPreset('service')">Layanan IT &amp; Hardware</button>
+          </div>
+        </div>
+
+        <div class="asymmetric-1-2">
+          <!-- Inputs Column -->
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="biz-name">Nama Ide Usaha</label>
+              <input class="field-input" type="text" id="biz-name" oninput="updateBizCalc()">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="biz-customers-num">Target Pelanggan / Transaksi per Bulan</label>
+              <div class="range-pair">
+                <input class="field-range" type="range" id="biz-customers-range" min="10" max="500" step="5" oninput="syncCustomersFromSlider(this.value)">
+                <input class="field-input tabular" type="number" id="biz-customers-num" min="1" max="5000" oninput="syncCustomersFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="biz-price-num">Harga Layanan / Voucer Rata-Rata (Rp)</label>
+              <div class="range-pair">
+                <input class="field-range" type="range" id="biz-price-range" min="5000" max="500000" step="5000" oninput="syncPriceFromSlider(this.value)">
+                <input class="field-input tabular" type="number" id="biz-price-num" min="1000" step="1000" oninput="syncPriceFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="biz-cost-num">Biaya Bandwidth, Alat, &amp; Operasional/Bulan (Rp)</label>
+              <div class="range-pair">
+                <input class="field-range" type="range" id="biz-cost-range" min="200000" max="15000000" step="100000" oninput="syncCostFromSlider(this.value)">
+                <input class="field-input tabular" type="number" id="biz-cost-num" min="0" step="50000" oninput="syncCostFromNumber(this.value)">
+              </div>
+            </div>
+
+            <button type="button" class="btn btn--primary" onclick="exportBizPlan()">Unduh Ringkasan Rencana Usaha (.TXT)</button>
+          </div>
+
+          <!-- Outputs Column -->
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="stat-grid">
+              <div class="stat-tile stat-tile--yellow">
+                <span class="label-voice">Estimasi Omzet / Bulan</span>
+                <p class="stat-value" id="out-revenue">Rp 0</p>
+                <p class="stat-caption" id="out-unit-note">0 transaksi x Rp 0</p>
+              </div>
+              <div class="stat-tile">
+                <span class="label-voice">Laba Bersih / Bulan</span>
+                <p class="stat-value" id="out-profit">Rp 0</p>
+                <p class="stat-caption" id="out-margin-note">Margin: 0%</p>
+              </div>
+            </div>
+
+            <!-- Flat Bauhaus Bar Chart -->
+            <div class="chart-frame" style="min-height: 180px;">
+              <span class="label-voice" style="display: block; margin-bottom: var(--space-md);">Perbandingan Arus Kas Bulanan (Rp)</span>
+              <div class="bar-row">
+                <span class="label-voice">Omzet Kotor</span>
+                <div class="bar-track"><div class="bar-fill bar-fill--blue" id="bar-rev" style="width: 0%;"></div></div>
+                <span class="label-voice tabular" id="bar-rev-val" style="text-align: right;">0</span>
+              </div>
+              <div class="bar-row">
+                <span class="label-voice">Biaya Ops</span>
+                <div class="bar-track"><div class="bar-fill bar-fill--red" id="bar-cost" style="width: 0%;"></div></div>
+                <span class="label-voice tabular" id="bar-cost-val" style="text-align: right;">0</span>
+              </div>
+              <div class="bar-row" style="margin-bottom: 0;">
+                <span class="label-voice">Laba Bersih</span>
+                <div class="bar-track"><div class="bar-fill bar-fill--ink" id="bar-profit" style="width: 0%;"></div></div>
+                <span class="label-voice tabular" id="bar-profit-val" style="text-align: right;">0</span>
+              </div>
+            </div>
+
+            <div id="biz-viability-msg" class="feedback-box" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Matriks SWOT Interaktif (Tabel 3.4) -->
+        <div style="margin-top: var(--space-xl); border-top: var(--border-thick); padding-top: var(--space-lg);">
+          <span class="kicker-pill">Aktivitas Kelompok 2.4 &amp; Tabel 3.4 · Matriks SWOT</span>
+          <h4 class="sub-heading" style="margin-top: var(--space-xs);">Pilih Faktor SWOT untuk Ide Usahamu</h4>
+          <p class="prose" style="font-size: 0.95rem;">Klik faktor yang relevan dengan kondisi lingkungan sekitar sekolah atau rumahmu, atau tambahkan faktor baru:</p>
+
+          <div class="swot-grid" id="swot-grid">
+            <!-- Diisi JS -->
+          </div>
+
+          <div class="swot-add-row">
+            <div class="field-group">
+              <label class="field-label" for="swot-quad-select">Kuadran SWOT</label>
+              <select class="field-select" id="swot-quad-select">
+                <option value="s">Strength (Kekuatan)</option>
+                <option value="w">Weakness (Kelemahan)</option>
+                <option value="o">Opportunity (Peluang)</option>
+                <option value="t">Threat (Ancaman)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="swot-custom-input">Tambah Faktor Sendiri</label>
+              <input class="field-input" type="text" id="swot-custom-input" placeholder="Misal: Lokasi dekat kos-kosan pelajar">
+            </div>
+            <button type="button" class="btn btn--primary" onclick="addCustomSwot()">Tambah</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tahapan Pelaksanaan Bisnis (Tabel 3.5) -->
+      <details class="merdeka-box">
+        <summary>Lihat 5 Tahapan Pelaksanaan Bisnis Jaringan (Tabel 3.5 Buku Ajar)</summary>
+        <ol style="margin: var(--space-md) 0 0 0; padding-left: var(--space-lg); display: grid; gap: var(--space-sm);">
+          <li><strong>Survei Kebutuhan Pelanggan:</strong> Memetakan calon pengguna, daya beli, jumlah perangkat, dan kondisi sinyal/jarak lokasi.</li>
+          <li><strong>Perencanaan &amp; Desain Jaringan:</strong> Menentukan topologi, spesifikasi perangkat keras (router, access point, kabel), dan estimasi anggaran.</li>
+          <li><strong>Instalasi &amp; Konfigurasi:</strong> Pemasangan media transmisi, pengaturan manajemen bandwidth/kode voucer, dan pengujian konektivitas.</li>
+          <li><strong>Pelayanan Pelanggan &amp; Monitoring:</strong> Menjamin kestabilan layanan, menangani komplain secara profesional (<em>customer handling</em>), dan pemeliharaan berkala.</li>
+          <li><strong>Pengelolaan Keuangan (Accounting):</strong> Mencatat pemasukan, biaya pemeliharaan perangkat (<em>purchasing</em>), dan menghitung laba usaha secara transparan.</li>
+        </ol>
+      </details>
+    </section>
+
+    <hr class="divider-heavy">
+
+    <!-- =================================================================== -->
+    <!-- BAGIAN 3: K3LH, PEMANJATAN TEMPAT TINGGI, & BUDAYA KERJA 5R         -->
+    <!-- =================================================================== -->
+    <section id="bagian-3" class="section-block" aria-labelledby="h-bagian-3">
+      <div class="section-open section-open--red">
+        <span class="kicker-pill">Bagian 03 · K3LH, Prosedur Pemanjatan, &amp; Budaya 5R</span>
+        <h2 id="h-bagian-3" class="section-heading">Keselamatan Kerja, Prosedur Pemanjatan, dan Budaya 5R di Industri TJKT</h2>
+        <p class="prose">
+          Di dunia kerja TJKT—baik di ruang server, bengkel sekolah, maupun saat menarik kabel dan memasang perangkat di menara—<strong>Keselamatan dan Kesehatan Kerja Lingkungan Hidup (K3LH)</strong> adalah syarat mutlak. Pencegahan kecelakaan dilakukan lewat pemasangan rambu standar, penyusunan SOP, pemakaian Alat Pelindung Diri (APD), serta pembiasaan budaya kerja <strong>5R</strong>.
+        </p>
+      </div>
+
+      <!-- SUBBAGIAN 3.1: Rambu Keselamatan ANSI Z535 -->
+      <div class="block block--white" style="margin-bottom: var(--space-xl);">
+        <span class="kicker-pill">Standar ANSI Z535 · Rambu Keselamatan Kerja</span>
+        <h3 class="sub-heading" style="margin-top: var(--space-sm);">Kenali Rambu Larangan &amp; Rambu Informasi di Bengkel TJKT</h3>
+        <p class="prose" style="font-size: 0.95rem;">Klik setiap rambu di bawah ini untuk melihat fungsi dan lokasi penempatannya sesuai materi K3LH:</p>
+
+        <div class="sign-grid" id="sign-grid">
+          <!-- Diisi JS dengan SVG geometris Bauhaus -->
+        </div>
+
+        <div class="feedback-box" id="sign-detail-box" style="margin-top: var(--space-md);" aria-live="polite">
+          <!-- Diisi JS -->
+        </div>
+      </div>
+
+      <!-- SUBBAGIAN 3.2: Simulasi Kerja di Tempat Tinggi (Pemanjatan) -->
+      <div class="block" style="margin-bottom: var(--space-xl);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <span class="kicker-pill">Simulasi 3A · Prosedur Kerja di Tempat Tinggi</span>
+            <h3 class="sub-heading" style="margin-top: var(--space-xs); margin-bottom: 0;">Inspeksi Pra-Pemanjatan Tower / Tiang Jaringan</h3>
+          </div>
+          <span class="kicker-pill" id="climb-status-pill">Status: Belum Siap</span>
+        </div>
+
+        <div class="asymmetric-2-1">
+          <div>
+            <p class="prose" style="font-size: 0.95rem;">
+              Sebelum memanjat tiang atau menara (<em>tower</em>) untuk instalasi antena <em>wireless / microwave link</em> atau penarikan kabel udara, lengkapi seluruh ceklis APD dan kondisi lapangan di bawah ini:
+            </p>
+            <div class="check-list" id="climb-checklist">
+              <!-- Diisi JS -->
+            </div>
+
+            <!-- Simulasi Keputusan Darurat Pemanjatan -->
+            <div class="block block--white" style="margin-top: var(--space-lg);">
+              <span class="kicker-pill kicker-pill--yellow">Uji Situasi Darurat Pemanjatan</span>
+              <p style="margin: var(--space-sm) 0;">
+                <strong>Kasus:</strong> Saat teknisi berada di ketinggian 12 meter memasang perangkat nirkabel, tiba-tiba angin bertiup kencang disertai awan gelap dan kilat dari kejauhan. Apa langkah SOP paling tepat?
+              </p>
+              <div class="btn-row">
+                <button type="button" class="btn" id="emerg-opt-1" onclick="checkClimbEmergency('lanjut')">Percepat pekerjaan agar cepat selesai di atas</button>
+                <button type="button" class="btn" id="emerg-opt-2" onclick="checkClimbEmergency('turun')">Hentikan pekerjaan, amankan alat, turun perlahan dengan pengawasan buddy</button>
+                <button type="button" class="btn" id="emerg-opt-3" onclick="checkClimbEmergency('lepas')">Lepas tali harness supaya lebih cepat turun</button>
+              </div>
+              <div id="emerg-feedback" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <!-- Visual SVG Diagram Tower & Readiness -->
+          <div class="tower-stage">
+            <span class="label-voice">Visualisasi Kesiapan Teknisi</span>
+            <svg id="tower-svg" viewBox="0 0 260 280" width="100%" height="260" aria-hidden="true" style="display: block; margin-block: var(--space-sm);">
+              <!-- Ground -->
+              <rect x="10" y="250" width="240" height="12" fill="var(--outline)" />
+              <!-- Tower Lattice -->
+              <polygon points="95,250 118,40 142,40 165,250" fill="none" stroke="var(--outline)" stroke-width="3" />
+              <line x1="101" y1="200" x2="159" y2="200" stroke="var(--outline)" stroke-width="2.5" />
+              <line x1="107" y1="150" x2="153" y2="150" stroke="var(--outline)" stroke-width="2.5" />
+              <line x1="113" y1="100" x2="147" y2="100" stroke="var(--outline)" stroke-width="2.5" />
+              <line x1="101" y1="200" x2="153" y2="150" stroke="var(--outline-variant)" stroke-width="2" />
+              <line x1="159" y1="200" x2="107" y2="150" stroke="var(--outline-variant)" stroke-width="2" />
+              <line x1="107" y1="150" x2="147" y2="100" stroke="var(--outline-variant)" stroke-width="2" />
+              <line x1="153" y1="150" x2="113" y2="100" stroke="var(--outline-variant)" stroke-width="2" />
+              <!-- Antenna dish at top -->
+              <circle cx="130" cy="30" r="14" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2.5" />
+              <!-- Technician figure on left -->
+              <g id="svg-tech-group">
+                <rect x="38" y="188" width="22" height="36" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2.5" />
+                <circle cx="49" cy="175" r="10" fill="var(--surface-white)" stroke="var(--outline)" stroke-width="2.5" />
+                <!-- Helmet indicator -->
+                <path id="svg-helmet" d="M37,173 A12,12 0 0,1 61,173 Z" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" opacity="0.2" />
+                <!-- Harness indicator -->
+                <line id="svg-harness-1" x1="38" y1="188" x2="60" y2="224" stroke="var(--secondary)" stroke-width="3" opacity="0.15" />
+                <line id="svg-harness-2" x1="60" y1="188" x2="38" y2="224" stroke="var(--secondary)" stroke-width="3" opacity="0.15" />
+                <!-- Lanyard to tower -->
+                <line id="svg-lanyard" x1="60" y1="198" x2="105" y2="178" stroke="var(--tertiary)" stroke-width="3" stroke-dasharray="4 3" opacity="0.15" />
+                <!-- Safety boots -->
+                <rect id="svg-boots" x="38" y="238" width="22" height="12" fill="var(--primary)" opacity="0.2" />
+                <line x1="44" y1="224" x2="44" y2="238" stroke="var(--outline)" stroke-width="3" />
+                <line x1="54" y1="224" x2="54" y2="238" stroke="var(--outline)" stroke-width="3" />
+              </g>
+              <!-- Buddy supervisor on right -->
+              <g id="svg-buddy" opacity="0.25">
+                <rect x="200" y="198" width="20" height="32" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2" />
+                <circle cx="210" cy="186" r="9" fill="var(--surface-white)" stroke="var(--outline)" stroke-width="2" />
+                <line x1="205" y1="230" x2="205" y2="250" stroke="var(--outline)" stroke-width="3" />
+                <line x1="215" y1="230" x2="215" y2="250" stroke="var(--outline)" stroke-width="3" />
+              </g>
+              <!-- Weather sun badge -->
+              <circle id="svg-weather" cx="222" cy="44" r="14" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5" opacity="0.25" />
+            </svg>
+            <div class="feedback-box" id="climb-summary-box" style="margin-top: 0;">
+              <p style="margin: 0; font-size: 0.9rem;">Lengkapi 5 syarat wajib di samping agar status teknisi aman.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBBAGIAN 3.3: Budaya Kerja 5R & Audit Pengendalian Visual -->
+      <div class="block block--white">
+        <span class="kicker-pill kicker-pill--yellow">Budaya Kerja Industri 5R (5S) &amp; Pengendalian Visual</span>
+        <h3 class="sub-heading" style="margin-top: var(--space-sm);">Penerapan 5R &amp; Kaizen di Laboratorium TJKT</h3>
+        <p class="prose" style="font-size: 0.95rem;">
+          Budaya <strong>5R</strong> diadaptasi dari konsep Jepang <strong>5S</strong> (<em>Seiri, Seiton, Seiso, Seiketsu, Shitsuke</em>) agar ruang belajar dan bengkel jaringan tetap aman, tertib, dan bebas pemborosan (<em>Muda / Kaizen</em>). Klik tiap pilar untuk mempelajari contoh nyatanya:
+        </p>
+
+        <div class="pillar-row" id="five-r-buttons" role="tablist" aria-label="Pilar Budaya Kerja 5R">
+          <!-- Diisi JS -->
+        </div>
+        <div class="block" id="five-r-detail" style="margin-top: var(--space-md); background: var(--surface-container-low);" role="tabpanel">
+          <!-- Diisi JS -->
+        </div>
+
+        <!-- Audit Pengendalian Visual Lab TJKT -->
+        <div style="margin-top: var(--space-xl); border-top: var(--border-thick); padding-top: var(--space-lg);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <div>
+              <span class="kicker-pill">Simulasi 3B · Audit Pengendalian Visual (Marking)</span>
+              <h4 class="sub-heading" style="margin-top: var(--space-xs); margin-bottom: 0;">Temukan &amp; Perbaiki 4 Pelanggaran Penataan Lab TJKT</h4>
+            </div>
+            <span class="label-voice tabular" id="lab-audit-score">Teratasi: 0/4</span>
+          </div>
+
+          <div class="audit-grid" id="lab-audit-grid">
+            <!-- Diisi JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider-heavy">
+
+    <!-- =================================================================== -->
+    <!-- BAGIAN 4: KUIS EVALUASI KOMPETENSI BAB 3 & K3LH                     -->
+    <!-- =================================================================== -->
+    <section id="bagian-4" class="section-block" aria-labelledby="h-bagian-4">
+      <div class="section-open section-open--ink">
+        <span class="kicker-pill kicker-pill--yellow">Bagian 04 · Uji Kompetensi Mandiri</span>
+        <h2 id="h-bagian-4" class="section-heading">Kuis Evaluasi Bab 3 &amp; K3LH (10 Soal Standar SMK)</h2>
+        <p class="prose">
+          Jawab 10 soal pilihan ganda di bawah ini untuk mengukur penguasaanmu terhadap profesi TJKT, technopreneurship, analisis SWOT, serta prosedur K3LH dan 5R. Umpan balik pembahasan muncul langsung di setiap soal.
+        </p>
+      </div>
+
+      <!-- Ringkasan Skor & Penguasaan Topik -->
+      <div class="asymmetric-1-2" style="margin-bottom: var(--space-xl);">
+        <div class="block block--yellow">
+          <span class="label-voice">Rekap Nilai Kuis</span>
+          <p class="stat-value" id="quiz-total-score">0 / 10</p>
+          <p id="quiz-grade-msg" style="margin: 0 0 var(--space-md) 0; font-weight: 600;">Belum ada soal yang dijawab.</p>
+          <button type="button" class="btn" id="quiz-reset-btn" onclick="handleQuizReset(this)">Ulangi Kuis</button>
+        </div>
+
+        <div class="chart-frame">
+          <span class="label-voice" style="display: block; margin-bottom: var(--space-md);">Penguasaan per Topik Materi</span>
+          <div class="bar-row">
+            <span class="label-voice">Profesi &amp; Sertifikasi</span>
+            <div class="bar-track"><div class="bar-fill bar-fill--blue" id="topic-bar-1" style="width: 0%;"></div></div>
+            <span class="label-voice tabular" id="topic-val-1" style="text-align: right;">0/3</span>
+          </div>
+          <div class="bar-row">
+            <span class="label-voice">Usaha &amp; SWOT</span>
+            <div class="bar-track"><div class="bar-fill bar-fill--ochre" id="topic-bar-2" style="width: 0%;"></div></div>
+            <span class="label-voice tabular" id="topic-val-2" style="text-align: right;">0/4</span>
+          </div>
+          <div class="bar-row" style="margin-bottom: 0;">
+            <span class="label-voice">K3LH &amp; Budaya 5R</span>
+            <div class="bar-track"><div class="bar-fill bar-fill--red" id="topic-bar-3" style="width: 0%;"></div></div>
+            <span class="label-voice tabular" id="topic-val-3" style="text-align: right;">0/3</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="quiz-container">
+        <!-- Diisi JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span class="kicker-pill">Sumber Materi &amp; Kurikulum</span>
+    <p class="prose" style="margin-top: var(--space-sm); font-size: 0.95rem; color: var(--on-surface-variant);">
+      Disusun berdasarkan Capaian Pembelajaran Dasar-Dasar Teknik Jaringan Komputer dan Telekomunikasi (TJKT) Fase E (Keputusan Kepala BSKAP Kemendikbudristek No. 033/H/KR/2022) dan Buku Panduan Guru Dasar-Dasar Teknik Jaringan Komputer dan Telekomunikasi untuk SMK/MAK Kelas X (Ibnu Indarwati, Arif Muttakin, Agung Puspita Bantala — Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi, 2023).
+    </p>
+  </footer>
+
+</div>
+
+<api-shim></api-shim>
+
+<script>
+// =========================================================================
+// DATA DEFINITIONS (All strings in backtick template literals)
+// =========================================================================
+
+const JOB_PROFILES = [
+  {
+    id: `security-engineer`,
+    title: `Security Engineer`,
+    focus: `Arsitektur & Pertahanan Keamanan Jaringan`,
+    competency: `Membangun sistem keamanan jaringan dan memelihara sistem keamanan jaringan. Kompetensi utama meliputi mendesain keamanan jaringan serta mengembangkan arsitektur pertahanan terhadap ancaman siber.`,
+    certs: `JNCIA-SEC, JNCIS-SEC (Juniper) atau jalur Security Cisco CCNA/CCNP`,
+    project: `Simulasi firewall, segmentasi VLAN aman, dan pengujian sniffing pasif di Cisco Packet Tracer.`
+  },
+  {
+    id: `infosec-analyst`,
+    title: `Analis Keamanan Informasi`,
+    focus: `Perlindungan & Audit Celah Keamanan Data`,
+    competency: `Merancang kebijakan keamanan jaringan dan melaksanakannya untuk melindungi jaringan komputer dari celah kerentanan pada switch, tabel ARP, layanan DNS, DHCP, hingga WLAN.`,
+    certs: `JNCIA-SEC (Juniper), sertifikasi keamanan jaringan nasional (BNSP)`,
+    project: `Laporan audit keamanan WLAN Personal vs Enterprise serta pencegahan ARP spoofing.`
+  },
+  {
+    id: `network-architect`,
+    title: `Arsitek Jaringan Komputer`,
+    focus: `Perancangan Topologi & Skalabilitas Sistem`,
+    competency: `Kemampuan merancang dan mengimplementasikan arsitektur jaringan komputer skala kecil hingga korporasi, termasuk desain jaringan terkonvergensi (converged network) dan redundansi data center.`,
+    certs: `Cisco CCNA / CCNP / CCIE, MikroTik MTCRE / MTCINE`,
+    project: `Dokumen survei kebutuhan pelanggan korporasi dan rancangan topologi multi-LAN dengan static routing.`
+  },
+  {
+    id: `network-admin`,
+    title: `Administrator Jaringan`,
+    focus: `Operasional, Monitoring & Layanan Jaringan`,
+    competency: `Kemampuan memonitor dan memastikan ketersediaan layanan (networking service) pada jaringan komputer seperti DHCP, DNS, HTTP, FTP, Email, serta kestabilan bandwidth pelanggan.`,
+    certs: `MikroTik MTCNA / MTCTCE, Cisco CCNA, Juniper JNCIA Junos`,
+    project: `Simulasi konfigurasi server layanan jaringan (DHCP, DNS, Web) dan pemantauan konektivitas.`
+  },
+  {
+    id: `hardware-engineer`,
+    title: `Hardware Engineer`,
+    focus: `Konfigurasi Perangkat Keras & Desain Layout`,
+    competency: `Kemampuan mengonfigurasi berbagai perangkat keras jaringan (NIC, switch, router, perangkat radio), merancang tata letak (layout) perangkat, serta menguasai perkembangan teknologi perangkat terbaru.`,
+    certs: `Sertifikasi kompetensi perakitan & instalasi perangkat jaringan (LSP/BNSP)`,
+    project: `Identifikasi perangkat keras jaringan 3G/4G, microwave link, dan perangkat ruang server data center.`
+  },
+  {
+    id: `it-support`,
+    title: `IT Specialist / IT Support`,
+    focus: `Instalasi, Evaluasi & Pengembangan Sistem`,
+    competency: `Kemampuan melakukan instalasi, mengevaluasi, dan mengembangkan perangkat keras (hardware), perangkat lunak (software), dan sistem jaringan (network system) agar mendukung operasional kerja.`,
+    certs: `MikroTik MTCNA, Cisco CCENT/CCNA, sertifikasi teknisi komputer nasional`,
+    project: `Troubleshooting jaringan peer-to-peer, pengujian port LAN tester, dan layanan dukungan pengguna.`
+  },
+  {
+    id: `fiber-technician`,
+    title: `Teknisi Instalasi Fiber Optik`,
+    focus: `Media Transmisi Optik & Pengukuran Presisi`,
+    competency: `Memiliki kemampuan dalam pemasangan, terminasi/penyambungan, pengoperasian, dan pemeliharaan kabel fiber optik (Single Mode & Multimode) sesuai spesifikasi teknis dan K3LH.`,
+    certs: `Sertifikasi Teknisi Jaringan Akses Fiber Optik (BNSP/Telkom Akses)`,
+    project: `Identifikasi kode warna kabel fiber optik serta pengukuran redaman menggunakan OPM dan OTDR.`
+  }
+];
+
+const CERT_ROWS = [
+  {
+    vendor: `MikroTik`,
+    names: `MTCNA, MTCRE, MTCINE, MTCTCE, MTCWE, MTCUME, MTSE`,
+    skills: `Mengelola jaringan, routing, manajemen bandwidth, dan wireless menggunakan perangkat RouterOS MikroTik.`,
+    roles: `Administrator Jaringan, Arsitek Jaringan, Pengusaha RT/RW Net`
+  },
+  {
+    vendor: `Cisco`,
+    names: `CCENT, CCNA, CCNP, CCIE`,
+    skills: `Routing dan switching tingkat lanjut, arsitektur jaringan korporasi, security, dan network engineering.`,
+    roles: `Arsitek Jaringan, Network Engineer, Security Engineer`
+  },
+  {
+    vendor: `Juniper`,
+    names: `JNCIA Junos, JNCIS-SP, JNCIP-SP, JNCIE-SP`,
+    skills: `Routing dan switching berskala penyedia layanan (Service Provider) dengan sistem operasi Junos.`,
+    roles: `Arsitek Jaringan ISP, Network Administrator`
+  },
+  {
+    vendor: `Juniper`,
+    names: `JNCIA-SEC, JNCIS-SEC, JNCIP-SEC, JNCIE-SEC`,
+    skills: `Desain dan implementasi keamanan jaringan, firewall, serta mitigasi ancaman pada infrastruktur jaringan.`,
+    roles: `Security Engineer, Analis Keamanan Informasi`
+  }
+];
+
+const BRANDING_TASKS = [
+  { id: `pb1`, label: `Menyimpan arsip topologi & laporan praktik Cisco Packet Tracer (LabActivity)` },
+  { id: `pb2`, label: `Mendokumentasikan hasil proyek fisik (kabel UTP, router, atau fiber optik) dengan rapi` },
+  { id: `pb3`, label: `Memetakan target sertifikasi awal kelas X–XI (misal: MTCNA atau skema LSP/BNSP)` },
+  { id: `pb4`, label: `Melatih kemampuan komunikasi & customer handling saat simulasi survei pelanggan` },
+  { id: `pb5`, label: `Menjaga etika digital, ketepatan waktu, dan budaya kerja 5R selama praktikum` }
+];
+
+const BIZ_PRESETS = {
+  voucher: {
+    name: `Distribusi Internet Kode Voucer (RT/RW Net)`,
+    customers: 120,
+    price: 25000,
+    cost: 1400000
+  },
+  fo: {
+    name: `Jasa Instalasi Wi-Fi & CCTV UMKM`,
+    customers: 12,
+    price: 450000,
+    cost: 2800000
+  },
+  service: {
+    name: `Layanan Troubleshooting & Perakitan Jaringan Kantor`,
+    customers: 20,
+    price: 200000,
+    cost: 1500000
+  }
+};
+
+const SWOT_DEFAULT = {
+  s: [
+    `Menguasai konfigurasi hotspot voucher MikroTik`,
+    `Biaya tenaga teknisi ditangani tim sendiri`,
+    `Respon cepat jika terjadi gangguan di sekitar lokasi`
+  ],
+  w: [
+    `Modal awal terbatas untuk perangkat tower & radio`,
+    `Belum memiliki cadangan link internet (redundancy)`,
+    `Jam layanan dukungan masih terbatas di luar jam sekolah`
+  ],
+  o: [
+    `Kebutuhan internet pelajar & UMKM sekitar terus naik`,
+    `Belum banyak penyedia voucher stabil di area pemukiman`,
+    `Peluang kerja sama dengan pemilik kos atau warung`
+  ],
+  t: [
+    `Persaingan tarif paket data seluler dari operator besar`,
+    `Gangguan cuaca/petir pada perangkat outdoor`,
+    `Perubahan regulasi izin distribusi koneksi internet`
+  ]
+};
+
+const ANSI_SIGNS = [
+  {
+    id: `sign-helmet`,
+    category: `Wajib / Peringatan`,
+    title: `Wajib Helm & APD`,
+    shape: `triangle`,
+    desc: `Menandakan area wajib mengenakan alat pelindung kepala dan sabuk pengaman (misal di bawah menara pemanjatan atau area pemasangan kabel atas) untuk mencegah cedera akibat benda jatuh.`
+  },
+  {
+    id: `sign-no-ladder`,
+    category: `Larangan`,
+    title: `Jangan Gunakan Tangga`,
+    shape: `ban`,
+    desc: `Larangan menggunakan tangga yang tidak stabil atau area tertentu untuk panjat manual tanpa prosedur SOP kerja di tempat tinggi dan pengawas (buddy).`
+  },
+  {
+    id: `sign-no-touch`,
+    category: `Larangan`,
+    title: `Jangan Disentuh / Listrik`,
+    shape: `ban-bolt`,
+    desc: `Peringatan larangan menyentuh panel daya, rak server bertegangan, atau sambungan listrik tanpa sarung tangan isolator dan pemutusan arus.`
+  },
+  {
+    id: `sign-authorized`,
+    category: `Larangan`,
+    title: `Selain Petugas Dilarang Masuk`,
+    shape: `ban-user`,
+    desc: `Dipasang di pintu ruang Data Center, ruang server, atau area panel distribusi jaringan agar keamanan fisik dan kelangsungan layanan terjaga.`
+  },
+  {
+    id: `sign-assembly`,
+    category: `Informasi Darurat`,
+    title: `Titik Berkumpul (Assembly Point)`,
+    shape: `info-group`,
+    desc: `Rambu informasi jalur evakuasi tempat seluruh teknisi dan siswa berkumpul dengan aman apabila terjadi keadaan darurat seperti kebakaran atau gempa.`
+  },
+  {
+    id: `sign-phone`,
+    category: `Informasi Darurat`,
+    title: `Telepon Darurat & P3K`,
+    shape: `info-plus`,
+    desc: `Menunjukkan lokasi perangkat komunikasi darurat dan kotak Pertolongan Pertama Pada Kecelakaan (P3K) di bengkel atau laboratorium TJKT.`
+  }
+];
+
+const CLIMB_CHECKS = [
+  { id: `c1`, label: `Full Body Harness terpasang benar lengkap dengan double lanyard pengaman` },
+  { id: `c2`, label: `Safety Helmet (helm proyek) dengan tali dagu terkunci rapat` },
+  { id: `c3`, label: `Sepatu safety anti-slip & sarung tangan kerja untuk cengkeraman kuat` },
+  { id: `c4`, label: `Kondisi cuaca cerah (bebas hujan, petir, dan angin kencang) serta aman dari kabel listrik` },
+  { id: `c5`, label: `Sistem Buddy aktif: minimal 1 rekan pengawas di bawah mengawasi & berkomunikasi` }
+];
+
+const FIVE_R_PILLARS = [
+  {
+    id: `ringkas`,
+    num: `01`,
+    name: `Ringkas`,
+    jp: `Seiri`,
+    meaning: `Memilah barang yang benar-benar diperlukan dengan barang yang tidak diperlukan, lalu menyingkirkan barang yang tidak terpakai dari area kerja.`,
+    tjkt: `Memisahkan kabel UTP utuh, konektor RJ45 baru, dan alat ukur aktif dari potongan kabel sisa atau perangkat rusak di meja praktikum.`
+  },
+  {
+    id: `rapi`,
+    num: `02`,
+    name: `Rapi`,
+    jp: `Seiton`,
+    meaning: `Menata dan menempatkan peralatan pada posisi yang jelas dan diberi identitas agar mudah ditemukan dan dikembalikan dengan cepat.`,
+    tjkt: `Menyimpan tang crimping, LAN tester, OPM, dan patch cord pada rak berlabel khusus sehingga tidak tertukar antar meja kelompok.`
+  },
+  {
+    id: `resik`,
+    num: `03`,
+    name: `Resik`,
+    jp: `Seiso`,
+    meaning: `Membersihkan ruang kerja, meja praktikum, dan perangkat dari debu, sisa potongan isolasi, atau kotoran secara rutin.`,
+    tjkt: `Membersihkan debu pada kipas server/router, konektor optik (menggunakan tisu bebas serat), dan menyapu sisa potongan kabel selesai praktikum.`
+  },
+  {
+    id: `rawat`,
+    num: `04`,
+    name: `Rawat`,
+    jp: `Seiketsu`,
+    meaning: `Mempertahankan kondisi Ringkas, Rapi, dan Resik secara konsisten melalui standar operasional dan jadwal kontrol visual.`,
+    tjkt: `Menerapkan lembar kontrol rutin laboratorium serta aturan penandaan (marking) batas area alat ukur dan jalur kabel.`
+  },
+  {
+    id: `rajin`,
+    num: `05`,
+    name: `Rajin`,
+    jp: `Shitsuke`,
+    meaning: `Membiasakan diri dengan penuh disiplin untuk menjalankan keempat R sebelumnya setiap hari sebagai karakter kerja profesional (Kaizen).`,
+    tjkt: `Setiap siswa otomatis mengembalikan alat ukur ke tempatnya dan mengecek kebersihan lab sebelum meninggalkan ruangan tanpa perlu disuruh.`
+  }
+];
+
+const LAB_AUDIT_ITEMS = [
+  {
+    id: `audit1`,
+    problem: `Ujung-ujung kabel jaringan di rak switch tidak memiliki label identifikasi sehingga teknisi bingung saat troubleshooting.`,
+    actionLabel: `Beri Label di Setiap Ujung Kabel`,
+    fixNote: `Teratasi: Setiap ujung kabel diberi label asal & tujuan port sesuai aturan pengendalian visual Bab 4.`
+  },
+  {
+    id: `audit2`,
+    problem: `Kabel UTP jaringan diikat menjadi satu ikatan dengan kabel listrik 220V menuju stopkontak meja praktik.`,
+    actionLabel: `Pisahkan Jalur Kabel Data & Listrik`,
+    fixNote: `Teratasi: Jalur kabel jaringan dipisahkan dari kabel listrik guna mencegah interferensi elektromagnetik dan risiko sengatan.`
+  },
+  {
+    id: `audit3`,
+    problem: `Kabel LAN menjuntai bebas di lantai lorong lab sehingga berisiko membuat siswa tersandung dan merusak konektor.`,
+    actionLabel: `Tata Kabel Menggunakan Cable Duct`,
+    fixNote: `Teratasi: Jalur kabel dimasukkan ke dalam pelindung cable duct yang menempel rapi di dinding/lantai.`
+  },
+  {
+    id: `audit4`,
+    problem: `Sisa potongan selubung kabel, RJ45 gagal crimping, dan alat ukur OPM tercampur di satu kotak kerja.`,
+    actionLabel: `Terapkan Ringkas & Rapi (5R)`,
+    fixNote: `Teratasi: Sampah sisa dipilah keluar (Ringkas) dan alat ukur ditempatkan pada wadah khusus berlabel (Rapi).`
+  }
+];
+
+const QUIZ_QUESTIONS = [
+  {
+    id: `q1`,
+    topic: 1,
+    question: `Mengapa seorang Network Administrator digolongkan sebagai sebuah "profesi", sedangkan staf operator entri data biasa tidak selalu demikian?`,
+    options: [
+      `Karena Network Administrator bekerja lebih lama di depan monitor`,
+      `Karena Network Administrator menuntut keahlian khusus, latar belakang pengetahuan jaringan, pengalaman, serta pembaruan kompetensi berkala`,
+      `Karena staf operator entri data tidak menggunakan komputer yang terhubung ke listrik`,
+      `Karena Network Administrator hanya bekerja di perusahaan luar negeri`
+    ],
+    correct: 1,
+    explain: `Profesi menuntut penguasaan pengetahuan dan keterampilan khusus di bidangnya, pengalaman yang memadai, serta pembaruan kompetensi berkelanjutan.`
+  },
+  {
+    id: `q2`,
+    topic: 1,
+    question: `Berdasarkan Tabel 3.2, profesi TJKT manakah yang memiliki kompetensi utama membangun sistem keamanan jaringan serta mengembangkan arsitektur keamanan jaringan?`,
+    options: [
+      `Teknisi Instalasi Fiber Optik`,
+      `Hardware Engineer`,
+      `Security Engineer`,
+      `Administrator Jaringan`
+    ],
+    correct: 2,
+    explain: `Security Engineer bertugas membangun, memelihara, mendesain sistem keamanan, dan mengembangkan arsitektur keamanan jaringan.`
+  },
+  {
+    id: `q3`,
+    topic: 1,
+    question: `Seorang lulusan SMK TJKT ingin membuktikan kompetensi khususnya dalam mengelola routing dan bandwidth pada perangkat MikroTik. Sertifikasi internasional yang paling tepat diambil pertama kali adalah…`,
+    options: [
+      `MikroTik MTCNA / MTCRE`,
+      `Juniper JNCIE-SEC`,
+      `Cisco CCIE Data Center`,
+      `Sertifikasi operator pengolah kata`
+    ],
+    correct: 0,
+    explain: `MTCNA dan MTCRE adalah sertifikasi resmi MikroTik untuk menguji kemampuan mengelola jaringan dan routing dengan perangkat MikroTik.`
+  },
+  {
+    id: `q4`,
+    topic: 2,
+    question: `Apa inti utama dari konsep "Technopreneurship" di bidang Teknik Jaringan Komputer dan Telekomunikasi?`,
+    options: [
+      `Menjual perangkat keras bekas tanpa memberikan jaminan layanan`,
+      `Konsep kewirausahaan yang memanfaatkan teknologi informasi dan jaringan dalam proses bisnisnya untuk menciptakan efisiensi dan nilai tambah`,
+      `Menghindari penggunaan teknologi komputer agar biaya usaha tetap rendah`,
+      `Bekerja sebagai teknisi tetap tanpa memiliki rencana usaha`
+    ],
+    correct: 1,
+    explain: `Technopreneurship mengintegrasikan teknologi informasi dan keterampilan kewirausahaan untuk mengefisienkan proses bisnis dan menjawab peluang pasar digital.`
+  },
+  {
+    id: `q5`,
+    topic: 2,
+    question: `Dalam analisis SWOT bisnis distribusi koneksi internet kode voucer (RT/RW Net), "meningkatnya kebutuhan belajar daring dan internet warga sekitar yang belum terjangkau ISP kabel" termasuk komponen…`,
+    options: [
+      `Strength (Kekuatan internal)`,
+      `Weakness (Kelemahan internal)`,
+      `Opportunity (Peluang eksternal)`,
+      `Threat (Ancaman eksternal)`
+    ],
+    correct: 2,
+    explain: `Kondisi pasar di luar usaha seperti tingginya permintaan warga yang belum terlayani merupakan faktor eksternal positif atau Opportunity (Peluang).`
+  },
+  {
+    id: `q6`,
+    topic: 2,
+    question: `Mengapa siswa SMK perlu mengenali "passion" dan "vision" terlebih dahulu sebelum merancang simulasi proyek kewirausahaan?`,
+    options: [
+      `Agar usaha yang dibangun selaras dengan minat, kekuatan diri, serta memiliki arah tujuan jangka panjang yang jelas`,
+      `Supaya tidak perlu membuat analisis SWOT maupun survei pelanggan`,
+      `Agar modal usaha bisa langsung digandakan tanpa perencanaan`,
+      `Karena passion menggantikan seluruh kebutuhan perangkat keras jaringan`
+    ],
+    correct: 0,
+    explain: `Vision dan passion menjadi landasan motivasi dalam memilih ide bisnis yang sesuai kekuatan diri sehingga pelaku usaha konsisten menghadapi tantangan.`
+  },
+  {
+    id: `q7`,
+    topic: 2,
+    question: `Dalam tahapan pelaksanaan bisnis jaringan (Tabel 3.5), aktivitas apa yang wajib dilakukan sebelum teknisi merancang topologi jaringan untuk pelanggan korporasi?`,
+    options: [
+      `Membagikan kode voucer secara acak`,
+      `Melakukan survei kebutuhan pelanggan dan penanganan pelanggan (customer handling)`,
+      `Menghitung laba bersih akhir tahun terlebih dahulu`,
+      `Membeli seluruh server data center tanpa mengukur kebutuhan`
+    ],
+    correct: 1,
+    explain: `Survei kebutuhan pelanggan menentukan jumlah pengguna, jenis layanan, dan kondisi lokasi sebelum tim Networking Design membuat rancangan jaringan.`
+  },
+  {
+    id: `q8`,
+    topic: 3,
+    question: `Siswa menata tang crimping, LAN tester, dan patch cord pada kotak penyimpanan berlabel jelas agar mudah ditemukan saat praktikum berikutnya. Kegiatan ini menerapkan prinsip 5R bagian…`,
+    options: [
+      `Ringkas (Seiri)`,
+      `Rapi (Seiton)`,
+      `Resik (Seiso)`,
+      `Rawat (Seiketsu)`
+    ],
+    correct: 1,
+    explain: `Rapi (Seiton) berfokus pada penataan peralatan di tempat yang tepat dengan identitas jelas sehingga mudah diambil dan dikembalikan.`
+  },
+  {
+    id: `q9`,
+    topic: 3,
+    question: `Sesuai panduan pengendalian visual (marking) di laboratorium TJKT, manakah tiga aturan penataan kabel yang benar?`,
+    options: [
+      `Menyembunyikan kabel di bawah karpet tanpa label, menggabung dengan kabel listrik, membiarkan kabel longgar`,
+      `Memberi label di setiap ujung kabel, memisahkan jalur kabel jaringan dan kabel listrik, serta mengatur jalur kabel menggunakan cable duct`,
+      `Memotong semua kabel yang panjangnya lebih dari 1 meter tanpa ditandai`,
+      `Mengikat kabel optik bersamaan dengan kabel daya AC menggunakan kawat besi`
+    ],
+    correct: 1,
+    explain: `Tiga langkah pengendalian visual kabel dari Bab 4 adalah pelabelan ujung kabel, pemisahan jalur kabel jaringan dan kabel listrik, serta penggunaan cable duct.`
+  },
+  {
+    id: `q10`,
+    topic: 3,
+    question: `Seorang teknisi akan memanjat menara pemancar setinggi 15 meter untuk mengarahkan antena microwave link. Perlengkapan dan prosedur mana yang WAJIB dipenuhi sebelum naik?`,
+    options: [
+      `Mengenakan sandal anti-air agar cepat bergerak dan naik sendirian`,
+      `Memakai Full Body Harness dengan double lanyard, safety helmet bertali dagu, sepatu safety, memastikan cuaca aman dari petir, serta didampingi pengawas (buddy) di bawah`,
+      `Menggunakan tangga kayu biasa yang disandarkan tanpa pengikat`,
+      `Memanjat saat gerimis agar perangkat lebih dingin`
+    ],
+    correct: 1,
+    explain: `Prosedur kerja di tempat tinggi mewajibkan Full Body Harness + double lanyard, helm bertali dagu, sepatu safety, kondisi cuaca bebas hujan/petir, dan pengawas di bawah.`
+  }
+];
+
+// =========================================================================
+// APPLICATION STATE
+// =========================================================================
+let appState = {
+  activeJobId: `security-engineer`,
+  exploredJobs: [`security-engineer`],
+  certFilter: `all`,
+  brandingChecked: [],
+  profesiCaseAnswer: ``,
+  passionFocus: `infrastruktur`,
+  visionStatement: ``,
+  bizPreset: `voucher`,
+  bizName: `Distribusi Internet Kode Voucer (RT/RW Net)`,
+  bizCustomers: 120,
+  bizPrice: 25000,
+  bizCost: 1400000,
+  swotSelected: [
+    `Menguasai konfigurasi hotspot voucher MikroTik`,
+    `Kebutuhan internet pelajar & UMKM sekitar terus naik`
+  ],
+  swotCustom: { s: [], w: [], o: [], t: [] },
+  activeSignId: `sign-helmet`,
+  climbChecked: [],
+  climbEmergencyAnswer: ``,
+  activeFiveR: `ringkas`,
+  fixedAudits: [],
+  quizAnswers: {}
+};
+
+let persistTimer = null;
+
+function persistState() {
+  updateOverallProgress();
+  if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+  if (persistTimer) clearTimeout(persistTimer);
+  persistTimer = setTimeout(function () {
+    window.notebookAppApi.setAppState(appState).catch(function () {});
+  }, 120);
+}
+
+function updateOverallProgress() {
+  let points = 0;
+  const totalPoints = 18;
+  // 1. Explored at least 3 jobs -> 1 pt
+  if (appState.exploredJobs.length >= 3) points += 1;
+  // 2. Branding checklist >= 3 -> 1 pt
+  if (appState.brandingChecked.length >= 3) points += 1;
+  // 3. Profesi case solved -> 1 pt
+  if (appState.profesiCaseAnswer === `sec-net`) points += 1;
+  // 4. Vision written -> 1 pt
+  if (appState.visionStatement.trim().length >= 10) points += 1;
+  // 5. SWOT selected >= 4 -> 1 pt
+  if (appState.swotSelected.length >= 4) points += 1;
+  // 6. Climb checks all 5 -> 1 pt
+  if (appState.climbChecked.length === 5) points += 1;
+  // 7. Climb emergency -> 1 pt
+  if (appState.climbEmergencyAnswer === `turun`) points += 1;
+  // 8. Lab audit >= 4 -> 1 pt
+  if (appState.fixedAudits.length === 4) points += 1;
+  // 9-18. 10 quiz questions answered -> 1 pt each
+  points += Object.keys(appState.quizAnswers).length;
+
+  const pct = Math.min(100, Math.round((points / totalPoints) * 100));
+  const label = document.getElementById(`progress-label`);
+  const bar = document.getElementById(`progress-bar`);
+  if (label) label.textContent = `Progres: ` + pct + `%`;
+  if (bar) bar.style.width = pct + `%`;
+}
+
+// =========================================================================
+// BAGIAN 1 RENDERERS & HANDLERS
+// =========================================================================
+function renderJobSelector() {
+  const listEl = document.getElementById(`job-selector-list`);
+  if (!listEl) return;
+  listEl.innerHTML = JOB_PROFILES.map(function (job, idx) {
+    const activeClass = job.id === appState.activeJobId ? ` is-active` : ``;
+    const num = `0` + (idx + 1);
+    return `<button type="button" class="btn job-tab-btn` + activeClass + `" role="tab" aria-selected="` + (job.id === appState.activeJobId ? `true` : `false`) + `" onclick="selectJob('` + job.id + `')">
+      <span>` + num + ` · ` + job.title + `</span>
+      <span aria-hidden="true">&#8594;</span>
+    </button>`;
+  }).join(``);
+
+  const countEl = document.getElementById(`job-explored-count`);
+  if (countEl) countEl.textContent = `Dieksplorasi: ` + appState.exploredJobs.length + `/` + JOB_PROFILES.length;
+}
+
+function renderJobDetail() {
+  const panel = document.getElementById(`job-detail-panel`);
+  if (!panel) return;
+  const job = JOB_PROFILES.find(function (j) { return j.id === appState.activeJobId; }) || JOB_PROFILES[0];
+  panel.innerHTML = `
+    <span class="kicker-pill kicker-pill--yellow">Profil Profesi TJKT</span>
+    <h4 class="sub-heading" style="margin-top: var(--space-sm);">` + job.title + `</h4>
+    <p class="label-voice" style="color: var(--tertiary); margin: 0 0 var(--space-md) 0;">Fokus: ` + job.focus + `</p>
+    <p style="margin: 0 0 var(--space-md) 0;"><strong>Kompetensi Utama (Tabel 3.2):</strong><br>` + job.competency + `</p>
+    <div class="split-1-1" style="border-top: var(--border-medium); padding-top: var(--space-md);">
+      <div>
+        <span class="label-voice">Rekomendasi Sertifikasi</span>
+        <p style="margin: var(--space-xs) 0 0 0; font-size: 0.95rem;">` + job.certs + `</p>
+      </div>
+      <div>
+        <span class="label-voice">Portofolio Kelas X</span>
+        <p style="margin: var(--space-xs) 0 0 0; font-size: 0.95rem;">` + job.project + `</p>
+      </div>
+    </div>
+  `;
+}
+
+function selectJob(jobId) {
+  appState.activeJobId = jobId;
+  if (appState.exploredJobs.indexOf(jobId) === -1) {
+    appState.exploredJobs.push(jobId);
+  }
+  renderJobSelector();
+  renderJobDetail();
+  persistState();
+}
+
+function renderCertTable() {
+  const tbody = document.getElementById(`cert-table-body`);
+  if (!tbody) return;
+  const rows = CERT_ROWS.filter(function (row) {
+    return appState.certFilter === `all` || row.vendor === appState.certFilter;
+  });
+  tbody.innerHTML = rows.map(function (r) {
+    return `<tr>
+      <td><strong>` + r.vendor + `</strong></td>
+      <td class="tabular"><strong>` + r.names + `</strong></td>
+      <td>` + r.skills + `</td>
+      <td>` + r.roles + `</td>
+    </tr>`;
+  }).join(``);
+
+  const btnIds = [`all`, `mikrotik`, `cisco`, `juniper`];
+  const mapVal = { all: `all`, mikrotik: `Mikrotik`, cisco: `Cisco`, juniper: `Juniper` };
+  btnIds.forEach(function (k) {
+    const b = document.getElementById(`cert-filter-` + k);
+    if (!b) return;
+    if (appState.certFilter === mapVal[k]) {
+      b.classList.add(`is-active`);
+    } else {
+      b.classList.remove(`is-active`);
+    }
+  });
+}
+
+function filterCerts(vendor) {
+  appState.certFilter = vendor;
+  renderCertTable();
+  persistState();
+}
+
+function renderBrandingChecklist() {
+  const wrap = document.getElementById(`branding-checklist`);
+  if (!wrap) return;
+  wrap.innerHTML = BRANDING_TASKS.map(function (task) {
+    const checked = appState.brandingChecked.indexOf(task.id) !== -1;
+    return `<label class="check-item` + (checked ? ` is-checked` : ``) + `">
+      <input class="check-box" type="checkbox" ` + (checked ? `checked` : ``) + ` onchange="toggleBrandingTask('` + task.id + `')">
+      <span>` + task.label + `</span>
+    </label>`;
+  }).join(``);
+  const scoreEl = document.getElementById(`branding-score-text`);
+  if (scoreEl) scoreEl.textContent = `Kesiapan Portofolio: ` + appState.brandingChecked.length + `/` + BRANDING_TASKS.length + ` langkah`;
+}
+
+function toggleBrandingTask(id) {
+  const idx = appState.brandingChecked.indexOf(id);
+  if (idx === -1) {
+    appState.brandingChecked.push(id);
+  } else {
+    appState.brandingChecked.splice(idx, 1);
+  }
+  renderBrandingChecklist();
+  persistState();
+}
+
+function checkProfesiCase() {
+  const sel = document.getElementById(`case-profesi-select`);
+  const box = document.getElementById(`case-profesi-feedback`);
+  if (!sel || !box) return;
+  appState.profesiCaseAnswer = sel.value;
+  if (!sel.value) {
+    box.innerHTML = ``;
+    persistState();
+    return;
+  }
+  if (sel.value === `sec-net`) {
+    box.innerHTML = `<div class="feedback-box feedback-box--ok"><strong>Tepat!</strong> Pengelolaan router MikroTik ditangani oleh Administrator Jaringan (MTCNA/MTCRE), sedangkan desain arsitektur pertahanan kebocoran data merupakan kompetensi inti Security Engineer.</div>`;
+  } else if (sel.value === `op`) {
+    box.innerHTML = `<div class="feedback-box feedback-box--err"><strong>Kurang tepat.</strong> Staf operator komputer umum tidak dibekali kompetensi teknis routing maupun arsitektur keamanan jaringan. Coba cek ulang Tabel 3.2.</div>`;
+  } else {
+    box.innerHTML = `<div class="feedback-box feedback-box--err"><strong>Belum lengkap.</strong> Teknisi Fiber Optik berfokus pada instalasi dan pemeliharaan media kabel optik, bukan konfigurasi routing MikroTik maupun arsitektur keamanan data.</div>`;
+  }
+  persistState();
+}
+
+// =========================================================================
+// BAGIAN 2 RENDERERS & HANDLERS (TECHNOPRENEURSHIP & SWOT)
+// =========================================================================
+function saveVisionState() {
+  const sel = document.getElementById(`passion-focus-select`);
+  const txt = document.getElementById(`vision-statement-input`);
+  const status = document.getElementById(`vision-save-status`);
+  if (sel) appState.passionFocus = sel.value;
+  if (txt) appState.visionStatement = txt.value;
+  if (status) {
+    status.textContent = appState.visionStatement.trim().length > 0
+      ? `Visi pribadimu tersimpan (` + appState.visionStatement.trim().length + ` karakter).`
+      : `Tersimpan otomatis saat kamu mengetik.`;
+  }
+  persistState();
+}
+
+function formatRupiah(num) {
+  const rounded = Math.round(num);
+  const absStr = Math.abs(rounded).toString().replace(/\B(?=(\d{3})+(?!\d))/g, `.`);
+  return (rounded < 0 ? `-Rp ` : `Rp `) + absStr;
+}
+
+function loadBizPreset(key) {
+  const preset = BIZ_PRESETS[key];
+  if (!preset) return;
+  appState.bizPreset = key;
+  appState.bizName = preset.name;
+  appState.bizCustomers = preset.customers;
+  appState.bizPrice = preset.price;
+  appState.bizCost = preset.cost;
+  syncBizInputsToState();
+  updateBizCalc();
+  persistState();
+}
+
+function syncBizInputsToState() {
+  const nameEl = document.getElementById(`biz-name`);
+  const custRange = document.getElementById(`biz-customers-range`);
+  const custNum = document.getElementById(`biz-customers-num`);
+  const priceRange = document.getElementById(`biz-price-range`);
+  const priceNum = document.getElementById(`biz-price-num`);
+  const costRange = document.getElementById(`biz-cost-range`);
+  const costNum = document.getElementById(`biz-cost-num`);
+
+  if (nameEl) nameEl.value = appState.bizName;
+  if (custRange) custRange.value = Math.min(500, Math.max(10, appState.bizCustomers));
+  if (custNum) custNum.value = appState.bizCustomers;
+  if (priceRange) priceRange.value = Math.min(500000, Math.max(5000, appState.bizPrice));
+  if (priceNum) priceNum.value = appState.bizPrice;
+  if (costRange) costRange.value = Math.min(15000000, Math.max(200000, appState.bizCost));
+  if (costNum) costNum.value = appState.bizCost;
+
+  [`voucher`, `fo`, `service`].forEach(function (k) {
+    const b = document.getElementById(`preset-` + k);
+    if (!b) return;
+    if (appState.bizPreset === k) b.classList.add(`is-active`);
+    else b.classList.remove(`is-active`);
+  });
+}
+
+function syncCustomersFromSlider(val) {
+  const n = Number(val) || 1;
+  appState.bizCustomers = n;
+  const el = document.getElementById(`biz-customers-num`);
+  if (el) el.value = n;
+  updateBizCalc();
+}
+function syncCustomersFromNumber(val) {
+  const n = Math.max(1, Number(val) || 1);
+  appState.bizCustomers = n;
+  const el = document.getElementById(`biz-customers-range`);
+  if (el) el.value = Math.min(500, Math.max(10, n));
+  updateBizCalc();
+}
+function syncPriceFromSlider(val) {
+  const n = Number(val) || 1000;
+  appState.bizPrice = n;
+  const el = document.getElementById(`biz-price-num`);
+  if (el) el.value = n;
+  updateBizCalc();
+}
+function syncPriceFromNumber(val) {
+  const n = Math.max(1000, Number(val) || 1000);
+  appState.bizPrice = n;
+  const el = document.getElementById(`biz-price-range`);
+  if (el) el.value = Math.min(500000, Math.max(5000, n));
+  updateBizCalc();
+}
+function syncCostFromSlider(val) {
+  const n = Number(val) || 0;
+  appState.bizCost = n;
+  const el = document.getElementById(`biz-cost-num`);
+  if (el) el.value = n;
+  updateBizCalc();
+}
+function syncCostFromNumber(val) {
+  const n = Math.max(0, Number(val) || 0);
+  appState.bizCost = n;
+  const el = document.getElementById(`biz-cost-range`);
+  if (el) el.value = Math.min(15000000, Math.max(200000, n));
+  updateBizCalc();
+}
+
+function updateBizCalc() {
+  const nameEl = document.getElementById(`biz-name`);
+  if (nameEl) appState.bizName = nameEl.value;
+
+  const rev = appState.bizCustomers * appState.bizPrice;
+  const cost = appState.bizCost;
+  const profit = rev - cost;
+  const margin = rev > 0 ? Math.round((profit / rev) * 100) : 0;
+
+  const outRev = document.getElementById(`out-revenue`);
+  const outUnit = document.getElementById(`out-unit-note`);
+  const outProfit = document.getElementById(`out-profit`);
+  const outMargin = document.getElementById(`out-margin-note`);
+  if (outRev) outRev.textContent = formatRupiah(rev);
+  if (outUnit) outUnit.textContent = appState.bizCustomers + ` transaksi x ` + formatRupiah(appState.bizPrice);
+  if (outProfit) outProfit.textContent = formatRupiah(profit);
+  if (outMargin) outMargin.textContent = `Margin usaha: ` + margin + `%`;
+
+  const maxVal = Math.max(rev, cost, Math.abs(profit), 1);
+  const barRev = document.getElementById(`bar-rev`);
+  const barCost = document.getElementById(`bar-cost`);
+  const barProfit = document.getElementById(`bar-profit`);
+  const valRev = document.getElementById(`bar-rev-val`);
+  const valCost = document.getElementById(`bar-cost-val`);
+  const valProfit = document.getElementById(`bar-profit-val`);
+
+  if (barRev) barRev.style.width = Math.round((rev / maxVal) * 100) + `%`;
+  if (barCost) barCost.style.width = Math.round((cost / maxVal) * 100) + `%`;
+  if (barProfit) barProfit.style.width = Math.max(0, Math.round((profit / maxVal) * 100)) + `%`;
+  if (valRev) valRev.textContent = formatRupiah(rev);
+  if (valCost) valCost.textContent = formatRupiah(cost);
+  if (valProfit) valProfit.textContent = formatRupiah(profit);
+
+  const msgBox = document.getElementById(`biz-viability-msg`);
+  if (msgBox) {
+    const breakEven = appState.bizPrice > 0 ? Math.ceil(cost / appState.bizPrice) : 0;
+    if (profit > 0) {
+      msgBox.className = `feedback-box feedback-box--ok`;
+      msgBox.innerHTML = `<strong>Usaha Layak Dijalankan:</strong> Titik impas (BEP) tercapai pada <strong>` + breakEven + ` transaksi/bulan</strong>. Dengan target ` + appState.bizCustomers + ` transaksi, usaha ini menghasilkan surplus untuk pemeliharaan perangkat &amp; pengembangan bisnis.`;
+    } else {
+      msgBox.className = `feedback-box feedback-box--err`;
+      msgBox.innerHTML = `<strong>Perlu Penyesuaian Strategi:</strong> Omzet belum menutup biaya operasional. Kamu membutuhkan minimal <strong>` + breakEven + ` transaksi/bulan</strong> (atau mengefisienkan biaya bandwidth/alat) agar tidak merugi.`;
+    }
+  }
+  persistState();
+}
+
+function renderSwotGrid() {
+  const grid = document.getElementById(`swot-grid`);
+  if (!grid) return;
+  const defs = [
+    { key: `s`, title: `Strengths (Kekuatan Internal)`, cls: `swot-cell--s` },
+    { key: `w`, title: `Weaknesses (Kelemahan Internal)`, cls: `swot-cell--w` },
+    { key: `o`, title: `Opportunities (Peluang Eksternal)`, cls: `swot-cell--o` },
+    { key: `t`, title: `Threats (Ancaman Eksternal)`, cls: `swot-cell--t` }
+  ];
+  grid.innerHTML = defs.map(function (d) {
+    const allItems = SWOT_DEFAULT[d.key].concat(appState.swotCustom[d.key] || []);
+    const chips = allItems.map(function (text) {
+      const sel = appState.swotSelected.indexOf(text) !== -1;
+      const safeText = text.replace(/`/g, `'`).replace(/</g, `&lt;`).replace(/>/g, `&gt;`);
+      return `<button type="button" class="swot-chip` + (sel ? ` is-selected` : ``) + `" onclick="toggleSwotChip(this.dataset.item)" data-item="` + safeText.replace(/"/g, `&quot;`) + `">` + (sel ? `[x] ` : `[ ] `) + safeText + `</button>`;
+    }).join(``);
+    return `<div class="swot-cell ` + d.cls + `">
+      <span class="label-voice">` + d.title + `</span>
+      <div class="swot-chip-list">` + chips + `</div>
+    </div>`;
+  }).join(``);
+}
+
+function toggleSwotChip(itemText) {
+  const idx = appState.swotSelected.indexOf(itemText);
+  if (idx === -1) appState.swotSelected.push(itemText);
+  else appState.swotSelected.splice(idx, 1);
+  renderSwotGrid();
+  persistState();
+}
+
+function addCustomSwot() {
+  const quadEl = document.getElementById(`swot-quad-select`);
+  const inputEl = document.getElementById(`swot-custom-input`);
+  if (!quadEl || !inputEl) return;
+  const val = inputEl.value.trim();
+  if (val.length < 3) return;
+  const q = quadEl.value;
+  if (!appState.swotCustom[q]) appState.swotCustom[q] = [];
+  appState.swotCustom[q].push(val);
+  if (appState.swotSelected.indexOf(val) === -1) appState.swotSelected.push(val);
+  inputEl.value = ``;
+  renderSwotGrid();
+  persistState();
+}
+
+function exportBizPlan() {
+  const rev = appState.bizCustomers * appState.bizPrice;
+  const profit = rev - appState.bizCost;
+  const content = [
+    `RINGKASAN RENCANA USAHA & ANALISIS SWOT — TJKT FASE E`,
+    `====================================================`,
+    `Nama Usaha        : ` + appState.bizName,
+    `Fokus Passion     : ` + appState.passionFocus,
+    `Visi Pribadi      : ` + (appState.visionStatement || `(Belum diisi)`),
+    ``,
+    `PROYEKSI KEUANGAN BULANAN`,
+    `- Target Transaksi: ` + appState.bizCustomers + ` / bulan`,
+    `- Harga Rata-Rata : ` + formatRupiah(appState.bizPrice),
+    `- Estimasi Omzet  : ` + formatRupiah(rev),
+    `- Biaya Ops       : ` + formatRupiah(appState.bizCost),
+    `- Laba Bersih     : ` + formatRupiah(profit),
+    ``,
+    `FAKTOR SWOT TERPILIH (` + appState.swotSelected.length + ` item):`,
+    appState.swotSelected.map(function (s) { return `- ` + s; }).join(`\n`)
+  ].join(`\n`);
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: content,
+      contentType: `text/plain`,
+      encoding: `UTF-8`,
+      filename: `rencana-usaha-tjkt.txt`
+    });
+  }
+}
+
+// =========================================================================
+// BAGIAN 3 RENDERERS & HANDLERS (K3LH, PEMANJATAN, 5R)
+// =========================================================================
+function getSignSvg(shape) {
+  if (shape === `triangle`) {
+    return `<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+      <polygon points="22,4 40,38 4,38" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+      <rect x="20" y="16" width="4" height="12" fill="var(--outline)"/>
+      <rect x="20" y="31" width="4" height="4" fill="var(--outline)"/>
+    </svg>`;
+  }
+  if (shape === `ban` || shape === `ban-bolt` || shape === `ban-user`) {
+    return `<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+      <circle cx="22" cy="22" r="18" fill="var(--surface-white)" stroke="var(--secondary)" stroke-width="4"/>
+      <line x1="9" y1="35" x2="35" y2="9" stroke="var(--secondary)" stroke-width="4"/>
+    </svg>`;
+  }
+  if (shape === `info-group`) {
+    return `<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+      <rect x="4" y="4" width="36" height="36" fill="var(--positive)" stroke="var(--outline)" stroke-width="2.5"/>
+      <circle cx="22" cy="18" r="5" fill="var(--surface-white)"/>
+      <rect x="14" y="25" width="16" height="9" fill="var(--surface-white)"/>
+    </svg>`;
+  }
+  return `<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+    <rect x="4" y="4" width="36" height="36" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2.5"/>
+    <rect x="19" y="11" width="6" height="22" fill="var(--surface-white)"/>
+    <rect x="11" y="19" width="22" height="6" fill="var(--surface-white)"/>
+  </svg>`;
+}
+
+function renderSignGrid() {
+  const grid = document.getElementById(`sign-grid`);
+  const detail = document.getElementById(`sign-detail-box`);
+  if (!grid || !detail) return;
+  grid.innerHTML = ANSI_SIGNS.map(function (s) {
+    const active = s.id === appState.activeSignId ? ` is-active` : ``;
+    return `<button type="button" class="sign-card` + active + `" onclick="selectSign('` + s.id + `')">
+      ` + getSignSvg(s.shape) + `
+      <span class="label-voice" style="color: var(--on-surface-variant);">` + s.category + `</span>
+      <strong>` + s.title + `</strong>
+    </button>`;
+  }).join(``);
+
+  const cur = ANSI_SIGNS.find(function (s) { return s.id === appState.activeSignId; }) || ANSI_SIGNS[0];
+  detail.innerHTML = `<span class="kicker-pill">` + cur.category + `</span>
+    <p style="margin: var(--space-sm) 0 0 0;"><strong>` + cur.title + `:</strong> ` + cur.desc + `</p>`;
+}
+
+function selectSign(id) {
+  appState.activeSignId = id;
+  renderSignGrid();
+  persistState();
+}
+
+function renderClimbChecklist() {
+  const wrap = document.getElementById(`climb-checklist`);
+  if (!wrap) return;
+  wrap.innerHTML = CLIMB_CHECKS.map(function (c) {
+    const checked = appState.climbChecked.indexOf(c.id) !== -1;
+    return `<label class="check-item` + (checked ? ` is-checked` : ``) + `">
+      <input class="check-box" type="checkbox" ` + (checked ? `checked` : ``) + ` onchange="toggleClimbCheck('` + c.id + `')">
+      <span>` + c.label + `</span>
+    </label>`;
+  }).join(``);
+
+  // Update SVG visuals & status
+  const has = function (id) { return appState.climbChecked.indexOf(id) !== -1; };
+  const elH1 = document.getElementById(`svg-harness-1`);
+  const elH2 = document.getElementById(`svg-harness-2`);
+  const elLan = document.getElementById(`svg-lanyard`);
+  const elHelm = document.getElementById(`svg-helmet`);
+  const elBoots = document.getElementById(`svg-boots`);
+  const elWeather = document.getElementById(`svg-weather`);
+  const elBuddy = document.getElementById(`svg-buddy`);
+
+  if (elH1) elH1.setAttribute(`opacity`, has(`c1`) ? `1` : `0.15`);
+  if (elH2) elH2.setAttribute(`opacity`, has(`c1`) ? `1` : `0.15`);
+  if (elLan) elLan.setAttribute(`opacity`, has(`c1`) ? `1` : `0.15`);
+  if (elHelm) elHelm.setAttribute(`opacity`, has(`c2`) ? `1` : `0.2`);
+  if (elBoots) elBoots.setAttribute(`opacity`, has(`c3`) ? `1` : `0.2`);
+  if (elWeather) elWeather.setAttribute(`opacity`, has(`c4`) ? `1` : `0.25`);
+  if (elBuddy) elBuddy.setAttribute(`opacity`, has(`c5`) ? `1` : `0.25`);
+
+  const count = appState.climbChecked.length;
+  const pill = document.getElementById(`climb-status-pill`);
+  const summary = document.getElementById(`climb-summary-box`);
+  if (pill && summary) {
+    if (count === CLIMB_CHECKS.length) {
+      pill.textContent = `Status: Siap Memanjat (5/5)`;
+      pill.className = `kicker-pill kicker-pill--positive`;
+      summary.className = `feedback-box feedback-box--ok`;
+      summary.innerHTML = `<strong>AMAN SESUAI SOP:</strong> Seluruh APD, pemeriksaan cuaca, dan pengawas lapangan telah terpenuhi.`;
+    } else {
+      pill.textContent = `Status: Belum Siap (` + count + `/5)`;
+      pill.className = `kicker-pill kicker-pill--yellow`;
+      summary.className = `feedback-box feedback-box--warn`;
+      summary.innerHTML = `<strong>TUNDA PEMANJATAN:</strong> Masih ada ` + (CLIMB_CHECKS.length - count) + ` syarat wajib K3LH yang belum diceklis.`;
+    }
+  }
+}
+
+function toggleClimbCheck(id) {
+  const idx = appState.climbChecked.indexOf(id);
+  if (idx === -1) appState.climbChecked.push(id);
+  else appState.climbChecked.splice(idx, 1);
+  renderClimbChecklist();
+  persistState();
+}
+
+function checkClimbEmergency(choice) {
+  appState.climbEmergencyAnswer = choice;
+  const mapBtn = { lanjut: `emerg-opt-1`, turun: `emerg-opt-2`, lepas: `emerg-opt-3` };
+  [`emerg-opt-1`, `emerg-opt-2`, `emerg-opt-3`].forEach(function (id) {
+    const b = document.getElementById(id);
+    if (!b) return;
+    if (mapBtn[choice] === id) b.classList.add(`is-active`);
+    else b.classList.remove(`is-active`);
+  });
+  const box = document.getElementById(`emerg-feedback`);
+  if (!box) return;
+  if (choice === `turun`) {
+    box.innerHTML = `<div class="feedback-box feedback-box--ok"><strong>Keputusan Tepat!</strong> Menara logam sangat rentan terhadap sambaran petir dan embusan angin. Teknisi wajib menghentikan pekerjaan, mengamankan peralatan, lalu turun perlahan dengan lanyard tetap dikaitkan secara bergantian sambil dipandu buddy di bawah.</div>`;
+  } else {
+    box.innerHTML = `<div class="feedback-box feedback-box--err"><strong>Berbahaya!</strong> Melanjutkan kerja di tengah ancaman petir atau melepas harness melanggar SOP kerja di tempat tinggi dan berisiko fatal.</div>`;
+  }
+  persistState();
+}
+
+function renderFiveR() {
+  const row = document.getElementById(`five-r-buttons`);
+  const detail = document.getElementById(`five-r-detail`);
+  if (!row || !detail) return;
+  row.innerHTML = FIVE_R_PILLARS.map(function (p) {
+    const active = p.id === appState.activeFiveR ? ` is-active` : ``;
+    return `<button type="button" class="btn pillar-btn` + active + `" role="tab" aria-selected="` + (p.id === appState.activeFiveR ? `true` : `false`) + `" onclick="selectFiveR('` + p.id + `')">
+      <span class="label-voice">` + p.num + ` · ` + p.jp + `</span>
+      <strong style="font-size: 1.1rem; text-transform: none; letter-spacing: 0;">` + p.name + `</strong>
+    </button>`;
+  }).join(``);
+
+  const cur = FIVE_R_PILLARS.find(function (p) { return p.id === appState.activeFiveR; }) || FIVE_R_PILLARS[0];
+  detail.innerHTML = `
+    <span class="kicker-pill">` + cur.num + ` · ` + cur.name + ` (` + cur.jp + `)</span>
+    <p style="margin: var(--space-sm) 0;"><strong>Pengertian:</strong> ` + cur.meaning + `</p>
+    <p style="margin: 0;"><strong>Contoh Penerapan di Lab TJKT:</strong> ` + cur.tjkt + `</p>
+  `;
+}
+
+function selectFiveR(id) {
+  appState.activeFiveR = id;
+  renderFiveR();
+  persistState();
+}
+
+function renderLabAudit() {
+  const grid = document.getElementById(`lab-audit-grid`);
+  const score = document.getElementById(`lab-audit-score`);
+  if (!grid) return;
+  grid.innerHTML = LAB_AUDIT_ITEMS.map(function (item) {
+    const fixed = appState.fixedAudits.indexOf(item.id) !== -1;
+    return `<div class="audit-card` + (fixed ? ` is-fixed` : ``) + `">
+      <div>
+        <span class="kicker-pill ` + (fixed ? `kicker-pill--positive` : `kicker-pill--yellow`) + `">` + (fixed ? `Sudah Sesuai SOP` : `Temuan Audit`) + `</span>
+        <p style="margin: var(--space-sm) 0 0 0;">` + (fixed ? item.fixNote : item.problem) + `</p>
+      </div>
+      <button type="button" class="btn ` + (fixed ? `` : `btn--primary`) + `" onclick="toggleLabAudit('` + item.id + `')">
+        ` + (fixed ? `Batalkan Perbaikan` : item.actionLabel) + `
+      </button>
+    </div>`;
+  }).join(``);
+  if (score) score.textContent = `Teratasi: ` + appState.fixedAudits.length + `/` + LAB_AUDIT_ITEMS.length;
+}
+
+function toggleLabAudit(id) {
+  const idx = appState.fixedAudits.indexOf(id);
+  if (idx === -1) appState.fixedAudits.push(id);
+  else appState.fixedAudits.splice(idx, 1);
+  renderLabAudit();
+  persistState();
+}
+
+// =========================================================================
+// BAGIAN 4 RENDERERS & HANDLERS (KUIS 10 SOAL)
+// =========================================================================
+function renderQuiz() {
+  const container = document.getElementById(`quiz-container`);
+  if (!container) return;
+  const letters = [`A`, `B`, `C`, `D`];
+
+  container.innerHTML = QUIZ_QUESTIONS.map(function (q, qIdx) {
+    const userChoice = appState.quizAnswers[q.id];
+    const hasAnswered = typeof userChoice === `number`;
+    const isCorrect = hasAnswered && userChoice === q.correct;
+
+    const optsHtml = q.options.map(function (optText, oIdx) {
+      let cls = `quiz-opt`;
+      if (hasAnswered) {
+        if (oIdx === q.correct) cls += ` is-correct`;
+        else if (oIdx === userChoice) cls += ` is-wrong`;
+      }
+      return `<button type="button" class="` + cls + `" ` + (hasAnswered ? `disabled` : ``) + ` onclick="answerQuiz('` + q.id + `', ` + oIdx + `)">
+        <span class="opt-letter">` + letters[oIdx] + `</span>
+        <span>` + optText + `</span>
+      </button>`;
+    }).join(``);
+
+    let fbHtml = ``;
+    if (hasAnswered) {
+      fbHtml = `<div class="feedback-box ` + (isCorrect ? `feedback-box--ok` : `feedback-box--err`) + `">
+        <strong>` + (isCorrect ? `Jawaban Benar.` : `Kurang Tepat (Kunci: ` + letters[q.correct] + `).`) + `</strong> ` + q.explain + `
+      </div>`;
+    }
+
+    return `<article class="quiz-card">
+      <span class="label-voice" style="color: var(--tertiary);">Soal ` + (qIdx + 1) + ` dari ` + QUIZ_QUESTIONS.length + `</span>
+      <h3 class="sub-heading" style="margin-top: var(--space-xs);">` + q.question + `</h3>
+      <div class="quiz-options">` + optsHtml + `</div>
+      ` + fbHtml + `
+    </article>`;
+  }).join(``);
+
+  updateQuizSummary();
+}
+
+function answerQuiz(qId, optIdx) {
+  appState.quizAnswers[qId] = optIdx;
+  renderQuiz();
+  persistState();
+}
+
+function updateQuizSummary() {
+  let totalCorrect = 0;
+  let answeredCount = 0;
+  const topicCorrect = { 1: 0, 2: 0, 3: 0 };
+  const topicTotal = { 1: 3, 2: 4, 3: 3 };
+
+  QUIZ_QUESTIONS.forEach(function (q) {
+    const ans = appState.quizAnswers[q.id];
+    if (typeof ans === `number`) {
+      answeredCount += 1;
+      if (ans === q.correct) {
+        totalCorrect += 1;
+        topicCorrect[q.topic] += 1;
+      }
+    }
+  });
+
+  const scoreText = totalCorrect + ` / ` + QUIZ_QUESTIONS.length;
+  const heroScore = document.getElementById(`hero-quiz-score`);
+  const quizScore = document.getElementById(`quiz-total-score`);
+  const gradeMsg = document.getElementById(`quiz-grade-msg`);
+
+  if (heroScore) heroScore.textContent = totalCorrect + `/` + QUIZ_QUESTIONS.length;
+  if (quizScore) quizScore.textContent = scoreText;
+  if (gradeMsg) {
+    if (answeredCount === 0) {
+      gradeMsg.textContent = `Belum ada soal yang dijawab.`;
+    } else if (answeredCount < QUIZ_QUESTIONS.length) {
+      gradeMsg.textContent = `Terjawab ` + answeredCount + ` dari ` + QUIZ_QUESTIONS.length + ` soal. Selesaikan seluruh soal untuk melihat predikat akhir.`;
+    } else if (totalCorrect >= 8) {
+      gradeMsg.textContent = `Predikat: Mahir (Nilai ` + (totalCorrect * 10) + `). Siap melangkah ke proyek praktik TJKT!`;
+    } else if (totalCorrect >= 6) {
+      gradeMsg.textContent = `Predikat: Cakap (Nilai ` + (totalCorrect * 10) + `). Perkuat kembali materi yang masih keliru.`;
+    } else {
+      gradeMsg.textContent = `Predikat: Perlu Pendalaman (Nilai ` + (totalCorrect * 10) + `). Pelajari ulang bagian profesi, SWOT, dan K3LH di atas.`;
+    }
+  }
+
+  [1, 2, 3].forEach(function (t) {
+    const bar = document.getElementById(`topic-bar-` + t);
+    const val = document.getElementById(`topic-val-` + t);
+    const pct = Math.round((topicCorrect[t] / topicTotal[t]) * 100);
+    if (bar) bar.style.width = pct + `%`;
+    if (val) val.textContent = topicCorrect[t] + `/` + topicTotal[t];
+  });
+}
+
+function handleQuizReset(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Klik Sekali Lagi untuk Reset`;
+    setTimeout(function () {
+      if (btn.dataset.armed === `true`) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Ulangi Kuis`;
+      }
+    }, 3500);
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `Ulangi Kuis`;
+  appState.quizAnswers = {};
+  renderQuiz();
+  persistState();
+}
+
+// =========================================================================
+// INITIALIZATION & STATE HYDRATION
+// =========================================================================
+function hydrateUI() {
+  renderJobSelector();
+  renderJobDetail();
+  renderCertTable();
+  renderBrandingChecklist();
+
+  const caseSel = document.getElementById(`case-profesi-select`);
+  if (caseSel && appState.profesiCaseAnswer) {
+    caseSel.value = appState.profesiCaseAnswer;
+    checkProfesiCase();
+  }
+
+  const passionSel = document.getElementById(`passion-focus-select`);
+  const visionInp = document.getElementById(`vision-statement-input`);
+  if (passionSel) passionSel.value = appState.passionFocus;
+  if (visionInp) visionInp.value = appState.visionStatement;
+
+  syncBizInputsToState();
+  updateBizCalc();
+  renderSwotGrid();
+
+  renderSignGrid();
+  renderClimbChecklist();
+  if (appState.climbEmergencyAnswer) {
+    checkClimbEmergency(appState.climbEmergencyAnswer);
+  }
+  renderFiveR();
+  renderLabAudit();
+  renderQuiz();
+  updateOverallProgress();
+}
+
+async function initApp() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        Object.assign(appState, saved);
+      }
+    }
+  } catch (err) {
+    // Fallback safely to default initial state
+  }
+
+  hydrateUI();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>

@@ -1,0 +1,3015 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>BAB 2: Berpikir Komputasional — Informatika Fase E Kelas X SMK</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Bauhaus) */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+
+      /* Ink */
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      /* Lines */
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      /* Accents */
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --on-tertiary: #ffffff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #146c2e;
+      --on-positive: #ffffff;
+      --positive-container: #d8f3dc;
+      --on-positive-container: #0b3d1a;
+      --warning: #9a7300;
+
+      /* Data series */
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      /* Focus */
+      --focus: #0055ff;
+
+      /* Fonts */
+      --font-headline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Grotesk', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Type scale (Narrative, Bauhaus push) */
+      --display-size: clamp(2.65rem, 1.5rem + 4.2vw, 5.25rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 2vw, 2.65rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --border-thin: 1px solid var(--outline-variant);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+    a:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Bauhaus core treatments */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+    .block--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .block--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .block--white {
+      background: var(--background);
+    }
+    .block--panel {
+      background: var(--surface-container);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: var(--on-surface);
+      margin: var(--space-md) 0;
+    }
+    .title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-sm);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin: var(--space-sm) 0 var(--space-md);
+      color: var(--on-surface);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .label-text {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .divider {
+      border: 0;
+      border-top: var(--rule-heavy);
+      margin: var(--space-xl) 0 var(--space-md);
+    }
+
+    /* Header & Masthead */
+    .masthead {
+      border-top: var(--rule-heavy);
+      border-bottom: var(--border-thick);
+      padding: var(--space-lg) 0;
+    }
+    .masthead-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .kicker--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+    .kicker--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .progress-bar-track {
+      width: 96px;
+      height: 10px;
+      border: var(--border-medium);
+      background: var(--background);
+      display: inline-block;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--on-surface);
+      max-width: 58ch;
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Quick Jump Navigation */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      box-shadow: var(--offset-shadow-sm);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-chip:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translate(-1px, -1px);
+    }
+    .nav-chip.is-done {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    /* Section Opening (Bauhaus treatment 3) */
+    .section-open {
+      --section-accent: var(--tertiary);
+      border-top: var(--space-sm) solid var(--section-accent);
+      padding-top: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .section-open--blue { --section-accent: var(--tertiary); }
+    .section-open--red { --section-accent: var(--secondary); }
+    .section-open--yellow { --section-accent: var(--primary-container); }
+    .section-open--black { --section-accent: var(--primary); }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .status-badge.is-done {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+    }
+
+    /* Asymmetric grids */
+    .grid-2-1 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .grid-1-1 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn--primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-1px, -1px);
+    }
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Inputs & Controls */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 150px;
+      flex: 1 1 160px;
+    }
+    .field-group--narrow {
+      flex: 0 1 130px;
+      min-width: 110px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface);
+    }
+    .input-box, .select-box {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 0;
+      border-bottom: var(--border-thick);
+      border-radius: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+    .select-box {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    .input-box:focus-visible, .select-box:focus-visible {
+      border-bottom-color: var(--tertiary);
+    }
+
+    /* Key figures */
+    .figure-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-md);
+      border-top: var(--border-thick);
+      padding-top: var(--space-md);
+    }
+    .figure-tile {
+      border: var(--border-medium);
+      background: var(--background);
+      padding: var(--space-md);
+    }
+    .figure-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+    .figure-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border-thick);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-thick);
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-thin);
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-mono);
+    }
+
+    /* Pillar interactive cards */
+    .pillar-btn {
+      text-align: left;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .pillar-btn:hover {
+      background: var(--surface-container-high);
+      transform: translate(-1px, -1px);
+    }
+    .pillar-btn.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .pillar-desc {
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+    }
+    .pillar-btn.is-selected .pillar-desc {
+      color: var(--on-primary-container);
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-block;
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      padding: 0.15rem var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .tag--black {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Simulator Stage: Searching */
+    .sim-wrapper { container-type: inline-size; }
+    .array-stage {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-lg) var(--space-md);
+      border: var(--border-thick);
+      background: var(--background);
+      min-height: 150px;
+      align-items: center;
+    }
+    .array-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      min-width: 56px;
+      flex: 1 1 56px;
+      max-width: 84px;
+    }
+    .array-box {
+      width: 100%;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      font-variant-numeric: tabular-nums;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .array-box.is-checking {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translateY(-4px);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .array-box.is-found {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+      transform: translateY(-6px);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .array-box.is-eliminated {
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      opacity: 0.45;
+    }
+    .array-idx {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .pointer-slot {
+      min-height: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      justify-content: center;
+    }
+    .pointer-badge {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.68rem;
+      padding: 0.08rem var(--space-xs);
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded);
+    }
+    .pointer-badge--mid {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    /* Legend strip */
+    .legend-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.85rem;
+      align-items: center;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-swatch {
+      width: 16px;
+      height: 16px;
+      border: var(--border-medium);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .swatch-yellow { background: var(--primary-container); }
+    .swatch-red { background: var(--secondary); }
+    .swatch-blue { background: var(--tertiary); }
+    .swatch-green { background: var(--positive-container); border-color: var(--positive); }
+    .swatch-gray { background: var(--surface-container-high); }
+
+    /* Pseudocode viewer */
+    .code-panel {
+      border: var(--border-thick);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+    .code-line {
+      display: block;
+      padding: 2px var(--space-sm);
+      border-left: 3px solid transparent;
+    }
+    .code-line.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      border-left-color: var(--secondary);
+    }
+
+    /* Inline notices */
+    .notice-box {
+      border: var(--border-thick);
+      padding: var(--space-md);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .notice-box--error {
+      background: var(--background);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .notice-box--success {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+    }
+
+    /* Simulator Stage: Sorting */
+    .sort-stage {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--space-sm);
+      min-height: 260px;
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      border: var(--border-thick);
+      background: var(--background);
+      overflow-x: auto;
+    }
+    .sort-bar-col {
+      flex: 1 1 44px;
+      min-width: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: var(--space-xs);
+      height: 215px;
+    }
+    .sort-val {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .sort-bar {
+      width: 100%;
+      border: var(--border-medium);
+      background: var(--surface-container-high);
+      transition: height var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .sort-bar.is-comparing { background: var(--primary-container); }
+    .sort-bar.is-swapping { background: var(--secondary); }
+    .sort-bar.is-sorted { background: var(--tertiary); }
+
+    /* Simulator Stage: Stack & Queue */
+    .stack-chamber {
+      border: var(--border-thick);
+      background: var(--background);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column-reverse;
+      gap: var(--space-xs);
+      min-height: 310px;
+      justify-content: flex-start;
+    }
+    .stack-slot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 44px;
+      padding: 0 var(--space-md);
+      border: var(--border-medium);
+      border-style: dashed;
+      border-color: var(--outline-variant);
+      background: var(--surface-container-low);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+    }
+    .stack-slot.is-filled {
+      border-style: solid;
+      border-color: var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+    .stack-slot.is-top {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    .queue-track {
+      border: var(--border-thick);
+      background: var(--background);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+      gap: var(--space-sm);
+      min-height: 150px;
+      align-items: stretch;
+    }
+    .queue-slot {
+      border: 2px dashed var(--outline-variant);
+      background: var(--surface-container-low);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      min-height: 105px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+    }
+    .queue-slot.is-filled {
+      border-style: solid;
+      border-color: var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+    .queue-slot.is-front {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .queue-slot.is-rear:not(.is-front) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Quiz cards */
+    .quiz-card {
+      border: var(--border-thick);
+      background: var(--background);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .quiz-opt-btn.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--background);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .opt-letter {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .feedback-msg {
+      border-left: 4px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      font-size: 0.94rem;
+    }
+    .feedback-msg.is-correct {
+      border-left-color: var(--positive);
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .feedback-msg.is-wrong {
+      border-left-color: var(--error);
+      background: var(--surface-container);
+      color: var(--error);
+    }
+
+    .mini-challenge-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-md);
+      border: var(--border-medium);
+      background: var(--background);
+    }
+    .btn-pair {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    footer {
+      border-top: var(--rule-heavy);
+      padding: var(--space-lg) 0 var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Container queries */
+    @container (min-width: 680px) {
+      .sim-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        gap: var(--space-lg);
+        align-items: start;
+      }
+    }
+    @container (max-width: 679px) {
+      .sim-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
+      }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero-grid, .grid-2-1, .grid-1-1, .mini-challenge-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .block {
+        padding: var(--space-md);
+      }
+      .array-cell {
+        min-width: 48px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD & PEMBUKA BAB -->
+    <header class="masthead">
+      <div class="masthead-top">
+        <span class="kicker">Teknik Informatika · Fase E · Kelas X SMK · Bab 2</span>
+        <div class="progress-pill" aria-live="polite">
+          <span>Progres Belajar:</span>
+          <span class="progress-bar-track" aria-hidden="true">
+            <span class="progress-bar-fill" id="progress-fill"></span>
+          </span>
+          <span class="mono" id="progress-text">0/5</span>
+        </div>
+      </div>
+
+      <h1 class="title">Berpikir <mark>Komputasional</mark></h1>
+
+      <div class="hero-grid">
+        <div>
+          <p class="lede">
+            Menguasai strategi algoritmik standar—<strong>pencarian</strong>, <strong>pengurutan</strong>, serta struktur data <strong>tumpukan (<em>stack</em>)</strong> dan <strong>antrean (<em>queue</em>)</strong>—untuk merancang solusi persoalan data diskrit secara logis, efisien, dan siap diterapkan pada dunia kerja kejuruan SMK.
+          </p>
+
+          <nav class="chapter-nav" aria-label="Navigasi Sub-bab">
+            <a class="nav-chip" id="nav-sub1" href="#sub1">01 Pengertian</a>
+            <a class="nav-chip" id="nav-sub2" href="#sub2">02 Searching</a>
+            <a class="nav-chip" id="nav-sub3" href="#sub3">03 Sorting</a>
+            <a class="nav-chip" id="nav-sub4" href="#sub4">04 Stack &amp; Queue</a>
+            <a class="nav-chip" id="nav-latihan" href="#latihan">05 Uji Pemahaman</a>
+          </nav>
+        </div>
+
+        <aside class="block block--yellow">
+          <span class="kicker">Capaian Pembelajaran Fase E</span>
+          <p style="margin-top: var(--space-sm); font-size: 0.95rem;">
+            Pada akhir Fase E, peserta didik mampu menerapkan strategi algoritmik standar untuk menghasilkan beberapa solusi persoalan data diskrit bervolume tidak kecil dalam kehidupan sehari-hari maupun implementasi program komputer.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-sm);">
+            <span class="tag tag--black">ATP BK-01: Searching</span>
+            <span class="tag tag--black">ATP BK-02: Sorting</span>
+            <span class="tag tag--black">ATP BK-03: Stack &amp; Queue</span>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <!-- SUB-BAB 1: PENGERTIAN BERPIKIR KOMPUTASIONAL -->
+    <section id="sub1" class="section-open section-open--blue">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker kicker--blue">Sub-bab 2.1 · Fondasi Berpikir</span>
+          <h2>Pengertian &amp; Empat Pilar Berpikir Komputasional</h2>
+        </div>
+        <span class="status-badge" id="badge-sub1">Belum Selesai</span>
+      </div>
+
+      <div class="grid-2-1">
+        <div>
+          <p>
+            <strong>Berpikir komputasional</strong> (<em>computational thinking</em>) adalah kerangka berpikir sistematis untuk memecahkan persoalan kompleks agar solusinya dapat dijalankan oleh manusia, mesin komputer, maupun keduanya secara kolaboratif. Siswa SMK tidak belajar berpikir <em>seperti</em> komputer, melainkan melatih penalaran logis, kritis, dan kreatif untuk merumuskan masalah menjadi langkah kerja yang terukur.
+          </p>
+          <p>
+            Dalam praktik kejuruan—misalnya ketika tim siswa merancang sistem pencatatan pesanan Unit Produksi sekolah yang sebelumnya masih ditulis manual di buku catatan—empat pilar utama berikut bekerja berurutan untuk menyederhanakan masalah sebelum satu baris kode program pun ditulis.
+          </p>
+
+          <div class="card-grid" style="margin-top: var(--space-md);">
+            <button type="button" class="pillar-btn is-selected" id="pillar-btn-0" onclick="selectPillar(0)">
+              <span class="tag">Pilar 01</span>
+              <strong style="font-family: var(--font-headline); font-size: 1.15rem;">Dekomposisi</strong>
+              <span class="pillar-desc">Memecah masalah besar menjadi sub-masalah kecil.</span>
+            </button>
+            <button type="button" class="pillar-btn" id="pillar-btn-1" onclick="selectPillar(1)">
+              <span class="tag">Pilar 02</span>
+              <strong style="font-family: var(--font-headline); font-size: 1.15rem;">Pengenalan Pola</strong>
+              <span class="pillar-desc">Menemukan kesamaan &amp; keteraturan data.</span>
+            </button>
+            <button type="button" class="pillar-btn" id="pillar-btn-2" onclick="selectPillar(2)">
+              <span class="tag">Pilar 03</span>
+              <strong style="font-family: var(--font-headline); font-size: 1.15rem;">Abstraksi</strong>
+              <span class="pillar-desc">Menyaring inti persoalan &amp; mengabaikan detail tidak relevan.</span>
+            </button>
+            <button type="button" class="pillar-btn" id="pillar-btn-3" onclick="selectPillar(3)">
+              <span class="tag">Pilar 04</span>
+              <strong style="font-family: var(--font-headline); font-size: 1.15rem;">Algoritma</strong>
+              <span class="pillar-desc">Menyusun urutan langkah solusi yang logis &amp; terstruktur.</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="block block--white" id="pillar-detail-card">
+          <span class="kicker" id="pillar-detail-tag">Pilar 01 · Dekomposisi</span>
+          <h3 id="pillar-detail-title" style="margin-top: var(--space-sm);">Memecah Persoalan Besar</h3>
+          <p id="pillar-detail-desc">
+            Persoalan yang rumit dipecah menjadi modul-modul kecil yang dapat diselesaikan secara terpisah atau dikerjakan oleh anggota tim berbeda.
+          </p>
+          <div style="border-top: var(--border-medium); padding-top: var(--space-sm); margin-top: var(--space-sm);">
+            <span class="label-text">Contoh Kasus Unit Produksi SMK:</span>
+            <p id="pillar-detail-example" style="margin-top: var(--space-xs); font-size: 0.94rem;">
+              Sistem aplikasi penjualan sekolah dibagi menjadi modul Login Admin, Katalog Produk, Pencarian Barang, dan Antrean Pesanan Pelanggan.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Latihan Pemetaan 4 Pilar -->
+      <div class="block">
+        <div class="section-header-row" style="margin-bottom: var(--space-md);">
+          <div>
+            <span class="tag tag--blue">Aktivitas Interaktif 2.1</span>
+            <h3 style="margin-top: var(--space-xs); margin-bottom: 0;">Cocokkan Tindakan dengan Pilar Berpikir Komputasional</h3>
+          </div>
+        </div>
+        <p style="font-size: 0.95rem; margin-bottom: var(--space-md);">
+          Sebuah bengkel kompetensi keahlian SMK ingin mendigitalkan layanan servis. Tentukan pilar yang tepat untuk setiap tindakan di bawah ini:
+        </p>
+
+        <div class="grid-1-1">
+          <div class="field-group">
+            <label class="field-label" for="map-q0">1. Membagi sistem menjadi modul pendaftaran, stok suku cadang, dan kasir.</label>
+            <select class="select-box" id="map-q0">
+              <option value="">-- Pilih Pilar --</option>
+              <option value="dekomposisi">Dekomposisi</option>
+              <option value="pola">Pengenalan Pola</option>
+              <option value="abstraksi">Abstraksi</option>
+              <option value="algoritma">Algoritma</option>
+            </select>
+            <div id="map-fb0" style="font-size: 0.88rem;"></div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="map-q1">2. Mengamati bahwa lonjakan antrean servis selalu terjadi setiap hari Senin pagi.</label>
+            <select class="select-box" id="map-q1">
+              <option value="">-- Pilih Pilar --</option>
+              <option value="dekomposisi">Dekomposisi</option>
+              <option value="pola">Pengenalan Pola</option>
+              <option value="abstraksi">Abstraksi</option>
+              <option value="algoritma">Algoritma</option>
+            </select>
+            <div id="map-fb1" style="font-size: 0.88rem;"></div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="map-q2">3. Hanya mencatat nomor plat, jenis keluhan, dan biaya, tanpa warna cat kendaraan.</label>
+            <select class="select-box" id="map-q2">
+              <option value="">-- Pilih Pilar --</option>
+              <option value="dekomposisi">Dekomposisi</option>
+              <option value="pola">Pengenalan Pola</option>
+              <option value="abstraksi">Abstraksi</option>
+              <option value="algoritma">Algoritma</option>
+            </select>
+            <div id="map-fb2" style="font-size: 0.88rem;"></div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="map-q3">4. Menulis pseudocode dan flowchart untuk menghitung total tagihan termasuk diskon.</label>
+            <select class="select-box" id="map-q3">
+              <option value="">-- Pilih Pilar --</option>
+              <option value="dekomposisi">Dekomposisi</option>
+              <option value="pola">Pengenalan Pola</option>
+              <option value="abstraksi">Abstraksi</option>
+              <option value="algoritma">Algoritma</option>
+            </select>
+            <div id="map-fb3" style="font-size: 0.88rem;"></div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); margin-top: var(--space-lg);">
+          <button type="button" class="btn btn--primary" onclick="checkPillarMapping()">Periksa Pemetaan</button>
+          <span id="map-summary" style="font-weight: 600;"></span>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- SUB-BAB 2: ALGORITMA PENCARIAN (SEARCHING) -->
+    <section id="sub2" class="section-open section-open--red">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker">Sub-bab 2.2 · ATP BK-01</span>
+          <h2>Algoritma Pencarian (<em>Searching</em>)</h2>
+        </div>
+        <span class="status-badge" id="badge-sub2">Belum Selesai</span>
+      </div>
+
+      <div class="grid-2-1">
+        <div>
+          <p>
+            <strong>Pencarian (<em>searching</em>)</strong> adalah proses menelusuri sekumpulan data diskrit untuk menemukan apakah suatu nilai target (<em>key</em>) berada dalam kumpulan data tersebut, sekaligus mengetahui posisi indeksnya. Ketika jumlah data mencapai ribuan catatan—seperti nomor induk siswa atau kode barang gudang—pemilihan strategi pencarian sangat menentukan kecepatan program.
+          </p>
+          <p>
+            <strong>Linear Search</strong> memeriksa elemen satu per satu mulai dari indeks pertama hingga target ditemukan. Metode ini sederhana dan berfungsi pada data acak, tetapi lambat saat data besar. Sebaliknya, <strong>Binary Search</strong> membelah ruang pencarian menjadi dua bagian di setiap langkah dengan membandingkan target terhadap nilai tengah (<code>mid</code>). Namun, Binary Search memiliki satu syarat mutlak: <strong>data harus sudah dalam keadaan terurut</strong>.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Aspek</th>
+                <th>Linear Search</th>
+                <th>Binary Search</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Syarat Data</strong></td>
+                <td>Acak atau terurut</td>
+                <td>Wajib terurut</td>
+              </tr>
+              <tr>
+                <td><strong>Cara Kerja</strong></td>
+                <td>Cek beruntun indeks <span class="mono">0..n-1</span></td>
+                <td>Bagi dua ruang (<span class="mono">low, mid, high</span>)</td>
+              </tr>
+              <tr>
+                <td><strong>Maks. Cek (1.000 data)</strong></td>
+                <td class="num-col">1.000</td>
+                <td class="num-col">10</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Simulasi Searching -->
+      <div class="block sim-wrapper">
+        <div class="section-header-row" style="margin-bottom: var(--space-md);">
+          <div>
+            <span class="tag">Simulasi Interaktif 2.2</span>
+            <h3 style="margin-top: var(--space-xs); margin-bottom: 0;">Laboratorium Pencarian Kode Rak Suku Cadang</h3>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn" onclick="searchShuffleData()">Acak Data</button>
+            <button type="button" class="btn" onclick="searchSortData()">Urutkan Data</button>
+          </div>
+        </div>
+
+        <div class="controls-row" style="margin-bottom: var(--space-md);">
+          <div class="field-group">
+            <label class="field-label" for="search-algo">Algoritma Pencarian</label>
+            <select class="select-box" id="search-algo" onchange="resetSearchSimulation()">
+              <option value="binary">Binary Search (Bagi Dua)</option>
+              <option value="linear">Linear Search (Beruntun)</option>
+            </select>
+          </div>
+
+          <div class="field-group field-group--narrow">
+            <label class="field-label" for="search-target">Target Cari</label>
+            <input type="number" class="input-box mono" id="search-target" value="67" onchange="resetSearchSimulation()">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="search-speed">Kecepatan Putar</label>
+            <select class="select-box" id="search-speed">
+              <option value="850">Lambat (850 ms)</option>
+              <option value="500" selected>Sedang (500 ms)</option>
+              <option value="220">Cepat (220 ms)</option>
+            </select>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn--primary" id="search-play-btn" onclick="toggleSearchPlay()">
+              <i data-lucide="play" aria-hidden="true"></i>
+              <span>Putar</span>
+            </button>
+            <button type="button" class="btn" id="search-step-btn" onclick="stepSearch()">
+              <i data-lucide="step-forward" aria-hidden="true"></i>
+              <span>Langkah +1</span>
+            </button>
+            <button type="button" class="btn" onclick="resetSearchSimulation()">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span>Reset</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="search-unsorted-warning" class="notice-box" style="display: none; margin-bottom: var(--space-md);">
+          <span><strong>Data belum terurut!</strong> Binary Search memerlukan data terurut menaik agar tidak salah membuang setengah rentang data.</span>
+          <button type="button" class="btn btn--blue" onclick="searchSortData()">Urutkan Data Sekarang</button>
+        </div>
+
+        <div class="legend-strip" style="margin-bottom: var(--space-sm);">
+          <span class="legend-item"><span class="legend-swatch swatch-yellow"></span> Sedang diperiksa</span>
+          <span class="legend-item"><span class="legend-swatch swatch-green"></span> Ditemukan</span>
+          <span class="legend-item"><span class="legend-swatch swatch-gray"></span> Dieliminasi / di luar rentang</span>
+        </div>
+
+        <div class="array-stage" id="search-stage" aria-live="polite"></div>
+
+        <div class="figure-row" style="margin-top: var(--space-md);">
+          <div class="figure-tile">
+            <span class="label-text">Langkah Ke-</span>
+            <div class="figure-val" id="search-step-count">0</div>
+            <p class="figure-caption">Iterasi yang telah dijalankan</p>
+          </div>
+          <div class="figure-tile">
+            <span class="label-text">Perbandingan</span>
+            <div class="figure-val" id="search-comp-count">0</div>
+            <p class="figure-caption">Total cek elemen array</p>
+          </div>
+          <div class="figure-tile">
+            <span class="label-text">Status</span>
+            <div class="figure-val" id="search-status-val" style="font-size: 1.25rem;">Siap</div>
+            <p class="figure-caption" id="search-narration">Tekan Putar atau Langkah +1 untuk memulai penelusuran.</p>
+          </div>
+        </div>
+
+        <div class="sim-split" style="margin-top: var(--space-lg);">
+          <div>
+            <span class="label-text">Pseudocode Aktif</span>
+            <div class="code-panel" id="search-code-panel" style="margin-top: var(--space-xs);"></div>
+          </div>
+          <div class="block block--white">
+            <span class="label-text">Ubah Data Manual (Opsional)</span>
+            <div class="field-group" style="margin-top: var(--space-sm);">
+              <label class="field-label" for="search-custom-input">Daftar Angka (pisahkan koma, 4–12 angka)</label>
+              <input type="text" class="input-box mono" id="search-custom-input" value="12, 18, 24, 31, 45, 52, 67, 73, 88, 94">
+            </div>
+            <button type="button" class="btn" style="margin-top: var(--space-sm);" onclick="applyCustomSearchArray()">Terapkan Data</button>
+            <div id="search-custom-error" style="color: var(--error); font-size: 0.88rem; margin-top: var(--space-xs);"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- SUB-BAB 3: ALGORITMA PENGURUTAN (SORTING) -->
+    <section id="sub3" class="section-open section-open--yellow">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker kicker--yellow">Sub-bab 2.3 · ATP BK-02</span>
+          <h2>Algoritma Pengurutan (<em>Sorting</em>)</h2>
+        </div>
+        <span class="status-badge" id="badge-sub3">Belum Selesai</span>
+      </div>
+
+      <div class="grid-2-1">
+        <div>
+          <p>
+            <strong>Pengurutan (<em>sorting</em>)</strong> adalah proses menata ulang sekumpulan data berdasarkan urutan nilai tertentu—baik menaik (<em>ascending</em>, dari terkecil ke terbesar) maupun menurun (<em>descending</em>, dari terbesar ke terkecil). Selain memudahkan pembacaan peringkat nilai atau harga, data yang terurut menjadi syarat agar Binary Search dapat bekerja.
+          </p>
+          <p>
+            Tiga strategi pengurutan klasik yang dipelajari pada Fase E memiliki karakter pergerakan yang berbeda: <strong>Bubble Sort</strong> menukar pasangan bersebelahan berulang kali; <strong>Selection Sort</strong> mencari nilai ekstrem lalu memindahkannya ke ujung terurut; sedangkan <strong>Insertion Sort</strong> menyisipkan elemen baru ke posisi yang tepat pada barisan yang sudah rapi.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Algoritma</th>
+                <th>Mekanisme Utama</th>
+                <th>Keunggulan Praktis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Bubble Sort</strong></td>
+                <td>Bandingkan &amp; tukar pasangan bersebelahan</td>
+                <td>Mudah dipahami &amp; mendeteksi data yang sudah urut</td>
+              </tr>
+              <tr>
+                <td><strong>Selection Sort</strong></td>
+                <td>Pilih elemen terkecil/terbesar per lintasan</td>
+                <td>Jumlah pertukaran (<em>swap</em>) sangat sedikit</td>
+              </tr>
+              <tr>
+                <td><strong>Insertion Sort</strong></td>
+                <td>Sisipkan elemen ke posisi tepat di bagian kiri</td>
+                <td>Sangat cepat pada data yang hampir terurut</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Simulasi Sorting -->
+      <div class="block">
+        <div class="section-header-row" style="margin-bottom: var(--space-md);">
+          <div>
+            <span class="tag">Simulasi Interaktif 2.3</span>
+            <h3 style="margin-top: var(--space-xs); margin-bottom: 0;">Arena Visualisasi Pengurutan Skor Uji Kompetensi</h3>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn" onclick="setSortPreset('random')">Acak Baru</button>
+            <button type="button" class="btn" onclick="setSortPreset('nearly')">Hampir Urut</button>
+            <button type="button" class="btn" onclick="setSortPreset('reverse')">Terbalik</button>
+          </div>
+        </div>
+
+        <div class="controls-row" style="margin-bottom: var(--space-md);">
+          <div class="field-group">
+            <label class="field-label" for="sort-algo">Algoritma Pengurutan</label>
+            <select class="select-box" id="sort-algo" onchange="rebuildSortSimulation()">
+              <option value="bubble">Bubble Sort</option>
+              <option value="selection">Selection Sort</option>
+              <option value="insertion">Insertion Sort</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sort-order">Arah Urutan</label>
+            <select class="select-box" id="sort-order" onchange="rebuildSortSimulation()">
+              <option value="asc">Ascending (Kecil → Besar)</option>
+              <option value="desc">Descending (Besar → Kecil)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sort-speed">Kecepatan</label>
+            <select class="select-box" id="sort-speed">
+              <option value="750">Lambat (750 ms)</option>
+              <option value="380" selected>Sedang (380 ms)</option>
+              <option value="140">Cepat (140 ms)</option>
+            </select>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn--primary" id="sort-play-btn" onclick="toggleSortPlay()">
+              <i data-lucide="play" aria-hidden="true"></i>
+              <span>Putar</span>
+            </button>
+            <button type="button" class="btn" id="sort-step-btn" onclick="stepSort()">
+              <i data-lucide="step-forward" aria-hidden="true"></i>
+              <span>Langkah +1</span>
+            </button>
+            <button type="button" class="btn" onclick="resetSortToStart()">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span>Reset</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="legend-strip" style="margin-bottom: var(--space-sm);">
+          <span class="legend-item"><span class="legend-swatch swatch-gray"></span> Belum terurut</span>
+          <span class="legend-item"><span class="legend-swatch swatch-yellow"></span> Sedang dibandingkan</span>
+          <span class="legend-item"><span class="legend-swatch swatch-red"></span> Pertukaran / pergeseran</span>
+          <span class="legend-item"><span class="legend-swatch swatch-blue"></span> Sudah pada posisi terurut</span>
+        </div>
+
+        <div class="sort-stage" id="sort-stage" aria-live="polite"></div>
+
+        <div class="figure-row" style="margin-top: var(--space-md);">
+          <div class="figure-tile">
+            <span class="label-text">Lintasan (Pass)</span>
+            <div class="figure-val" id="sort-pass-val">0</div>
+            <p class="figure-caption">Tahap putaran utama</p>
+          </div>
+          <div class="figure-tile">
+            <span class="label-text">Perbandingan</span>
+            <div class="figure-val" id="sort-comp-val">0</div>
+            <p class="figure-caption">Jumlah evaluasi nilai</p>
+          </div>
+          <div class="figure-tile">
+            <span class="label-text">Pertukaran / Geser</span>
+            <div class="figure-val" id="sort-swap-val">0</div>
+            <p class="figure-caption">Operasi pindah posisi</p>
+          </div>
+          <div class="figure-tile" style="grid-column: span 2;">
+            <span class="label-text">Keterangan Langkah</span>
+            <div class="figure-val" id="sort-step-label" style="font-size: 1.1rem;">Langkah 0</div>
+            <p class="figure-caption" id="sort-narration">Pilih algoritma lalu tekan Putar atau Langkah +1.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- SUB-BAB 4: TUMPUKAN (STACK) DAN ANTREAN (QUEUE) -->
+    <section id="sub4" class="section-open section-open--black">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker">Sub-bab 2.4 · ATP BK-03</span>
+          <h2>Tumpukan (<em>Stack</em>) dan Antrean (<em>Queue</em>)</h2>
+        </div>
+        <span class="status-badge" id="badge-sub4">Belum Selesai</span>
+      </div>
+
+      <div class="grid-1-1">
+        <div class="block block--white">
+          <span class="tag">LIFO · Last In, First Out</span>
+          <h3 style="margin-top: var(--space-sm);">Tumpukan (<em>Stack</em>)</h3>
+          <p>
+            <strong>Stack</strong> adalah struktur data linear yang aturan masuk dan keluarnya dilakukan pada satu ujung yang sama, disebut puncak (<strong>Top</strong>). Data yang terakhir masuk akan keluar paling awal (<em>Last In, First Out</em>).
+          </p>
+          <ul style="margin: 0; padding-left: 1.2rem;">
+            <li><strong>Push(x):</strong> Menambahkan elemen <code>x</code> ke posisi <code>Top</code>. Jika penuh, terjadi <em>Stack Overflow</em>.</li>
+            <li><strong>Pop():</strong> Mengambil dan menghapus elemen di posisi <code>Top</code>. Jika kosong, terjadi <em>Stack Underflow</em>.</li>
+            <li><strong>Peek():</strong> Melihat isi elemen <code>Top</code> tanpa menghapusnya.</li>
+          </ul>
+        </div>
+
+        <div class="block block--white">
+          <span class="tag tag--blue">FIFO · First In, First Out</span>
+          <h3 style="margin-top: var(--space-sm);">Antrean (<em>Queue</em>)</h3>
+          <p>
+            <strong>Queue</strong> adalah struktur data linear yang memiliki dua pintu berbeda: ujung belakang (<strong>Rear</strong>) untuk data masuk dan ujung depan (<strong>Front</strong>) untuk data keluar. Data yang pertama masuk akan dilayani paling awal (<em>First In, First Out</em>).
+          </p>
+          <ul style="margin: 0; padding-left: 1.2rem;">
+            <li><strong>Enqueue(x):</strong> Menambahkan elemen <code>x</code> ke ujung <code>Rear</code>.</li>
+            <li><strong>Dequeue():</strong> Mengeluarkan elemen paling depan pada posisi <code>Front</code>.</li>
+            <li><strong>Front / Peek():</strong> Melihat elemen terdepan yang siap dilayani berikutnya.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Simulator Dual Stack & Queue -->
+      <div class="grid-1-1">
+        <!-- Stack Simulator -->
+        <div class="block">
+          <span class="tag">Simulator Stack (Kapasitas 6)</span>
+          <h3 style="margin-top: var(--space-xs);">Tumpukan Riwayat Tugas Lab</h3>
+
+          <div class="controls-row" style="margin-bottom: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="stack-input">Nama Data / Berkas</label>
+              <input type="text" class="input-box mono" id="stack-input" value="Skrip-C++" maxlength="14">
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);">
+              <button type="button" class="btn btn--primary" onclick="stackPush()">Push</button>
+              <button type="button" class="btn" onclick="stackPop()">Pop</button>
+              <button type="button" class="btn" onclick="stackPeek()">Peek</button>
+              <button type="button" class="btn" onclick="stackReset()">Reset</button>
+            </div>
+          </div>
+
+          <div class="stack-chamber" id="stack-chamber" aria-live="polite"></div>
+
+          <div id="stack-msg" class="feedback-msg" style="margin-top: var(--space-md);">
+            Siap. Elemen puncak saat ini berada di indeks <span class="mono">Top = 1</span>.
+          </div>
+        </div>
+
+        <!-- Queue Simulator -->
+        <div class="block">
+          <span class="tag tag--blue">Simulator Queue (Kapasitas 6)</span>
+          <h3 style="margin-top: var(--space-xs);">Antrean Servis Unit Produksi SMK</h3>
+
+          <div class="controls-row" style="margin-bottom: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="queue-input">Kode Pelanggan / Antrean</label>
+              <input type="text" class="input-box mono" id="queue-input" value="Unit-C3" maxlength="14">
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);">
+              <button type="button" class="btn btn--blue" onclick="queueEnqueue()">Enqueue</button>
+              <button type="button" class="btn" onclick="queueDequeue()">Dequeue</button>
+              <button type="button" class="btn" onclick="queuePeek()">Peek</button>
+              <button type="button" class="btn" onclick="queueReset()">Reset</button>
+            </div>
+          </div>
+
+          <div class="queue-track" id="queue-track" aria-live="polite"></div>
+
+          <div id="queue-msg" class="feedback-msg" style="margin-top: var(--space-md);">
+            Siap. Elemen terdepan (<span class="mono">Front</span>) menunggu untuk dilayani pertama.
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini-challenge LIFO vs FIFO -->
+      <div class="block">
+        <span class="tag">Aktivitas Interaktif 2.4</span>
+        <h3 style="margin-top: var(--space-xs);">Tentukan Struktur Data yang Tepat: Stack atau Queue?</h3>
+        <div id="sq-challenge-list" style="display: grid; gap: var(--space-sm); margin-top: var(--space-md);"></div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- SUB-BAB 5: UJI PEMAHAMAN SISWA SMK -->
+    <section id="latihan" class="section-open section-open--blue">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker kicker--blue">Evaluasi Mandiri · Fase E</span>
+          <h2>Uji Pemahaman Siswa SMK</h2>
+        </div>
+        <span class="status-badge" id="badge-latihan">0/8 Terjawab</span>
+      </div>
+
+      <p>
+        Uji pemahamanmu pada seluruh sub-bab Berpikir Komputasional. Pilih satu jawaban terbaik pada tiap soal untuk melihat pembahasan langsung dan menyimpan skor penguasaanmu.
+      </p>
+
+      <div id="quiz-container" style="display: grid; gap: var(--space-md);"></div>
+
+      <div class="block block--yellow" id="quiz-summary-panel">
+        <div class="section-header-row">
+          <div>
+            <span class="kicker">Rekapitulasi Skor</span>
+            <h3 id="quiz-score-headline" style="margin-top: var(--space-sm);">Skor Saat Ini: 0 / 100</h3>
+            <p id="quiz-score-note" style="font-size: 0.95rem;">
+              Jawab semua 8 soal di atas untuk melengkapi evaluasi Bab 2.
+            </p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn--blue" onclick="exportLearningSummary()">
+              <i data-lucide="download" aria-hidden="true"></i>
+              <span>Unduh Catatan (.txt)</span>
+            </button>
+            <button type="button" class="btn" id="reset-all-btn" onclick="handleResetProgress(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span>Reset Progres</span>
+            </button>
+          </div>
+        </div>
+        <div id="export-status" style="margin-top: var(--space-sm); font-size: 0.9rem; font-weight: 600;"></div>
+      </div>
+    </section>
+
+    <footer>
+      <strong>Sumber Materi Pembelajaran:</strong> Disusun berdasarkan Dokumen Capaian Pembelajaran Informatika Fase E (Keputusan Kepala BSKAP Kemendikdasmen), Alur Tujuan Pembelajaran (ATP) Informatika Fase E Elemen Berpikir Komputasional (BK-01 s.d. BK-03), serta Buku Siswa Informatika untuk SMK/MAK Kelas X (Pusat Perbukuan Kemendikbudristek / SIBI).
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =====================================================================
+       STATE & PERSISTENCE
+       ===================================================================== */
+    const DEFAULT_STATE = {
+      completed: {
+        sub1: false,
+        sub2: false,
+        sub3: false,
+        sub4: false,
+        latihan: false
+      },
+      pillarAnswers: ['', '', '', ''],
+      sqAnswers: ['', '', '', ''],
+      quizAnswers: [-1, -1, -1, -1, -1, -1, -1, -1],
+      searchArray: [12, 18, 24, 31, 45, 52, 67, 73, 88, 94],
+      searchAlgo: 'binary',
+      searchTarget: 67,
+      sortArray: [68, 35, 92, 47, 81, 24, 59, 76],
+      sortAlgo: 'bubble',
+      sortOrder: 'asc',
+      stackItems: ['Modul-01', 'Tugas-02'],
+      queueItems: ['Unit-A1', 'Unit-B2']
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore persistence transport errors safely
+      }
+    }
+
+    async function loadAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.completed) appState.completed = Object.assign({}, DEFAULT_STATE.completed, saved.completed);
+            if (Array.isArray(saved.pillarAnswers) && saved.pillarAnswers.length === 4) appState.pillarAnswers = saved.pillarAnswers;
+            if (Array.isArray(saved.sqAnswers) && saved.sqAnswers.length === 4) appState.sqAnswers = saved.sqAnswers;
+            if (Array.isArray(saved.quizAnswers) && saved.quizAnswers.length === 8) appState.quizAnswers = saved.quizAnswers;
+            if (Array.isArray(saved.searchArray) && saved.searchArray.length >= 4) appState.searchArray = saved.searchArray;
+            if (saved.searchAlgo) appState.searchAlgo = saved.searchAlgo;
+            if (typeof saved.searchTarget === 'number') appState.searchTarget = saved.searchTarget;
+            if (Array.isArray(saved.sortArray) && saved.sortArray.length >= 3) appState.sortArray = saved.sortArray;
+            if (saved.sortAlgo) appState.sortAlgo = saved.sortAlgo;
+            if (saved.sortOrder) appState.sortOrder = saved.sortOrder;
+            if (Array.isArray(saved.stackItems)) appState.stackItems = saved.stackItems.slice(0, 6);
+            if (Array.isArray(saved.queueItems)) appState.queueItems = saved.queueItems.slice(0, 6);
+          }
+        }
+      } catch (err) {
+        // Fallback to default state
+      }
+    }
+
+    function updateProgressUI() {
+      const keys = ['sub1', 'sub2', 'sub3', 'sub4', 'latihan'];
+      let doneCount = 0;
+      keys.forEach((k) => {
+        const isDone = Boolean(appState.completed[k]);
+        if (isDone) doneCount += 1;
+
+        const badge = document.getElementById(`badge-${k}`);
+        const navChip = document.getElementById(`nav-${k}`);
+        if (badge && k !== 'latihan') {
+          badge.textContent = isDone ? 'Selesai' : 'Belum Selesai';
+          badge.classList.toggle('is-done', isDone);
+        }
+        if (navChip) {
+          navChip.classList.toggle('is-done', isDone);
+        }
+      });
+
+      const pct = Math.round((doneCount / keys.length) * 100);
+      const fill = document.getElementById('progress-fill');
+      const text = document.getElementById('progress-text');
+      if (fill) fill.style.width = `${pct}%`;
+      if (text) text.textContent = `${doneCount}/${keys.length}`;
+    }
+
+    function markCompleted(sectionKey) {
+      if (!appState.completed[sectionKey]) {
+        appState.completed[sectionKey] = true;
+        updateProgressUI();
+        saveAppState();
+      }
+    }
+
+    /* =====================================================================
+       SUB-BAB 1: 4 PILAR BERPIKIR KOMPUTASIONAL
+       ===================================================================== */
+    const PILLARS_DATA = [
+      {
+        tag: `Pilar 01 · Dekomposisi`,
+        title: `Memecah Persoalan Besar`,
+        desc: `Persoalan yang rumit dipecah menjadi sub-masalah atau modul kecil yang lebih mudah dipahami, diuji, dan dikerjakan oleh tim.`,
+        example: `Aplikasi penjualan Unit Produksi SMK dibagi menjadi modul Login Admin, Katalog Produk, Pencarian Barang, dan Antrean Pesanan.`
+      },
+      {
+        tag: `Pilar 02 · Pengenalan Pola`,
+        title: `Mengenali Keteraturan & Tren`,
+        desc: `Mengamati kesamaan ciri, frekuensi kejadian, atau pola berulang di antara sub-masalah sehingga solusi lama bisa diterapkan kembali.`,
+        example: `Menemukan bahwa setiap transaksi pembelian memiliki alur yang sama: pilih barang, cek stok, hitung total, lalu cetak struk.`
+      },
+      {
+        tag: `Pilar 03 · Abstraksi`,
+        title: `Menyaring Informasi Penting`,
+        desc: `Memfokuskan perhatian pada atribut dan informasi esensial sambil mengabaikan detail teknis yang tidak memengaruhi solusi.`,
+        example: `Untuk mencatat pesanan suku cadang, sistem cukup menyimpan Kode, Nama, Jumlah, dan Harga—mengabaikan warna kemasan kardusnya.`
+      },
+      {
+        tag: `Pilar 04 · Algoritma`,
+        title: `Merancang Langkah Terstruktur`,
+        desc: `Menyusun instruksi yang runtut, logis, dan tidak ambigu (naratif, pseudocode, atau flowchart) agar dapat dijalankan manusia atau komputer.`,
+        example: `Menulis langkah pseudocode untuk mengurutkan harga produk termurah hingga melakukan pencarian biner berdasarkan kode barang.`
+      }
+    ];
+
+    function selectPillar(idx) {
+      const item = PILLARS_DATA[idx];
+      if (!item) return;
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`pillar-btn-${i}`);
+        if (btn) btn.classList.toggle('is-selected', i === idx);
+      }
+
+      const tagEl = document.getElementById('pillar-detail-tag');
+      const titleEl = document.getElementById('pillar-detail-title');
+      const descEl = document.getElementById('pillar-detail-desc');
+      const exEl = document.getElementById('pillar-detail-example');
+
+      if (tagEl) tagEl.textContent = item.tag;
+      if (titleEl) titleEl.textContent = item.title;
+      if (descEl) descEl.textContent = item.desc;
+      if (exEl) exEl.textContent = item.example;
+    }
+
+    const PILLAR_KEY = ['dekomposisi', 'pola', 'abstraksi', 'algoritma'];
+
+    function checkPillarMapping() {
+      let score = 0;
+      const newAnswers = [];
+
+      for (let i = 0; i < 4; i++) {
+        const sel = document.getElementById(`map-q${i}`);
+        const fb = document.getElementById(`map-fb${i}`);
+        const val = sel ? sel.value : '';
+        newAnswers.push(val);
+
+        if (!fb) continue;
+        if (!val) {
+          fb.innerHTML = `<span style="color: var(--error); font-weight: 600;">Pilih salah satu pilar terlebih dahulu.</span>`;
+        } else if (val === PILLAR_KEY[i]) {
+          score += 1;
+          fb.innerHTML = `<span style="color: var(--positive); font-weight: 700;">Tepat! Sesuai konsep ${PILLAR_KEY[i]}.</span>`;
+        } else {
+          fb.innerHTML = `<span style="color: var(--error); font-weight: 600;">Kurang tepat. Coba tinjau kembali fokus tindakannya.</span>`;
+        }
+      }
+
+      appState.pillarAnswers = newAnswers;
+      const summaryEl = document.getElementById('map-summary');
+      if (summaryEl) {
+        summaryEl.textContent = `Benar ${score} dari 4 pemetaan.`;
+      }
+
+      if (score === 4) {
+        markCompleted('sub1');
+      } else {
+        saveAppState();
+      }
+    }
+
+    /* =====================================================================
+       SUB-BAB 2: SEARCHING SIMULATOR (LINEAR & BINARY)
+       ===================================================================== */
+    const SEARCH_PSEUDOCODE = {
+      linear: [
+        `1. i ← 0`,
+        `2. SELAMA i < panjang(data) LAKUKAN`,
+        `3.   JIKA data[i] == target MAKA KEMBALIKAN i`,
+        `4.   i ← i + 1`,
+        `5. KEMBALIKAN -1 (tidak ditemukan)`
+      ],
+      binary: [
+        `1. low ← 0; high ← panjang(data) - 1`,
+        `2. SELAMA low <= high LAKUKAN`,
+        `3.   mid ← floor((low + high) / 2)`,
+        `4.   JIKA data[mid] == target MAKA KEMBALIKAN mid`,
+        `5.   JIKA data[mid] < target MAKA low ← mid + 1`,
+        `6.   LAINNYA high ← mid - 1`
+      ]
+    };
+
+    let searchSim = {
+      steps: [],
+      cursor: 0,
+      timer: null
+    };
+
+    function isArraySortedAsc(arr) {
+      for (let i = 1; i < arr.length; i++) {
+        if (arr[i] < arr[i - 1]) return false;
+      }
+      return true;
+    }
+
+    function buildSearchSteps(arr, algo, target) {
+      const steps = [];
+      steps.push({
+        checking: -1,
+        found: -1,
+        low: 0,
+        high: arr.length - 1,
+        mid: -1,
+        eliminated: [],
+        comps: 0,
+        codeLine: 0,
+        status: `Siap`,
+        narration: `Siap mencari nilai ${target} menggunakan ${algo === 'binary' ? 'Binary Search' : 'Linear Search'}.`
+      });
+
+      if (algo === 'linear') {
+        const eliminated = [];
+        let comps = 0;
+        let foundIdx = -1;
+        for (let i = 0; i < arr.length; i++) {
+          comps += 1;
+          const isMatch = arr[i] === target;
+          steps.push({
+            checking: i,
+            found: isMatch ? i : -1,
+            low: -1,
+            high: -1,
+            mid: -1,
+            eliminated: eliminated.slice(),
+            comps,
+            codeLine: isMatch ? 2 : 1,
+            status: isMatch ? `Ditemukan!` : `Memeriksa [${i}]`,
+            narration: isMatch
+              ? `data[${i}] = ${arr[i]} sama dengan target ${target}. Pencarian selesai pada indeks ${i}!`
+              : `data[${i}] = ${arr[i]} ≠ ${target}. Lanjut ke indeks ${i + 1}.`
+          });
+          if (isMatch) {
+            foundIdx = i;
+            break;
+          }
+          eliminated.push(i);
+        }
+        if (foundIdx === -1) {
+          steps.push({
+            checking: -1,
+            found: -1,
+            low: -1,
+            high: -1,
+            mid: -1,
+            eliminated: eliminated.slice(),
+            comps,
+            codeLine: 4,
+            status: `Tidak Ditemukan`,
+            narration: `Seluruh ${arr.length} elemen sudah diperiksa. Nilai ${target} tidak ada dalam data.`
+          });
+        }
+      } else {
+        let low = 0;
+        let high = arr.length - 1;
+        let comps = 0;
+        let foundIdx = -1;
+        const eliminatedSet = new Set();
+
+        while (low <= high) {
+          const mid = Math.floor((low + high) / 2);
+          comps += 1;
+          const val = arr[mid];
+
+          if (val === target) {
+            steps.push({
+              checking: mid,
+              found: mid,
+              low,
+              high,
+              mid,
+              eliminated: Array.from(eliminatedSet),
+              comps,
+              codeLine: 3,
+              status: `Ditemukan!`,
+              narration: `mid = ${mid}, data[${mid}] = ${val} == ${target}. Target ditemukan dalam ${comps} perbandingan!`
+            });
+            foundIdx = mid;
+            break;
+          } else if (val < target) {
+            steps.push({
+              checking: mid,
+              found: -1,
+              low,
+              high,
+              mid,
+              eliminated: Array.from(eliminatedSet),
+              comps,
+              codeLine: 4,
+              status: `Geser Kanan`,
+              narration: `mid = ${mid}, data[${mid}] = ${val} < ${target}. Eliminasi kiri (indeks 0..${mid}), geser low = ${mid + 1}.`
+            });
+            for (let k = low; k <= mid; k++) eliminatedSet.add(k);
+            low = mid + 1;
+          } else {
+            steps.push({
+              checking: mid,
+              found: -1,
+              low,
+              high,
+              mid,
+              eliminated: Array.from(eliminatedSet),
+              comps,
+              codeLine: 5,
+              status: `Geser Kiri`,
+              narration: `mid = ${mid}, data[${mid}] = ${val} > ${target}. Eliminasi kanan (indeks ${mid}..${high}), geser high = ${mid - 1}.`
+            });
+            for (let k = mid; k <= high; k++) eliminatedSet.add(k);
+            high = mid - 1;
+          }
+        }
+
+        if (foundIdx === -1) {
+          steps.push({
+            checking: -1,
+            found: -1,
+            low,
+            high,
+            mid: -1,
+            eliminated: Array.from(eliminatedSet),
+            comps,
+            codeLine: 1,
+            status: `Tidak Ditemukan`,
+            narration: `Kondisi low (${low}) > high (${high}) tercapai. Target ${target} tidak ditemukan.`
+          });
+        }
+      }
+      return steps;
+    }
+
+    function renderSearchFrame() {
+      const arr = appState.searchArray;
+      const algo = appState.searchAlgo;
+      const frame = searchSim.steps[searchSim.cursor] || searchSim.steps[0];
+      if (!frame) return;
+
+      const warnEl = document.getElementById('search-unsorted-warning');
+      if (warnEl) {
+        const showWarn = algo === 'binary' && !isArraySortedAsc(arr);
+        warnEl.style.display = showWarn ? 'flex' : 'none';
+      }
+
+      const stage = document.getElementById('search-stage');
+      if (stage) {
+        let html = '';
+        arr.forEach((val, idx) => {
+          let boxClass = 'array-box';
+          if (frame.found === idx) boxClass += ' is-found';
+          else if (frame.checking === idx) boxClass += ' is-checking';
+          else if (frame.eliminated.includes(idx)) boxClass += ' is-eliminated';
+
+          let ptrHtml = '';
+          if (algo === 'linear' && frame.checking === idx) {
+            ptrHtml += `<span class="pointer-badge">i</span>`;
+          }
+          if (algo === 'binary' && frame.low !== -1) {
+            if (idx === frame.low) ptrHtml += `<span class="pointer-badge">LOW</span>`;
+            if (idx === frame.mid) ptrHtml += `<span class="pointer-badge pointer-badge--mid">MID</span>`;
+            if (idx === frame.high) ptrHtml += `<span class="pointer-badge">HIGH</span>`;
+          }
+
+          html += `
+            <div class="array-cell">
+              <div class="${boxClass}">${val}</div>
+              <div class="array-idx">[${idx}]</div>
+              <div class="pointer-slot">${ptrHtml}</div>
+            </div>
+          `;
+        });
+        stage.innerHTML = html;
+      }
+
+      const stepEl = document.getElementById('search-step-count');
+      const compEl = document.getElementById('search-comp-count');
+      const statusEl = document.getElementById('search-status-val');
+      const narrEl = document.getElementById('search-narration');
+
+      if (stepEl) stepEl.textContent = String(searchSim.cursor);
+      if (compEl) compEl.textContent = String(frame.comps);
+      if (statusEl) statusEl.textContent = frame.status;
+      if (narrEl) narrEl.textContent = frame.narration;
+
+      const codeEl = document.getElementById('search-code-panel');
+      if (codeEl) {
+        const lines = SEARCH_PSEUDOCODE[algo] || [];
+        codeEl.innerHTML = lines.map((line, idx) => {
+          const active = idx === frame.codeLine ? ' is-active' : '';
+          return `<span class="code-line${active}">${line}</span>`;
+        }).join('');
+      }
+
+      const stepBtn = document.getElementById('search-step-btn');
+      if (stepBtn) {
+        stepBtn.disabled = searchSim.cursor >= searchSim.steps.length - 1;
+      }
+    }
+
+    function stopSearchTimer() {
+      if (searchSim.timer) {
+        clearInterval(searchSim.timer);
+        searchSim.timer = null;
+      }
+      const btn = document.getElementById('search-play-btn');
+      if (btn) {
+        btn.innerHTML = `<i data-lucide="play" aria-hidden="true"></i><span>Putar</span>`;
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }
+
+    function resetSearchSimulation() {
+      stopSearchTimer();
+      const algoSel = document.getElementById('search-algo');
+      const targetInput = document.getElementById('search-target');
+      if (algoSel) appState.searchAlgo = algoSel.value;
+      if (targetInput) {
+        const parsed = parseInt(targetInput.value, 10);
+        appState.searchTarget = Number.isNaN(parsed) ? 0 : parsed;
+      }
+      searchSim.steps = buildSearchSteps(appState.searchArray, appState.searchAlgo, appState.searchTarget);
+      searchSim.cursor = 0;
+      renderSearchFrame();
+      saveAppState();
+    }
+
+    function stepSearch() {
+      if (searchSim.cursor < searchSim.steps.length - 1) {
+        searchSim.cursor += 1;
+        renderSearchFrame();
+        if (searchSim.cursor === searchSim.steps.length - 1) {
+          stopSearchTimer();
+          markCompleted('sub2');
+        }
+      } else {
+        stopSearchTimer();
+      }
+    }
+
+    function toggleSearchPlay() {
+      if (searchSim.timer) {
+        stopSearchTimer();
+        return;
+      }
+      if (searchSim.cursor >= searchSim.steps.length - 1) {
+        searchSim.cursor = 0;
+      }
+      const speedSel = document.getElementById('search-speed');
+      const delay = speedSel ? parseInt(speedSel.value, 10) : 500;
+      const btn = document.getElementById('search-play-btn');
+      if (btn) {
+        btn.innerHTML = `<i data-lucide="pause" aria-hidden="true"></i><span>Jeda</span>`;
+        if (window.lucide) window.lucide.createIcons();
+      }
+      searchSim.timer = setInterval(() => {
+        stepSearch();
+      }, delay);
+    }
+
+    function searchShuffleData() {
+      const arr = appState.searchArray.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+      appState.searchArray = arr;
+      const customIn = document.getElementById('search-custom-input');
+      if (customIn) customIn.value = arr.join(', ');
+      resetSearchSimulation();
+    }
+
+    function searchSortData() {
+      appState.searchArray = appState.searchArray.slice().sort((a, b) => a - b);
+      const customIn = document.getElementById('search-custom-input');
+      if (customIn) customIn.value = appState.searchArray.join(', ');
+      resetSearchSimulation();
+    }
+
+    function applyCustomSearchArray() {
+      const inputEl = document.getElementById('search-custom-input');
+      const errEl = document.getElementById('search-custom-error');
+      if (!inputEl || !errEl) return;
+
+      const parts = inputEl.value.split(',').map((s) => s.trim()).filter((s) => s.length > 0);
+      const nums = parts.map((s) => Number(s));
+      if (nums.length < 4 || nums.length > 12 || nums.some((n) => !Number.isFinite(n))) {
+        errEl.textContent = `Masukkan 4 hingga 12 angka valid yang dipisahkan koma.`;
+        return;
+      }
+      errEl.textContent = ``;
+      appState.searchArray = nums;
+      resetSearchSimulation();
+    }
+
+    /* =====================================================================
+       SUB-BAB 3: SORTING SIMULATOR (BUBBLE, SELECTION, INSERTION)
+       ===================================================================== */
+    let sortSim = {
+      steps: [],
+      cursor: 0,
+      timer: null
+    };
+
+    function buildSortSteps(initialArr, algo, order) {
+      const arr = initialArr.slice();
+      const n = arr.length;
+      const steps = [];
+      let comps = 0;
+      let swaps = 0;
+      const isAsc = order === 'asc';
+
+      const compare = (a, b) => (isAsc ? a > b : a < b);
+
+      steps.push({
+        array: arr.slice(),
+        comparing: [],
+        swapping: [],
+        sorted: [],
+        pass: 0,
+        comps: 0,
+        swaps: 0,
+        narration: `Data awal siap diurutkan secara ${isAsc ? 'Ascending (kecil ke besar)' : 'Descending (besar ke kecil)'}.`
+      });
+
+      if (algo === 'bubble') {
+        const sorted = [];
+        for (let pass = 0; pass < n - 1; pass++) {
+          let swappedInPass = false;
+          for (let j = 0; j < n - pass - 1; j++) {
+            comps += 1;
+            steps.push({
+              array: arr.slice(),
+              comparing: [j, j + 1],
+              swapping: [],
+              sorted: sorted.slice(),
+              pass: pass + 1,
+              comps,
+              swaps,
+              narration: `Lintasan ${pass + 1}: Membandingkan indeks [${j}] (${arr[j]}) dan [${j + 1}] (${arr[j + 1]}).`
+            });
+
+            if (compare(arr[j], arr[j + 1])) {
+              const tmp = arr[j];
+              arr[j] = arr[j + 1];
+              arr[j + 1] = tmp;
+              swaps += 1;
+              swappedInPass = true;
+              steps.push({
+                array: arr.slice(),
+                comparing: [],
+                swapping: [j, j + 1],
+                sorted: sorted.slice(),
+                pass: pass + 1,
+                comps,
+                swaps,
+                narration: `Tukar posisi [${j}] dan [${j + 1}] karena ${arr[j + 1]} ${isAsc ? '>' : '<'} ${arr[j]}.`
+              });
+            }
+          }
+          sorted.push(n - pass - 1);
+          if (!swappedInPass) {
+            for (let k = 0; k < n - pass - 1; k++) {
+              if (!sorted.includes(k)) sorted.push(k);
+            }
+            break;
+          }
+        }
+        if (!sorted.includes(0)) sorted.push(0);
+      } else if (algo === 'selection') {
+        const sorted = [];
+        for (let i = 0; i < n - 1; i++) {
+          let targetIdx = i;
+          for (let j = i + 1; j < n; j++) {
+            comps += 1;
+            steps.push({
+              array: arr.slice(),
+              comparing: [targetIdx, j],
+              swapping: [],
+              sorted: sorted.slice(),
+              pass: i + 1,
+              comps,
+              swaps,
+              narration: `Lintasan ${i + 1}: Mencari kandidat ${isAsc ? 'terkecil' : 'terbesar'}. Bandingkan [${targetIdx}] (${arr[targetIdx]}) dengan [${j}] (${arr[j]}).`
+            });
+            if (compare(arr[targetIdx], arr[j])) {
+              targetIdx = j;
+            }
+          }
+          if (targetIdx !== i) {
+            const tmp = arr[i];
+            arr[i] = arr[targetIdx];
+            arr[targetIdx] = tmp;
+            swaps += 1;
+            steps.push({
+              array: arr.slice(),
+              comparing: [],
+              swapping: [i, targetIdx],
+              sorted: sorted.slice(),
+              pass: i + 1,
+              comps,
+              swaps,
+              narration: `Tukar kandidat terbaik di [${targetIdx}] ke posisi awal belum terurut [${i}].`
+            });
+          }
+          sorted.push(i);
+        }
+        sorted.push(n - 1);
+      } else {
+        // Insertion sort
+        const sorted = [0];
+        for (let i = 1; i < n; i++) {
+          const key = arr[i];
+          let j = i - 1;
+          steps.push({
+            array: arr.slice(),
+            comparing: [i, j],
+            swapping: [],
+            sorted: sorted.slice(),
+            pass: i,
+            comps,
+            swaps,
+            narration: `Lintasan ${i}: Mengambil kunci [${i}] = ${key} untuk disisipkan ke bagian kiri yang sudah rapi.`
+          });
+
+          while (j >= 0) {
+            comps += 1;
+            if (compare(arr[j], key)) {
+              arr[j + 1] = arr[j];
+              swaps += 1;
+              steps.push({
+                array: arr.slice(),
+                comparing: [],
+                swapping: [j, j + 1],
+                sorted: sorted.slice(),
+                pass: i,
+                comps,
+                swaps,
+                narration: `Geser ${arr[j]} ke kanan dari [${j}] ke [${j + 1}].`
+              });
+              j -= 1;
+            } else {
+              break;
+            }
+          }
+          arr[j + 1] = key;
+          sorted.push(i);
+          steps.push({
+            array: arr.slice(),
+            comparing: [],
+            swapping: [j + 1],
+            sorted: sorted.slice(),
+            pass: i,
+            comps,
+            swaps,
+            narration: `Sisipkan kunci ${key} pada indeks [${j + 1}].`
+          });
+        }
+      }
+
+      const allSorted = Array.from({ length: n }, (_, k) => k);
+      steps.push({
+        array: arr.slice(),
+        comparing: [],
+        swapping: [],
+        sorted: allSorted,
+        pass: steps[steps.length - 1].pass,
+        comps,
+        swaps,
+        narration: `Pengurutan selesai! Total ${comps} perbandingan dan ${swaps} pertukaran/pergeseran.`
+      });
+
+      return steps;
+    }
+
+    function renderSortFrame() {
+      const frame = sortSim.steps[sortSim.cursor] || sortSim.steps[0];
+      if (!frame) return;
+
+      const stage = document.getElementById('sort-stage');
+      if (stage) {
+        const maxVal = Math.max(...frame.array, 10);
+        let html = '';
+        frame.array.forEach((val, idx) => {
+          const heightPx = Math.max(24, Math.round((val / maxVal) * 160));
+          let cls = 'sort-bar';
+          if (frame.swapping.includes(idx)) cls += ' is-swapping';
+          else if (frame.comparing.includes(idx)) cls += ' is-comparing';
+          else if (frame.sorted.includes(idx)) cls += ' is-sorted';
+
+          html += `
+            <div class="sort-bar-col">
+              <span class="sort-val">${val}</span>
+              <div class="${cls}" style="height: ${heightPx}px;"></div>
+              <span class="array-idx">[${idx}]</span>
+            </div>
+          `;
+        });
+        stage.innerHTML = html;
+      }
+
+      const passEl = document.getElementById('sort-pass-val');
+      const compEl = document.getElementById('sort-comp-val');
+      const swapEl = document.getElementById('sort-swap-val');
+      const lblEl = document.getElementById('sort-step-label');
+      const narrEl = document.getElementById('sort-narration');
+
+      if (passEl) passEl.textContent = String(frame.pass);
+      if (compEl) compEl.textContent = String(frame.comps);
+      if (swapEl) swapEl.textContent = String(frame.swaps);
+      if (lblEl) lblEl.textContent = `Langkah ${sortSim.cursor} / ${sortSim.steps.length - 1}`;
+      if (narrEl) narrEl.textContent = frame.narration;
+
+      const stepBtn = document.getElementById('sort-step-btn');
+      if (stepBtn) stepBtn.disabled = sortSim.cursor >= sortSim.steps.length - 1;
+    }
+
+    function stopSortTimer() {
+      if (sortSim.timer) {
+        clearInterval(sortSim.timer);
+        sortSim.timer = null;
+      }
+      const btn = document.getElementById('sort-play-btn');
+      if (btn) {
+        btn.innerHTML = `<i data-lucide="play" aria-hidden="true"></i><span>Putar</span>`;
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }
+
+    function rebuildSortSimulation() {
+      stopSortTimer();
+      const algoSel = document.getElementById('sort-algo');
+      const orderSel = document.getElementById('sort-order');
+      if (algoSel) appState.sortAlgo = algoSel.value;
+      if (orderSel) appState.sortOrder = orderSel.value;
+
+      sortSim.steps = buildSortSteps(appState.sortArray, appState.sortAlgo, appState.sortOrder);
+      sortSim.cursor = 0;
+      renderSortFrame();
+      saveAppState();
+    }
+
+    function resetSortToStart() {
+      stopSortTimer();
+      sortSim.cursor = 0;
+      renderSortFrame();
+    }
+
+    function stepSort() {
+      if (sortSim.cursor < sortSim.steps.length - 1) {
+        sortSim.cursor += 1;
+        renderSortFrame();
+        if (sortSim.cursor === sortSim.steps.length - 1) {
+          stopSortTimer();
+          markCompleted('sub3');
+        }
+      } else {
+        stopSortTimer();
+      }
+    }
+
+    function toggleSortPlay() {
+      if (sortSim.timer) {
+        stopSortTimer();
+        return;
+      }
+      if (sortSim.cursor >= sortSim.steps.length - 1) {
+        sortSim.cursor = 0;
+      }
+      const speedSel = document.getElementById('sort-speed');
+      const delay = speedSel ? parseInt(speedSel.value, 10) : 380;
+      const btn = document.getElementById('sort-play-btn');
+      if (btn) {
+        btn.innerHTML = `<i data-lucide="pause" aria-hidden="true"></i><span>Jeda</span>`;
+        if (window.lucide) window.lucide.createIcons();
+      }
+      sortSim.timer = setInterval(() => {
+        stepSort();
+      }, delay);
+    }
+
+    function setSortPreset(mode) {
+      if (mode === 'nearly') {
+        appState.sortArray = [22, 34, 41, 38, 57, 65, 79, 74];
+      } else if (mode === 'reverse') {
+        appState.sortArray = [95, 84, 73, 62, 51, 40, 29, 18];
+      } else {
+        const arr = [];
+        for (let i = 0; i < 8; i++) {
+          arr.push(Math.floor(Math.random() * 80) + 15);
+        }
+        appState.sortArray = arr;
+      }
+      rebuildSortSimulation();
+    }
+
+    /* =====================================================================
+       SUB-BAB 4: STACK & QUEUE SIMULATORS + MINI CHALLENGE
+       ===================================================================== */
+    const MAX_CAPACITY = 6;
+
+    function renderStack() {
+      const chamber = document.getElementById('stack-chamber');
+      if (!chamber) return;
+      const items = appState.stackItems;
+      const topIdx = items.length - 1;
+      let html = '';
+
+      for (let i = 0; i < MAX_CAPACITY; i++) {
+        if (i < items.length) {
+          const isTop = i === topIdx;
+          html += `
+            <div class="stack-slot is-filled${isTop ? ' is-top' : ''}">
+              <span>[${i}] ${items[i]}</span>
+              ${isTop ? '<span class="tag tag--black">← TOP</span>' : ''}
+            </div>
+          `;
+        } else {
+          html += `
+            <div class="stack-slot">
+              <span>[${i}] Kosong</span>
+              <span>—</span>
+            </div>
+          `;
+        }
+      }
+      chamber.innerHTML = html;
+    }
+
+    function setStackFeedback(text, type) {
+      const el = document.getElementById('stack-msg');
+      if (!el) return;
+      el.className = 'feedback-msg';
+      if (type === 'error') el.classList.add('is-wrong');
+      if (type === 'success') el.classList.add('is-correct');
+      el.innerHTML = text;
+    }
+
+    function stackPush() {
+      const inputEl = document.getElementById('stack-input');
+      const val = inputEl ? inputEl.value.trim() : '';
+      if (!val) {
+        setStackFeedback(`Masukkan nama data sebelum menekan Push.`, 'error');
+        return;
+      }
+      if (appState.stackItems.length >= MAX_CAPACITY) {
+        setStackFeedback(`<strong>Stack Overflow!</strong> Tumpukan penuh (maksimal ${MAX_CAPACITY} item). Lakukan Pop terlebih dahulu.`, 'error');
+        return;
+      }
+      appState.stackItems.push(val);
+      renderStack();
+      setStackFeedback(`<strong>Push("${val}") berhasil.</strong> Kini berada di posisi <span class="mono">Top = ${appState.stackItems.length - 1}</span>.`, 'success');
+      if (inputEl) inputEl.value = `Data-${appState.stackItems.length + 1}`;
+      saveAppState();
+    }
+
+    function stackPop() {
+      if (appState.stackItems.length === 0) {
+        setStackFeedback(`<strong>Stack Underflow!</strong> Tumpukan kosong, tidak ada elemen yang dapat diambil.`, 'error');
+        return;
+      }
+      const popped = appState.stackItems.pop();
+      renderStack();
+      const topStr = appState.stackItems.length > 0 ? `Top = ${appState.stackItems.length - 1}` : `Stack Kosong`;
+      setStackFeedback(`<strong>Pop() mengambil "${popped}"</strong> dari puncak. Status sekarang: <span class="mono">${topStr}</span>.`, 'success');
+      saveAppState();
+    }
+
+    function stackPeek() {
+      if (appState.stackItems.length === 0) {
+        setStackFeedback(`<strong>Stack Kosong!</strong> Tidak ada elemen di puncak untuk dilihat.`, 'error');
+        return;
+      }
+      const topVal = appState.stackItems[appState.stackItems.length - 1];
+      setStackFeedback(`<strong>Peek():</strong> Elemen puncak saat ini adalah <strong>"${topVal}"</strong> (tidak dihapus).`, 'neutral');
+    }
+
+    function stackReset() {
+      appState.stackItems = ['Modul-01', 'Tugas-02'];
+      renderStack();
+      setStackFeedback(`Stack dikembalikan ke kondisi awal (<span class="mono">Top = 1</span>).`, 'neutral');
+      saveAppState();
+    }
+
+    function renderQueue() {
+      const track = document.getElementById('queue-track');
+      if (!track) return;
+      const items = appState.queueItems;
+      const rearIdx = items.length - 1;
+      let html = '';
+
+      for (let i = 0; i < MAX_CAPACITY; i++) {
+        if (i < items.length) {
+          const isFront = i === 0;
+          const isRear = i === rearIdx;
+          let cls = 'queue-slot is-filled';
+          if (isFront) cls += ' is-front';
+          if (isRear) cls += ' is-rear';
+
+          let labels = '';
+          if (isFront && isRear) labels = `<span class="tag">FRONT &amp; REAR</span>`;
+          else if (isFront) labels = `<span class="tag">FRONT</span>`;
+          else if (isRear) labels = `<span class="tag tag--black">REAR</span>`;
+
+          html += `
+            <div class="${cls}">
+              <span style="font-size: 0.72rem;">Slot [${i}]</span>
+              <span style="font-size: 0.95rem; word-break: break-word;">${items[i]}</span>
+              <div>${labels}</div>
+            </div>
+          `;
+        } else {
+          html += `
+            <div class="queue-slot">
+              <span style="font-size: 0.72rem;">Slot [${i}]</span>
+              <span>Kosong</span>
+              <span>—</span>
+            </div>
+          `;
+        }
+      }
+      track.innerHTML = html;
+    }
+
+    function setQueueFeedback(text, type) {
+      const el = document.getElementById('queue-msg');
+      if (!el) return;
+      el.className = 'feedback-msg';
+      if (type === 'error') el.classList.add('is-wrong');
+      if (type === 'success') el.classList.add('is-correct');
+      el.innerHTML = text;
+    }
+
+    function queueEnqueue() {
+      const inputEl = document.getElementById('queue-input');
+      const val = inputEl ? inputEl.value.trim() : '';
+      if (!val) {
+        setQueueFeedback(`Masukkan kode antrean sebelum menekan Enqueue.`, 'error');
+        return;
+      }
+      if (appState.queueItems.length >= MAX_CAPACITY) {
+        setQueueFeedback(`<strong>Queue Penuh!</strong> Antrean sudah mencapai kapasitas maksimal ${MAX_CAPACITY} slot.`, 'error');
+        return;
+      }
+      appState.queueItems.push(val);
+      renderQueue();
+      setQueueFeedback(`<strong>Enqueue("${val}") berhasil.</strong> Masuk di posisi <span class="mono">Rear = ${appState.queueItems.length - 1}</span>.`, 'success');
+      if (inputEl) inputEl.value = `Unit-${String.fromCharCode(65 + appState.queueItems.length)}${appState.queueItems.length + 1}`;
+      saveAppState();
+    }
+
+    function queueDequeue() {
+      if (appState.queueItems.length === 0) {
+        setQueueFeedback(`<strong>Queue Kosong!</strong> Tidak ada pelanggan di antrean depan untuk dilayani.`, 'error');
+        return;
+      }
+      const served = appState.queueItems.shift();
+      renderQueue();
+      setQueueFeedback(`<strong>Dequeue() melayani "${served}"</strong> (paling awal masuk). Elemen di belakangnya bergeser maju ke Front.`, 'success');
+      saveAppState();
+    }
+
+    function queuePeek() {
+      if (appState.queueItems.length === 0) {
+        setQueueFeedback(`<strong>Queue Kosong!</strong> Tidak ada antrean terdepan.`, 'error');
+        return;
+      }
+      setQueueFeedback(`<strong>Peek Front():</strong> Pelanggan berikutnya yang akan dilayani adalah <strong>"${appState.queueItems[0]}"</strong>.`, 'neutral');
+    }
+
+    function queueReset() {
+      appState.queueItems = ['Unit-A1', 'Unit-B2'];
+      renderQueue();
+      setQueueFeedback(`Antrean dikembalikan ke kondisi awal (<span class="mono">Front = Unit-A1</span>).`, 'neutral');
+      saveAppState();
+    }
+
+    const SQ_CASES = [
+      {
+        text: `1. Fitur tombol Undo (Ctrl+Z) pada aplikasi pengolah kata atau editor kode program.`,
+        answer: 'stack',
+        explain: `Aksi terakhir yang diketik harus dibatalkan terlebih dahulu (LIFO → Stack).`
+      },
+      {
+        text: `2. Antrean pencetakan dokumen dari beberapa komputer lab menuju satu printer jaringan.`,
+        answer: 'queue',
+        explain: `Dokumen yang dikirim lebih dulu harus dicetak lebih dulu (FIFO → Queue).`
+      },
+      {
+        text: `3. Tumpukan kotak suku cadang di rak bengkel sempit yang hanya bisa diambil dari paling atas.`,
+        answer: 'stack',
+        explain: `Kotak yang diletakkan paling akhir berada di puncak dan diambil pertama kali (LIFO → Stack).`
+      },
+      {
+        text: `4. Sistem nomor panggil pasien atau pelanggan di loket administrasi Unit Produksi SMK.`,
+        answer: 'queue',
+        explain: `Pelanggan yang mengambil nomor antrean lebih awal dilayani terlebih dahulu (FIFO → Queue).`
+      }
+    ];
+
+    function renderSqChallenges() {
+      const container = document.getElementById('sq-challenge-list');
+      if (!container) return;
+
+      let allCorrect = true;
+      let html = '';
+
+      SQ_CASES.forEach((item, idx) => {
+        const chosen = appState.sqAnswers[idx];
+        const isCorrect = chosen === item.answer;
+        if (!isCorrect) allCorrect = false;
+
+        let fb = '';
+        if (chosen) {
+          fb = isCorrect
+            ? `<div class="feedback-msg is-correct" style="grid-column: 1 / -1;"><strong>Benar!</strong> ${item.explain}</div>`
+            : `<div class="feedback-msg is-wrong" style="grid-column: 1 / -1;"><strong>Kurang tepat.</strong> Coba amati mana yang keluar lebih dulu: terakhir masuk atau pertama masuk?</div>`;
+        }
+
+        html += `
+          <div class="mini-challenge-row">
+            <div><strong>${item.text}</strong></div>
+            <div class="btn-pair">
+              <button type="button" class="btn${chosen === 'stack' ? ' is-active' : ''}" onclick="answerSqCase(${idx}, 'stack')">Stack (LIFO)</button>
+              <button type="button" class="btn${chosen === 'queue' ? ' is-active' : ''}" onclick="answerSqCase(${idx}, 'queue')">Queue (FIFO)</button>
+            </div>
+            ${fb}
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      if (allCorrect) markCompleted('sub4');
+    }
+
+    function answerSqCase(idx, choice) {
+      appState.sqAnswers[idx] = choice;
+      renderSqChallenges();
+      saveAppState();
+    }
+
+    /* =====================================================================
+       SUB-BAB 5: UJI PEMAHAMAN SISWA SMK (8 SOAL)
+       ===================================================================== */
+    const QUIZ_DATA = [
+      {
+        q: `1. Saat merancang aplikasi kasir Unit Produksi SMK, siswa memilih untuk hanya mencatat kode barang, nama, dan harga tanpa mencatat warna kemasan dusnya. Penerapan pilar berpikir komputasional ini disebut…`,
+        options: [
+          `Dekomposisi`,
+          `Abstraksi`,
+          `Pengenalan Pola`,
+          `Perulangan`
+        ],
+        correct: 1,
+        explain: `Abstraksi adalah proses menyaring informasi esensial yang dibutuhkan solusi dan mengabaikan detail yang tidak relevan.`
+      },
+      {
+        q: `2. Apa syarat mutlak agar algoritma Binary Search dapat memberikan hasil pencarian yang akurat?`,
+        options: [
+          `Jumlah data harus berupa bilangan genap`,
+          `Data tidak boleh memiliki angka negatif`,
+          `Sekumpulan data harus sudah dalam keadaan terurut`,
+          `Target pencarian harus selalu berada di tengah array`
+        ],
+        correct: 2,
+        explain: `Binary Search bekerja dengan membuang setengah rentang data setelah membandingkan nilai tengah (mid), sehingga data wajib terurut.`
+      },
+      {
+        q: `3. Diberikan array terurut [10, 22, 35, 48, 60, 74, 91]. Jika dicari nilai 74 menggunakan Binary Search (low = 0, high = 6), berapakah nilai data[mid] pada pengecekan PERTAMA?`,
+        options: [
+          `35`,
+          `48`,
+          `60`,
+          `74`
+        ],
+        correct: 1,
+        explain: `mid = floor((0 + 6) / 2) = 3. Elemen pada indeks ke-3 adalah 48.`
+      },
+      {
+        q: `4. Pada array [50, 20, 40, 10], algoritma Bubble Sort secara ascending membandingkan pasangan bersebelahan. Setelah 1 lintasan penuh (pass 1) selesai, elemen mana yang dipastikan sudah berada di posisi paling kanan (indeks 3)?`,
+        options: [
+          `10`,
+          `20`,
+          `40`,
+          `50`
+        ],
+        correct: 3,
+        explain: `Pada Bubble Sort ascending, nilai terbesar (50) akan terus bertukar ke kanan hingga menempati indeks paling akhir di akhir lintasan pertama.`
+      },
+      {
+        q: `5. Seorang teknisi SMK memiliki daftar skor siswa yang sudah hampir terurut, hanya ada dua nilai yang tertukar posisi. Algoritma pengurutan manakah yang paling efisien menangani data yang hampir terurut?`,
+        options: [
+          `Insertion Sort`,
+          `Selection Sort`,
+          `Linear Search`,
+          `Bubble Sort menurun`
+        ],
+        correct: 0,
+        explain: `Insertion Sort hanya melakukan sedikit pergeseran jika sebagian besar elemen sudah berada di posisi yang benar.`
+      },
+      {
+        q: `6. Sebuah Stack mula-mula kosong. Dilakukan operasi berurutan: Push(15), Push(30), Push(45), Pop(), Push(60), Pop(). Elemen apa yang berada di posisi puncak (Top) sekarang?`,
+        options: [
+          `15`,
+          `30`,
+          `45`,
+          `60`
+        ],
+        correct: 1,
+        explain: `Push(15, 30, 45) -> [15, 30, 45]. Pop() -> [15, 30]. Push(60) -> [15, 30, 60]. Pop() -> [15, 30]. Elemen puncak (Top) adalah 30.`
+      },
+      {
+        q: `7. Sebuah Queue antrean bengkel berisi data dari Front ke Rear: ["MTR-01", "MTR-02", "MTR-03"]. Jika dilakukan Dequeue() satu kali, lalu Enqueue("MTR-04"), siapakah yang berada di posisi Front sekarang?`,
+        options: [
+          `"MTR-01"`,
+          `"MTR-02"`,
+          `"MTR-03"`,
+          `"MTR-04"`
+        ],
+        correct: 1,
+        explain: `Queue menggunakan prinsip FIFO. Dequeue() mengeluarkan "MTR-01" dari depan, sehingga "MTR-02" menjadi Front baru.`
+      },
+      {
+        q: `8. Kondisi galat yang terjadi ketika program mencoba menjalankan operasi Pop() pada Stack yang tidak memiliki satu pun elemen disebut…`,
+        options: [
+          `Stack Overflow`,
+          `Stack Underflow`,
+          `Binary Mismatch`,
+          `Queue Rear Lock`
+        ],
+        correct: 1,
+        explain: `Stack Underflow terjadi saat mencoba mengambil (Pop) data dari tumpukan yang kosong; sebaliknya Stack Overflow terjadi saat Push pada tumpukan penuh.`
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      let answeredCount = 0;
+      let correctCount = 0;
+      let html = '';
+
+      QUIZ_DATA.forEach((item, qIdx) => {
+        const chosen = appState.quizAnswers[qIdx];
+        const isAnswered = chosen !== -1;
+        if (isAnswered) {
+          answeredCount += 1;
+          if (chosen === item.correct) correctCount += 1;
+        }
+
+        let optsHtml = '';
+        item.options.forEach((optText, oIdx) => {
+          let cls = 'quiz-opt-btn';
+          if (isAnswered) {
+            if (oIdx === item.correct) cls += ' is-correct';
+            else if (oIdx === chosen) cls += ' is-wrong';
+          }
+          optsHtml += `
+            <button type="button" class="${cls}" onclick="answerQuiz(${qIdx}, ${oIdx})">
+              <span class="opt-letter">${letters[oIdx]}.</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        });
+
+        let fbHtml = '';
+        if (isAnswered) {
+          const ok = chosen === item.correct;
+          fbHtml = `
+            <div class="feedback-msg ${ok ? 'is-correct' : 'is-wrong'}">
+              <strong>${ok ? 'Jawaban Benar!' : 'Belum Tepat.'}</strong> ${item.explain}
+            </div>
+          `;
+        }
+
+        html += `
+          <article class="quiz-card">
+            <h3 style="margin: 0; font-size: 1.08rem; line-height: 1.4;">${item.q}</h3>
+            <div class="quiz-options">${optsHtml}</div>
+            ${fbHtml}
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+
+      const badge = document.getElementById('badge-latihan');
+      if (badge) {
+        badge.textContent = `${answeredCount}/${QUIZ_DATA.length} Terjawab`;
+        badge.classList.toggle('is-done', answeredCount === QUIZ_DATA.length);
+      }
+
+      const score = Math.round((correctCount / QUIZ_DATA.length) * 100);
+      const scoreHead = document.getElementById('quiz-score-headline');
+      const scoreNote = document.getElementById('quiz-score-note');
+
+      if (scoreHead) scoreHead.textContent = `Skor Saat Ini: ${score} / 100 (${correctCount} benar dari ${QUIZ_DATA.length} soal)`;
+      if (scoreNote) {
+        if (answeredCount < QUIZ_DATA.length) {
+          scoreNote.textContent = `Selesaikan ${QUIZ_DATA.length - answeredCount} soal tersisa untuk menuntaskan evaluasi Bab 2.`;
+        } else if (score >= 75) {
+          scoreNote.textContent = `Lulus Kriteria Capaian Fase E! Kamu sudah memahami Berpikir Komputasional, Searching, Sorting, serta Stack & Queue.`;
+        } else {
+          scoreNote.textContent = `Evaluasi selesai. Coba ulangi simulasi pada sub-bab terkait untuk memperdalam pemahamanmu.`;
+        }
+      }
+
+      if (answeredCount === QUIZ_DATA.length && !appState.completed.latihan) {
+        markCompleted('latihan');
+      }
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      appState.quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function exportLearningSummary() {
+      const answered = appState.quizAnswers.filter((a) => a !== -1).length;
+      const correct = appState.quizAnswers.reduce((acc, a, i) => acc + (a === QUIZ_DATA[i].correct ? 1 : 0), 0);
+      const score = Math.round((correct / QUIZ_DATA.length) * 100);
+
+      const text = [
+        `RINGKASAN BELAJAR INFORMATIKA FASE E - KELAS X SMK`,
+        `BAB 2: BERPIKIR KOMPUTASIONAL`,
+        `==================================================`,
+        `Progres Sub-bab:`,
+        `- 2.1 Pengertian & 4 Pilar : ${appState.completed.sub1 ? 'Selesai' : 'Belum Selesai'}`,
+        `- 2.2 Algoritma Searching  : ${appState.completed.sub2 ? 'Selesai' : 'Belum Selesai'}`,
+        `- 2.3 Algoritma Sorting    : ${appState.completed.sub3 ? 'Selesai' : 'Belum Selesai'}`,
+        `- 2.4 Stack & Queue        : ${appState.completed.sub4 ? 'Selesai' : 'Belum Selesai'}`,
+        `- 2.5 Uji Pemahaman        : ${answered}/${QUIZ_DATA.length} Terjawab (Skor: ${score}/100)`,
+        ``,
+        `Catatan Kunci:`,
+        `1. 4 Pilar Berpikir Komputasional: Dekomposisi, Pengenalan Pola, Abstraksi, Algoritma.`,
+        `2. Linear Search memeriksa beruntun; Binary Search membelah ruang pencarian (data wajib terurut).`,
+        `3. Bubble Sort, Selection Sort, dan Insertion Sort menyusun data menaik/menurun.`,
+        `4. Stack menerapkan LIFO (Push/Pop di Top); Queue menerapkan FIFO (Enqueue di Rear, Dequeue di Front).`
+      ].join('\n');
+
+      const statusEl = document.getElementById('export-status');
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+          window.notebookAppApi.triggerFileDownload({
+            content: text,
+            contentType: 'text/plain',
+            encoding: 'UTF-8',
+            filename: 'ringkasan-bab2-berpikir-komputasional.txt'
+          });
+          if (statusEl) statusEl.textContent = `Ringkasan belajar berhasil diunduh.`;
+        } else {
+          if (statusEl) statusEl.textContent = `Fitur unduh tersedia saat dijalankan di lingkungan Gemini Notebook.`;
+        }
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `Gagal mengunduh ringkasan. Coba kembali beberapa saat lagi.`;
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.innerHTML = `<i data-lucide="alert-circle" aria-hidden="true"></i><span>Klik Sekali Lagi untuk Reset</span>`;
+        if (window.lucide) window.lucide.createIcons();
+        return;
+      }
+
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Reset Progres</span>`;
+      if (window.lucide) window.lucide.createIcons();
+
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      for (let i = 0; i < 4; i++) {
+        const sel = document.getElementById(`map-q${i}`);
+        const fb = document.getElementById(`map-fb${i}`);
+        if (sel) sel.value = '';
+        if (fb) fb.innerHTML = '';
+      }
+      const mapSum = document.getElementById('map-summary');
+      if (mapSum) mapSum.textContent = '';
+
+      syncInputsFromState();
+      updateProgressUI();
+      resetSearchSimulation();
+      rebuildSortSimulation();
+      renderStack();
+      renderQueue();
+      renderSqChallenges();
+      renderQuiz();
+      saveAppState();
+    }
+
+    function syncInputsFromState() {
+      for (let i = 0; i < 4; i++) {
+        const sel = document.getElementById(`map-q${i}`);
+        if (sel && appState.pillarAnswers[i]) {
+          sel.value = appState.pillarAnswers[i];
+        }
+      }
+      const sAlgo = document.getElementById('search-algo');
+      const sTarget = document.getElementById('search-target');
+      const sCustom = document.getElementById('search-custom-input');
+      if (sAlgo) sAlgo.value = appState.searchAlgo;
+      if (sTarget) sTarget.value = String(appState.searchTarget);
+      if (sCustom) sCustom.value = appState.searchArray.join(', ');
+
+      const sortAlgo = document.getElementById('sort-algo');
+      const sortOrder = document.getElementById('sort-order');
+      if (sortAlgo) sortAlgo.value = appState.sortAlgo;
+      if (sortOrder) sortOrder.value = appState.sortOrder;
+    }
+
+    /* =====================================================================
+       INITIALIZATION
+       ===================================================================== */
+    async function initApp() {
+      await loadAppState();
+      syncInputsFromState();
+      if (appState.pillarAnswers.some((v) => v !== '')) {
+        checkPillarMapping();
+      }
+      updateProgressUI();
+
+      // Init Sub-bab 2
+      searchSim.steps = buildSearchSteps(appState.searchArray, appState.searchAlgo, appState.searchTarget);
+      searchSim.cursor = 0;
+      renderSearchFrame();
+
+      // Init Sub-bab 3
+      sortSim.steps = buildSortSteps(appState.sortArray, appState.sortAlgo, appState.sortOrder);
+      sortSim.cursor = 0;
+      renderSortFrame();
+
+      // Init Sub-bab 4
+      renderStack();
+      renderQueue();
+      renderSqChallenges();
+
+      // Init Sub-bab 5
+      renderQuiz();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

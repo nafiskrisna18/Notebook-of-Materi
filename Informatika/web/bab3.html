@@ -1,0 +1,2333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="carbon">
+  <title>Bab 3: Teknologi Informasi dan Komunikasi — Informatika Fase E Kelas X SMK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --primary-hover: #0353e9;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #198038;
+      --warning: #9e6b00;
+      --focus: #0f62fe;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --rule-strong: 1px solid var(--on-surface);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+      --state-bar-blue: 3px solid var(--primary);
+      --state-bar-green: 3px solid var(--tertiary);
+      --state-bar-red: 3px solid var(--error);
+      --state-bar-amber: 3px solid var(--warning);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.5rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+      --label-size: 0.75rem;
+      --key-val-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page structure */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Carbon Typography */
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .mono-code {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .display-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 300;
+      line-height: 1.12;
+      letter-spacing: 0;
+      margin: var(--space-sm) 0 var(--space-md) 0;
+      max-width: 24ch;
+    }
+    .display-title strong { font-weight: 600; }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 300;
+      line-height: 1.2;
+      letter-spacing: 0;
+      margin: var(--space-xs) 0 var(--space-md) 0;
+    }
+    .section-title strong { font-weight: 600; }
+
+    .sub-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .helper-text {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Masthead & Progress Strip */
+    .masthead {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+    .masthead-meta {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-left: var(--state-bar-blue);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .progress-bar-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .masthead-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-top: var(--space-xs);
+    }
+
+    /* Anchor Index Bar */
+    .index-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+    .index-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      background: var(--surface-container);
+      border-bottom: 2px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .index-link:hover {
+      background: var(--surface-container-high);
+      border-bottom-color: var(--primary);
+    }
+    .index-link .nav-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .index-link.is-done .nav-num {
+      color: var(--tertiary);
+    }
+
+    /* KPI / Overview Tiles */
+    .tile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .carbon-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .carbon-tile.key-tile {
+      border-bottom: var(--indicator);
+    }
+    .key-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: var(--key-val-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    /* Section wrapper */
+    .chapter-section {
+      padding-top: var(--space-lg);
+      border-top: var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-md);
+    }
+
+    /* Tags (only elements with --rounded-full) */
+    .carbon-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      height: 24px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .carbon-tag.tag-done {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      border-left: var(--state-bar-green);
+      border-radius: 0;
+    }
+
+    /* Carbon Layers */
+    .layer {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+    }
+    .layer .layer {
+      background: var(--surface-container-high);
+      padding: var(--space-md);
+    }
+
+    /* Asymmetric grids */
+    .split-8-4 {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-5-7 {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Tables (Carbon zebra, no vertical borders) */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .carbon-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      text-align: left;
+    }
+    .carbon-table thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+    }
+    .carbon-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      vertical-align: top;
+    }
+    .carbon-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+    .carbon-table tbody tr.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .num-cell {
+      font-family: var(--font-label);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Buttons (Carbon square, 44px+ touch target) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+      border: 1px solid transparent;
+      border-radius: 0;
+      font-size: 0.9375rem;
+      font-weight: 400;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      padding-right: var(--space-md);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-compact {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Segmented Tabs (Carbon indicator bar) */
+    .tab-strip {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: var(--rule);
+      gap: var(--space-xs);
+    }
+    .tab-btn {
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      color: var(--on-surface);
+    }
+    .tab-btn.is-active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+
+    /* Inputs & Form Controls (always visible label above, bottom border) */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .carbon-input, .carbon-select {
+      height: 44px;
+      background: var(--background);
+      border: 0;
+      border-bottom: var(--field-rule);
+      border-radius: var(--rounded);
+      padding: 0 var(--space-md);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      width: 100%;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .carbon-select {
+      padding-right: var(--space-xl);
+    }
+    .carbon-input:focus, .carbon-select:focus {
+      border-bottom: 2px solid var(--primary);
+      outline: none;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    /* Notifications (Carbon gray 10 strip + 3px left bar) */
+    .notice {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-left: var(--state-bar-blue);
+      display: flex;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+    .notice.notice-success { border-left: var(--state-bar-green); }
+    .notice.notice-error { border-left: var(--state-bar-red); }
+    .notice.notice-warning { border-left: var(--state-bar-amber); }
+    .notice-icon {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--primary);
+    }
+    .notice.notice-success .notice-icon { color: var(--tertiary); }
+    .notice.notice-error .notice-icon { color: var(--error); }
+    .notice.notice-warning .notice-icon { color: var(--warning); }
+
+    /* Interactive Lab 1: Office Integration Simulator */
+    .doc-mockup {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .doc-mockup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-xs);
+    }
+    .bar-chart-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .bar-track {
+      height: 18px;
+      background: var(--surface-container-high);
+      position: relative;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .bar-fill.s2 { background: var(--data-2); }
+    .bar-fill.s3 { background: var(--data-3); }
+
+    /* Interactive Lab 2: Mail Merge Studio */
+    .letter-paper {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-lg);
+      font-size: 0.9375rem;
+      line-height: 1.65;
+    }
+    .merge-token {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.85em;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 1px 6px;
+      border-bottom: 2px solid var(--primary);
+      font-weight: 500;
+    }
+    .merge-resolved {
+      font-weight: 600;
+      color: var(--on-surface);
+      border-bottom: 1px dashed var(--primary);
+      padding-bottom: 1px;
+    }
+    .record-row-btn {
+      cursor: pointer;
+    }
+    .record-row-btn:hover {
+      background: var(--surface-container-high) !important;
+    }
+
+    /* Interactive Lab 3: Search Engine Query Builder */
+    .query-bar-box {
+      background: var(--background);
+      border: var(--rule);
+      border-left: var(--state-bar-blue);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      word-break: break-word;
+    }
+    .serp-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .serp-item {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .serp-item.is-trusted {
+      border-left: var(--state-bar-green);
+    }
+    .serp-item.is-noisy {
+      border-left: var(--state-bar-red);
+      opacity: 0.82;
+    }
+    .serp-url {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .serp-title {
+      font-weight: 600;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    /* Quiz Section */
+    .quiz-card {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      width: 100%;
+      text-align: left;
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .quiz-opt-btn.opt-correct {
+      background: var(--background);
+      border-color: var(--tertiary);
+      border-left: 4px solid var(--tertiary);
+    }
+    .quiz-opt-btn.opt-wrong {
+      background: var(--background);
+      border-color: var(--error);
+      border-left: 4px solid var(--error);
+    }
+    .opt-key {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      padding: 2px 8px;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      flex-shrink: 0;
+    }
+
+    /* Collapsible details (progressive disclosure for secondary info) */
+    details.carbon-details {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-left: 2px solid var(--outline);
+    }
+    details.carbon-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 36px;
+    }
+    details.carbon-details summary::-webkit-details-marker { display: none; }
+    details.carbon-details[open] summary {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: var(--rule);
+      padding: var(--space-xl) 0 var(--space-2xl) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 860px) {
+      .masthead, .split-8-4, .split-5-7 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .layer, .quiz-card {
+        padding: var(--space-md);
+      }
+      .bar-row {
+        grid-template-columns: 84px minmax(0, 1fr) 76px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div>
+        <p class="mono-label">Informatika Fase E · Kelas X SMK · Bab 3</p>
+        <h1 class="display-title">Teknologi Informasi <strong>dan Komunikasi</strong></h1>
+        <p class="prose">
+          Modul pembelajaran interaktif untuk menguasai integrasi data antaraplikasi perkantoran, otomasi fitur tingkat lanjut, kolaborasi penyimpanan awan (<em>cloud</em>), serta teknik pencarian dan validasi informasi yang kredibel di internet.
+        </p>
+        <div class="masthead-actions">
+          <a href="#subbab-1" class="btn btn-primary">
+            <span>Mulai Belajar</span>
+            <i data-lucide="arrow-down" width="16" height="16" aria-hidden="true"></i>
+          </a>
+          <button type="button" class="btn btn-secondary" id="btn-export-summary" onclick="exportLearningSummary()">
+            <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+            <span>Ekspor Ringkasan Belajar</span>
+          </button>
+        </div>
+      </div>
+
+      <aside class="masthead-meta" aria-label="Progres Belajar Siswa">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="mono-label">Progres Belajar Anda</span>
+          <span class="mono-label" id="progress-pct-text">0%</span>
+        </div>
+        <div class="progress-bar-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-bar-el">
+          <div class="progress-bar-fill" id="progress-fill-el"></div>
+        </div>
+        <p class="helper-text" id="progress-status-text">
+          Belum ada aktivitas yang diselesaikan. Coba simulator pada setiap sub-bab dan kerjakan latihan pemahaman.
+        </p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-ghost btn-compact" id="btn-reset-progress" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" width="14" height="14" aria-hidden="true"></i>
+            <span>Atur Ulang Progres</span>
+          </button>
+        </div>
+      </aside>
+    </header>
+
+    <!-- ANCHOR NAVIGATION -->
+    <nav class="index-nav" aria-label="Navigasi Sub-bab">
+      <a href="#subbab-1" class="index-link" id="nav-sub1">
+        <span class="nav-num">01</span>
+        <span>Integrasi Antaraplikasi Office</span>
+      </a>
+      <a href="#subbab-2" class="index-link" id="nav-sub2">
+        <span class="nav-num">02</span>
+        <span>Fitur Tingkat Lanjut Office</span>
+      </a>
+      <a href="#subbab-3" class="index-link" id="nav-sub3">
+        <span class="nav-num">03</span>
+        <span>Pencarian Informasi di Internet</span>
+      </a>
+      <a href="#latihan" class="index-link" id="nav-quiz">
+        <span class="nav-num">04</span>
+        <span>Latihan Pemahaman</span>
+      </a>
+    </nav>
+
+    <!-- CAPAIAN PEMBELAJARAN TILES -->
+    <section aria-label="Ikhtisar Capaian Pembelajaran">
+      <div class="tile-grid">
+        <div class="carbon-tile key-tile">
+          <span class="mono-label">Elemen Kurikulum</span>
+          <span class="key-value">TIK</span>
+          <span class="helper-text">Teknologi Informasi dan Komunikasi (Fase E Kelas X SMK)</span>
+        </div>
+        <div class="carbon-tile">
+          <span class="mono-label">Alokasi ATP</span>
+          <span class="key-value">12 JP</span>
+          <span class="helper-text">Integrasi Office, Fitur Lanjut &amp; Pencarian Internet</span>
+        </div>
+        <div class="carbon-tile">
+          <span class="mono-label">Aktivitas Lab</span>
+          <span class="key-value" id="kpi-labs-done">0 / 3</span>
+          <span class="helper-text">Simulator OLE, Mail Merge &amp; Search Operator</span>
+        </div>
+        <div class="carbon-tile">
+          <span class="mono-label">Skor Latihan</span>
+          <span class="key-value" id="kpi-quiz-score">0 / 6</span>
+          <span class="helper-text">Evaluasi pemahaman konsep dan praktik</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SUB-BAB 1: INTEGRASI ANTARAPLIKASI OFFICE                 -->
+    <!-- ========================================================= -->
+    <section id="subbab-1" class="chapter-section">
+      <div class="section-header-row">
+        <div>
+          <p class="mono-label">Sub-bab 01 · Tujuan Pembelajaran TIK-01</p>
+          <h2 class="section-title">Integrasi <strong>Antaraplikasi Office</strong></h2>
+        </div>
+        <span class="carbon-tag" id="badge-sub1">Belum diuji</span>
+      </div>
+
+      <div class="split-8-4">
+        <div>
+          <p class="prose">
+            Dalam praktik kerja di SMK—seperti mengelola Unit Produksi, menyusun laporan Praktik Kerja Lapangan (PKL), atau merekap data kegiatan OSIS—satu jenis aplikasi saja tidak cukup. Data angka diolah di <strong>Aplikasi Pengolah Angka</strong> (seperti Microsoft Excel atau LibreOffice Calc), dinarasikan menjadi laporan resmi di <strong>Aplikasi Pengolah Kata</strong> (Microsoft Word atau Writer), lalu diringkas menjadi bahan paparan visual di <strong>Aplikasi Presentasi</strong> (PowerPoint atau Impress).
+          </p>
+          <p class="prose">
+            <strong>Integrasi aplikasi perkantoran</strong> adalah kemampuan memadukan objek, tabel, dan grafik dari satu aplikasi ke aplikasi lain tanpa mengetik ulang secara manual. Menurut kaidah efisiensi kerja, terdapat tiga metode pemindahan konten yang wajib dipahami siswa SMK: <em>Copy-Paste Standar</em>, <em>Embed (Menyematkan)</em>, dan <em>Link (Menautkan)</em> melalui teknologi OLE (<em>Object Linking and Embedding</em>).
+          </p>
+        </div>
+
+        <div class="notice">
+          <i data-lucide="info" width="18" height="18" class="notice-icon" aria-hidden="true"></i>
+          <div>
+            <strong>Prinsip Tunggal Sumber Data</strong>
+            <p class="helper-text" style="margin-top:4px;">
+              Simpan data mentah hanya pada satu lembar kerja induk (<em>Single Source of Truth</em>). Jika terjadi revisi harga atau jumlah transaksi di lapangan, laporan dan salindia presentasi cukup diperbarui otomatis melalui tautan (<em>Link</em>) agar tidak terjadi selisih angka.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="carbon-table" aria-label="Perbandingan Metode Integrasi Antaraplikasi Office">
+          <thead>
+            <tr>
+              <th>Metode Integrasi</th>
+              <th>Hubungan ke Berkas Sumber</th>
+              <th>Efek Saat Data Sumber Diubah</th>
+              <th>Rekomendasi Kasus di SMK</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Copy-Paste Standar</strong></td>
+              <td>Tidak terhubung; menjadi teks/tabel biasa</td>
+              <td>Dokumen tujuan tetap statis (tidak berubah)</td>
+              <td>Menyalin potongan teks pendek atau angka final yang tidak akan direvisi lagi</td>
+            </tr>
+            <tr>
+              <td><strong>Paste Special — Embed</strong></td>
+              <td>Salinan utuh berkas sumber ditanam di dalam dokumen tujuan</td>
+              <td>Tidak berubah otomatis, namun dapat disunting secara terpisah</td>
+              <td>Mengirim berkas laporan mandiri via surel tanpa menyertakan file Excel aslinya</td>
+            </tr>
+            <tr>
+              <td><strong>Paste Special — Link</strong></td>
+              <td>Terhubung langsung ke lokasi berkas sumber</td>
+              <td><strong>Otomatis terbarui</strong> mengikuti perubahan di berkas sumber</td>
+              <td>Laporan bulanan Unit Produksi dan dasbor presentasi rapat evaluasi berkala</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- AKTIVITAS INTERAKTIF 1 -->
+      <div class="layer" aria-labelledby="lab1-title">
+        <div class="section-header-row" style="border-bottom-color: var(--outline);">
+          <div>
+            <p class="mono-label">Aktivitas Interaktif 1 · Simulator OLE</p>
+            <h3 class="sub-heading" id="lab1-title" style="margin:0;">Uji Dampak Mode <em>Link</em> vs <em>Embed</em> pada Data Unit Produksi SMK</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-compact btn-primary" id="btn-mode-link" onclick="setIntegrationMode('link')">Mode Link (Tertaut)</button>
+            <button type="button" class="btn btn-compact btn-secondary" id="btn-mode-embed" onclick="setIntegrationMode('embed')">Mode Embed (Statis)</button>
+          </div>
+        </div>
+
+        <p class="helper-text" style="margin: var(--space-md) 0;">
+          Ubah angka pendapatan pada <strong>Lembar Kerja Sumber</strong> di sebelah kiri, lalu amati apakah tabel di <strong>Laporan Word</strong> dan grafik di <strong>Salindia Presentasi</strong> ikut berubah sesuai mode integrasi yang aktif.
+        </p>
+
+        <div class="split-5-7">
+          <!-- Sumber Excel -->
+          <div class="doc-mockup">
+            <div class="doc-mockup-header">
+              <span class="mono-label">1. Pengolah Angka (Sumber: rekap_up.xlsx)</span>
+              <span class="carbon-tag">Sumber Induk</span>
+            </div>
+
+            <div class="form-row">
+              <div class="field-group">
+                <label class="field-label" for="inp-desain">Jasa Desain Grafis (Rp)</label>
+                <input type="number" id="inp-desain" class="carbon-input" value="1200000" step="100000" min="0" max="10000000" oninput="updateSpreadsheetData()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="inp-servis">Servis &amp; Rakit PC (Rp)</label>
+                <input type="number" id="inp-servis" class="carbon-input" value="1850000" step="100000" min="0" max="10000000" oninput="updateSpreadsheetData()">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field-group">
+                <label class="field-label" for="inp-cetak">Cetak &amp; Jilid Laporan (Rp)</label>
+                <input type="number" id="inp-cetak" class="carbon-input" value="950000" step="50000" min="0" max="10000000" oninput="updateSpreadsheetData()">
+              </div>
+              <div class="field-group">
+                <span class="field-label">Rumus Total di Sel <span class="mono-code">=SUM(B2:B4)</span></span>
+                <div class="layer" style="padding: var(--space-sm) var(--space-md); font-family: var(--font-label); font-weight: 600;" id="excel-total-display">
+                  Rp 4.000.000
+                </div>
+              </div>
+            </div>
+
+            <div class="btn-row" style="margin-top: var(--space-xs);">
+              <button type="button" class="btn btn-compact btn-secondary" onclick="applySpreadsheetPreset('revisi')">Simulasikan Revisi Akhir Bulan (+Rp 600 rb)</button>
+              <button type="button" class="btn btn-compact btn-ghost" onclick="applySpreadsheetPreset('awal')">Reset Angka Awal</button>
+            </div>
+          </div>
+
+          <!-- Tujuan Word & PPT -->
+          <div style="display:flex; flex-direction:column; gap: var(--space-md);">
+            <div class="doc-mockup">
+              <div class="doc-mockup-header">
+                <span class="mono-label">2. Pengolah Kata (Laporan_Bulanan.docx)</span>
+                <span class="mono-label" id="word-sync-badge" style="color: var(--tertiary);">Tautan Aktif</span>
+              </div>
+              <p class="helper-text">
+                Berdasarkan rekapitulasi kegiatan Unit Produksi Jurusan TIK bulan ini, total pendapatan tercatat sebesar <strong id="word-total-text">Rp 4.000.000</strong> dengan rincian diagram pada salindia presentasi di bawah ini.
+              </p>
+            </div>
+
+            <div class="doc-mockup">
+              <div class="doc-mockup-header">
+                <span class="mono-label">3. Aplikasi Presentasi (Paparan_Rapat.pptx)</span>
+                <span class="mono-label" id="ppt-sync-badge" style="color: var(--tertiary);">Grafik Tertaut</span>
+              </div>
+              <div class="bar-chart-wrap" aria-label="Grafik Batang Pendapatan Unit Produksi">
+                <div class="bar-row">
+                  <span class="helper-text">Desain Grafis</span>
+                  <div class="bar-track"><div class="bar-fill" id="bar-desain" style="width: 30%;"></div></div>
+                  <span class="num-cell" id="val-desain">1.200 rb</span>
+                </div>
+                <div class="bar-row">
+                  <span class="helper-text">Servis PC</span>
+                  <div class="bar-track"><div class="bar-fill s2" id="bar-servis" style="width: 46%;"></div></div>
+                  <span class="num-cell" id="val-servis">1.850 rb</span>
+                </div>
+                <div class="bar-row">
+                  <span class="helper-text">Cetak Laporan</span>
+                  <div class="bar-track"><div class="bar-fill s3" id="bar-cetak" style="width: 24%;"></div></div>
+                  <span class="num-cell" id="val-cetak">950 rb</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="notice notice-success" id="lab1-feedback">
+              <i data-lucide="link" width="18" height="18" class="notice-icon" aria-hidden="true"></i>
+              <div id="lab1-feedback-text">
+                <strong>Mode Link Aktif:</strong> Setiap kali Anda mengubah angka di Pengolah Angka, Laporan Word dan Grafik PowerPoint langsung tersinkronisasi secara otomatis.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SUB-BAB 2: FITUR TINGKAT LANJUT PADA APLIKASI OFFICE      -->
+    <!-- ========================================================= -->
+    <section id="subbab-2" class="chapter-section">
+      <div class="section-header-row">
+        <div>
+          <p class="mono-label">Sub-bab 02 · Tujuan Pembelajaran TIK-02</p>
+          <h2 class="section-title">Fitur Tingkat Lanjut <strong>Aplikasi Office &amp; Cloud</strong></h2>
+        </div>
+        <span class="carbon-tag" id="badge-sub2">Belum diuji</span>
+      </div>
+
+      <p class="prose">
+        Menguasai pengetikan dasar tidak lagi memadai di dunia industri. Siswa SMK dituntut memanfaatkan <strong>fitur otomasi dan fitur tingkat lanjut</strong> pada aplikasi pengolah kata, pengolah angka, presentasi, hingga pengelolaan folder kerja di penyimpanan awan (<em>cloud storage</em>) agar pekerjaan administratif yang berulang selesai dalam hitungan detik dengan tingkat kesalahan minimal.
+      </p>
+
+      <div class="card-grid-3">
+        <article class="layer">
+          <p class="mono-label">Pengolah Kata</p>
+          <h3 class="sub-heading" style="margin-top: var(--space-xs);">Mail Merge &amp; Daftar Isi Otomatis</h3>
+          <p class="helper-text" style="margin-bottom: var(--space-sm);">
+            Digunakan untuk menyusun dokumen resmi berulang dan laporan terstruktur panjang seperti Laporan PKL.
+          </p>
+          <ul style="margin:0; padding-left: 1.25rem; font-size:0.9375rem; display:flex; flex-direction:column; gap: var(--space-xs);">
+            <li><strong>Mail Merge:</strong> Menggabungkan satu templat surat (<em>Main Document</em>) dengan tabel daftar penerima (<em>Data Source</em>) untuk mencetak ratusan surat undangan orang tua atau sertifikat secara otomatis.</li>
+            <li><strong>Table of Contents (TOC):</strong> Membangun Daftar Isi otomatis yang nomor halamannya ikut bergeser saat teks disunting dengan memanfaatkan gaya judul (<em>Heading 1, Heading 2, Heading 3</em>).</li>
+            <li><strong>Section Break:</strong> Memisahkan format penomoran halaman Romawi (<span class="mono-code">i, ii</span>) pada halaman pengantar dan angka Arab (<span class="mono-code">1, 2</span>) pada isi bab.</li>
+          </ul>
+        </article>
+
+        <article class="layer">
+          <p class="mono-label">Pengolah Angka</p>
+          <h3 class="sub-heading" style="margin-top: var(--space-xs);">Validasi Data, Sort &amp; Fungsi Logika</h3>
+          <p class="helper-text" style="margin-bottom: var(--space-sm);">
+            Menjaga integritas data masukan serta mempercepat rekapitulasi dan visualisasi angka.
+          </p>
+          <ul style="margin:0; padding-left: 1.25rem; font-size:0.9375rem; display:flex; flex-direction:column; gap: var(--space-xs);">
+            <li><strong>Data Validation:</strong> Membatasi masukan sel (misal hanya menerima nilai <span class="mono-code">0–100</span> atau pilihan daftar dropdown jurusan) guna mencegah salah ketik.</li>
+            <li><strong>Sort &amp; Filter:</strong> Mengurutkan peringkat nilai atau menyaring baris berdasarkan kriteria tertentu tanpa merusak struktur tabel.</li>
+            <li><strong>Fungsi Kondisional &amp; Referensi:</strong> Menggunakan <span class="mono-code">IF</span>, <span class="mono-code">SUMIF</span>, <span class="mono-code">COUNTIF</span>, dan <span class="mono-code">VLOOKUP</span> untuk mengambil data otomatis antar-sheet.</li>
+          </ul>
+        </article>
+
+        <article class="layer">
+          <p class="mono-label">Presentasi &amp; Cloud</p>
+          <h3 class="sub-heading" style="margin-top: var(--space-xs);">Ekspor Video &amp; Hak Akses Folder</h3>
+          <p class="helper-text" style="margin-bottom: var(--space-sm);">
+            Mengemas hasil laporan menjadi media presentasi modern dan berbagi berkas tim secara aman.
+          </p>
+          <ul style="margin:0; padding-left: 1.25rem; font-size:0.9375rem; display:flex; flex-direction:column; gap: var(--space-xs);">
+            <li><strong>Slide Master:</strong> Mengunci tata letak, logo sekolah, dan tipografi pada seluruh salindia sekaligus.</li>
+            <li><strong>Create a Video:</strong> Mengekspor salindia presentasi beserta narasi suara dan jeda waktu menjadi berkas video (<span class="mono-code">.mp4</span>) untuk diunggah ke kanal sekolah.</li>
+            <li><strong>Manajemen Cloud:</strong> Mengelompokkan folder kerja rapi dan membagi hak akses: <em>Viewer</em> (hanya lihat), <em>Commenter</em> (beri catatan), dan <em>Editor</em> (ubah penuh).</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- AKTIVITAS INTERAKTIF 2: MAIL MERGE & CLOUD PERMISSION -->
+      <div class="layer" aria-labelledby="lab2-title">
+        <div class="section-header-row" style="border-bottom-color: var(--outline);">
+          <div>
+            <p class="mono-label">Aktivitas Interaktif 2 · Simulator Mail Merge &amp; Hak Akses Cloud</p>
+            <h3 class="sub-heading" id="lab2-title" style="margin:0;">Buat Surat Pemberitahuan Orang Tua Siswa Secara Otomatis</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-compact btn-primary" id="btn-mm-preview" onclick="setMailMergeView('preview')">Pratinjau Hasil (Preview Results)</button>
+            <button type="button" class="btn btn-compact btn-secondary" id="btn-mm-codes" onclick="setMailMergeView('codes')">Tampilkan Kode Field (&lt;&lt;...&gt;&gt;)</button>
+          </div>
+        </div>
+
+        <div class="split-5-7" style="margin-top: var(--space-md);">
+          <!-- Data Source Table -->
+          <div style="display:flex; flex-direction:column; gap: var(--space-sm);">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="mono-label">Sumber Data (Data_Ortu_SMK.xlsx)</span>
+              <span class="mono-label" id="mm-record-indicator">Rekaman 1 dari 4</span>
+            </div>
+            <div class="table-scroll">
+              <table class="carbon-table" aria-label="Tabel Data Penerima Mail Merge">
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Nama Siswa</th>
+                    <th>Jurusan</th>
+                    <th>Nama Orang Tua</th>
+                  </tr>
+                </thead>
+                <tbody id="mm-table-body">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-compact btn-secondary" onclick="stepMailMergeRecord(-1)">
+                <i data-lucide="chevron-left" width="16" height="16" aria-hidden="true"></i>
+                <span>Rekaman Sebelumnya</span>
+              </button>
+              <button type="button" class="btn btn-compact btn-secondary" onclick="stepMailMergeRecord(1)">
+                <span>Rekaman Berikutnya</span>
+                <i data-lucide="chevron-right" width="16" height="16" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Main Document Preview -->
+          <div style="display:flex; flex-direction:column; gap: var(--space-sm);">
+            <span class="mono-label">Dokumen Utama (Templat_Undangan.docx)</span>
+            <div class="letter-paper" id="mm-letter-output">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Simulator Hak Akses Cloud -->
+        <div class="layer" style="margin-top: var(--space-lg); border-top: var(--rule);">
+          <p class="mono-label">Latihan Cepat · Pengaturan Hak Akses Folder Cloud</p>
+          <p class="helper-text" style="margin: var(--space-xs) 0 var(--space-md) 0;">
+            Anda menyimpan folder proyek <strong>Laporan_PKL_Kelompok2</strong> di penyimpanan awan. Tentukan hak akses yang paling aman dan tepat untuk setiap pihak berikut:
+          </p>
+          <div class="form-row">
+            <div class="field-group">
+              <label class="field-label" for="sel-cloud-guru">1. Guru Pembimbing (Meninjau &amp; memberi catatan revisi)</label>
+              <select id="sel-cloud-guru" class="carbon-select" onchange="evaluateCloudPermissions()">
+                <option value="">— Pilih hak akses —</option>
+                <option value="viewer">Viewer (Hanya Lihat)</option>
+                <option value="commenter">Commenter (Beri Komentar)</option>
+                <option value="editor">Editor (Ubah &amp; Hapus Penuh)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="sel-cloud-rekan">2. Anggota Tim Kelompok 2 (Menulis bab bersama)</label>
+              <select id="sel-cloud-rekan" class="carbon-select" onchange="evaluateCloudPermissions()">
+                <option value="">— Pilih hak akses —</option>
+                <option value="viewer">Viewer (Hanya Lihat)</option>
+                <option value="commenter">Commenter (Beri Komentar)</option>
+                <option value="editor">Editor (Ubah &amp; Hapus Penuh)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="sel-cloud-publik">3. Siswa Kelas Lain (Membaca referensi laporan final)</label>
+              <select id="sel-cloud-publik" class="carbon-select" onchange="evaluateCloudPermissions()">
+                <option value="">— Pilih hak akses —</option>
+                <option value="viewer">Viewer (Hanya Lihat)</option>
+                <option value="commenter">Commenter (Beri Komentar)</option>
+                <option value="editor">Editor (Ubah &amp; Hapus Penuh)</option>
+              </select>
+            </div>
+          </div>
+          <div class="notice" id="cloud-feedback" style="margin-top: var(--space-md);">
+            <i data-lucide="shield-check" width="18" height="18" class="notice-icon" aria-hidden="true"></i>
+            <span id="cloud-feedback-text">Pilih hak akses pada ketiga dropdown di atas untuk menguji pemahaman keamanan berbagi berkas di Cloud.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SUB-BAB 3: PENCARIAN INFORMASI DI INTERNET                -->
+    <!-- ========================================================= -->
+    <section id="subbab-3" class="chapter-section">
+      <div class="section-header-row">
+        <div>
+          <p class="mono-label">Sub-bab 03 · Tujuan Pembelajaran TIK-03 &amp; Literasi Digital</p>
+          <h2 class="section-title">Pencarian Informasi <strong>di Internet Secara Efektif</strong></h2>
+        </div>
+        <span class="carbon-tag" id="badge-sub3">Belum diuji</span>
+      </div>
+
+      <div class="split-8-4">
+        <div>
+          <p class="prose">
+            Mesin pencari (<em>search engine</em>) bekerja dengan merayapi (<em>crawling</em>), mengindeks (<em>indexing</em>), dan memeringkat miliaran halaman web. Jika kita hanya mengetikkan kalimat pertanyaan bebas, hasil teratas sering kali didominasi blog opini yang belum terverifikasi, iklan komersial, atau artikel yang tidak mencantumkan sumber resmi.
+          </p>
+          <p class="prose">
+            Untuk mendapatkan bahan ajar kejuruan, dokumentasi teknis, atau regulasi pemerintah secara cepat dan akurat, siswa SMK perlu menggabungkan <strong>operator pencarian lanjutan</strong> dengan <strong>verifikasi kredibilitas sumber</strong> agar terhindar dari informasi bohong (hoaks) serta pelanggaran Hak Kekayaan Intelektual (HAKI).
+          </p>
+        </div>
+
+        <details class="carbon-details">
+          <summary>
+            <span>4 Kriteria Uji Kredibilitas Sumber (Anti-Hoaks &amp; Etika HAKI)</span>
+            <i data-lucide="chevron-down" width="16" height="16" aria-hidden="true"></i>
+          </summary>
+          <ol style="margin:0; padding-left:1.25rem; font-size:0.9375rem; display:flex; flex-direction:column; gap: var(--space-xs);">
+            <li><strong>Otoritas Domain:</strong> Prioritaskan situs pemerintah (<span class="mono-code">.go.id</span>), perguruan tinggi (<span class="mono-code">.ac.id</span> / <span class="mono-code">.edu</span>), atau lembaga resmi standar industri.</li>
+            <li><strong>Kebaruan Data:</strong> Periksa tahun terbit agar sesuai kurikulum dan versi teknologi terbaru.</li>
+            <li><strong>Kelengkapan Bukti:</strong> Bandingkan minimal dua sumber independen; waspadai judul sensasional tanpa rujukan data.</li>
+            <li><strong>Lisensi &amp; HAKI:</strong> Hormati hak cipta penulis. Cantumkan sumber saat mengutip dan gunakan aset berlisensi terbuka (misalnya <em>Creative Commons</em>) untuk karya publikasi sekolah.</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="table-scroll">
+        <table class="carbon-table" aria-label="Daftar Operator Pencarian Lanjutan di Mesin Pencari">
+          <thead>
+            <tr>
+              <th>Operator</th>
+              <th>Fungsi Utama</th>
+              <th>Contoh Sintaks Pencarian SMK</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="mono-code">"..."</span></td>
+              <td>Mencari frasa kata yang urutannya persis sama (<em>exact match</em>)</td>
+              <td><span class="mono-code">"topologi jaringan star"</span></td>
+            </tr>
+            <tr>
+              <td><span class="mono-code">site:</span></td>
+              <td>Membatasi pencarian hanya pada situs atau ekstensi domain tertentu</td>
+              <td><span class="mono-code">modul informatika site:kemdikbud.go.id</span></td>
+            </tr>
+            <tr>
+              <td><span class="mono-code">filetype:</span></td>
+              <td>Menyaring hasil agar hanya menampilkan format berkas tertentu</td>
+              <td><span class="mono-code">k3lh bengkel listrik filetype:pdf</span></td>
+            </tr>
+            <tr>
+              <td><span class="mono-code">-</span></td>
+              <td>Mengecualikan kata atau domain yang tidak diinginkan dari hasil</td>
+              <td><span class="mono-code">tutorial c++ dasar -iklan -blogspot</span></td>
+            </tr>
+            <tr>
+              <td><span class="mono-code">OR</span></td>
+              <td>Menampilkan halaman yang memuat salah satu atau kedua istilah</td>
+              <td><span class="mono-code">kabel utp OR fiber optic</span></td>
+            </tr>
+            <tr>
+              <td><span class="mono-code">intitle:</span></td>
+              <td>Mengharuskan kata kunci muncul di dalam judul utama halaman web</td>
+              <td><span class="mono-code">intitle:"capaian pembelajaran" smk</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- AKTIVITAS INTERAKTIF 3: BENGKEL KUERI PENCARIAN -->
+      <div class="layer" aria-labelledby="lab3-title">
+        <div class="section-header-row" style="border-bottom-color: var(--outline);">
+          <div>
+            <p class="mono-label">Aktivitas Interaktif 3 · Bengkel Kueri Pencarian</p>
+            <h3 class="sub-heading" id="lab3-title" style="margin:0;">Rakit Operator Pencarian untuk Menyaring Referensi Terpercaya</h3>
+          </div>
+          <div class="tab-strip" role="tablist" aria-label="Pilih Misi Pencarian">
+            <button type="button" class="tab-btn is-active" id="tab-misi-0" onclick="selectSearchMission(0)">Misi 1: Dokumen Resmi CP</button>
+            <button type="button" class="tab-btn" id="tab-misi-1" onclick="selectSearchMission(1)">Misi 2: Jurnal Akademik</button>
+            <button type="button" class="tab-btn" id="tab-misi-2" onclick="selectSearchMission(2)">Misi 3: Panduan K3LH PDF</button>
+          </div>
+        </div>
+
+        <div class="notice" style="margin-top: var(--space-md);" id="mission-brief">
+          <i data-lucide="target" width="18" height="18" class="notice-icon" aria-hidden="true"></i>
+          <div>
+            <strong id="mission-title">Misi 1: Cari Berkas PDF Resmi Capaian Pembelajaran Informatika</strong>
+            <p class="helper-text" id="mission-desc" style="margin-top:2px;">
+              Target: Temukan dokumen format PDF dari domain resmi pemerintah (.go.id) dengan frasa tepat dan kecualikan blog tidak resmi.
+            </p>
+          </div>
+        </div>
+
+        <div class="form-row" style="margin-top: var(--space-md);">
+          <div class="field-group">
+            <label class="field-label" for="q-keyword">Kata Kunci Utama</label>
+            <input type="text" id="q-keyword" class="carbon-input" value="capaian pembelajaran informatika" oninput="runSearchSimulation()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="q-exact">Mode Frasa Persis ("...")</label>
+            <select id="q-exact" class="carbon-select" onchange="runSearchSimulation()">
+              <option value="no">Tidak (Kata bebas)</option>
+              <option value="yes">Ya (Bungkus dengan tanda kutip)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="q-site">Filter Domain (site:)</label>
+            <select id="q-site" class="carbon-select" onchange="runSearchSimulation()">
+              <option value="">Semua situs</option>
+              <option value="go.id">site:go.id (Pemerintah RI)</option>
+              <option value="ac.id">site:ac.id (Perguruan Tinggi)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="q-filetype">Format Berkas (filetype:)</label>
+            <select id="q-filetype" class="carbon-select" onchange="runSearchSimulation()">
+              <option value="">Semua format halaman</option>
+              <option value="pdf">filetype:pdf</option>
+              <option value="docx">filetype:docx</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="q-exclude">Kecualikan (-kata)</label>
+            <select id="q-exclude" class="carbon-select" onchange="runSearchSimulation()">
+              <option value="">Tanpa pengecualian</option>
+              <option value="-blogspot">-blogspot</option>
+              <option value="-iklan">-iklan</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top: var(--space-md);">
+          <span class="mono-label">Kueri Mesin Pencari yang Dihasilkan</span>
+          <div class="query-bar-box" id="query-preview-box" style="margin-top: var(--space-xs);">
+            capaian pembelajaran informatika
+          </div>
+        </div>
+
+        <div class="notice" id="search-mission-status" style="margin-top: var(--space-md);">
+          <i data-lucide="search" width="18" height="18" class="notice-icon" aria-hidden="true"></i>
+          <span id="search-mission-status-text">Sesuaikan operator di atas untuk menyaring hasil pencarian.</span>
+        </div>
+
+        <div style="margin-top: var(--space-md);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: var(--space-xs);">
+            <span class="mono-label">Simulasi Hasil Pencarian</span>
+            <span class="mono-label" id="serp-count-label">4 hasil ditemukan</span>
+          </div>
+          <div class="serp-list" id="serp-results-list">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- LATIHAN PEMAHAMAN SISWA SMK                               -->
+    <!-- ========================================================= -->
+    <section id="latihan" class="chapter-section">
+      <div class="section-header-row">
+        <div>
+          <p class="mono-label">Evaluasi Formatif · Bab 3 TIK</p>
+          <h2 class="section-title">Latihan Pemahaman <strong>Siswa SMK</strong></h2>
+        </div>
+        <div class="btn-row">
+          <span class="carbon-tag" id="quiz-progress-tag">0 / 6 Dijawab</span>
+          <button type="button" class="btn btn-compact btn-ghost" id="btn-reset-quiz" onclick="handleResetQuiz(this)">
+            <i data-lucide="refresh-cw" width="14" height="14" aria-hidden="true"></i>
+            <span>Ulangi Latihan</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="prose">
+        Jawab enam soal studi kasus berikut untuk mengukur penguasaan materi integrasi antaraplikasi Office, fitur tingkat lanjut, dan pencarian informasi di internet. Setiap jawaban langsung menampilkan penjelasan konsepnya.
+      </p>
+
+      <div id="quiz-container" style="display:flex; flex-direction:column; gap: var(--space-lg);">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="layer" id="quiz-summary-panel" style="border-left: var(--state-bar-blue);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap: var(--space-md);">
+          <div>
+            <span class="mono-label">Rekapitulasi Skor Akhir</span>
+            <div class="key-value" id="quiz-final-score" style="margin-top: var(--space-xs);">0 / 6 Benar (0%)</div>
+            <p class="helper-text" id="quiz-final-note" style="margin-top: var(--space-xs);">
+              Selesaikan seluruh 6 soal di atas untuk memperoleh evaluasi lengkap dan ringkasan siap unduh.
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="exportLearningSummary()">
+            <i data-lucide="file-text" width="16" height="16" aria-hidden="true"></i>
+            <span>Unduh Laporan Hasil Belajar (.txt)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="page-footer">
+      <span class="mono-label">Rujukan Kurikulum &amp; Sumber Materi</span>
+      <p class="helper-text">
+        Disusun berdasarkan Capaian Pembelajaran Elemen Teknologi Informasi dan Komunikasi (TIK) Fase E Kelas X SMK pada Keputusan Kepala BSKAP serta perangkat Alur Tujuan Pembelajaran (ATP) Informatika Fase E dan Buku Siswa Informatika untuk SMK/MAK Kelas X.
+      </p>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ================================================================
+       STATE & DATA DEFINITIONS
+    ================================================================ */
+    const appState = {
+      integrationMode: 'link',
+      excelValues: { desain: 1200000, servis: 1850000, cetak: 950000 },
+      frozenValues: { desain: 1200000, servis: 1850000, cetak: 950000 },
+      lab1TestedLink: false,
+      lab1TestedEmbed: false,
+      mmView: 'preview',
+      mmRecordIndex: 0,
+      lab2TestedPreview: false,
+      lab2TestedCodes: false,
+      cloudAnswers: { guru: '', rekan: '', publik: '' },
+      cloudSolved: false,
+      searchMissionIdx: 0,
+      lab3SolvedMissions: [],
+      quizAnswers: {}
+    };
+
+    const mailMergeRecords = [
+      { no: 1, nama: `Rafi Pratama`, nis: `20261001`, jurusan: `Teknik Komputer dan Jaringan`, ortu: `Bapak Hendra Wijaya`, tanggal: `12 Januari 2027` },
+      { no: 2, nama: `Siti Rahmawati`, nis: `20261014`, jurusan: `Pengembangan Perangkat Lunak dan Gim`, ortu: `Ibu Nurhayati`, tanggal: `12 Januari 2027` },
+      { no: 3, nama: `Dimas Kusuma`, nis: `20261029`, jurusan: `Desain Komunikasi Visual`, ortu: `Bapak Agus Santoso`, tanggal: `13 Januari 2027` },
+      { no: 4, nama: `Nadia Putri Lestari`, nis: `20261042`, jurusan: `Teknik Elektronika Industri`, ortu: `Ibu Sri Wahyuni`, tanggal: `13 Januari 2027` }
+    ];
+
+    const searchMissions = [
+      {
+        id: 0,
+        title: `Misi 1: Cari Berkas PDF Resmi Capaian Pembelajaran Informatika`,
+        desc: `Target: Gunakan frasa persis ("..."), filter domain pemerintah (site:go.id), format PDF (filetype:pdf), dan kecualikan -blogspot.`,
+        defaultKeyword: `capaian pembelajaran informatika`,
+        required: { exact: `yes`, site: `go.id`, filetype: `pdf`, exclude: `-blogspot` },
+        results: [
+          {
+            title: `Keputusan Kepala BSKAP tentang Capaian Pembelajaran Fase E (PDF Resmi)`,
+            url: `kurikulum.kemdikbud.go.id/dokumen/cp-informatika-fase-e.pdf`,
+            snippet: `Dokumen resmi Capaian Pembelajaran Informatika Fase E Kelas X SMA/SMK mencakup elemen BK, TIK, SK, JKI, AD, AP, DSI, dan PLB.`,
+            domain: `go.id`,
+            filetype: `pdf`,
+            isBlogspot: false,
+            isExact: true,
+            trusted: true
+          },
+          {
+            title: `Contoh Alur Tujuan Pembelajaran Informatika Fase E SMK`,
+            url: `guru.kemdikbud.go.id/perangkat-ajar/atp-informatika-x.pdf`,
+            snippet: `Pemetaan Tujuan Pembelajaran TIK-01 (Integrasi Office) dan TIK-02 (Fitur Lanjut) lengkap dengan indikator asesmen.`,
+            domain: `go.id`,
+            filetype: `pdf`,
+            isBlogspot: false,
+            isExact: true,
+            trusted: true
+          },
+          {
+            title: `Rangkuman CP Informatika Kelas X Terbaru (Copy-Paste Blog)`,
+            url: `catatan-tugas-sekolah.blogspot.com/2025/cp-informatika.html`,
+            snippet: `Artikel pribadi yang menyalin sebagian teks kurikulum tanpa mencantumkan nomor keputusan resmi ataupun lampiran PDF.`,
+            domain: `com`,
+            filetype: `html`,
+            isBlogspot: true,
+            isExact: false,
+            trusted: false
+          },
+          {
+            title: `Download Modul Informatika Gratis + Iklan Pop-Up`,
+            url: `portal-artikel-umum.example.com/belajar-tik`,
+            snippet: `Kumpulan artikel umum tentang cara mengetik di Word tanpa tautan dokumen kurikulum resmi.`,
+            domain: `com`,
+            filetype: `html`,
+            isBlogspot: false,
+            isExact: false,
+            trusted: false
+          }
+        ]
+      },
+      {
+        id: 1,
+        title: `Misi 2: Cari Referensi Akademik Algoritma & Pemrograman C++`,
+        desc: `Target: Gunakan frasa persis ("..."), filter situs perguruan tinggi (site:ac.id), dan kecualikan -iklan.`,
+        defaultKeyword: `algoritma pemrograman c++`,
+        required: { exact: `yes`, site: `ac.id`, filetype: ``, exclude: `-iklan` },
+        results: [
+          {
+            title: `Modul Praktikum Pemrograman Terstruktur & C++ — Fakultas Ilmu Komputer`,
+            url: `repository.universitas.ac.id/modul/algoritma-pemrograman-cpp`,
+            snippet: `Pembahasan struktur sekuensial, percabangan, dan perulangan FOR dalam bahasa pemrograman C++ untuk pemula.`,
+            domain: `ac.id`,
+            filetype: `pdf`,
+            isBlogspot: false,
+            isExact: true,
+            trusted: true
+          },
+          {
+            title: `Diktat Kuliah Dasar Algoritma dan Flowchart`,
+            url: `informatika.institut-teknologi.ac.id/bahan-ajar/flowchart-dasar.html`,
+            snippet: `Materi terstruktur mengenai notasi algoritma, tipe data dasar, dan translasi diagram alir ke kode program.`,
+            domain: `ac.id`,
+            filetype: `html`,
+            isBlogspot: false,
+            isExact: false,
+            trusted: true
+          },
+          {
+            title: `Kursus Kilat Coding dalam 1 Jam — Promo Diskon Terbatas`,
+            url: `promo-kursus-cepat.example.com/iklan-coding`,
+            snippet: `Halaman promosi berbayar dengan banyak iklan pop-up dan minim penjelasan teknis yang terverifikasi.`,
+            domain: `com`,
+            filetype: `html`,
+            isBlogspot: false,
+            isExact: false,
+            trusted: false
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: `Misi 3: Cari Panduan K3LH Bengkel Komputer dalam Format PDF`,
+        desc: `Target: Gunakan filter format PDF (filetype:pdf) dan domain pemerintah (site:go.id) untuk memperoleh standar keselamatan kerja resmi.`,
+        defaultKeyword: `panduan k3lh bengkel komputer`,
+        required: { exact: ``, site: `go.id`, filetype: `pdf`, exclude: `` },
+        results: [
+          {
+            title: `Pedoman Penerapan K3LH dan Budaya Kerja 5R di Laboratorium SMK`,
+            url: `psmk.kemdikbud.go.id/panduan/k3lh-lab-komputer.pdf`,
+            snippet: `Standar operasional keselamatan kerja kelistrikan, tata letak kabel jaringan, dan pencegahan kecelakaan kerja di bengkel TIK.`,
+            domain: `go.id`,
+            filetype: `pdf`,
+            isBlogspot: false,
+            isExact: true,
+            trusted: true
+          },
+          {
+            title: `Regulasi Keselamatan Kerja Sektor Teknologi Informasi`,
+            url: `jdih.kemnaker.go.id/peraturan/standar-k3lh-tik.pdf`,
+            snippet: `Dokumen SKKNI dan ketentuan ergonomi kerja di depan perangkat komputer bagi tenaga teknisi muda.`,
+            domain: `go.id`,
+            filetype: `pdf`,
+            isBlogspot: false,
+            isExact: false,
+            trusted: true
+          },
+          {
+            title: `Forum Tanya Jawab Tugas K3LH Siswa`,
+            url: `diskusi-bebas.example.com/tanya-k3lh`,
+            snippet: `Kumpulan jawaban singkat dari pengguna anonim tanpa rujukan standar industri maupun regulasi resmi.`,
+            domain: `com`,
+            filetype: `html`,
+            isBlogspot: false,
+            isExact: false,
+            trusted: false
+          }
+        ]
+      }
+    ];
+
+    const quizQuestions = [
+      {
+        id: `q1`,
+        topic: `Sub-bab 1 · Integrasi Office`,
+        prompt: `Bendahara Unit Produksi SMK ingin memasukkan tabel dan grafik rekapitulasi dari Excel ke laporan bulanan di Word. Ia menginginkan agar setiap kali harga komponen di Excel direvisi, angka pada laporan Word ikut terbarui secara otomatis. Metode integrasi mana yang paling tepat digunakan?`,
+        options: [
+          { key: `A`, text: `Copy-Paste standar (Keep Text Only)` },
+          { key: `B`, text: `Paste Special dengan opsi Paste Link (OLE Link)` },
+          { key: `C`, text: `Paste sebagai gambar statis (Picture)` },
+          { key: `D`, text: `Mengetik ulang angka secara manual di tabel Word` }
+        ],
+        correct: `B`,
+        explanation: `Opsi Paste Link menautkan objek di dokumen tujuan (Word) langsung ke berkas sumber (Excel), sehingga perubahan pada berkas sumber otomatis memperbarui laporan.`
+      },
+      {
+        id: `q2`,
+        topic: `Sub-bab 1 · Integrasi Office`,
+        prompt: `Apa kelemahan utama menggunakan metode Embed (menanamkan objek secara statis) apabila Anda sering memperbarui data induk di lembar kerja Excel terpisah?`,
+        options: [
+          { key: `A`, text: `Dokumen Word tidak bisa dibuka di komputer lain` },
+          { key: `B`, text: `Perubahan pada berkas Excel asli tidak akan memperbarui objek di dokumen tujuan` },
+          { key: `C`, text: `Grafik tidak dapat ditampilkan di layar presentasi` },
+          { key: `D`, text: `Seluruh rumus Excel berubah menjadi kode HTML` }
+        ],
+        correct: `B`,
+        explanation: `Mode Embed menyalin berkas secara mandiri ke dalam dokumen tujuan. Salinan itu terputus dari berkas Excel induknya, sehingga revisi di file asli tidak ikut masuk.`
+      },
+      {
+        id: `q3`,
+        topic: `Sub-bab 2 · Fitur Tingkat Lanjut`,
+        prompt: `Panitia sekolah akan mengirimkan 250 surat pemberitahuan PKL kepada orang tua siswa dengan isi surat yang sama, kecuali nama orang tua, nama siswa, dan jurusan yang berbeda-beda sesuai data di Excel. Fitur pengolah kata apa yang paling efisien?`,
+        options: [
+          { key: `A`, text: `Table of Contents` },
+          { key: `B`, text: `Track Changes` },
+          { key: `C`, text: `Mail Merge` },
+          { key: `D`, text: `Watermark` }
+        ],
+        correct: `C`,
+        explanation: `Mail Merge menggabungkan satu templat dokumen utama (Main Document) dengan basis data penerima (Data Source) untuk menghasilkan ratusan surat personal secara otomatis.`
+      },
+      {
+        id: `q4`,
+        topic: `Sub-bab 2 · Fitur Lanjut & Cloud`,
+        prompt: `Agar guru pembimbing dapat membaca laporan PKL kelompok Anda di penyimpanan Cloud dan meninggalkan catatan koreksi tanpa berisiko mengubah atau menghapus isi paragraf secara tidak sengaja, hak akses apa yang paling tepat diberikan?`,
+        options: [
+          { key: `A`, text: `Viewer (Hanya Lihat)` },
+          { key: `B`, text: `Commenter (Pemberi Komentar)` },
+          { key: `C`, text: `Editor (Penyunting Penuh)` },
+          { key: `D`, text: `Owner (Pemilik Berkas)` }
+        ],
+        correct: `B`,
+        explanation: `Hak akses Commenter mengizinkan peninjau memberi masukan dan saran di sisi dokumen tanpa dapat mengubah langsung isi dokumen asli.`
+      },
+      {
+        id: `q5`,
+        topic: `Sub-bab 3 · Pencarian Informasi`,
+        prompt: `Seorang siswa TKJ ingin mencari modul resmi tentang konfigurasi jaringan dalam format berkas PDF hanya dari situs perguruan tinggi Indonesia (.ac.id). Penulisan kueri manakah yang paling tepat?`,
+        options: [
+          { key: `A`, text: `modul konfigurasi jaringan site:ac.id filetype:pdf` },
+          { key: `B`, text: `modul konfigurasi jaringan -ac.id -pdf` },
+          { key: `C`, text: `filetype:ac.id site:pdf modul jaringan` },
+          { key: `D`, text: `modul konfigurasi jaringan OR ac.id OR pdf` }
+        ],
+        correct: `A`,
+        explanation: `Operator site:ac.id membatasi pencarian pada domain perguruan tinggi Indonesia, sedangkan filetype:pdf menyaring hasil agar hanya menampilkan berkas berformat PDF.`
+      },
+      {
+        id: `q6`,
+        topic: `Sub-bab 3 · Literasi Digital & HAKI`,
+        prompt: `Saat menyusun salindia presentasi proyek lintas bidang, Anda menemukan infografis bagus di internet. Tindakan manakah yang mencerminkan etika kewargaan digital dan penghormatan terhadap Hak Kekayaan Intelektual (HAKI)?`,
+        options: [
+          { key: `A`, text: `Menghapus nama pembuat pada gambar agar salindia terlihat bersih` },
+          { key: `B`, text: `Mengunduh gambar berhak cipta penuh dan mengklaim sebagai desain kelompok` },
+          { key: `C`, text: `Memeriksa lisensi penggunaan (seperti Creative Commons) dan mencantumkan sumber penciptanya` },
+          { key: `D`, text: `Menyebarkan ulang gambar di media sosial tanpa verifikasi kebenaran datanya` }
+        ],
+        correct: `C`,
+        explanation: `Mematuhi ketentuan lisensi dan mencantumkan kredit pembuat karya adalah wujud nyata menghargai Hak Kekayaan Intelektual serta etika warga digital yang bertanggung jawab.`
+      }
+    ];
+
+    /* ================================================================
+       HELPER FUNCTIONS
+    ================================================================ */
+    function formatRupiah(num) {
+      const n = Math.max(0, Number(num) || 0);
+      return `Rp ` + n.toLocaleString(`id-ID`);
+    }
+
+    function formatRibuan(num) {
+      const n = Math.max(0, Number(num) || 0);
+      return Math.round(n / 1000).toLocaleString(`id-ID`) + ` rb`;
+    }
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    function updateProgressDashboard() {
+      const sub1Done = appState.lab1TestedLink && appState.lab1TestedEmbed;
+      const sub2Done = (appState.lab2TestedPreview && appState.lab2TestedCodes) || appState.cloudSolved;
+      const sub3Done = appState.lab3SolvedMissions.length >= 1;
+
+      const labsCount = (sub1Done ? 1 : 0) + (sub2Done ? 1 : 0) + (sub3Done ? 1 : 0);
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+
+      let correctCount = 0;
+      for (let i = 0; i < quizQuestions.length; i++) {
+        const q = quizQuestions[i];
+        if (appState.quizAnswers[q.id] === q.correct) correctCount++;
+      }
+
+      // Weighted progress: 3 labs (15% each = 45%) + 6 quiz questions (approx 55%)
+      const pct = Math.min(100, Math.round((labsCount * 15) + ((answeredCount / quizQuestions.length) * 55)));
+
+      const pctText = document.getElementById(`progress-pct-text`);
+      const fillEl = document.getElementById(`progress-fill-el`);
+      const barEl = document.getElementById(`progress-bar-el`);
+      const statusText = document.getElementById(`progress-status-text`);
+      const kpiLabs = document.getElementById(`kpi-labs-done`);
+      const kpiQuiz = document.getElementById(`kpi-quiz-score`);
+
+      if (pctText) pctText.textContent = `${pct}%`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (barEl) barEl.setAttribute(`aria-valuenow`, String(pct));
+      if (kpiLabs) kpiLabs.textContent = `${labsCount} / 3`;
+      if (kpiQuiz) kpiQuiz.textContent = `${correctCount} / ${quizQuestions.length}`;
+
+      if (statusText) {
+        if (pct === 0) {
+          statusText.textContent = `Belum ada aktivitas yang diselesaikan. Coba simulator pada setiap sub-bab dan kerjakan latihan pemahaman.`;
+        } else if (pct < 100) {
+          statusText.textContent = `${labsCount} dari 3 laboratorium interaktif selesai · ${answeredCount} dari 6 soal latihan dijawab.`;
+        } else {
+          statusText.textContent = `Seluruh laboratorium interaktif dan latihan pemahaman Bab 3 telah tuntas!`;
+        }
+      }
+
+      // Badges & nav states
+      updateBadge(`badge-sub1`, `nav-sub1`, sub1Done, `Selesai diuji`, `Belum diuji`);
+      updateBadge(`badge-sub2`, `nav-sub2`, sub2Done, `Selesai diuji`, `Belum diuji`);
+      updateBadge(`badge-sub3`, `nav-sub3`, sub3Done, `${appState.lab3SolvedMissions.length} misi tuntas`, `Belum diuji`);
+
+      const quizNav = document.getElementById(`nav-quiz`);
+      if (quizNav) {
+        if (answeredCount === quizQuestions.length) quizNav.classList.add(`is-done`);
+        else quizNav.classList.remove(`is-done`);
+      }
+    }
+
+    function updateBadge(badgeId, navId, isDone, doneLabel, pendingLabel) {
+      const badge = document.getElementById(badgeId);
+      const nav = document.getElementById(navId);
+      if (badge) {
+        badge.textContent = isDone ? doneLabel : pendingLabel;
+        if (isDone) badge.classList.add(`tag-done`);
+        else badge.classList.remove(`tag-done`);
+      }
+      if (nav) {
+        if (isDone) nav.classList.add(`is-done`);
+        else nav.classList.remove(`is-done`);
+      }
+    }
+
+    /* ================================================================
+       LAB 1: OFFICE INTEGRATION SIMULATOR
+    ================================================================ */
+    function setIntegrationMode(mode) {
+      appState.integrationMode = mode;
+      if (mode === `link`) appState.lab1TestedLink = true;
+      if (mode === `embed`) {
+        appState.lab1TestedEmbed = true;
+        // Snapshot current spreadsheet values when switching to static embed
+        appState.frozenValues = {
+          desain: appState.excelValues.desain,
+          servis: appState.excelValues.servis,
+          cetak: appState.excelValues.cetak
+        };
+      }
+
+      const btnLink = document.getElementById(`btn-mode-link`);
+      const btnEmbed = document.getElementById(`btn-mode-embed`);
+      if (btnLink && btnEmbed) {
+        if (mode === `link`) {
+          btnLink.className = `btn btn-compact btn-primary`;
+          btnEmbed.className = `btn btn-compact btn-secondary`;
+        } else {
+          btnLink.className = `btn btn-compact btn-secondary`;
+          btnEmbed.className = `btn btn-compact btn-primary`;
+        }
+      }
+
+      renderIntegrationSimulator();
+      updateProgressDashboard();
+      persistState();
+    }
+
+    function updateSpreadsheetData() {
+      const dEl = document.getElementById(`inp-desain`);
+      const sEl = document.getElementById(`inp-servis`);
+      const cEl = document.getElementById(`inp-cetak`);
+      if (!dEl || !sEl || !cEl) return;
+
+      appState.excelValues.desain = Math.max(0, Number(dEl.value) || 0);
+      appState.excelValues.servis = Math.max(0, Number(sEl.value) || 0);
+      appState.excelValues.cetak = Math.max(0, Number(cEl.value) || 0);
+
+      if (appState.integrationMode === `link`) appState.lab1TestedLink = true;
+      if (appState.integrationMode === `embed`) appState.lab1TestedEmbed = true;
+
+      renderIntegrationSimulator();
+      updateProgressDashboard();
+      persistState();
+    }
+
+    function applySpreadsheetPreset(preset) {
+      const dEl = document.getElementById(`inp-desain`);
+      const sEl = document.getElementById(`inp-servis`);
+      const cEl = document.getElementById(`inp-cetak`);
+      if (!dEl || !sEl || !cEl) return;
+
+      if (preset === `revisi`) {
+        dEl.value = 1500000;
+        sEl.value = 2150000;
+        cEl.value = 950000;
+      } else {
+        dEl.value = 1200000;
+        sEl.value = 1850000;
+        cEl.value = 950000;
+      }
+      updateSpreadsheetData();
+    }
+
+    function renderIntegrationSimulator() {
+      const src = appState.excelValues;
+      const srcTotal = src.desain + src.servis + src.cetak;
+
+      const excelTotalEl = document.getElementById(`excel-total-display`);
+      if (excelTotalEl) excelTotalEl.textContent = formatRupiah(srcTotal);
+
+      const target = appState.integrationMode === `link` ? src : appState.frozenValues;
+      const targetTotal = target.desain + target.servis + target.cetak;
+      const maxBar = Math.max(1, target.desain, target.servis, target.cetak);
+
+      const wordTotalEl = document.getElementById(`word-total-text`);
+      if (wordTotalEl) wordTotalEl.textContent = formatRupiah(targetTotal);
+
+      const barDesain = document.getElementById(`bar-desain`);
+      const barServis = document.getElementById(`bar-servis`);
+      const barCetak = document.getElementById(`bar-cetak`);
+      const valDesain = document.getElementById(`val-desain`);
+      const valServis = document.getElementById(`val-servis`);
+      const valCetak = document.getElementById(`val-cetak`);
+
+      if (barDesain) barDesain.style.width = `${Math.round((target.desain / maxBar) * 100)}%`;
+      if (barServis) barServis.style.width = `${Math.round((target.servis / maxBar) * 100)}%`;
+      if (barCetak) barCetak.style.width = `${Math.round((target.cetak / maxBar) * 100)}%`;
+      if (valDesain) valDesain.textContent = formatRibuan(target.desain);
+      if (valServis) valServis.textContent = formatRibuan(target.servis);
+      if (valCetak) valCetak.textContent = formatRibuan(target.cetak);
+
+      const wordBadge = document.getElementById(`word-sync-badge`);
+      const pptBadge = document.getElementById(`ppt-sync-badge`);
+      const feedbackBox = document.getElementById(`lab1-feedback`);
+      const feedbackText = document.getElementById(`lab1-feedback-text`);
+
+      const isOutOfSync = srcTotal !== targetTotal;
+
+      if (appState.integrationMode === `link`) {
+        if (wordBadge) { wordBadge.textContent = `Tautan Aktif`; wordBadge.style.color = `var(--tertiary)`; }
+        if (pptBadge) { pptBadge.textContent = `Grafik Tertaut`; pptBadge.style.color = `var(--tertiary)`; }
+        if (feedbackBox) feedbackBox.className = `notice notice-success`;
+        if (feedbackText) {
+          feedbackText.innerHTML = `<strong>Mode Link Aktif:</strong> Laporan Word dan Grafik PowerPoint langsung tersinkronisasi dengan sumber Excel (${formatRupiah(srcTotal)}).`;
+        }
+      } else {
+        if (wordBadge) { wordBadge.textContent = isOutOfSync ? `Terputus (Selisih Data)` : `Objek Statis`; wordBadge.style.color = isOutOfSync ? `var(--error)` : `var(--on-surface-variant)`; }
+        if (pptBadge) { pptBadge.textContent = isOutOfSync ? `Tidak Terbarui` : `Grafik Statis`; pptBadge.style.color = isOutOfSync ? `var(--error)` : `var(--on-surface-variant)`; }
+        if (feedbackBox) feedbackBox.className = isOutOfSync ? `notice notice-warning` : `notice`;
+        if (feedbackText) {
+          if (isOutOfSync) {
+            feedbackText.innerHTML = `<strong>Perbedaan Terdeteksi (Mode Embed):</strong> Sumber Excel bernilai <strong>${formatRupiah(srcTotal)}</strong>, tetapi dokumen tujuan tertahan pada salinan statis <strong>${formatRupiah(targetTotal)}</strong> karena tidak tertaut.`;
+          } else {
+            feedbackText.innerHTML = `<strong>Mode Embed Aktif:</strong> Objek disematkan secara statis. Coba ubah angka di Excel sebelah kiri atau klik <em>Simulasikan Revisi Akhir Bulan</em> untuk melihat perbedaannya.`;
+          }
+        }
+      }
+    }
+
+    /* ================================================================
+       LAB 2: MAIL MERGE & CLOUD PERMISSIONS
+    ================================================================ */
+    function setMailMergeView(viewMode) {
+      appState.mmView = viewMode;
+      if (viewMode === `preview`) appState.lab2TestedPreview = true;
+      if (viewMode === `codes`) appState.lab2TestedCodes = true;
+
+      const btnPrev = document.getElementById(`btn-mm-preview`);
+      const btnCodes = document.getElementById(`btn-mm-codes`);
+      if (btnPrev && btnCodes) {
+        if (viewMode === `preview`) {
+          btnPrev.className = `btn btn-compact btn-primary`;
+          btnCodes.className = `btn btn-compact btn-secondary`;
+        } else {
+          btnPrev.className = `btn btn-compact btn-secondary`;
+          btnCodes.className = `btn btn-compact btn-primary`;
+        }
+      }
+
+      renderMailMerge();
+      updateProgressDashboard();
+      persistState();
+    }
+
+    function selectMailMergeRecord(idx) {
+      if (idx < 0 || idx >= mailMergeRecords.length) return;
+      appState.mmRecordIndex = idx;
+      appState.lab2TestedPreview = true;
+      renderMailMerge();
+      updateProgressDashboard();
+      persistState();
+    }
+
+    function stepMailMergeRecord(delta) {
+      const next = (appState.mmRecordIndex + delta + mailMergeRecords.length) % mailMergeRecords.length;
+      selectMailMergeRecord(next);
+    }
+
+    function renderMailMerge() {
+      const tbody = document.getElementById(`mm-table-body`);
+      const indicator = document.getElementById(`mm-record-indicator`);
+      const letterOut = document.getElementById(`mm-letter-output`);
+      if (!tbody || !letterOut) return;
+
+      let rowsHtml = ``;
+      for (let i = 0; i < mailMergeRecords.length; i++) {
+        const r = mailMergeRecords[i];
+        const selClass = i === appState.mmRecordIndex ? `record-row-btn is-selected` : `record-row-btn`;
+        rowsHtml += `<tr class="${selClass}" onclick="selectMailMergeRecord(${i})">
+          <td class="num-cell">${r.no}</td>
+          <td><strong>${r.nama}</strong></td>
+          <td>${r.jurusan}</td>
+          <td>${r.ortu}</td>
+        </tr>`;
+      }
+      tbody.innerHTML = rowsHtml;
+
+      const rec = mailMergeRecords[appState.mmRecordIndex];
+      if (indicator) indicator.textContent = `Rekaman ${appState.mmRecordIndex + 1} dari ${mailMergeRecords.length}`;
+
+      const fOrtu = appState.mmView === `codes`
+        ? `<span class="merge-token">&lt;&lt;Nama_Orang_Tua&gt;&gt;</span>`
+        : `<span class="merge-resolved">${rec.ortu}</span>`;
+      const fNama = appState.mmView === `codes`
+        ? `<span class="merge-token">&lt;&lt;Nama_Siswa&gt;&gt;</span>`
+        : `<span class="merge-resolved">${rec.nama}</span>`;
+      const fNis = appState.mmView === `codes`
+        ? `<span class="merge-token">&lt;&lt;NIS&gt;&gt;</span>`
+        : `<span class="merge-resolved">${rec.nis}</span>`;
+      const fJurusan = appState.mmView === `codes`
+        ? `<span class="merge-token">&lt;&lt;Jurusan&gt;&gt;</span>`
+        : `<span class="merge-resolved">${rec.jurusan}</span>`;
+      const fTanggal = appState.mmView === `codes`
+        ? `<span class="merge-token">&lt;&lt;Tanggal_Hadir&gt;&gt;</span>`
+        : `<span class="merge-resolved">${rec.tanggal}</span>`;
+
+      letterOut.innerHTML = `
+        <p class="mono-label" style="margin-bottom: var(--space-sm);">SMK Negeri Teknologi · Pemberitahuan Pembekalan PKL</p>
+        <p style="margin:0 0 var(--space-sm) 0;">Kepada Yth.<br>${fOrtu}<br>Orang Tua/Wali dari ${fNama} (NIS: ${fNis})</p>
+        <p style="margin:0 0 var(--space-sm) 0;">Dengan hormat, kami mengundang Bapak/Ibu untuk menghadiri sosialisasi kesiapan Praktik Kerja Lapangan (PKL) program keahlian ${fJurusan} yang akan dilaksanakan pada tanggal ${fTanggal} pukul 09.00 WIB di Aula SMK.</p>
+        <p style="margin:0;">Atas perhatian dan kerja sama Bapak/Ibu, kami ucapkan terima kasih.</p>
+      `;
+    }
+
+    function evaluateCloudPermissions() {
+      const g = document.getElementById(`sel-cloud-guru`);
+      const r = document.getElementById(`sel-cloud-rekan`);
+      const p = document.getElementById(`sel-cloud-publik`);
+      const box = document.getElementById(`cloud-feedback`);
+      const txt = document.getElementById(`cloud-feedback-text`);
+      if (!g || !r || !p || !box || !txt) return;
+
+      appState.cloudAnswers = { guru: g.value, rekan: r.value, publik: p.value };
+
+      if (!g.value || !r.value || !p.value) {
+        box.className = `notice`;
+        txt.textContent = `Lengkapi ketiga pilihan hak akses di atas untuk melihat hasil evaluasi keamanan folder Cloud.`;
+        appState.cloudSolved = false;
+        updateProgressDashboard();
+        persistState();
+        return;
+      }
+
+      const guruOk = g.value === `commenter`;
+      const rekanOk = r.value === `editor`;
+      const publikOk = p.value === `viewer`;
+
+      if (guruOk && rekanOk && publikOk) {
+        box.className = `notice notice-success`;
+        txt.innerHTML = `<strong>Tepat sekali!</strong> Guru pembimbing diberi akses <em>Commenter</em> untuk memberi masukan tanpa mengubah teks, anggota kelompok diberi <em>Editor</em> untuk berkolaborasi menulis, dan siswa kelas lain cukup diberi <em>Viewer</em> agar berkas tetap aman.`;
+        appState.cloudSolved = true;
+      } else {
+        box.className = `notice notice-error`;
+        const hints = [];
+        if (!guruOk) hints.push(`Guru pembimbing cukup diberi <strong>Commenter</strong> agar tidak sengaja mengubah isi naskah`);
+        if (!rekanOk) hints.push(`Anggota tim membutuhkan <strong>Editor</strong> agar dapat ikut menyunting bab`);
+        if (!publikOk) hints.push(`Siswa kelas lain hanya boleh menjadi <strong>Viewer</strong> demi menjaga keutuhan berkas`);
+        txt.innerHTML = `<strong>Perlu penyesuaian hak akses:</strong> ${hints.join(`; `)}.`;
+        appState.cloudSolved = false;
+      }
+
+      updateProgressDashboard();
+      persistState();
+    }
+
+    /* ================================================================
+       LAB 3: SEARCH ENGINE QUERY BUILDER
+    ================================================================ */
+    function selectSearchMission(idx) {
+      if (idx < 0 || idx >= searchMissions.length) return;
+      appState.searchMissionIdx = idx;
+
+      for (let i = 0; i < searchMissions.length; i++) {
+        const t = document.getElementById(`tab-misi-${i}`);
+        if (t) t.className = i === idx ? `tab-btn is-active` : `tab-btn`;
+      }
+
+      const m = searchMissions[idx];
+      const mTitle = document.getElementById(`mission-title`);
+      const mDesc = document.getElementById(`mission-desc`);
+      const kwEl = document.getElementById(`q-keyword`);
+      const exEl = document.getElementById(`q-exact`);
+      const siteEl = document.getElementById(`q-site`);
+      const ftEl = document.getElementById(`q-filetype`);
+      const excEl = document.getElementById(`q-exclude`);
+
+      if (mTitle) mTitle.textContent = m.title;
+      if (mDesc) mDesc.textContent = m.desc;
+      if (kwEl) kwEl.value = m.defaultKeyword;
+      if (exEl) exEl.value = `no`;
+      if (siteEl) siteEl.value = ``;
+      if (ftEl) ftEl.value = ``;
+      if (excEl) excEl.value = ``;
+
+      runSearchSimulation();
+      persistState();
+    }
+
+    function runSearchSimulation() {
+      const kwEl = document.getElementById(`q-keyword`);
+      const exEl = document.getElementById(`q-exact`);
+      const siteEl = document.getElementById(`q-site`);
+      const ftEl = document.getElementById(`q-filetype`);
+      const excEl = document.getElementById(`q-exclude`);
+      const prevEl = document.getElementById(`query-preview-box`);
+      const statusBox = document.getElementById(`search-mission-status`);
+      const statusTxt = document.getElementById(`search-mission-status-text`);
+      const countEl = document.getElementById(`serp-count-label`);
+      const listEl = document.getElementById(`serp-results-list`);
+
+      if (!kwEl || !exEl || !siteEl || !ftEl || !excEl || !prevEl || !listEl) return;
+
+      const kw = (kwEl.value || ``).trim() || `informatika`;
+      const exact = exEl.value;
+      const site = siteEl.value;
+      const ft = ftEl.value;
+      const excl = excEl.value;
+
+      const parts = [];
+      parts.push(exact === `yes` ? `"${kw}"` : kw);
+      if (site) parts.push(`site:${site}`);
+      if (ft) parts.push(`filetype:${ft}`);
+      if (excl) parts.push(excl);
+
+      prevEl.textContent = parts.join(` `);
+
+      const mission = searchMissions[appState.searchMissionIdx];
+      const filtered = mission.results.filter(function(item) {
+        if (site && item.domain !== site) return false;
+        if (ft && item.filetype !== ft) return false;
+        if (excl === `-blogspot` && item.isBlogspot) return false;
+        if (excl === `-iklan` && item.url.indexOf(`iklan`) !== -1) return false;
+        if (exact === `yes` && !item.isExact && !item.trusted) return false;
+        return true;
+      });
+
+      if (countEl) countEl.textContent = `${filtered.length} hasil ditemukan`;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="notice notice-warning"><div><strong>Tidak ada hasil yang cocok dengan kombinasi filter ini.</strong><p class="helper-text">Coba longgarkan salah satu operator agar sumber yang sesuai dapat muncul kembali.</p></div></div>`;
+      } else {
+        let html = ``;
+        for (let i = 0; i < filtered.length; i++) {
+          const r = filtered[i];
+          const itemClass = r.trusted ? `serp-item is-trusted` : `serp-item is-noisy`;
+          const tagHtml = r.trusted
+            ? `<span class="carbon-tag">Sumber Kredibel · ${r.filetype.toUpperCase()}</span>`
+            : `<span class="carbon-tag" style="background: var(--surface-container-high);">Perlu Verifikasi / Noise</span>`;
+          html += `<article class="${itemClass}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap: var(--space-sm); flex-wrap:wrap;">
+              <span class="serp-url">${r.url}</span>
+              ${tagHtml}
+            </div>
+            <h4 class="serp-title">${r.title}</h4>
+            <p class="helper-text">${r.snippet}</p>
+          </article>`;
+        }
+        listEl.innerHTML = html;
+      }
+
+      // Check mission criteria
+      const req = mission.required;
+      const matchExact = !req.exact || exact === req.exact;
+      const matchSite = !req.site || site === req.site;
+      const matchFt = !req.filetype || ft === req.filetype;
+      const matchExcl = !req.exclude || excl === req.exclude;
+
+      if (matchExact && matchSite && matchFt && matchExcl) {
+        if (statusBox) statusBox.className = `notice notice-success`;
+        if (statusTxt) statusTxt.innerHTML = `<strong>Misi Pencarian Berhasil!</strong> Operator Anda berhasil menyaring hasil blog/iklan tidak terverifikasi dan hanya menampilkan referensi kredibel.`;
+        if (appState.lab3SolvedMissions.indexOf(mission.id) === -1) {
+          appState.lab3SolvedMissions.push(mission.id);
+          updateProgressDashboard();
+          persistState();
+        }
+      } else {
+        if (statusBox) statusBox.className = `notice`;
+        if (statusTxt) statusTxt.textContent = `Sesuaikan operator di atas sesuai target misi untuk menyaring sumber yang paling kredibel.`;
+      }
+    }
+
+    /* ================================================================
+       QUIZ SECTION
+    ================================================================ */
+    function answerQuiz(qId, chosenKey) {
+      appState.quizAnswers[qId] = chosenKey;
+      renderQuiz();
+      updateProgressDashboard();
+      persistState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      const progTag = document.getElementById(`quiz-progress-tag`);
+      const finalScoreEl = document.getElementById(`quiz-final-score`);
+      const finalNoteEl = document.getElementById(`quiz-final-note`);
+      const summaryPanel = document.getElementById(`quiz-summary-panel`);
+      if (!container) return;
+
+      let html = ``;
+      let answered = 0;
+      let correct = 0;
+
+      for (let i = 0; i < quizQuestions.length; i++) {
+        const q = quizQuestions[i];
+        const userChoice = appState.quizAnswers[q.id];
+        const isAnswered = Boolean(userChoice);
+        if (isAnswered) {
+          answered++;
+          if (userChoice === q.correct) correct++;
+        }
+
+        let optionsHtml = ``;
+        for (let j = 0; j < q.options.length; j++) {
+          const opt = q.options[j];
+          let optClass = `quiz-opt-btn`;
+          if (isAnswered) {
+            if (opt.key === q.correct) optClass += ` opt-correct`;
+            else if (opt.key === userChoice) optClass += ` opt-wrong`;
+          }
+          optionsHtml += `<button type="button" class="${optClass}" onclick="answerQuiz('${q.id}', '${opt.key}')">
+            <span class="opt-key">${opt.key}</span>
+            <span>${opt.text}</span>
+          </button>`;
+        }
+
+        let feedbackHtml = ``;
+        if (isAnswered) {
+          const isRight = userChoice === q.correct;
+          feedbackHtml = `<div class="notice ${isRight ? `notice-success` : `notice-error`}">
+            <div>
+              <strong>${isRight ? `Jawaban Benar!` : `Belum Tepat (Kunci: ${q.correct})`}</strong>
+              <p class="helper-text" style="margin-top:4px;">${q.explanation}</p>
+            </div>
+          </div>`;
+        }
+
+        html += `<article class="quiz-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap: var(--space-sm); flex-wrap:wrap;">
+            <span class="mono-label">Soal ${i + 1} dari ${quizQuestions.length}</span>
+            <span class="carbon-tag">${q.topic}</span>
+          </div>
+          <h3 class="sub-heading" style="margin:0; font-weight:500;">${q.prompt}</h3>
+          <div class="quiz-options">${optionsHtml}</div>
+          ${feedbackHtml}
+        </article>`;
+      }
+
+      container.innerHTML = html;
+
+      if (progTag) progTag.textContent = `${answered} / ${quizQuestions.length} Dijawab`;
+
+      const pct = Math.round((correct / quizQuestions.length) * 100);
+      if (finalScoreEl) finalScoreEl.textContent = `${correct} / ${quizQuestions.length} Benar (${pct}%)`;
+      if (summaryPanel) {
+        if (answered === quizQuestions.length) {
+          summaryPanel.style.borderLeft = pct >= 70 ? `var(--state-bar-green)` : `var(--state-bar-amber)`;
+        } else {
+          summaryPanel.style.borderLeft = `var(--state-bar-blue)`;
+        }
+      }
+      if (finalNoteEl) {
+        if (answered < quizQuestions.length) {
+          finalNoteEl.textContent = `Anda telah menjawab ${answered} dari ${quizQuestions.length} soal. Selesaikan sisanya untuk melihat hasil lengkap.`;
+        } else if (pct >= 80) {
+          finalNoteEl.textContent = `Capaian sangat baik! Anda telah memahami alur integrasi Office, fitur otomasi tingkat lanjut, serta strategi pencarian sumber kredibel.`;
+        } else {
+          finalNoteEl.textContent = `Sebagian konsep masih perlu diperkuat. Tinjau kembali pembahasan pada soal yang belum tepat atau uji ulang simulator di atas.`;
+        }
+      }
+    }
+
+    /* ================================================================
+       RESET & EXPORT (NO confirm() / alert())
+    ================================================================ */
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik lagi untuk mengulang`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="refresh-cw" width="14" height="14" aria-hidden="true"></i><span>Ulangi Latihan</span>`;
+      appState.quizAnswers = {};
+      renderQuiz();
+      updateProgressDashboard();
+      persistState();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) window.lucide.createIcons();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik lagi untuk reset semua`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" width="14" height="14" aria-hidden="true"></i><span>Atur Ulang Progres</span>`;
+
+      appState.integrationMode = `link`;
+      appState.excelValues = { desain: 1200000, servis: 1850000, cetak: 950000 };
+      appState.frozenValues = { desain: 1200000, servis: 1850000, cetak: 950000 };
+      appState.lab1TestedLink = false;
+      appState.lab1TestedEmbed = false;
+      appState.mmView = `preview`;
+      appState.mmRecordIndex = 0;
+      appState.lab2TestedPreview = false;
+      appState.lab2TestedCodes = false;
+      appState.cloudAnswers = { guru: ``, rekan: ``, publik: `` };
+      appState.cloudSolved = false;
+      appState.searchMissionIdx = 0;
+      appState.lab3SolvedMissions = [];
+      appState.quizAnswers = {};
+
+      restoreUiFromState();
+      persistState();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) window.lucide.createIcons();
+    }
+
+    function exportLearningSummary() {
+      let correct = 0;
+      const lines = [
+        `RINGKASAN HASIL BELAJAR SISWA SMK`,
+        `Mata Pelajaran : Informatika Fase E (Kelas X SMK)`,
+        `Bab 3          : Teknologi Informasi dan Komunikasi`,
+        `----------------------------------------------------`,
+        `1. Lab Integrasi OLE (Link vs Embed): ${appState.lab1TestedLink && appState.lab1TestedEmbed ? `Selesai Diuji` : `Belum Lengkap`}`,
+        `2. Lab Mail Merge & Cloud Akses      : ${(appState.lab2TestedPreview && appState.lab2TestedCodes) || appState.cloudSolved ? `Selesai Diuji` : `Belum Lengkap`}`,
+        `3. Lab Operator Pencarian Internet   : ${appState.lab3SolvedMissions.length} dari 3 Misi Tuntas`,
+        ``,
+        `HASIL LATIHAN PEMAHAMAN:`
+      ];
+
+      for (let i = 0; i < quizQuestions.length; i++) {
+        const q = quizQuestions[i];
+        const ans = appState.quizAnswers[q.id] || `-`;
+        const isOk = ans === q.correct;
+        if (isOk) correct++;
+        lines.push(`- Soal ${i + 1} (${q.topic}): Jawaban Anda [${ans}] | Kunci [${q.correct}] -> ${isOk ? `BENAR` : `PERLU REVIEW`}`);
+      }
+      lines.push(``);
+      lines.push(`Skor Akhir: ${correct} / ${quizQuestions.length} (${Math.round((correct / quizQuestions.length) * 100)}%)`);
+
+      const contentStr = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: contentStr,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `hasil_belajar_bab3_tik_smk.txt`
+        });
+      }
+    }
+
+    /* ================================================================
+       INIT & STATE RESTORATION
+    ================================================================ */
+    function restoreUiFromState() {
+      const dEl = document.getElementById(`inp-desain`);
+      const sEl = document.getElementById(`inp-servis`);
+      const cEl = document.getElementById(`inp-cetak`);
+      if (dEl) dEl.value = appState.excelValues.desain;
+      if (sEl) sEl.value = appState.excelValues.servis;
+      if (cEl) cEl.value = appState.excelValues.cetak;
+
+      const btnLink = document.getElementById(`btn-mode-link`);
+      const btnEmbed = document.getElementById(`btn-mode-embed`);
+      if (btnLink && btnEmbed) {
+        btnLink.className = appState.integrationMode === `link` ? `btn btn-compact btn-primary` : `btn btn-compact btn-secondary`;
+        btnEmbed.className = appState.integrationMode === `embed` ? `btn btn-compact btn-primary` : `btn btn-compact btn-secondary`;
+      }
+
+      const btnPrev = document.getElementById(`btn-mm-preview`);
+      const btnCodes = document.getElementById(`btn-mm-codes`);
+      if (btnPrev && btnCodes) {
+        btnPrev.className = appState.mmView === `preview` ? `btn btn-compact btn-primary` : `btn btn-compact btn-secondary`;
+        btnCodes.className = appState.mmView === `codes` ? `btn btn-compact btn-primary` : `btn btn-compact btn-secondary`;
+      }
+
+      const gEl = document.getElementById(`sel-cloud-guru`);
+      const rEl = document.getElementById(`sel-cloud-rekan`);
+      const pEl = document.getElementById(`sel-cloud-publik`);
+      if (gEl) gEl.value = appState.cloudAnswers.guru || ``;
+      if (rEl) rEl.value = appState.cloudAnswers.rekan || ``;
+      if (pEl) pEl.value = appState.cloudAnswers.publik || ``;
+
+      renderIntegrationSimulator();
+      renderMailMerge();
+      if (gEl && rEl && pEl && (gEl.value || rEl.value || pEl.value)) {
+        evaluateCloudPermissions();
+      }
+      selectSearchMission(appState.searchMissionIdx || 0);
+      renderQuiz();
+      updateProgressDashboard();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            Object.assign(appState, saved);
+          }
+        } catch (e) {}
+      }
+
+      restoreUiFromState();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

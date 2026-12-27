@@ -1,0 +1,2475 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>BAB 2: Literasi Digital — Koding dan Kecerdasan Artifisial Fase E SMK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing Style Palette */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Geist Mono', ui-monospace, monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --subtle-border: 1px solid #c8c4b8;
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 3. Shared Tokens */
+      --positive: #2b6e52;
+      --positive-bg: #eaf4ef;
+      --warning: #8a5600;
+      --warning-bg: #fdf3dc;
+      --error-bg: #fdecec;
+      --tag-warm-bg: #f5e6c4;
+      --focus: #1f4e5f;
+
+      /* Etiket Obat Tokens */
+      --etiket-white-bg: #ffffff;
+      --etiket-white-header: #f1efe8;
+      --etiket-blue-bg: #dbeeff;
+      --etiket-blue-header: #1a569e;
+      --etiket-blue-ink: #0c2d4a;
+      --etiket-blue-border: #1a569e;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 3vw, 3.5rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; scroll-behavior: smooth; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.08;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.14;
+    }
+    h3 {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: -0.01em;
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+    }
+    p + p {
+      margin-top: var(--space-md);
+    }
+
+    /* Briefing Dossier Bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .status-chip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border: var(--card-border);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .status-chip.done {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin-top: var(--space-md);
+      max-width: 62ch;
+    }
+
+    /* Hero & Navigation Strip */
+    .hero-block {
+      padding-top: var(--space-sm);
+    }
+    .deep-learning-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      line-height: 1.2;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card p {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Progress & Quick Nav Bar */
+    .learning-tracker {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-bottom: var(--card-border);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+      border-radius: var(--rounded-lg);
+    }
+    .tracker-progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+    .tracker-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .tracker-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--secondary);
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .chapter-jump-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: flex-end;
+    }
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--subtle-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .jump-link:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .jump-link .mono-idx {
+      font-family: var(--font-label);
+      color: var(--secondary);
+      font-size: var(--label-size);
+    }
+
+    /* Section Architecture */
+    .chapter-section {
+      padding-top: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .split-narrative {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .aside-box h3 {
+      margin-bottom: var(--space-sm);
+      color: var(--secondary);
+    }
+    .concept-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .concept-list li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: start;
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .concept-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .idx-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      padding: 0.125rem 0.375rem;
+      border-radius: var(--badge-radius);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container-low);
+    }
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+    }
+
+    /* Interactive Lab Containers */
+    .lab-wrapper {
+      container-type: inline-size;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .lab-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+      background: var(--tag-warm-bg);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    @container (max-width: 720px) {
+      .lab-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Controls & Forms */
+    .form-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+    }
+    @container (max-width: 520px) {
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    label.field-label {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    select, input[type="text"], input[type="number"], textarea {
+      font-family: inherit;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: var(--subtle-border);
+      border-radius: var(--rounded);
+      padding: 0.625rem var(--space-md);
+      min-height: 44px;
+      width: 100%;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    select:hover, input:hover, textarea:hover {
+      border-color: var(--outline);
+    }
+
+    /* Checkboxes & Radio Chips */
+    .check-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover {
+      background: var(--surface-container);
+    }
+    .check-item input[type="checkbox"],
+    .check-item input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      min-height: 18px;
+      margin-top: 0.2rem;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .check-item span {
+      font-size: 0.9375rem;
+      line-height: 1.4;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--subtle-border);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-secondary.active-choice {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Output Panels & KPI Figures */
+    .output-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .kpi-tile .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .kpi-tile .kpi-val {
+      font-family: var(--font-headline);
+      font-size: 1.375rem;
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+      display: block;
+    }
+
+    /* Feedback Banners */
+    .feedback-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--secondary);
+      background: var(--surface-container);
+      font-size: 0.9375rem;
+    }
+    .feedback-box.ok {
+      border-left-color: var(--positive);
+      background: var(--positive-bg);
+      color: var(--on-surface);
+    }
+    .feedback-box.warn {
+      border-left-color: var(--warning);
+      background: var(--warning-bg);
+      color: var(--on-surface);
+    }
+    .feedback-box.err {
+      border-left-color: var(--error);
+      background: var(--error-bg);
+      color: var(--on-surface);
+    }
+
+    /* Channel Chart (Sub-Bab 02) */
+    .channel-chart {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .channel-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .channel-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .channel-name {
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+    .channel-score {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--secondary);
+    }
+    .bar-bg {
+      height: 16px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: var(--rounded);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .bar-fill.s1 { background: var(--data-1); }
+    .bar-fill.s2 { background: var(--data-2); }
+    .bar-fill.s3 { background: var(--data-3); }
+    .bar-fill.s4 { background: var(--data-4); }
+
+    /* Ethics Case Cards (Sub-Bab 03) */
+    .case-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .case-scenario-box {
+      background: var(--surface-container);
+      border-left: 4px solid var(--primary-container);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+    }
+    .case-decision-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .decision-btn {
+      text-align: left;
+      padding: var(--space-md);
+      min-height: 44px;
+      background: var(--background);
+      border: var(--subtle-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .decision-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .decision-btn.selected {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+
+    /* Sub-Bab 04: Etiket Obat Digital Studio */
+    .etiket-mode-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .etiket-preview-card {
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background: var(--etiket-white-bg);
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-in-out), border-color var(--dur-short) var(--ease-in-out);
+    }
+    .etiket-preview-card.is-blue {
+      background: var(--etiket-blue-bg);
+      border-color: var(--etiket-blue-border);
+      color: var(--etiket-blue-ink);
+    }
+    .etiket-head {
+      background: var(--etiket-white-header);
+      border-bottom: 1.5px solid var(--outline);
+      padding: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .etiket-preview-card.is-blue .etiket-head {
+      background: var(--etiket-blue-header);
+      color: var(--on-secondary);
+      border-bottom-color: var(--etiket-blue-border);
+    }
+    .etiket-clinic-name {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .etiket-clinic-sub {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      opacity: 0.9;
+    }
+    .etiket-body {
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .etiket-meta-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      border-bottom: 1px dashed var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .etiket-preview-card.is-blue .etiket-meta-row {
+      border-bottom-color: var(--etiket-blue-border);
+    }
+    .etiket-patient {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .etiket-dosage-box {
+      border: 1.5px solid var(--outline);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      text-align: center;
+    }
+    .etiket-dosage-main {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+    .etiket-dosage-sub {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+    .etiket-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-top: 1px dashed var(--outline-variant);
+      padding-top: var(--space-sm);
+    }
+    .etiket-preview-card.is-blue .etiket-footer {
+      border-top-color: var(--etiket-blue-border);
+    }
+    .etiket-outer-banner {
+      background: var(--error);
+      color: var(--on-error);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      letter-spacing: 0.1em;
+      text-align: center;
+      padding: var(--space-xs) var(--space-sm);
+      text-transform: uppercase;
+    }
+    .etiket-qr-box {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+    }
+    .etiket-qr-svg {
+      border: 1px solid currentColor;
+      padding: var(--space-xs);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      flex-shrink: 0;
+    }
+
+    /* Audit Hotspot Challenge */
+    .hotspot-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 1.5px dashed var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      min-height: 44px;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .hotspot-btn:hover {
+      border-color: var(--outline);
+      background: var(--surface-container);
+    }
+    .hotspot-btn.found-bug {
+      border-style: solid;
+      border-color: var(--positive);
+      background: var(--positive-bg);
+    }
+    .hotspot-btn.not-bug {
+      border-style: solid;
+      border-color: var(--warning);
+      background: var(--warning-bg);
+    }
+
+    /* Comparison Cards for White vs Blue Label */
+    .label-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .label-type-card {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--card-border);
+    }
+    .label-type-card.white-card {
+      background: var(--etiket-white-bg);
+      border-top: 5px solid var(--outline);
+    }
+    .label-type-card.blue-card {
+      background: var(--etiket-blue-bg);
+      border-top: 5px solid var(--etiket-blue-border);
+      color: var(--etiket-blue-ink);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      display: grid;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .learning-tracker {
+        grid-template-columns: 1fr;
+      }
+      .chapter-jump-list {
+        justify-content: flex-start;
+      }
+      .split-narrative {
+        grid-template-columns: 1fr;
+      }
+      .lab-wrapper {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- HEADER / ORIENTASI -->
+    <header class="hero-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">BAB 2 &bull; FASE E SMK</span>
+          <span class="dossier-meta">Koding &amp; Kecerdasan Artifisial &bull; Kelas 10</span>
+        </div>
+        <span class="dossier-meta">Elemen 3.2: Literasi Digital</span>
+      </div>
+
+      <h1>Literasi Digital: Produksi, Diseminasi, Etika, hingga Ketelitian Etiket Obat</h1>
+      <p class="standfirst">
+        Modul pembelajaran interaktif dengan pendekatan Pembelajaran Mendalam (<em>Mindful, Meaningful, dan Joyful Learning</em>) untuk melatih siswa SMK merancang sajian multimedia yang akurat, etis, dan berdampak bagi masyarakat serta dunia kerja.
+      </p>
+
+      <div class="deep-learning-grid" aria-label="Pilar Pembelajaran Mendalam">
+        <article class="figure-card">
+          <span class="index-num">Pilar 01 &bull; Mindful Learning</span>
+          <div class="card-title">Sadar Tujuan &amp; Dampak</div>
+          <p>Tidak asal membuat atau menyebarkan konten. Setiap piksel, suara, hak cipta, dan kata peringatan dirancang dengan kesadaran penuh atas risiko dan manfaatnya.</p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">Pilar 02 &bull; Meaningful Learning</span>
+          <div class="card-title">Kontekstual Dunia Kerja SMK</div>
+          <p>Mengaitkan teori multimedia dan etika dengan kasus nyata lintas jurusan—mulai dari katalog produk hingga ketelitian penulisan label pada etiket obat.</p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">Pilar 03 &bull; Joyful Learning</span>
+          <div class="card-title">Eksplorasi &amp; Simulasi Aktif</div>
+          <p>Belajar melalui 4 laboratorium interaktif: meracik brief multimedia, simulasi kanal distribusi, sidang dilema etika, dan studio validator etiket obat.</p>
+        </article>
+      </div>
+    </header>
+
+    <!-- TRACKER PROGRES & NAVIGASI CEPAT -->
+    <section class="learning-tracker" aria-label="Progres Belajar dan Navigasi Sub-Bab">
+      <div>
+        <div class="tracker-progress-row">
+          <span class="tracker-label">Progres Laboratorium Bab 2</span>
+          <span class="tracker-value" id="progress-text">0 / 4 Selesai</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="progress-bar-wrap">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+      <nav class="chapter-jump-list" aria-label="Lompat ke Sub-Bab">
+        <a href="#sub-1" class="jump-link"><span class="mono-idx">01</span> Produksi</a>
+        <a href="#sub-2" class="jump-link"><span class="mono-idx">02</span> Diseminasi</a>
+        <a href="#sub-3" class="jump-link"><span class="mono-idx">03</span> Etika</a>
+        <a href="#sub-4" class="jump-link"><span class="mono-idx">04</span> Etiket Obat</a>
+      </nav>
+    </section>
+
+    <!-- =========================================================
+         SUB-BAB 1: PRODUKSI KONTEN DIGITAL
+    ========================================================= -->
+    <section id="sub-1" class="chapter-section" aria-labelledby="title-sub-1">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sub-Bab 01</span>
+          <span class="dossier-meta">Pra-Produksi &bull; Produksi &bull; Pasca-Produksi</span>
+        </div>
+        <span class="status-chip" id="status-lab-1">Belum diuji</span>
+      </div>
+
+      <h2 id="title-sub-1">Produksi Konten Digital Berbasis Sajian Multimedia</h2>
+
+      <div class="split-narrative">
+        <div>
+          <p>
+            Sesuai Capaian Pembelajaran Fase E, literasi digital di tingkat SMK menuntut siswa mampu merancang dan memproduksi konten digital dalam bentuk <strong>sajian multimedia</strong>—bukan sekadar menggabungkan gambar dan teks secara acak, melainkan memadukan lima elemen utama agar pesan mudah dipahami dalam hitungan detik.
+          </p>
+          <p>
+            Dalam praktik industri kreatif maupun layanan publik (seperti edukasi kesehatan), produksi yang baik selalu dimulai dengan kesadaran penuh (<em>Mindful</em>) pada tahap <strong>pra-produksi</strong>: siapa audiensnya, di perangkat apa mereka membacanya, dan tindakan apa yang diharapkan setelah melihat konten tersebut.
+          </p>
+        </div>
+
+        <aside class="aside-box">
+          <h3>Alur Kerja Produksi 3 Tahap</h3>
+          <ul class="concept-list">
+            <li>
+              <span class="idx-badge">01</span>
+              <div><strong>Pra-Produksi:</strong> Riset materi, penyusunan <em>creative brief</em>, penulisan naskah, sketsa tata letak (<em>wireframe/storyboard</em>), dan penyiapan aset legal.</div>
+            </li>
+            <li>
+              <span class="idx-badge">02</span>
+              <div><strong>Produksi:</strong> Pengambilan foto/video, perekaman suara latar yang jernih, pembuatan grafik vektor, serta penyusunan tipografi yang kontras.</div>
+            </li>
+            <li>
+              <span class="idx-badge">03</span>
+              <div><strong>Pasca-Produksi:</strong> Penyuntingan, koreksi warna, pemeriksaan fakta dan ejaan (<em>Quality Control</em>), serta ekspor ke format dan rasio aspek yang tepat.</div>
+            </li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Elemen Multimedia</th>
+              <th>Fungsi Utama dalam Konten SMK</th>
+              <th>Standar Kualitas Minimal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Teks &amp; Tipografi</strong></td>
+              <td>Menyampaikan instruksi inti, angka dosis, atau spesifikasi teknis tanpa salah tafsir.</td>
+              <td>Hierarki ukuran jelas; kontras teks-latar minimal <span class="tabular">4.5 : 1</span>.</td>
+            </tr>
+            <tr>
+              <td><strong>Grafis &amp; Citra</strong></td>
+              <td>Mempercepat pemahaman visual (ikon keselamatan, diagram alur, foto produk).</td>
+              <td>Tajam (tidak pecah), rasio aspek konsisten, bebas <em>watermark</em> ilegal.</td>
+            </tr>
+            <tr>
+              <td><strong>Audio</strong></td>
+              <td>Narasi penjelas untuk pembelajar auditori serta penambah suasana yang relevan.</td>
+              <td>Vokal terdengar jernih di atas musik latar (<span class="tabular">-12 dB</span> hingga <span class="tabular">-6 dB</span>).</td>
+            </tr>
+            <tr>
+              <td><strong>Video &amp; Animasi</strong></td>
+              <td>Mendemonstrasikan prosedur langkah demi langkah (misal: cara penggunaan alat).</td>
+              <td>Pencahayaan merata, gerak kamera stabil, dilengkapi takarir (<em>subtitle</em>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INTERAKTIF LAB 1 -->
+      <div class="lab-wrapper" aria-labelledby="lab1-title">
+        <div class="lab-header">
+          <div>
+            <span class="lab-tag">Laboratorium Interaktif 01</span>
+            <h3 id="lab1-title" style="margin-top: var(--space-xs);">Perancang Brief &amp; Spesifikasi Teknis Multimedia</h3>
+          </div>
+          <span class="dossier-meta">Joyful &amp; Meaningful Practice</span>
+        </div>
+
+        <div class="lab-grid">
+          <div class="form-stack">
+            <div class="field-group">
+              <label for="lab1-scenario" class="field-label">1. Pilih Skenario Vokasi SMK</label>
+              <select id="lab1-scenario" onchange="updateLab1()">
+                <option value="farmasi">Edukasi Cara Minum Antibiotik (SMK Farmasi/Kesehatan)</option>
+                <option value="teknik">SOP Keselamatan Kerja Mesin Bubut (SMK Teknik)</option>
+                <option value="bisnis">Katalog Promo Produk Pangan Lokal (SMK Pemasaran/Kuliner)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="lab1-format" class="field-label">2. Pilih Format Sajian Multimedia</label>
+              <select id="lab1-format" onchange="updateLab1()">
+                <option value="poster">Infografis Karusel / Poster Digital (Rasio 4:5)</option>
+                <option value="reel">Video Vertikal Singkat + Takarir (Rasio 9:16)</option>
+                <option value="landscape">Video Modul Praktikum &amp; Slide (Rasio 16:9)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">3. Checklist Kesiapan Pra-Produksi (Centang yang sudah disiapkan)</span>
+              <div class="check-grid">
+                <label class="check-item">
+                  <input type="checkbox" id="lab1-chk-brief" onchange="updateLab1()">
+                  <span>Menetapkan pesan kunci &amp; audiens sasaran secara tertulis</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" id="lab1-chk-asset" onchange="updateLab1()">
+                  <span>Memastikan seluruh foto, ikon, dan musik berlisensi legal/orisinal</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" id="lab1-chk-access" onchange="updateLab1()">
+                  <span>Menyiapkan takarir (<em>subtitle</em>) atau teks alternatif yang kontras</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" id="lab1-chk-qc" onchange="updateLab1()">
+                  <span>Melakukan uji keterbacaan &amp; verifikasi data bersama guru/ahli</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" onclick="completeLab1()">Kunci Rancangan Produksi</button>
+            </div>
+          </div>
+
+          <div class="output-panel" aria-live="polite">
+            <span class="dossier-meta">Output Rekomendasi Spesifikasi Teknis</span>
+            <div class="kpi-strip">
+              <div class="kpi-tile">
+                <span class="kpi-label">Dimensi Piksel</span>
+                <span class="kpi-val" id="lab1-res">1080 &times; 1350</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="kpi-label">Format Ekspor</span>
+                <span class="kpi-val" id="lab1-ext">PNG / PDF</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="kpi-label">Skor Kesiapan</span>
+                <span class="kpi-val" id="lab1-score">0%</span>
+              </div>
+            </div>
+            <div id="lab1-advice" class="feedback-box">
+              Pilih skenario, format sajian, dan centang minimal 3 langkah pra-produksi untuk melihat kelayakan produksi multimedia Anda.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SUB-BAB 2: DISEMINASI KONTEN DIGITAL
+    ========================================================= -->
+    <section id="sub-2" class="chapter-section" aria-labelledby="title-sub-2">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sub-Bab 02</span>
+          <span class="dossier-meta">Strategi Kanal &bull; Aksesibilitas &bull; Evaluasi Dampak</span>
+        </div>
+        <span class="status-chip" id="status-lab-2">Belum diuji</span>
+      </div>
+
+      <h2 id="title-sub-2">Diseminasi Konten Digital yang Tepat Sasaran dan Inklusif</h2>
+
+      <div class="split-narrative">
+        <div>
+          <p>
+            Konten digital yang diproduksi dengan sempurna tidak akan berdampak jika disebarkan di kanal yang keliru. <strong>Diseminasi konten digital</strong> adalah proses merencanakan distribusi, pengemasan ulang format (<em>repurposing</em>), pemilihan waktu unggah, serta pengukuran efektivitas agar informasi mudah diakses oleh kelompok audiens yang dituju.
+          </p>
+          <p>
+            Siswa SMK perlu memahami bahwa kecepatan internet dan perangkat pengguna di Indonesia beragam. Diseminasi yang <em>Meaningful</em> selalu mempertimbangkan <strong>kompresi file</strong> tanpa merusak keterbacaan teks, penggunaan <strong>kode QR</strong> untuk menjembatani media fisik (seperti kemasan produk atau apotek) ke panduan digital, serta analisis metrik di luar jumlah <em>like</em>—yakni seberapa banyak konten disimpan (<em>saves</em>), dibagikan secara akurat, atau dipraktikkan.
+          </p>
+        </div>
+
+        <aside class="aside-box">
+          <h3>4 Kanal Utama Diseminasi</h3>
+          <ul class="concept-list">
+            <li>
+              <span class="idx-badge">K1</span>
+              <div><strong>Media Sosial Visual:</strong> Efektif untuk kesadaran cepat &amp; jangkauan luas, namun usia informasi pendek dan rentan terpotong algoritma.</div>
+            </li>
+            <li>
+              <span class="idx-badge">K2</span>
+              <div><strong>Portal Web / LMS Sekolah:</strong> Dokumentasi mendalam, mudah dicari lewat mesin pencari, ideal untuk modul &amp; SOP permanen.</div>
+            </li>
+            <li>
+              <span class="idx-badge">K3</span>
+              <div><strong>Pesan Komunitas (WA/Email):</strong> Distribusi terarah ke kelompok khusus (orang tua siswa, pelanggan tetap) dengan syarat ukuran berkas ringan.</div>
+            </li>
+            <li>
+              <span class="idx-badge">K4</span>
+              <div><strong>Media Cetak + Kode QR:</strong> Jembatan fisik-digital pada poster bengkel, kemasan UMKM, atau etiket obat menuju video tutorial resmi.</div>
+            </li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- INTERAKTIF LAB 2 -->
+      <div class="lab-wrapper" aria-labelledby="lab2-title">
+        <div class="lab-header">
+          <div>
+            <span class="lab-tag">Laboratorium Interaktif 02</span>
+            <h3 id="lab2-title" style="margin-top: var(--space-xs);">Simulator Matriks Efektivitas Kanal Diseminasi</h3>
+          </div>
+          <span class="dossier-meta">Ubah parameter untuk membandingkan kecocokan kanal</span>
+        </div>
+
+        <div class="lab-grid">
+          <div class="form-stack">
+            <div class="field-group">
+              <label for="lab2-goal" class="field-label">1. Tujuan Utama Diseminasi</label>
+              <select id="lab2-goal" onchange="updateLab2()">
+                <option value="awareness">Kampanye Kesadaran Publik Cepat</option>
+                <option value="instruction">Panduan Prosedur / SOP Langkah Demi Langkah</option>
+                <option value="patient">Informasi Pendamping Layanan Fisik / Pasien</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="lab2-audience" class="field-label">2. Profil Audiens Utama</label>
+              <select id="lab2-audience" onchange="updateLab2()">
+                <option value="genz">Pelajar SMK &amp; Pemuda (Aktif di Ponsel)</option>
+                <option value="community">Komunitas Sekolah / Pelanggan Tetap</option>
+                <option value="general">Masyarakat Umum &amp; Lansia (Butuh Akses Mudah)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="lab2-bandwidth" class="field-label">3. Kondisi Jaringan Target (Skala Kompresi)</label>
+              <select id="lab2-bandwidth" onchange="updateLab2()">
+                <option value="low">Sinyal Terbatas / Hemat Kuota (Wajib Ringan &le; 2 MB)</option>
+                <option value="high">Koneksi Cepat / Wi-Fi Sekolah (Video HD Diizinkan)</option>
+              </select>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" onclick="completeLab2()">Simpan Strategi Diseminasi</button>
+            </div>
+          </div>
+
+          <div class="output-panel" aria-live="polite">
+            <span class="dossier-meta">Skor Kesesuaian Kanal (0&ndash;100 Poin)</span>
+            <div class="channel-chart">
+              <div class="channel-row">
+                <div class="channel-row-head">
+                  <span class="channel-name">Media Sosial Visual / Video Pendek</span>
+                  <span class="channel-score" id="val-ch-1">0 / 100</span>
+                </div>
+                <div class="bar-bg"><div class="bar-fill s1" id="bar-ch-1" style="width: 0%;"></div></div>
+              </div>
+              <div class="channel-row">
+                <div class="channel-row-head">
+                  <span class="channel-name">Portal Web / LMS Terstruktur</span>
+                  <span class="channel-score" id="val-ch-2">0 / 100</span>
+                </div>
+                <div class="bar-bg"><div class="bar-fill s2" id="bar-ch-2" style="width: 0%;"></div></div>
+              </div>
+              <div class="channel-row">
+                <div class="channel-row-head">
+                  <span class="channel-name">Pesan Komunitas (WA / Email)</span>
+                  <span class="channel-score" id="val-ch-3">0 / 100</span>
+                </div>
+                <div class="bar-bg"><div class="bar-fill s3" id="bar-ch-3" style="width: 0%;"></div></div>
+              </div>
+              <div class="channel-row">
+                <div class="channel-row-head">
+                  <span class="channel-name">Media Cetak Hibrida + Kode QR</span>
+                  <span class="channel-score" id="val-ch-4">0 / 100</span>
+                </div>
+                <div class="bar-bg"><div class="bar-fill s4" id="bar-ch-4" style="width: 0%;"></div></div>
+              </div>
+            </div>
+            <div id="lab2-recommendation" class="feedback-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SUB-BAB 3: ETIKA KONTEN DIGITAL
+    ========================================================= -->
+    <section id="sub-3" class="chapter-section" aria-labelledby="title-sub-3">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sub-Bab 03</span>
+          <span class="dossier-meta">Hak Cipta &bull; Anti-Hoaks &bull; Privasi &bull; Transparansi AI</span>
+        </div>
+        <span class="status-chip" id="status-lab-3">0 / 4 Kasus Terpecahkan</span>
+      </div>
+
+      <h2 id="title-sub-3">Etika Konten Digital dan Tanggung Jawab Penggunaan KA</h2>
+
+      <div class="split-narrative">
+        <div>
+          <p>
+            Kemudahan membuat gambar, teks, dan video—termasuk dengan bantuan Kecerdasan Artifisial (KA) generatif—membawa tanggung jawab hukum dan moral yang besar. Dalam Capaian Pembelajaran KKA Fase E ditegaskan bahwa <strong>manusia tetap memikul tanggung jawab etika dan hukum</strong> atas konten yang diproduksi serta disebarkan, bukan mesin atau aplikasinya.
+          </p>
+          <p>
+            Kesadaran etis (<em>Mindful</em>) mencegah siswa SMK terjebak dalam pelanggaran hak cipta, penyebaran informasi medis palsu, maupun kebocoran data pribadi orang lain saat menjalani Praktik Kerja Lapangan (PKL) di industri, kantor, atau fasilitas pelayanan kesehatan.
+          </p>
+        </div>
+
+        <aside class="aside-box">
+          <h3>4 Pilar Etika Kreator Digital</h3>
+          <ul class="concept-list">
+            <li>
+              <span class="idx-badge">E1</span>
+              <div><strong>Hargai Lisensi Karya:</strong> Pahami perbedaan <em>All Rights Reserved</em>, <em>CC BY</em> (wajib sebut sumber), dan <em>CC BY-NC</em> (dilarang untuk komersial).</div>
+            </li>
+            <li>
+              <span class="idx-badge">E2</span>
+              <div><strong>Verifikasi Sebelum Berbagi:</strong> Cek sumber resmi (mis. Kemenkes/BPOM) sebelum menyebarkan klaim kesehatan atau berita viral.</div>
+            </li>
+            <li>
+              <span class="idx-badge">E3</span>
+              <div><strong>Lindungi Data Pribadi:</strong> Samarkan nama lengkap, alamat, wajah, dan rekam medis pasien/klien sebelum memotret konten dokumentasi.</div>
+            </li>
+            <li>
+              <span class="idx-badge">E4</span>
+              <div><strong>Transparansi Konten KA:</strong> Cantumkan keterangan jika visual dihasilkan oleh AI, dan selalu audit fakta agar bebas dari halusinasi model AI.</div>
+            </li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- INTERAKTIF LAB 3 -->
+      <div class="lab-wrapper" aria-labelledby="lab3-title">
+        <div class="lab-header">
+          <div>
+            <span class="lab-tag">Laboratorium Interaktif 03</span>
+            <h3 id="lab3-title" style="margin-top: var(--space-xs);">Sidang Dilema Etika Kreator SMK</h3>
+          </div>
+          <span class="dossier-meta" id="lab3-score-meta">Skor Etika: 0 / 4</span>
+        </div>
+
+        <div class="case-tabs" role="tablist" aria-label="Daftar Kasus Etika">
+          <button type="button" class="btn btn-secondary active-choice" id="case-tab-0" onclick="selectEthicsCase(0)">Kasus 1: Foto PKL</button>
+          <button type="button" class="btn btn-secondary" id="case-tab-1" onclick="selectEthicsCase(1)">Kasus 2: Lisensi Aset</button>
+          <button type="button" class="btn btn-secondary" id="case-tab-2" onclick="selectEthicsCase(2)">Kasus 3: Konten AI Kesehatan</button>
+          <button type="button" class="btn btn-secondary" id="case-tab-3" onclick="selectEthicsCase(3)">Kasus 4: Info Obat Viral</button>
+        </div>
+
+        <div class="case-scenario-box">
+          <span class="dossier-meta" id="case-category">Privasi &amp; Data Pribadi</span>
+          <h3 id="case-title" style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);"></h3>
+          <p id="case-story"></p>
+        </div>
+
+        <div class="field-group" style="margin-bottom: var(--space-md);">
+          <span class="field-label">Tentukan Keputusan Etis Anda:</span>
+          <div class="case-decision-grid" id="case-options"></div>
+        </div>
+
+        <div id="case-feedback" class="feedback-box" aria-live="polite">
+          Pilih salah satu tindakan di atas untuk menguji ketepatan etika dan dampaknya.
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SUB-BAB 4: PENGGUNAAN LABEL DALAM ETIKET OBAT
+    ========================================================= -->
+    <section id="sub-4" class="chapter-section" aria-labelledby="title-sub-4">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sub-Bab 04 &bull; Studi Kasus Vokasi</span>
+          <span class="dossier-meta">Desain Informasi &bull; Etiket Putih vs Biru &bull; Keselamatan Pasien</span>
+        </div>
+        <span class="status-chip" id="status-lab-4">Belum diaudit</span>
+      </div>
+
+      <h2 id="title-sub-4">Penggunaan Label dalam Etiket Obat: Literasi Digital yang Menyelamatkan Nyawa</h2>
+
+      <div class="split-narrative">
+        <div>
+          <p>
+            Mengapa materi <strong>penggunaan label dalam etiket obat</strong> dipelajari dalam Bab Literasi Digital? Karena etiket obat adalah wujud paling kritis dari <strong>produksi dan diseminasi konten teks-visual terstruktur</strong>. Di apotek, puskesmas, maupun rumah sakit modern, etiket tidak lagi ditulis tangan secara terburu-buru, melainkan dicetak dan dirancang melalui sistem informasi digital.
+          </p>
+          <p>
+            Satu kesalahan kecil dalam produksi konten etiket—seperti salah memilih warna latar label, singkatan aturan pakai yang ambigu, ukuran huruf terlalu kecil, atau hilangnya peringatan <em>"Obat Luar"</em>—dapat menyebabkan obat oles terminum oleh pasien. Di sinilah pendekatan <em>Meaningful Learning</em> terasa nyata: keahlian menata hierarki teks, kode warna kontras, dan penyematan kode QR panduan digital secara langsung menjaga keselamatan pasien (<em>patient safety</em>).
+          </p>
+        </div>
+
+        <aside class="aside-box">
+          <h3>6 Komponen Wajib Konten Etiket Digital</h3>
+          <ul class="concept-list">
+            <li>
+              <span class="idx-badge">01</span>
+              <div><strong>Identitas Fasilitas Kesehatan:</strong> Nama apotek/klinik, alamat, telepon, dan nama apoteker penanggung jawab.</div>
+            </li>
+            <li>
+              <span class="idx-badge">02</span>
+              <div><strong>Nomor Resep &amp; Tanggal:</strong> Kode pelacakan digital dan tanggal penyerahan obat.</div>
+            </li>
+            <li>
+              <span class="idx-badge">03</span>
+              <div><strong>Identitas Pasien:</strong> Nama lengkap dan usia (mencegah tertukar dalam satu keluarga).</div>
+            </li>
+            <li>
+              <span class="idx-badge">04</span>
+              <div><strong>Nama Obat, Kekuatan &amp; Jumlah:</strong> Misal <em>Parasetamol 500 mg (10 tablet)</em>.</div>
+            </li>
+            <li>
+              <span class="idx-badge">05</span>
+              <div><strong>Aturan Pakai Jelas:</strong> Frekuensi, takaran sendok/tablet, serta waktu makan (sebelum/sesudah makan).</div>
+            </li>
+            <li>
+              <span class="idx-badge">06</span>
+              <div><strong>Peringatan &amp; Batas Pakai:</strong> Label tambahan seperti <em>"Habiskan"</em>, <em>"Kocok dahulu"</em>, atau <em>"OBAT LUAR"</em>.</div>
+            </li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- Perbandingan Visual Etiket Putih vs Biru -->
+      <div class="label-compare-grid" aria-label="Perbandingan Kode Warna Etiket Obat">
+        <article class="label-type-card white-card">
+          <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+            <span class="dossier-meta">Kode Label 01</span>
+            <span class="idx-badge">Rute Oral / Dalam</span>
+          </div>
+          <h3>Etiket Putih (Obat Dalam)</h3>
+          <p style="margin-top: var(--space-sm);">
+            Digunakan khusus untuk sediaan obat yang masuk melalui saluran pencernaan (diminum/ditelan), seperti <strong>tablet, kapsul, kaplet, puyer, dan sirup</strong>. Tinta hitam pekat di atas latar putih memastikan kontras tinggi bagi pasien dengan gangguan penglihatan.
+          </p>
+        </article>
+
+        <article class="label-type-card blue-card">
+          <div class="dossier-bar" style="border-bottom-color: var(--etiket-blue-border); margin-bottom: var(--space-sm);">
+            <span class="dossier-meta" style="color: var(--etiket-blue-ink);">Kode Label 02</span>
+            <span class="idx-badge">Rute Topikal / Luar</span>
+          </div>
+          <h3 style="color: var(--etiket-blue-ink);">Etiket Biru (Obat Luar)</h3>
+          <p style="margin-top: var(--space-sm);">
+            Digunakan untuk obat yang <strong>tidak boleh ditelan</strong>: <strong>salep, krim, obat tetes mata/telinga, obat kumur, inhaler, maupun supositoria</strong>. Wajib mencantumkan tulisan tegas <strong>&ldquo;OBAT LUAR&rdquo;</strong> sebagai penanda visual pengaman.
+          </p>
+        </article>
+      </div>
+
+      <!-- INTERAKTIF LAB 4 -->
+      <div class="lab-wrapper" aria-labelledby="lab4-title">
+        <div class="lab-header">
+          <div>
+            <span class="lab-tag">Laboratorium Interaktif 04</span>
+            <h3 id="lab4-title" style="margin-top: var(--space-xs);">Studio Perancang &amp; Auditor Etiket Obat Digital</h3>
+          </div>
+          <span class="dossier-meta">Praktik Literasi Digital Vokasi</span>
+        </div>
+
+        <div class="etiket-mode-switch" role="group" aria-label="Pilih Mode Lab Etiket">
+          <button type="button" class="btn btn-secondary active-choice" id="mode-builder-btn" onclick="switchEtiketMode('builder')">Mode 1: Rancang Etiket Digital</button>
+          <button type="button" class="btn btn-secondary" id="mode-audit-btn" onclick="switchEtiketMode('audit')">Mode 2: Tantangan Audit Cacat Label</button>
+        </div>
+
+        <!-- MODE 1: BUILDER -->
+        <div id="etiket-mode-builder" class="lab-grid">
+          <div class="form-stack">
+            <div class="field-group">
+              <label for="et-preset" class="field-label">Muat Kasus Cepat (Preset Obat)</label>
+              <select id="et-preset" onchange="applyEtiketPreset()">
+                <option value="custom">-- Pilih Skenario atau Isi Manual --</option>
+                <option value="amox">Sirup Antibiotik (Amoxicillin 125 mg/5 ml)</option>
+                <option value="salep">Salep Kulit (Hidrokortison 2,5%)</option>
+                <option value="tetes">Obat Tetes Mata Steril</option>
+              </select>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="et-route" class="field-label">Jenis &amp; Warna Etiket</label>
+                <select id="et-route" onchange="renderEtiketPreview()">
+                  <option value="dalam">Etiket Putih (Obat Dalam)</option>
+                  <option value="luar">Etiket Biru (Obat Luar)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="et-patient" class="field-label">Nama &amp; Usia Pasien</label>
+                <input type="text" id="et-patient" value="An. Raka Pratama (8 Thn)" oninput="renderEtiketPreview()">
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="et-drug" class="field-label">Nama Obat &amp; Kekuatan</label>
+                <input type="text" id="et-drug" value="Amoxicillin Sirup 125 mg/5 ml" oninput="renderEtiketPreview()">
+              </div>
+              <div class="field-group">
+                <label for="et-form-type" class="field-label">Bentuk Sediaan (untuk Validasi)</label>
+                <select id="et-form-type" onchange="renderEtiketPreview()">
+                  <option value="sirup">Sirup / Tablet / Kapsul (Ditelan)</option>
+                  <option value="salep">Salep / Krim (Dioles)</option>
+                  <option value="tetes">Tetes Mata / Telinga</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="et-dosage" class="field-label">Aturan Pakai Utama (Hierarki Terbesar)</label>
+              <input type="text" id="et-dosage" value="3 x Sehari 1 Sendok Takar (5 ml)" oninput="renderEtiketPreview()">
+              <span class="field-hint">Hindari kalimat samar seperti &ldquo;sesuai aturan&rdquo;; tuliskan takaran eksak.</span>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="et-timing" class="field-label">Waktu &amp; Cara Pemberian</label>
+                <input type="text" id="et-timing" value="Sesudah makan — Kocok dahulu" oninput="renderEtiketPreview()">
+              </div>
+              <div class="field-group">
+                <label for="et-warning" class="field-label">Peringatan Tambahan</label>
+                <select id="et-warning" onchange="renderEtiketPreview()">
+                  <option value="Habiskan sesuai anjuran (Antibiotik)">Habiskan sesuai anjuran (Antibiotik)</option>
+                  <option value="OBAT LUAR — Jangan ditelan">OBAT LUAR — Jangan ditelan</option>
+                  <option value="Gunakan hanya untuk mata yang sakit">Gunakan hanya untuk mata yang sakit</option>
+                  <option value="Simpan di tempat sejuk dan kering">Simpan di tempat sejuk dan kering</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="check-item">
+              <input type="checkbox" id="et-qr" checked onchange="renderEtiketPreview()">
+              <span>Sertakan Kode QR Diseminasi Digital (Panduan Video Pakai Tanpa Data Pasien)</span>
+            </label>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" onclick="auditEtiketDesign()">Validasi Kelayakan Etiket</button>
+            </div>
+          </div>
+
+          <div class="form-stack">
+            <span class="dossier-meta">Pratinjau Cetak Etiket Digital (Real-Time)</span>
+            <div class="etiket-preview-card" id="etiket-card">
+              <div class="etiket-head">
+                <div>
+                  <div class="etiket-clinic-name">APOTEK PENDIDIKAN SMK SEHAT</div>
+                  <div class="etiket-clinic-sub">Jl. Vokasi Digital No. 10 &bull; Apt. Sari, S.Farm.</div>
+                </div>
+                <div class="etiket-clinic-sub" style="text-align: right;">
+                  No. R/: 042/X/2026<br>
+                  Tgl: 27-12-2026
+                </div>
+              </div>
+
+              <div class="etiket-outer-banner" id="et-outer-banner" style="display: none;">
+                OBAT LUAR &mdash; TIDAK UNTUK DITELAN
+              </div>
+
+              <div class="etiket-body">
+                <div class="etiket-meta-row">
+                  <span class="etiket-patient" id="pv-patient">An. Raka Pratama (8 Thn)</span>
+                  <span id="pv-drug">Amoxicillin Sirup 125 mg/5 ml</span>
+                </div>
+
+                <div class="etiket-dosage-box">
+                  <div class="etiket-dosage-main" id="pv-dosage">3 x Sehari 1 Sendok Takar (5 ml)</div>
+                  <div class="etiket-dosage-sub" id="pv-timing">Sesudah makan — Kocok dahulu</div>
+                </div>
+
+                <div class="etiket-footer">
+                  <div>
+                    <strong style="font-size: 0.875rem;" id="pv-warning">Habiskan sesuai anjuran (Antibiotik)</strong><br>
+                    <span style="font-family: var(--font-label); font-size: 0.75rem;">ED / BUD: 7 Hari Setelah Dilarutkan</span>
+                  </div>
+                  <div class="etiket-qr-box" id="pv-qr-wrap">
+                    <svg width="48" height="48" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="etiket-qr-svg">
+                      <rect x="2" y="2" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"/>
+                      <rect x="5" y="5" width="4" height="4" fill="currentColor"/>
+                      <rect x="24" y="2" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"/>
+                      <rect x="27" y="5" width="4" height="4" fill="currentColor"/>
+                      <rect x="2" y="24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"/>
+                      <rect x="5" y="27" width="4" height="4" fill="currentColor"/>
+                      <rect x="15" y="4" width="3" height="3" fill="currentColor"/>
+                      <rect x="19" y="8" width="3" height="3" fill="currentColor"/>
+                      <rect x="15" y="14" width="6" height="6" fill="currentColor"/>
+                      <rect x="4" y="15" width="4" height="3" fill="currentColor"/>
+                      <rect x="24" y="16" width="4" height="4" fill="currentColor"/>
+                      <rect x="16" y="24" width="4" height="4" fill="currentColor"/>
+                      <rect x="24" y="25" width="8" height="3" fill="currentColor"/>
+                      <rect x="28" y="30" width="4" height="4" fill="currentColor"/>
+                    </svg>
+                    <span>Pindai Info<br>Cara Pakai</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="et-validation-box" class="feedback-box" aria-live="polite">
+              Atur parameter di sebelah kiri lalu klik <strong>Validasi Kelayakan Etiket</strong> untuk mengecek kesesuaian rute, kejelasan konten, dan etika privasi.
+            </div>
+          </div>
+        </div>
+
+        <!-- MODE 2: AUDIT CACAT LABEL -->
+        <div id="etiket-mode-audit" style="display: none;">
+          <div class="lab-grid">
+            <div class="form-stack">
+              <div class="feedback-box warn">
+                <strong>Misi Detektif Konten Medis:</strong> Perhatikan rancangan etiket obat tetes telinga bermasalah di sebelah kanan. Klik <strong>3 elemen yang melanggar standar literasi digital &amp; kefarmasian</strong>!
+              </div>
+              <div class="kpi-strip">
+                <div class="kpi-tile">
+                  <span class="kpi-label">Temuan Benar</span>
+                  <span class="kpi-val" id="audit-found-count">0 / 3</span>
+                </div>
+                <div class="kpi-tile">
+                  <span class="kpi-label">Status Audit</span>
+                  <span class="kpi-val" id="audit-status-text">Berjalan</span>
+                </div>
+              </div>
+              <div id="audit-feedback" class="feedback-box" aria-live="polite">
+                Klik bagian pada kartu etiket yang menurut Anda salah atau berisiko membingungkan pasien.
+              </div>
+            </div>
+
+            <div class="etiket-preview-card" style="padding: var(--space-md); display: grid; gap: var(--space-sm);">
+              <span class="dossier-meta">Etiket Bermasalah: Sediaan Obat Tetes Telinga</span>
+              <button type="button" class="hotspot-btn" id="hs-color" onclick="checkHotspot('hs-color', true, 'Tepat! Obat tetes telinga adalah OBAT LUAR, wajib menggunakan Etiket BIRU beserta tulisan OBAT LUAR—bukan etiket putih.')">
+                <strong>Warna Latar &amp; Header:</strong> Etiket Putih (Standar Obat Minum)
+              </button>
+              <button type="button" class="hotspot-btn" id="hs-clinic" onclick="checkHotspot('hs-clinic', false, 'Identitas apotek dan nomor resep ini sudah lengkap serta jelas.')">
+                <strong>Identitas Apotek:</strong> Apotek Karya Husada &bull; No. R/ 118/XII/2026
+              </button>
+              <button type="button" class="hotspot-btn" id="hs-patient" onclick="checkHotspot('hs-patient', true, 'Benar! Nama pasien tidak dicantumkan. Tanpa identitas pasien yang jelas, obat berisiko tertukar di rumah.')">
+                <strong>Identitas Pasien:</strong> [Pasien Umum &mdash; Tanpa Nama]
+              </button>
+              <button type="button" class="hotspot-btn" id="hs-dosage" onclick="checkHotspot('hs-dosage', true, 'Tepat sekali! Instruksi &ldquo;2 x 1&rdquo; tanpa menyebutkan &ldquo;tetes&rdquo; dan &ldquo;pada telinga yang sakit&rdquo; sangat ambigu dan berisiko salah pakai.')">
+                <strong>Aturan Pakai:</strong> &ldquo;2 x 1 sehari (Gunakan secukupnya)&rdquo;
+              </button>
+              <button type="button" class="hotspot-btn" id="hs-date" onclick="checkHotspot('hs-date', false, 'Tanggal penyerahan obat sudah dicantumkan dengan format yang jelas.')">
+                <strong>Tanggal Penyerahan:</strong> 27 Desember 2026
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         REFLEKSI PEMBELAJARAN MENDALAM & EKSPOR
+    ========================================================= -->
+    <section id="refleksi" class="chapter-section" aria-labelledby="title-refleksi">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Refleksi Akhir</span>
+          <span class="dossier-meta">Sintesis Mindful &bull; Meaningful &bull; Joyful</span>
+        </div>
+        <span class="dossier-meta">Tersimpan Otomatis</span>
+      </div>
+
+      <h2 id="title-refleksi">Jurnal Refleksi Siswa SMK</h2>
+      <p>
+        Tuliskan pemahaman pribadi Anda setelah mencoba keempat laboratorium di atas. Catatan ini membantu menguatkan koneksi antara keterampilan multimedia digital dan tanggung jawab profesi di bidang keahlian Anda.
+      </p>
+
+      <div class="lab-wrapper">
+        <div class="form-stack">
+          <div class="field-group">
+            <label for="ref-name" class="field-label">Nama Siswa &amp; Kompetensi Keahlian (Jurusan SMK)</label>
+            <input type="text" id="ref-name" placeholder="Contoh: Nadia Putri — X Farmasi Industri / X RPL">
+          </div>
+          <div class="field-group">
+            <label for="ref-mindful" class="field-label">1. Refleksi Mindful: Hal apa yang paling perlu diwaspadai sebelum memproduksi atau menyebarkan konten?</label>
+            <textarea id="ref-mindful" placeholder="Tuliskan kesadaran baru yang Anda peroleh…"></textarea>
+          </div>
+          <div class="field-group">
+            <label for="ref-meaningful" class="field-label">2. Refleksi Meaningful: Bagaimana prinsip kejelasan label etiket obat diterapkan di bidang keahlian SMK Anda?</label>
+            <textarea id="ref-meaningful" placeholder="Hubungkan desain informasi yang akurat dengan jurusan Anda…"></textarea>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="saveReflection()">Simpan Refleksi Belajar</button>
+            <button type="button" class="btn btn-secondary" onclick="exportLearningNotes()">Unduh Ringkasan Belajar (.txt)</button>
+            <button type="button" class="btn btn-secondary" id="reset-progress-btn" onclick="handleResetProgress(this)">Reset Progres</button>
+          </div>
+
+          <div id="reflection-status" class="feedback-box" style="display: none;" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER SUMBER -->
+    <footer class="site-footer">
+      <div>
+        <strong>Rujukan Kurikulum &amp; Materi:</strong> Disusun mengacu pada Permendikdasmen Nomor 13 Tahun 2025 tentang struktur mata pelajaran pilihan Koding dan Kecerdasan Artifisial, Keputusan Kepala BSKAP Nomor 46 Tahun 2025 tentang Capaian Pembelajaran Fase E (Elemen 3.2 Literasi Digital), Portal Koding dan KA Kemendikdasmen, Modul Ajar Ruang GTK Kemendikdasmen, serta prinsip Pembelajaran Mendalam (<em>Mindful, Meaningful, Joyful Learning</em>).
+      </div>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const appState = {
+      labsDone: {
+        lab1: false,
+        lab2: false,
+        lab3: false,
+        lab4: false
+      },
+      lab1: {
+        scenario: `farmasi`,
+        format: `poster`,
+        checks: [false, false, false, false]
+      },
+      lab2: {
+        goal: `awareness`,
+        audience: `genz`,
+        bandwidth: `low`
+      },
+      lab3: {
+        currentCase: 0,
+        answers: [null, null, null, null]
+      },
+      lab4: {
+        mode: `builder`,
+        auditFound: []
+      },
+      reflection: {
+        name: ``,
+        mindful: ``,
+        meaningful: ``
+      }
+    };
+
+    const ethicsCases = [
+      {
+        category: `Privasi & Perlindungan Data Pribadi`,
+        title: `Konten Video PKL di Ruang Pelayanan Apotek`,
+        story: `Saat menjalani PKL di apotek, kamu membuat video pendek keseharian tugasmu untuk diunggah ke media sosial. Di latar belakang video, terlihat jelas layar komputer berisi data resep dan nama lengkap pasien yang sedang mengantre.`,
+        options: [
+          {
+            label: `Unggah langsung karena suasananya terlihat nyata dan estetik`,
+            correct: false,
+            feedback: `Keliru. Menampilkan data resep, nama, atau identitas pasien tanpa persetujuan melanggar etika profesi dan prinsip perlindungan data pribadi.`
+          },
+          {
+            label: `Buramkan layar komputer serta wajah pasien, atau rekam ulang di area tanpa data sensitif`,
+            correct: true,
+            feedback: `Tepat! Kreator SMK yang sadar etika menjaga kerahasiaan data pasien/klien sebelum melakukan diseminasi konten publik.`
+          },
+          {
+            label: `Tetap unggah tetapi matikan kolom komentar agar tidak ada yang menegur`,
+            correct: false,
+            feedback: `Belum tepat. Mematikan komentar tidak menghapus risiko kebocoran privasi pasien yang sudah telanjur tersebar secara digital.`
+          }
+        ]
+      },
+      {
+        category: `Hak Cipta & Lisensi Karya Digital`,
+        title: `Menggunakan Ikon Berlisensi CC BY-NC untuk Katalog Jualan`,
+        story: `Kamu sedang mendesain katalog promo produk minuman herbal unit produksi sekolah yang akan dijual ke masyarakat umum. Kamu menemukan paket ilustrasi vektor keren di internet dengan keterangan lisensi Creative Commons Attribution-NonCommercial (CC BY-NC).`,
+        options: [
+          {
+            label: `Langsung pakai untuk katalog penjualan karena gratis diunduh dari internet`,
+            correct: false,
+            feedback: `Salah. Gratis diunduh bukan berarti bebas dipakai berjualan. Kode NC (Non-Commercial) melarang penggunaan karya untuk tujuan komersial atau promosi penjualan.`
+          },
+          {
+            label: `Cari aset berlisensi CC0 / Public Domain, gambar sendiri, atau minta izin komersial ke pembuatnya`,
+            correct: true,
+            feedback: `Sangat tepat! Untuk keperluan komersial/jualan, gunakan aset Domain Publik (CC0), lisensi komersial resmi, atau karya orisinal buatan sendiri.`
+          },
+          {
+            label: `Ubah warnanya sedikit agar terlihat berbeda lalu masukkan ke katalog`,
+            correct: false,
+            feedback: `Keliru. Mengubah warna tanpa hak izin komersial tetap tergolong pelanggaran hak cipta atas karya turunan.`
+          }
+        ]
+      },
+      {
+        category: `Transparansi Kecerdasan Artifisial (KA)`,
+        title: `Poster Ilustrasi Anatomi dan Obat Buatan AI Generatif`,
+        story: `Untuk tugas kampanye kesehatan sekolah, kamu meminta aplikasi KA generatif menggambar diagram tubuh manusia dan menuliskan teks dosis obat secara otomatis. Hasil gambarnya indah, namun beberapa tulisan teks terlihat aneh dan angka dosisnya tidak sesuai buku pedoman.`,
+        options: [
+          {
+            label: `Sunting teks dan angka dosis berdasarkan referensi medis terpercaya, lalu beri keterangan bahwa ilustrasi dibantu AI`,
+            correct: true,
+            feedback: `Benar! Manusia tetap memegang tanggung jawab verifikasi fakta atas output AI sekaligus bersikap transparan kepada audiens.`
+          },
+          {
+            label: `Langsung sebar karena AI modern pasti jauh lebih pintar dari buku teks`,
+            correct: false,
+            feedback: `Berbahaya! AI generatif dapat mengalami halusinasi teks dan kesalahan fakta medis yang bisa menyesatkan pembaca.`
+          },
+          {
+            label: `Hapus sumber referensi agar dikira seluruhnya karya ilmiah asli`,
+            correct: false,
+            feedback: `Tidak etis. Menyembunyikan penggunaan alat bantu AI sambil menyertakan informasi yang belum teruji merusak integritas akademik.`
+          }
+        ]
+      },
+      {
+        category: `Verifikasi Fakta & Anti-Misinformasi`,
+        title: `Pesan Berantai Klaim Obat Mujarab Tanpa Izin Edar`,
+        story: `Di grup warga lingkungan rumah beredar pesan video pendek yang mengeklaim satu ramuan instan dapat menyembuhkan semua penyakit kronis dalam 24 jam tanpa perlu obat dokter. Temanmu memintamu mendesain ulang pesan tersebut agar lebih menarik untuk disebarkan ulang.`,
+        options: [
+          {
+            label: `Desainkan ulang karena banyak orang menyukai tips pengobatan cepat`,
+            correct: false,
+            feedback: `Berbahaya. Mempercantik kemasan visual hoaks justru mempercepat penyebaran misinformasi kesehatan yang merugikan masyarakat.`
+          },
+          {
+            label: `Tolak mendesain ulang, periksa kebenarannya melalui kanal resmi BPOM/Kemenkes, dan bantu edukasi warga secara santun`,
+            correct: true,
+            feedback: `Tepat! Literasi digital yang bermakna menjadikan siswa SMK sebagai penyaring informasi, bukan pengeras suara bagi hoaks.`
+          },
+          {
+            label: `Desainkan saja asal menambahkan tulisan kecil "katanya" di pojok gambar`,
+            correct: false,
+            feedback: `Tidak bertanggung jawab. Menambahkan kata "katanya" tidak membebaskan kreator dari tanggung jawab moral atas penyebaran klaim palsu.`
+          }
+        ]
+      }
+    ];
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore sandbox error if shim not mounted
+      }
+    }
+
+    function refreshProgressUI() {
+      const doneMap = appState.labsDone;
+      const count = [doneMap.lab1, doneMap.lab2, doneMap.lab3, doneMap.lab4].filter(Boolean).length;
+      const pct = (count / 4) * 100;
+
+      const textEl = document.getElementById(`progress-text`);
+      const fillEl = document.getElementById(`progress-fill`);
+      const wrapEl = document.getElementById(`progress-bar-wrap`);
+      if (textEl) textEl.textContent = `${count} / 4 Selesai`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (wrapEl) wrapEl.setAttribute(`aria-valuenow`, String(count));
+
+      const s1 = document.getElementById(`status-lab-1`);
+      if (s1) {
+        s1.textContent = doneMap.lab1 ? `Rancangan Terkunci` : `Belum diuji`;
+        s1.classList.toggle(`done`, doneMap.lab1);
+      }
+      const s2 = document.getElementById(`status-lab-2`);
+      if (s2) {
+        s2.textContent = doneMap.lab2 ? `Strategi Tersimpan` : `Belum diuji`;
+        s2.classList.toggle(`done`, doneMap.lab2);
+      }
+      const s3 = document.getElementById(`status-lab-3`);
+      const solvedCount = appState.lab3.answers.filter((a) => a !== null && a.correct).length;
+      if (s3) {
+        s3.textContent = `${solvedCount} / 4 Kasus Terpecahkan`;
+        s3.classList.toggle(`done`, doneMap.lab3);
+      }
+      const s4 = document.getElementById(`status-lab-4`);
+      if (s4) {
+        s4.textContent = doneMap.lab4 ? `Etiket Tervalidasi` : `Belum diaudit`;
+        s4.classList.toggle(`done`, doneMap.lab4);
+      }
+    }
+
+    // =========================================================
+    // LAB 1: PRODUKSI KONTEN DIGITAL
+    // =========================================================
+    function updateLab1() {
+      const scenEl = document.getElementById(`lab1-scenario`);
+      const fmtEl = document.getElementById(`lab1-format`);
+      const chkIds = [`lab1-chk-brief`, `lab1-chk-asset`, `lab1-chk-access`, `lab1-chk-qc`];
+      if (!scenEl || !fmtEl) return;
+
+      const scenario = scenEl.value;
+      const format = fmtEl.value;
+      const checks = chkIds.map((id) => {
+        const el = document.getElementById(id);
+        return el ? el.checked : false;
+      });
+
+      appState.lab1 = { scenario: scenario, format: format, checks: checks };
+
+      const specMap = {
+        poster: { res: `1080 × 1350`, ext: `PNG / PDF` },
+        reel: { res: `1080 × 1920`, ext: `MP4 (H.264)` },
+        landscape: { res: `1920 × 1080`, ext: `MP4 / HTML5` }
+      };
+      const spec = specMap[format] || specMap.poster;
+      const checkedCount = checks.filter(Boolean).length;
+      const score = checkedCount * 25;
+
+      const resEl = document.getElementById(`lab1-res`);
+      const extEl = document.getElementById(`lab1-ext`);
+      const scoreEl = document.getElementById(`lab1-score`);
+      const advEl = document.getElementById(`lab1-advice`);
+
+      if (resEl) resEl.textContent = spec.res;
+      if (extEl) extEl.textContent = spec.ext;
+      if (scoreEl) scoreEl.textContent = `${score}%`;
+
+      let scenarioTip = ``;
+      if (scenario === `farmasi`) {
+        scenarioTip = `Pastikan informasi dosis & peringatan "Habiskan" ditulis paling besar dan diverifikasi apoteker/guru produktif.`;
+      } else if (scenario === `teknik`) {
+        scenarioTip = `Sorot penggunaan Alat Pelindung Diri (APD) dengan kontras tinggi dan alur langkah kerja bernomor.`;
+      } else {
+        scenarioTip = `Sertakan harga, komposisi produk, dan kontak pemesanan resmi dengan foto produk orisinal tanpa watermark.`;
+      }
+
+      if (advEl) {
+        if (score >= 75) {
+          advEl.className = `feedback-box ok`;
+          advEl.textContent = `Siap Produksi (${score}%): Spesifikasi ${spec.res} px (${spec.ext}) sudah selaras. Catatan kunci: ${scenarioTip}`;
+        } else {
+          advEl.className = `feedback-box warn`;
+          advEl.textContent = `Belum Siap (${score}%): Lengkapi minimal 3 langkah pra-produksi sebelum membuka aplikasi desain. ${scenarioTip}`;
+        }
+      }
+      persistState();
+    }
+
+    function completeLab1() {
+      const checkedCount = appState.lab1.checks.filter(Boolean).length;
+      const advEl = document.getElementById(`lab1-advice`);
+      if (checkedCount < 3) {
+        if (advEl) {
+          advEl.className = `feedback-box err`;
+          advEl.textContent = `Gagal mengunci rancangan: Centang minimal 3 dari 4 daftar periksa pra-produksi terlebih dahulu agar produksi berlangsung mindful dan aman.`;
+        }
+        return;
+      }
+      appState.labsDone.lab1 = true;
+      refreshProgressUI();
+      if (advEl) {
+        advEl.className = `feedback-box ok`;
+        advEl.textContent = `Rancangan produksi terkunci! Anda telah memahami keterkaitan brief, lisensi aset, aksesibilitas, dan rasio ekspor.`;
+      }
+      persistState();
+    }
+
+    // =========================================================
+    // LAB 2: DISEMINASI KONTEN DIGITAL
+    // =========================================================
+    function updateLab2() {
+      const goalEl = document.getElementById(`lab2-goal`);
+      const audEl = document.getElementById(`lab2-audience`);
+      const bwEl = document.getElementById(`lab2-bandwidth`);
+      if (!goalEl || !audEl || !bwEl) return;
+
+      const goal = goalEl.value;
+      const audience = audEl.value;
+      const bandwidth = bwEl.value;
+      appState.lab2 = { goal: goal, audience: audience, bandwidth: bandwidth };
+
+      let sSosmed = 60;
+      let sWeb = 60;
+      let sWa = 60;
+      let sQr = 55;
+
+      if (goal === `awareness`) {
+        sSosmed += 25; sWeb -= 5; sWa += 5; sQr -= 10;
+      } else if (goal === `instruction`) {
+        sSosmed -= 10; sWeb += 30; sWa += 10; sQr += 20;
+      } else if (goal === `patient`) {
+        sSosmed -= 15; sWeb += 15; sWa += 15; sQr += 38;
+      }
+
+      if (audience === `genz`) {
+        sSosmed += 12; sWeb += 5; sQr += 4;
+      } else if (audience === `community`) {
+        sWa += 22; sWeb += 10; sSosmed -= 5;
+      } else if (audience === `general`) {
+        sQr += 12; sWa += 10; sSosmed -= 8;
+      }
+
+      if (bandwidth === `low`) {
+        sSosmed -= 18; sWeb += 5; sWa += 10; sQr += 5;
+      } else {
+        sSosmed += 10; sWeb += 10;
+      }
+
+      const clampScore = (n) => Math.max(15, Math.min(98, n));
+      const scores = [
+        { name: `Media Sosial Visual / Video Pendek`, val: clampScore(sSosmed) },
+        { name: `Portal Web / LMS Terstruktur`, val: clampScore(sWeb) },
+        { name: `Pesan Komunitas (WA / Email)`, val: clampScore(sWa) },
+        { name: `Media Cetak Hibrida + Kode QR`, val: clampScore(sQr) }
+      ];
+
+      scores.forEach((item, idx) => {
+        const valEl = document.getElementById(`val-ch-${idx + 1}`);
+        const barEl = document.getElementById(`bar-ch-${idx + 1}`);
+        if (valEl) valEl.textContent = `${item.val} / 100`;
+        if (barEl) barEl.style.width = `${item.val}%`;
+      });
+
+      const best = scores.reduce((prev, curr) => (curr.val > prev.val ? curr : prev), scores[0]);
+      const recEl = document.getElementById(`lab2-recommendation`);
+      if (recEl) {
+        const bwNote = bandwidth === `low`
+          ? `Kompres gambar ke format WebP/JPEG di bawah 500 KB dan gunakan teks ringkas agar tetap terbuka di jaringan lambat.`
+          : `Anda dapat menyertakan video HD dengan takarir serta tautan materi pelengkap.`;
+        recEl.className = `feedback-box ok`;
+        recEl.textContent = `Kanal paling optimal: ${best.name} (${best.val}/100). Strategi inklusif: ${bwNote}`;
+      }
+      persistState();
+    }
+
+    function completeLab2() {
+      appState.labsDone.lab2 = true;
+      refreshProgressUI();
+      const recEl = document.getElementById(`lab2-recommendation`);
+      if (recEl) {
+        recEl.className = `feedback-box ok`;
+        recEl.textContent = `Strategi diseminasi tersimpan! Ingat selalu mengevaluasi efektivitas berdasarkan interaksi bermakna dan keterpahaman audiens.`;
+      }
+      persistState();
+    }
+
+    // =========================================================
+    // LAB 3: ETIKA KONTEN DIGITAL
+    // =========================================================
+    function selectEthicsCase(idx) {
+      appState.lab3.currentCase = idx;
+      for (let i = 0; i < 4; i++) {
+        const tab = document.getElementById(`case-tab-${i}`);
+        if (tab) tab.classList.toggle(`active-choice`, i === idx);
+      }
+
+      const item = ethicsCases[idx];
+      if (!item) return;
+
+      const catEl = document.getElementById(`case-category`);
+      const titleEl = document.getElementById(`case-title`);
+      const storyEl = document.getElementById(`case-story`);
+      const optsEl = document.getElementById(`case-options`);
+      const fbEl = document.getElementById(`case-feedback`);
+
+      if (catEl) catEl.textContent = item.category;
+      if (titleEl) titleEl.textContent = item.title;
+      if (storyEl) storyEl.textContent = item.story;
+
+      const saved = appState.lab3.answers[idx];
+      if (optsEl) {
+        optsEl.innerHTML = item.options.map((opt, optIdx) => {
+          const isSelected = saved && saved.optIdx === optIdx ? `selected` : ``;
+          return `<button type="button" class="decision-btn ${isSelected}" onclick="answerEthicsCase(${idx}, ${optIdx})">${opt.label}</button>`;
+        }).join(``);
+      }
+
+      if (fbEl) {
+        if (saved) {
+          const chosen = item.options[saved.optIdx];
+          fbEl.className = chosen.correct ? `feedback-box ok` : `feedback-box err`;
+          fbEl.textContent = chosen.feedback;
+        } else {
+          fbEl.className = `feedback-box`;
+          fbEl.textContent = `Pilih salah satu tindakan di atas untuk menguji ketepatan etika dan dampaknya.`;
+        }
+      }
+      persistState();
+    }
+
+    function answerEthicsCase(caseIdx, optIdx) {
+      const item = ethicsCases[caseIdx];
+      if (!item || !item.options[optIdx]) return;
+
+      const chosen = item.options[optIdx];
+      appState.lab3.answers[caseIdx] = { optIdx: optIdx, correct: chosen.correct };
+
+      const correctCount = appState.lab3.answers.filter((a) => a !== null && a.correct).length;
+      const metaEl = document.getElementById(`lab3-score-meta`);
+      if (metaEl) metaEl.textContent = `Skor Etika: ${correctCount} / 4`;
+
+      if (correctCount >= 3) {
+        appState.labsDone.lab3 = true;
+      }
+      selectEthicsCase(caseIdx);
+      refreshProgressUI();
+      persistState();
+    }
+
+    // =========================================================
+    // LAB 4: ETIKET OBAT DIGITAL
+    // =========================================================
+    function switchEtiketMode(mode) {
+      appState.lab4.mode = mode;
+      const builderDiv = document.getElementById(`etiket-mode-builder`);
+      const auditDiv = document.getElementById(`etiket-mode-audit`);
+      const bBtn = document.getElementById(`mode-builder-btn`);
+      const aBtn = document.getElementById(`mode-audit-btn`);
+
+      if (builderDiv) builderDiv.style.display = mode === `builder` ? `grid` : `none`;
+      if (auditDiv) auditDiv.style.display = mode === `audit` ? `block` : `none`;
+      if (bBtn) bBtn.classList.toggle(`active-choice`, mode === `builder`);
+      if (aBtn) aBtn.classList.toggle(`active-choice`, mode === `audit`);
+      persistState();
+    }
+
+    function applyEtiketPreset() {
+      const presetEl = document.getElementById(`et-preset`);
+      if (!presetEl) return;
+      const val = presetEl.value;
+
+      const routeEl = document.getElementById(`et-route`);
+      const patientEl = document.getElementById(`et-patient`);
+      const drugEl = document.getElementById(`et-drug`);
+      const formEl = document.getElementById(`et-form-type`);
+      const dosageEl = document.getElementById(`et-dosage`);
+      const timingEl = document.getElementById(`et-timing`);
+      const warnEl = document.getElementById(`et-warning`);
+
+      if (val === `amox` && routeEl && patientEl && drugEl && formEl && dosageEl && timingEl && warnEl) {
+        routeEl.value = `dalam`;
+        patientEl.value = `An. Raka Pratama (8 Thn)`;
+        drugEl.value = `Amoxicillin Sirup 125 mg/5 ml`;
+        formEl.value = `sirup`;
+        dosageEl.value = `3 x Sehari 1 Sendok Takar (5 ml)`;
+        timingEl.value = `Sesudah makan — Kocok dahulu`;
+        warnEl.value = `Habiskan sesuai anjuran (Antibiotik)`;
+      } else if (val === `salep` && routeEl && patientEl && drugEl && formEl && dosageEl && timingEl && warnEl) {
+        routeEl.value = `luar`;
+        patientEl.value = `Ny. Ratna Sari (42 Thn)`;
+        drugEl.value = `Hidrokortison Krim 2,5% (5 g)`;
+        formEl.value = `salep`;
+        dosageEl.value = `2 x Sehari Oleskan Tipis`;
+        timingEl.value = `Pada bagian kulit yang gatal`;
+        warnEl.value = `OBAT LUAR — Jangan ditelan`;
+      } else if (val === `tetes` && routeEl && patientEl && drugEl && formEl && dosageEl && timingEl && warnEl) {
+        routeEl.value = `luar`;
+        patientEl.value = `Tn. Budi Santoso (55 Thn)`;
+        drugEl.value = `Cendo Lyteers Tetes Mata (15 ml)`;
+        formEl.value = `tetes`;
+        dosageEl.value = `3 x Sehari 1–2 Tetes`;
+        timingEl.value = `Pada mata kanan dan kiri`;
+        warnEl.value = `Gunakan hanya untuk mata yang sakit`;
+      }
+      renderEtiketPreview();
+    }
+
+    function renderEtiketPreview() {
+      const routeEl = document.getElementById(`et-route`);
+      const patientEl = document.getElementById(`et-patient`);
+      const drugEl = document.getElementById(`et-drug`);
+      const dosageEl = document.getElementById(`et-dosage`);
+      const timingEl = document.getElementById(`et-timing`);
+      const warnEl = document.getElementById(`et-warning`);
+      const qrEl = document.getElementById(`et-qr`);
+
+      const cardEl = document.getElementById(`etiket-card`);
+      const bannerEl = document.getElementById(`et-outer-banner`);
+      const pvPatient = document.getElementById(`pv-patient`);
+      const pvDrug = document.getElementById(`pv-drug`);
+      const pvDosage = document.getElementById(`pv-dosage`);
+      const pvTiming = document.getElementById(`pv-timing`);
+      const pvWarn = document.getElementById(`pv-warning`);
+      const pvQr = document.getElementById(`pv-qr-wrap`);
+
+      if (!routeEl || !cardEl) return;
+      const isBlue = routeEl.value === `luar`;
+      cardEl.classList.toggle(`is-blue`, isBlue);
+      if (bannerEl) bannerEl.style.display = isBlue ? `block` : `none`;
+
+      if (pvPatient && patientEl) pvPatient.textContent = patientEl.value.trim() || `[Nama Pasien Kosong]`;
+      if (pvDrug && drugEl) pvDrug.textContent = drugEl.value.trim() || `[Nama Obat Kosong]`;
+      if (pvDosage && dosageEl) pvDosage.textContent = dosageEl.value.trim() || `[Aturan Pakai Kosong]`;
+      if (pvTiming && timingEl) pvTiming.textContent = timingEl.value.trim() || `-`;
+      if (pvWarn && warnEl) pvWarn.textContent = warnEl.value;
+      if (pvQr && qrEl) pvQr.style.display = qrEl.checked ? `flex` : `none`;
+    }
+
+    function auditEtiketDesign() {
+      const routeEl = document.getElementById(`et-route`);
+      const formEl = document.getElementById(`et-form-type`);
+      const patientEl = document.getElementById(`et-patient`);
+      const drugEl = document.getElementById(`et-drug`);
+      const dosageEl = document.getElementById(`et-dosage`);
+      const boxEl = document.getElementById(`et-validation-box`);
+      if (!routeEl || !formEl || !patientEl || !drugEl || !dosageEl || !boxEl) return;
+
+      const route = routeEl.value;
+      const formType = formEl.value;
+      const patient = patientEl.value.trim();
+      const drug = drugEl.value.trim();
+      const dosage = dosageEl.value.trim().toLowerCase();
+
+      const errors = [];
+      if (!patient) errors.push(`Nama pasien wajib diisi agar obat tidak tertukar.`);
+      if (!drug) errors.push(`Nama dan kekuatan sediaan obat belum tercantum.`);
+      if (!dosage || dosage.includes(`sesuai`) || dosage.length < 6) {
+        errors.push(`Aturan pakai harus eksplisit (frekuensi dan takaran jelas), hindari kata ambigu.`);
+      }
+      if (formType === `sirup` && route !== `dalam`) {
+        errors.push(`Ketidaksesuaian Label: Sirup/Tablet/Kapsul adalah obat dalam, wajib memakai Etiket PUTIH.`);
+      }
+      if ((formType === `salep` || formType === `tetes`) && route !== `luar`) {
+        errors.push(`Bahaya Keselamatan Pasien: Salep dan obat tetes mata/telinga adalah OBAT LUAR, wajib memakai Etiket BIRU.`);
+      }
+
+      if (errors.length > 0) {
+        boxEl.className = `feedback-box err`;
+        boxEl.textContent = `Audit Menemukan Masalah: ${errors.join(` `)}`;
+      } else {
+        boxEl.className = `feedback-box ok`;
+        boxEl.textContent = `Etiket Valid & Aman! Pemilihan warna etiket (${route === `dalam` ? `Putih` : `Biru`}), hierarki aturan pakai, dan identitas pasien sudah memenuhi standar literasi informasi kefarmasian.`;
+        appState.labsDone.lab4 = true;
+        refreshProgressUI();
+        persistState();
+      }
+    }
+
+    function checkHotspot(id, isBug, msg) {
+      const btn = document.getElementById(id);
+      const fbEl = document.getElementById(`audit-feedback`);
+      const countEl = document.getElementById(`audit-found-count`);
+      const statusEl = document.getElementById(`audit-status-text`);
+
+      if (btn) {
+        btn.classList.remove(`found-bug`, `not-bug`);
+        btn.classList.add(isBug ? `found-bug` : `not-bug`);
+      }
+
+      if (isBug && !appState.lab4.auditFound.includes(id)) {
+        appState.lab4.auditFound.push(id);
+      }
+
+      const foundCount = appState.lab4.auditFound.length;
+      if (countEl) countEl.textContent = `${foundCount} / 3`;
+
+      if (fbEl) {
+        fbEl.className = isBug ? `feedback-box ok` : `feedback-box warn`;
+        fbEl.textContent = msg;
+      }
+
+      if (foundCount >= 3) {
+        if (statusEl) statusEl.textContent = `Tuntas`;
+        appState.labsDone.lab4 = true;
+        refreshProgressUI();
+      }
+      persistState();
+    }
+
+    // =========================================================
+    // REFLEKSI & EKSPOR
+    // =========================================================
+    function saveReflection() {
+      const nameEl = document.getElementById(`ref-name`);
+      const mindEl = document.getElementById(`ref-mindful`);
+      const meanEl = document.getElementById(`ref-meaningful`);
+      const stEl = document.getElementById(`reflection-status`);
+      if (!nameEl || !mindEl || !meanEl || !stEl) return;
+
+      const name = nameEl.value.trim();
+      const mindful = mindEl.value.trim();
+      const meaningful = meanEl.value.trim();
+
+      if (mindful.length < 10 || meaningful.length < 10) {
+        stEl.style.display = `block`;
+        stEl.className = `feedback-box err`;
+        stEl.textContent = `Mohon isi kedua refleksi minimal 10 karakter agar catatan pembelajaran bermakna Anda lengkap.`;
+        return;
+      }
+
+      appState.reflection = { name: name, mindful: mindful, meaningful: meaningful };
+      stEl.style.display = `block`;
+      stEl.className = `feedback-box ok`;
+      stEl.textContent = `Refleksi pembelajaran tersimpan! Anda dapat mengunduh ringkasan belajar sebagai bukti portofolio Bab 2.`;
+      persistState();
+    }
+
+    function exportLearningNotes() {
+      const name = (document.getElementById(`ref-name`)?.value || `Siswa SMK Fase E`).trim();
+      const mindful = (document.getElementById(`ref-mindful`)?.value || `-`).trim();
+      const meaningful = (document.getElementById(`ref-meaningful`)?.value || `-`).trim();
+      const solvedEthics = appState.lab3.answers.filter((a) => a && a.correct).length;
+      const doneTotal = Object.values(appState.labsDone).filter(Boolean).length;
+
+      const content = [
+        `RINGKASAN BELAJAR BAB 2: LITERASI DIGITAL (KKA FASE E SMK)`,
+        `===========================================================`,
+        `Nama / Jurusan : ${name}`,
+        `Progres Lab    : ${doneTotal} / 4 Laboratorium Selesai`,
+        `Skor Kasus Etika : ${solvedEthics} / 4`,
+        `Audit Cacat Etiket : ${appState.lab4.auditFound.length} / 3 Temuan`,
+        ``,
+        `1. Refleksi Mindful Learning:`,
+        mindful,
+        ``,
+        `2. Refleksi Meaningful Learning (Keterkaitan Vokasi & Etiket Obat):`,
+        meaningful,
+        ``,
+        `Disusun dari Modul Interaktif BAB 2 Koding dan Kecerdasan Artifisial Kelas 10 SMK.`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `ringkasan-bab2-literasi-digital.txt`
+        });
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `ringkasan-bab2-literasi-digital.txt`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik lagi untuk konfirmasi reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Progres`;
+
+      appState.labsDone = { lab1: false, lab2: false, lab3: false, lab4: false };
+      appState.lab1.checks = [false, false, false, false];
+      appState.lab3.answers = [null, null, null, null];
+      appState.lab4.auditFound = [];
+      appState.reflection = { name: ``, mindful: ``, meaningful: `` };
+
+      [`lab1-chk-brief`, `lab1-chk-asset`, `lab1-chk-access`, `lab1-chk-qc`].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.checked = false;
+      });
+      [`ref-name`, `ref-mindful`, `ref-meaningful`].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = ``;
+      });
+      [`hs-color`, `hs-clinic`, `hs-patient`, `hs-dosage`, `hs-date`].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove(`found-bug`, `not-bug`);
+      });
+
+      const countEl = document.getElementById(`audit-found-count`);
+      const statusEl = document.getElementById(`audit-status-text`);
+      if (countEl) countEl.textContent = `0 / 3`;
+      if (statusEl) statusEl.textContent = `Berjalan`;
+
+      const metaEl = document.getElementById(`lab3-score-meta`);
+      if (metaEl) metaEl.textContent = `Skor Etika: 0 / 4`;
+
+      const stEl = document.getElementById(`reflection-status`);
+      if (stEl) stEl.style.display = `none`;
+
+      updateLab1();
+      updateLab2();
+      selectEthicsCase(0);
+      renderEtiketPreview();
+      refreshProgressUI();
+      persistState();
+    }
+
+    function applyRestoredState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (saved.labsDone) Object.assign(appState.labsDone, saved.labsDone);
+      if (saved.lab1) Object.assign(appState.lab1, saved.lab1);
+      if (saved.lab2) Object.assign(appState.lab2, saved.lab2);
+      if (saved.lab3) Object.assign(appState.lab3, saved.lab3);
+      if (saved.lab4) Object.assign(appState.lab4, saved.lab4);
+      if (saved.reflection) Object.assign(appState.reflection, saved.reflection);
+
+      const scenEl = document.getElementById(`lab1-scenario`);
+      const fmtEl = document.getElementById(`lab1-format`);
+      if (scenEl) scenEl.value = appState.lab1.scenario || `farmasi`;
+      if (fmtEl) fmtEl.value = appState.lab1.format || `poster`;
+      [`lab1-chk-brief`, `lab1-chk-asset`, `lab1-chk-access`, `lab1-chk-qc`].forEach((id, i) => {
+        const el = document.getElementById(id);
+        if (el && Array.isArray(appState.lab1.checks)) el.checked = Boolean(appState.lab1.checks[i]);
+      });
+
+      const goalEl = document.getElementById(`lab2-goal`);
+      const audEl = document.getElementById(`lab2-audience`);
+      const bwEl = document.getElementById(`lab2-bandwidth`);
+      if (goalEl) goalEl.value = appState.lab2.goal || `awareness`;
+      if (audEl) audEl.value = appState.lab2.audience || `genz`;
+      if (bwEl) bwEl.value = appState.lab2.bandwidth || `low`;
+
+      const refName = document.getElementById(`ref-name`);
+      const refMind = document.getElementById(`ref-mindful`);
+      const refMean = document.getElementById(`ref-meaningful`);
+      if (refName) refName.value = appState.reflection.name || ``;
+      if (refMind) refMind.value = appState.reflection.mindful || ``;
+      if (refMean) refMean.value = appState.reflection.meaningful || ``;
+
+      if (Array.isArray(appState.lab4.auditFound)) {
+        appState.lab4.auditFound.forEach((id) => {
+          const btn = document.getElementById(id);
+          if (btn) btn.classList.add(`found-bug`);
+        });
+        const countEl = document.getElementById(`audit-found-count`);
+        if (countEl) countEl.textContent = `${appState.lab4.auditFound.length} / 3`;
+        if (appState.lab4.auditFound.length >= 3) {
+          const statusEl = document.getElementById(`audit-status-text`);
+          if (statusEl) statusEl.textContent = `Tuntas`;
+        }
+      }
+
+      const correctCount = appState.lab3.answers.filter((a) => a !== null && a.correct).length;
+      const metaEl = document.getElementById(`lab3-score-meta`);
+      if (metaEl) metaEl.textContent = `Skor Etika: ${correctCount} / 4`;
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          applyRestoredState(saved);
+        }
+      } catch (err) {
+        // Fallback to default state
+      }
+
+      updateLab1();
+      updateLab2();
+      selectEthicsCase(appState.lab3.currentCase || 0);
+      renderEtiketPreview();
+      switchEtiketMode(appState.lab4.mode || `builder`);
+      refreshProgressUI();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        // Ignore if not in host
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

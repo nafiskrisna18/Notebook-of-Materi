@@ -1,0 +1,2919 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="carbon">
+  <title>Bab 4: Sistem Komputer — Informatika Fase E Kelas X SMK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Carbon style tokens */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      --primary: #0f62fe;
+      --on-primary: #ffffff;
+      --primary-hover: #0353e9;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --tertiary-container: #defbe6;
+      --error: #da1e28;
+      --error-container: #fff1f1;
+      --on-error: #ffffff;
+
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+
+      /* 3. Shared foundation tokens */
+      --positive: #198038;
+      --warning: #b28600;
+      --warning-container: #fcf4d6;
+      --focus: var(--primary);
+
+      /* Narrative type scale tuned for IBM Plex Sans */
+      --display-size: clamp(2.5rem, 1.5rem + 3.8vw, 4.25rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 300;
+      line-height: 1.12;
+      letter-spacing: 0;
+      margin: var(--space-sm) 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .display-title strong {
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 300;
+      line-height: 1.2;
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface);
+    }
+    .section-title strong {
+      font-weight: 600;
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+
+    .helper-text {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .mono-figure {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    /* Carbon Layers */
+    .layer {
+      background: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-lg);
+    }
+    .layer .layer {
+      background: var(--surface-container-high);
+    }
+
+    /* Masthead & Overview */
+    .masthead {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+    .lede {
+      font-size: 1.125rem;
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin: 0;
+    }
+
+    .kpi-stack {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .kpi-tile.key-tile {
+      border-bottom: var(--indicator);
+    }
+    .kpi-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 1.875rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Chapter Jump Strip */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-md);
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-bottom: 2px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background: var(--surface-container-high);
+      border-bottom-color: var(--primary);
+    }
+    .nav-link .nav-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .nav-link.is-done .nav-code {
+      color: var(--tertiary);
+    }
+
+    /* Sections */
+    .chapter-section {
+      padding-top: var(--space-xl);
+      border-top: var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+    .section-head {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+    }
+    .section-meta {
+      text-align: left;
+      border-left: var(--indicator);
+      padding-left: var(--space-md);
+    }
+
+    /* Asymmetric Editorial Grid */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-layout--reverse {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    }
+
+    /* Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .pillar-card {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .pillar-card--accent {
+      border-bottom: var(--indicator);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 400;
+      width: fit-content;
+    }
+    .tag--done {
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+    .tag--err {
+      background: var(--error-container);
+      color: var(--on-surface);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-bottom: var(--rule);
+    }
+    table.carbon-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.carbon-table thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+    }
+    table.carbon-table tbody tr {
+      border-top: var(--rule);
+    }
+    table.carbon-table tbody tr:nth-child(even) {
+      background: var(--surface-container-low);
+    }
+    table.carbon-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    .col-mono {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      white-space: nowrap;
+    }
+
+    /* Buttons (Carbon square corners, left-aligned label, min-height 44px) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 400;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      border-radius: 0;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: var(--space-sm);
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      padding-right: var(--space-md);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    /* Inputs & Selects (Carbon bottom-ruled gray 10) */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .carbon-select {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-xl) var(--space-xs) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 0;
+      border-bottom: var(--field-rule);
+      border-radius: 0;
+      width: 100%;
+      cursor: pointer;
+    }
+    .carbon-select:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 0;
+    }
+
+    /* Notification Strip (Carbon 3px left bar) */
+    .notice-strip {
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md);
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+    .notice-strip--success {
+      border-left-color: var(--tertiary);
+    }
+    .notice-strip--error {
+      border-left-color: var(--error);
+    }
+    .notice-strip--warning {
+      border-left-color: var(--warning);
+    }
+    .notice-icon {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--primary);
+    }
+    .notice-strip--success .notice-icon { color: var(--tertiary); }
+    .notice-strip--error .notice-icon { color: var(--error); }
+    .notice-strip--warning .notice-icon { color: var(--on-surface); }
+
+    /* Interactive Lab Panels */
+    .lab-panel {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      container-type: inline-size;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-md);
+    }
+
+    /* Lab 4.1A: Component Classification */
+    .classify-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .classify-item {
+      background: var(--background);
+      padding: var(--space-md);
+      border-left: 2px solid transparent;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      justify-content: space-between;
+    }
+    .classify-item.is-correct {
+      border-left-color: var(--tertiary);
+    }
+    .classify-item.is-wrong {
+      border-left-color: var(--error);
+    }
+    .classify-feedback {
+      font-size: 0.8125rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      min-height: 1.4em;
+    }
+    .classify-item.is-correct .classify-feedback {
+      color: var(--tertiary);
+    }
+    .classify-item.is-wrong .classify-feedback {
+      color: var(--error);
+    }
+
+    /* Lab 4.1B: Von Neumann Simulator */
+    .sim-controls-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .von-neumann-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .schematic-box {
+      background: var(--background);
+      padding: var(--space-md);
+      border: var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .schematic-svg {
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      display: block;
+    }
+    .svg-node rect {
+      fill: var(--surface-container);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out);
+    }
+    .svg-node text {
+      fill: var(--on-surface);
+      font-family: var(--font-body);
+    }
+    .svg-node .svg-mono {
+      font-family: var(--font-label);
+      fill: var(--on-surface-variant);
+    }
+    .svg-node.is-active rect {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 2.5;
+    }
+    .svg-bus {
+      stroke: var(--outline-variant);
+      stroke-width: 2.5;
+      fill: none;
+      transition: stroke var(--dur-short) var(--ease-out);
+    }
+    .svg-bus.is-active {
+      stroke: var(--primary);
+      stroke-width: 3.5;
+    }
+
+    .register-readout {
+      background: var(--background);
+      padding: var(--space-md);
+      border: var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      justify-content: space-between;
+    }
+    .reg-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .reg-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-xs);
+    }
+    .reg-name {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .reg-val {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      text-align: right;
+    }
+    .step-timeline {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .step-pip {
+      background: var(--background);
+      padding: var(--space-sm);
+      border-bottom: 2px solid var(--outline-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-align: left;
+      cursor: pointer;
+      border-top: 0;
+      border-left: 0;
+      border-right: 0;
+    }
+    .step-pip.is-active {
+      border-bottom-color: var(--primary);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .step-pip.is-passed {
+      border-bottom-color: var(--tertiary);
+    }
+
+    /* Lab 4.2: HCI Studio & Chart */
+    .hci-studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .scenario-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .scenario-card {
+      background: var(--background);
+      padding: var(--space-md);
+      border-left: 2px solid var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .scenario-card.is-solved {
+      border-left-color: var(--tertiary);
+    }
+    .scenario-card.is-wrong {
+      border-left-color: var(--error);
+    }
+    .hci-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .hci-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 0;
+      border-bottom: 2px solid transparent;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .hci-chip:hover {
+      background: var(--surface-container-high);
+    }
+    .hci-chip.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-bottom-color: var(--primary);
+    }
+    .chart-frame {
+      background: var(--background);
+      padding: var(--space-md);
+      border: var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .chart-container {
+      position: relative;
+      min-height: 260px;
+      width: 100%;
+    }
+
+    /* Lab 4.3A: OS Multitasking Scheduler */
+    .os-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .proc-toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .proc-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 0;
+      border-left: 2px solid var(--outline-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+    }
+    .proc-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .proc-btn.is-running {
+      border-left-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .ram-meter-track {
+      width: 100%;
+      height: 20px;
+      background: var(--surface-container-high);
+      display: flex;
+      overflow: hidden;
+    }
+    .ram-seg {
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .cpu-timeline-track {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 2px;
+      margin-top: var(--space-xs);
+    }
+    .cpu-slice {
+      min-height: 36px;
+      padding: var(--space-xs);
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    /* Lab 4.3B: Driver & Peripheral Troubleshooter */
+    .driver-controls {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .pipeline-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .pipe-stage {
+      background: var(--background);
+      padding: var(--space-md);
+      border-top: 3px solid var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .pipe-stage.is-ok { border-top-color: var(--tertiary); }
+    .pipe-stage.is-warn { border-top-color: var(--warning); }
+    .pipe-stage.is-fail { border-top-color: var(--error); }
+
+    .console-log {
+      background: var(--on-surface);
+      color: var(--background);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+    .log-ok { color: var(--tertiary-container); }
+    .log-err { color: var(--error-container); }
+    .log-info { color: var(--primary-container); }
+
+    /* Section 04: Quiz / Latihan Pemahaman */
+    .quiz-summary-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .quiz-item {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      border-left: 2px solid transparent;
+    }
+    .quiz-item.is-answered-ok { border-left-color: var(--tertiary); }
+    .quiz-item.is-answered-bad { border-left-color: var(--error); }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .quiz-opt-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .quiz-opt-btn.is-chosen {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .quiz-opt-btn.is-right {
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+      border-color: var(--tertiary);
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-container);
+      color: var(--on-surface);
+      border-color: var(--error);
+    }
+    .opt-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      flex-shrink: 0;
+    }
+    .quiz-rationale {
+      background: var(--background);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--rule);
+      padding: var(--space-xl) 0 var(--space-2xl) 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+
+    /* Collapsible deep dive */
+    details.carbon-details {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-left: 2px solid var(--outline-variant);
+    }
+    details.carbon-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    details.carbon-details[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Container Queries for Lab Panels */
+    @container (max-width: 720px) {
+      .von-neumann-stage,
+      .hci-studio-grid,
+      .os-grid,
+      .driver-controls,
+      .pipeline-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .sim-controls-bar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .step-timeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Mobile Page Breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .masthead,
+      .section-head,
+      .split-layout,
+      .split-layout--reverse,
+      .source-footer {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .kpi-stack,
+      .quiz-summary-bar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .cpu-timeline-track {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div>
+        <span class="label">INFORMATIKA FASE E · KELAS X SMK · BAB 4</span>
+        <h1 class="display-title">Sistem <strong>Komputer</strong></h1>
+        <p class="lede">
+          Modul pembelajaran interaktif mengenai anatomi perangkat keras dan perangkat lunak, interaksi manusia dengan komputer (HCI), serta peran sistem operasi dan <em>driver</em> dalam menjembatani komunikasi antarperangkat.
+        </p>
+      </div>
+      <div class="kpi-stack" aria-label="Ringkasan progres belajar">
+        <div class="kpi-tile">
+          <span class="label">Sub-Bab</span>
+          <span class="kpi-value">03</span>
+          <span class="helper-text">Materi terstruktur</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="label">Aktivitas Lab</span>
+          <span class="kpi-value" id="kpi-labs-done">0/4</span>
+          <span class="helper-text">Simulasi selesai</span>
+        </div>
+        <div class="kpi-tile key-tile">
+          <span class="label">Skor Latihan</span>
+          <span class="kpi-value" id="kpi-quiz-score">0%</span>
+          <span class="helper-text" id="kpi-quiz-count">0/10 terjawab</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- CHAPTER JUMP NAVIGATION -->
+    <nav class="chapter-nav" aria-label="Navigasi bagian bab">
+      <a class="nav-link" href="#subbab-1" id="nav-subbab-1">
+        <span class="nav-code">4.1</span>
+        <span>Komponen Sistem Komputer</span>
+      </a>
+      <a class="nav-link" href="#subbab-2" id="nav-subbab-2">
+        <span class="nav-code">4.2</span>
+        <span>Interaksi Manusia &amp; Komputer</span>
+      </a>
+      <a class="nav-link" href="#subbab-3" id="nav-subbab-3">
+        <span class="nav-code">4.3</span>
+        <span>Sistem Operasi &amp; Driver</span>
+      </a>
+      <a class="nav-link" href="#latihan-pemahaman" id="nav-latihan">
+        <span class="nav-code">04</span>
+        <span>Latihan Pemahaman SMK</span>
+      </a>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- SUB-BAB 4.1 -->
+    <!-- =================================================================== -->
+    <section class="chapter-section" id="subbab-1" aria-labelledby="title-4-1">
+      <div class="section-head">
+        <div>
+          <span class="label">SUB-BAB 4.1 · ARSITEKTUR &amp; KOMPONEN</span>
+          <h2 class="section-title" id="title-4-1">Komputer bekerja melalui integrasi <strong>hardware, software, dan brainware</strong> dalam siklus Input–Process–Output</h2>
+        </div>
+        <div class="section-meta">
+          <span class="label">Capaian ATP SK-01 &amp; SK-03</span>
+          <p class="helper-text">Identifikasi komponen penyusun serta simulasi dinamika arsitektur Von Neumann.</p>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="pillar-card pillar-card--accent">
+          <span class="tag">Pilar 01 · Fisik</span>
+          <h3 class="subhead">Perangkat Keras (<em>Hardware</em>)</h3>
+          <p class="prose">Komponen fisik yang dapat dilihat dan disentuh, bekerja memproses sinyal listrik dan biner. Terdiri atas unit masukan, pemroses (CPU), memori penyimpanan, dan unit keluaran.</p>
+        </article>
+        <article class="pillar-card">
+          <span class="tag">Pilar 02 · Logika</span>
+          <h3 class="subhead">Perangkat Lunak (<em>Software</em>)</h3>
+          <p class="prose">Kumpulan instruksi dan program yang mengatur kerja perangkat keras. Mencakup sistem operasi, <em>device driver</em>, perangkat lunak utilitas, hingga aplikasi produktivitas.</p>
+        </article>
+        <article class="pillar-card">
+          <span class="tag">Pilar 03 · Pengguna</span>
+          <h3 class="subhead">Pengguna (<em>Brainware</em>)</h3>
+          <p class="prose">Manusia yang mengoperasikan, mengelola, memprogram, dan merawat sistem komputer — misalnya operator komputer, teknisi jaringan, analis sistem, hingga <em>programmer</em>.</p>
+        </article>
+      </div>
+
+      <div class="split-layout">
+        <div>
+          <h3 class="subhead">Klasifikasi Perangkat Keras dalam Siklus Pengolahan Data</h3>
+          <p class="prose">Di bengkel maupun laboratorium SMK, setiap perangkat keras memiliki peran spesifik dalam mengubah data mentah menjadi informasi yang bermakna. Pemahaman fungsi tiap unit membantu teknisi melakukan diagnosis saat terjadi gangguan sistem.</p>
+          <div class="table-wrap" style="margin-top: var(--space-md);">
+            <table class="carbon-table">
+              <thead>
+                <tr>
+                  <th>Kategori</th>
+                  <th>Fungsi Utama</th>
+                  <th>Contoh Perangkat SMK</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-mono">INPUT</td>
+                  <td>Menangkap data atau perintah dari dunia nyata dan mengubahnya ke sinyal digital.</td>
+                  <td>Keyboard, mouse, <em>barcode scanner</em>, mikrofon, sensor suhu IoT.</td>
+                </tr>
+                <tr>
+                  <td class="col-mono">PROCESS</td>
+                  <td>Mengeksekusi instruksi aritmetika, logika, dan kendali aliran data di dalam CPU.</td>
+                  <td>Processor (CU, ALU, Register), GPU untuk rendering grafis.</td>
+                </tr>
+                <tr>
+                  <td class="col-mono">STORAGE</td>
+                  <td>Menyimpan data dan instruksi secara sementara (primer) maupun permanen (sekunder).</td>
+                  <td>RAM &amp; Cache (primer/volatil); SSD, HDD, Flashdisk (sekunder/non-volatil).</td>
+                </tr>
+                <tr>
+                  <td class="col-mono">OUTPUT</td>
+                  <td>Menyajikan hasil pemrosesan komputer dalam bentuk visual, cetak, suara, atau gerak.</td>
+                  <td>Monitor IPS, printer termal kasir, proyektor kelas, aktuator mesin CNC.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="layer">
+          <span class="label">BEDAH KOMPONEN INTI CPU</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Tiga Unit Utama di Dalam Prosesor</h3>
+          <p class="helper-text" style="margin-bottom: var(--space-md);">Pada model komputer Von Neumann, program dan data berada bersama di memori utama (RAM) dan dieksekusi berurutan oleh CPU melalui tiga unit berikut:</p>
+          <div class="layer" style="margin-bottom: var(--space-sm);">
+            <span class="label">1 · Control Unit (CU)</span>
+            <p class="helper-text">Mengatur lalu lintas instruksi: mengambil kode instruksi dari RAM (<em>fetch</em>), menerjemahkannya (<em>decode</em>), dan mengarahkan unit lain.</p>
+          </div>
+          <div class="layer" style="margin-bottom: var(--space-sm);">
+            <span class="label">2 · Arithmetic Logic Unit (ALU)</span>
+            <p class="helper-text">Melakukan seluruh operasi matematika (penjumlahan, perkalian) dan logika perbandingan (AND, OR, lebih besar/kecil).</p>
+          </div>
+          <div class="layer">
+            <span class="label">3 · Register &amp; Bus Sistem</span>
+            <p class="helper-text">Register adalah memori berkecepatan sangat tinggi di dalam CPU; <em>Bus</em> adalah jalur komunikasi (Data, Alamat, Kendali) penghubung CPU dan RAM.</p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- AKTIVITAS 4.1A -->
+      <div class="lab-panel" id="lab-4-1a">
+        <div class="lab-header">
+          <div>
+            <span class="label">AKTIVITAS 4.1A · IDENTIFIKASI KOMPONEN</span>
+            <h3 class="subhead" style="margin: var(--space-xs) 0 0 0;">Klasifikasikan Komponen Sistem Komputer di Dunia Kerja SMK</h3>
+          </div>
+          <span class="tag" id="tag-lab-4-1a">Belum diperiksa</span>
+        </div>
+        <p class="helper-text">Pilih peran yang paling tepat untuk setiap komponen di bawah ini, lalu tekan tombol periksa untuk memvalidasi pemahamanmu.</p>
+        <div class="classify-grid" id="classify-grid"></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="checkClassificationLab()">Periksa Klasifikasi</button>
+          <button type="button" class="btn btn-secondary" onclick="resetClassificationLab()">Atur Ulang Pilihan</button>
+        </div>
+        <div id="classify-summary" class="notice-strip" style="display: none;">
+          <i data-lucide="info" class="notice-icon" aria-hidden="true"></i>
+          <div>
+            <strong id="classify-summary-title">Ringkasan Hasil</strong>
+            <p class="helper-text" id="classify-summary-body"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- AKTIVITAS 4.1B -->
+      <div class="lab-panel" id="lab-4-1b">
+        <div class="lab-header">
+          <div>
+            <span class="label">AKTIVITAS 4.1B · SIMULATOR VON NEUMANN</span>
+            <h3 class="subhead" style="margin: var(--space-xs) 0 0 0;">Telusuri Dinamika Input–Process–Output &amp; Siklus CPU</h3>
+          </div>
+          <span class="tag" id="tag-lab-4-1b">Langkah 1 / 5</span>
+        </div>
+
+        <div class="sim-controls-bar">
+          <div class="field-group">
+            <label class="field-label" for="vn-scenario">Pilih Skenario Eksekusi Program</label>
+            <select class="carbon-select" id="vn-scenario" onchange="changeVnScenario(this.value)">
+              <option value="luas">Kasus 1: Hitung Luas Kamar (Panjang 7 m × Lebar 4 m)</option>
+              <option value="kasir">Kasus 2: Pemindaian Barcode Kasir (Harga × Jumlah)</option>
+              <option value="sensor">Kasus 3: Peringatan Suhu Ruang Server (Jika &gt; 30°C)</option>
+            </select>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="prevVnStep()" id="btn-vn-prev">Langkah Sebelumnya</button>
+            <button type="button" class="btn btn-primary" onclick="nextVnStep()" id="btn-vn-next">Langkah Berikutnya</button>
+          </div>
+        </div>
+
+        <div class="step-timeline" id="vn-step-pips" role="group" aria-label="Tahapan siklus CPU">
+          <button type="button" class="step-pip is-active" onclick="jumpVnStep(0)">01. INPUT</button>
+          <button type="button" class="step-pip" onclick="jumpVnStep(1)">02. FETCH</button>
+          <button type="button" class="step-pip" onclick="jumpVnStep(2)">03. DECODE</button>
+          <button type="button" class="step-pip" onclick="jumpVnStep(3)">04. EXECUTE</button>
+          <button type="button" class="step-pip" onclick="jumpVnStep(4)">05. OUTPUT</button>
+        </div>
+
+        <div class="von-neumann-stage">
+          <div class="schematic-box">
+            <svg class="schematic-svg" viewBox="0 0 640 310" role="img" aria-label="Diagram arsitektur Von Neumann dan aliran siklus CPU">
+              <!-- Bus connectors -->
+              <path id="bus-input-ram" class="svg-bus" d="M 145 95 L 220 95"></path>
+              <path id="bus-ram-cu" class="svg-bus" d="M 370 78 L 430 78"></path>
+              <path id="bus-cu-alu" class="svg-bus" d="M 525 130 L 525 165"></path>
+              <path id="bus-ram-output" class="svg-bus" d="M 220 225 L 145 225"></path>
+              <path id="bus-alu-ram" class="svg-bus" d="M 430 220 L 370 220"></path>
+
+              <!-- Input Node -->
+              <g id="node-input" class="svg-node">
+                <rect x="16" y="48" width="128" height="92" rx="0"></rect>
+                <text x="28" y="72" font-size="11" class="svg-mono">INPUT UNIT</text>
+                <text x="28" y="94" font-size="13" font-weight="600" id="svg-input-label">Keyboard</text>
+                <text x="28" y="116" font-size="11" class="svg-mono" id="svg-input-val">7, 4</text>
+              </g>
+
+              <!-- Output Node -->
+              <g id="node-output" class="svg-node">
+                <rect x="16" y="180" width="128" height="92" rx="0"></rect>
+                <text x="28" y="204" font-size="11" class="svg-mono">OUTPUT UNIT</text>
+                <text x="28" y="226" font-size="13" font-weight="600" id="svg-output-label">Monitor</text>
+                <text x="28" y="248" font-size="11" class="svg-mono" id="svg-output-val">Menunggu</text>
+              </g>
+
+              <!-- RAM Node -->
+              <g id="node-ram" class="svg-node">
+                <rect x="220" y="48" width="150" height="224" rx="0"></rect>
+                <text x="234" y="72" font-size="11" class="svg-mono">MEMORI UTAMA (RAM)</text>
+                <text x="234" y="102" font-size="11" class="svg-mono" id="svg-ram-addr0">0x01: DATA A</text>
+                <text x="234" y="126" font-size="11" class="svg-mono" id="svg-ram-addr1">0x02: DATA B</text>
+                <text x="234" y="156" font-size="11" class="svg-mono" id="svg-ram-instr">0x03: MUL A, B</text>
+                <text x="234" y="224" font-size="11" class="svg-mono" id="svg-ram-res">0x04: HASIL = -</text>
+              </g>
+
+              <!-- CPU Frame -->
+              <rect x="414" y="24" width="210" height="266" fill="none" stroke="var(--outline)" stroke-dasharray="4 3" stroke-width="1.2"></rect>
+              <text x="426" y="40" font-size="11" font-family="var(--font-label)" fill="var(--on-surface-variant)">CENTRAL PROCESSING UNIT (CPU)</text>
+
+              <!-- Control Unit -->
+              <g id="node-cu" class="svg-node">
+                <rect x="430" y="52" width="180" height="78" rx="0"></rect>
+                <text x="442" y="74" font-size="11" class="svg-mono">CONTROL UNIT (CU)</text>
+                <text x="442" y="96" font-size="12" font-weight="600" id="svg-cu-state">Siap mengambil instruksi</text>
+                <text x="442" y="116" font-size="11" class="svg-mono" id="svg-cu-ir">IR: -</text>
+              </g>
+
+              <!-- ALU + Register -->
+              <g id="node-alu" class="svg-node">
+                <rect x="430" y="165" width="180" height="108" rx="0"></rect>
+                <text x="442" y="187" font-size="11" class="svg-mono">ALU &amp; REGISTER</text>
+                <text x="442" y="210" font-size="12" font-weight="600" id="svg-alu-op">Siaga</text>
+                <text x="442" y="232" font-size="11" class="svg-mono" id="svg-alu-acc">ACC: 0</text>
+                <text x="442" y="252" font-size="11" class="svg-mono" id="svg-alu-flag">STATUS: IDLE</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="register-readout">
+            <div>
+              <span class="label">TELEMETRI PROSESOR</span>
+              <h4 class="subhead" id="vn-step-title" style="margin-top: var(--space-xs);">Tahap 1: Masukan Data (Input)</h4>
+              <p class="helper-text" id="vn-step-desc"></p>
+            </div>
+            <div class="reg-list">
+              <div class="reg-row">
+                <span class="reg-name">PROGRAM COUNTER (PC)</span>
+                <span class="reg-val" id="reg-pc">0x01</span>
+              </div>
+              <div class="reg-row">
+                <span class="reg-name">INSTRUCTION REG (IR)</span>
+                <span class="reg-val" id="reg-ir">WAIT</span>
+              </div>
+              <div class="reg-row">
+                <span class="reg-name">ACCUMULATOR (ACC)</span>
+                <span class="reg-val" id="reg-acc">0</span>
+              </div>
+              <div class="reg-row">
+                <span class="reg-name">BUS AKTIF</span>
+                <span class="reg-val" id="reg-bus">Input → RAM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SUB-BAB 4.2 -->
+    <!-- =================================================================== -->
+    <section class="chapter-section" id="subbab-2" aria-labelledby="title-4-2">
+      <div class="section-head">
+        <div>
+          <span class="label">SUB-BAB 4.2 · HUMAN-COMPUTER INTERACTION (HCI)</span>
+          <h2 class="section-title" id="title-4-2">Antarmuka merancang <strong>dialog dua arah</strong> agar manusia bekerja cepat, nyaman, dan minim kesalahan</h2>
+        </div>
+        <div class="section-meta">
+          <span class="label">Capaian ATP SK-02</span>
+          <p class="helper-text">Menganalisis ragam antarmuka pengguna, prinsip <em>usability</em>, dan ergonomi kerja.</p>
+        </div>
+      </div>
+
+      <div class="split-layout--reverse split-layout">
+        <aside class="layer">
+          <span class="label">PRINSIP USABILITY &amp; K3</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Lima Tolok Ukur Interaksi yang Baik</h3>
+          <ul style="margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: var(--space-sm);">
+            <li><strong>Kemudahan Dipelajari (<em>Learnability</em>):</strong> Pengguna baru dapat memahami alur menu tanpa membaca manual tebal.</li>
+            <li><strong>Efisiensi (<em>Efficiency</em>):</strong> Setelah terbiasa, tugas berulang diselesaikan dengan sedikit klik atau pintasan kibor.</li>
+            <li><strong>Umpan Balik Jelas (<em>Feedback</em>):</strong> Sistem langsung memberi respons visual atau suara saat perintah diproses atau gagal.</li>
+            <li><strong>Pencegahan Kesalahan (<em>Error Prevention</em>):</strong> Tombol berisiko tinggi (seperti hapus data) diberi konfirmasi jelas.</li>
+            <li><strong>Ergonomi &amp; Aksesibilitas (K3):</strong> Posisi layar sejajar mata (50–70 cm), kontras teks tinggi, dan mendukung pengguna berkebutuhan khusus.</li>
+          </ul>
+        </aside>
+
+        <div>
+          <h3 class="subhead">Empat Ragam Antarmuka Pengguna (<em>User Interface</em>)</h3>
+          <p class="prose">Tidak ada satu antarmuka yang cocok untuk semua pekerjaan. Seorang teknisi jaringan memilih antarmuka berbeda dengan seorang kasir ritel atau desainer grafis.</p>
+          <div class="card-grid" style="margin-top: var(--space-md);">
+            <article class="pillar-card">
+              <span class="tag">CLI · Berbasis Teks</span>
+              <h4 class="subhead">Command Line Interface</h4>
+              <p class="helper-text">Pengguna mengetik perintah teks di terminal (CMD, Bash, CLI Router). Sangat hemat memori dan cepat untuk otomatisasi skrip, tetapi menuntut hafalan sintaks.</p>
+            </article>
+            <article class="pillar-card">
+              <span class="tag">GUI · Berbasis Grafis</span>
+              <h4 class="subhead">Graphical User Interface</h4>
+              <p class="helper-text">Menggunakan jendela, ikon, menu, dan penunjuk tetikus (WIMP). Sangat intuitif untuk desain grafis, pengolah angka, dan perkantoran.</p>
+            </article>
+            <article class="pillar-card">
+              <span class="tag">Touch · Layar Sentuh</span>
+              <h4 class="subhead">Touch &amp; Gesture Interface</h4>
+              <p class="helper-text">Interaksi langsung dengan jari (ketuk, geser, cubit) pada layar kapasitif. Ideal untuk mesin kasir POS, kios layanan, dan perangkat mobile.</p>
+            </article>
+            <article class="pillar-card">
+              <span class="tag">VUI · Suara &amp; Alami</span>
+              <h4 class="subhead">Voice &amp; Natural Interface</h4>
+              <p class="helper-text">Mengandalkan pengenalan suara (<em>speech recognition</em>) untuk operasional bebas-tangan (*hands-free*) dan aksesibilitas tunanetra.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- AKTIVITAS 4.2 -->
+      <div class="lab-panel" id="lab-4-2">
+        <div class="lab-header">
+          <div>
+            <span class="label">AKTIVITAS 4.2 · STUDIO PENENTUAN ANTARMUKA SMK</span>
+            <h3 class="subhead" style="margin: var(--space-xs) 0 0 0;">Pilih Antarmuka Paling Tepat untuk 4 Kasus Kejuruan</h3>
+          </div>
+          <span class="tag" id="tag-lab-4-2">0 / 4 kasus selesai</span>
+        </div>
+
+        <div class="hci-studio-grid">
+          <div class="scenario-list" id="hci-scenario-list"></div>
+
+          <div class="chart-frame">
+            <span class="label">PROFIL KINERJA ANTARMUKA</span>
+            <h4 class="subhead" style="margin: var(--space-xs) 0 0 0;">Perbandingan Kecepatan Ahli vs Kemudahan Pemula</h4>
+            <span class="helper-text">Skala indeks 0–100 berdasarkan beban kognitif dan jumlah langkah interaksi.</span>
+            <div class="chart-container">
+              <canvas id="hciChart" aria-label="Grafik perbandingan HCI"></canvas>
+            </div>
+            <div id="hci-insight-strip" class="notice-strip">
+              <i data-lucide="sliders" class="notice-icon" aria-hidden="true"></i>
+              <p class="helper-text" id="hci-insight-text">Klik salah satu pilihan antarmuka pada skenario di sebelah kiri untuk melihat kesesuaian tugas dan profil performanya.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SUB-BAB 4.3 -->
+    <!-- =================================================================== -->
+    <section class="chapter-section" id="subbab-3" aria-labelledby="title-4-3">
+      <div class="section-head">
+        <div>
+          <span class="label">SUB-BAB 4.3 · SISTEM OPERASI, DRIVER &amp; KOMUNIKASI PERANGKAT</span>
+          <h2 class="section-title" id="title-4-3">Sistem operasi mengatur <strong>multitasking &amp; sumber daya</strong>, sementara driver menerjemahkan instruksi ke tiap perangkat</h2>
+        </div>
+        <div class="section-meta">
+          <span class="label">Capaian ATP SK-01 &amp; SK-02</span>
+          <p class="helper-text">Mekanisme manajemen proses, peran driver printer/storage eksternal, dan pembaruan perangkat lunak.</p>
+        </div>
+      </div>
+
+      <div class="split-layout">
+        <div>
+          <h3 class="subhead">Empat Tugas Vital Sistem Operasi (OS)</h3>
+          <p class="prose">Tanpa Sistem Operasi (seperti Windows, Linux, macOS, atau Android), setiap aplikasi harus menulis kode rumit hanya untuk membaca tombol kibor atau menampilkan piksel di layar. OS bertindak sebagai pengelola utama melalui empat fungsi inti:</p>
+          <div class="table-wrap" style="margin-top: var(--space-md);">
+            <table class="carbon-table">
+              <thead>
+                <tr>
+                  <th>Fungsi OS</th>
+                  <th>Mekanisme Internal</th>
+                  <th>Dampak bagi Pengguna SMK</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-mono">PROSES</td>
+                  <td>Penjadwalan CPU (<em>time-sharing</em>) membagi waktu prosesor milidetik demi milidetik.</td>
+                  <td>Siswa dapat membuka editor kode, peramban, dan pemutar audio secara bersamaan (<em>multitasking</em>).</td>
+                </tr>
+                <tr>
+                  <td class="col-mono">MEMORI</td>
+                  <td>Mengalokasikan alamat RAM unik bagi tiap aplikasi dan mencegah tabrakan data.</td>
+                  <td>Aplikasi desain tidak menimpa data yang sedang diketik pada pengolah kata.</td>
+                </tr>
+                <tr>
+                  <td class="col-mono">BERKAS</td>
+                  <td>Mengelola sistem file (NTFS, ext4, FAT32), folder, dan hak akses baca/tulis.</td>
+                  <td>Penyimpanan proyek di SSD dan flashdisk eksternal tersusun rapi dan aman.</td>
+                </tr>
+                <tr>
+                  <td class="col-mono">PERANGKAT</td>
+                  <td>Mengatur komunikasi I/O melalui <em>interrupt</em> dan <em>device driver</em>.</td>
+                  <td>Menancapkan printer atau flashdisk langsung dikenali melalui mekanisme <em>Plug and Play</em>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="layer">
+          <span class="label">PERAN DRIVER &amp; PEMBARUAN SISTEM</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Mengapa Driver &amp; Update Wajib Diperhatikan?</h3>
+          <p class="prose" style="font-size: 0.9375rem;"><strong>Device Driver</strong> adalah perangkat lunak penerjemah khusus antara Kernel Sistem Operasi dan perangkat keras tertentu. Ketika kamu menekan <em>Cetak (Print)</em>, pengolah kata hanya mengirim perintah umum ke OS, lalu <em>driver printer</em> menerjemahkannya menjadi instruksi pergerakan kepala cetak dan tinta khusus model printer tersebut.</p>
+          <details class="carbon-details" style="margin-top: var(--space-md);">
+            <summary>Risiko Jika Driver Tidak Terpasang atau Aplikasi Jarang Diperbarui</summary>
+            <p class="helper-text">
+              1. <strong>Perangkat Tidak Berfungsi Optimal:</strong> Printer mungkin gagal mencetak warna atau bolak-balik, dan resolusi layar menjadi buram.<br>
+              2. <strong>Kegagalan Koneksi Piranti Eksternal:</strong> <em>External storage</em> atau alat ukur bengkel tidak terbaca oleh sistem.<br>
+              3. <strong>Celah Keamanan &amp; Bug:</strong> Pembaruan perangkat lunak (<em>software update</em>) membawa tambalan keamanan (<em>security patch</em>) untuk menutup lubang eksploitasi dan meningkatkan stabilitas.
+            </p>
+          </details>
+        </aside>
+      </div>
+
+      <!-- AKTIVITAS 4.3A -->
+      <div class="lab-panel" id="lab-4-3a">
+        <div class="lab-header">
+          <div>
+            <span class="label">AKTIVITAS 4.3A · SIMULATOR MULTITASKING OS</span>
+            <h3 class="subhead" style="margin: var(--space-xs) 0 0 0;">Amati Cara Sistem Operasi Membagi CPU &amp; RAM Saat Multitasking</h3>
+          </div>
+          <span class="tag" id="tag-lab-4-3a">2 proses aktif</span>
+        </div>
+
+        <div class="os-grid">
+          <div>
+            <span class="field-label" style="margin-bottom: var(--space-xs); display: block;">Aktifkan / Matikan Aplikasi di RAM (Kapasitas 8 GB)</span>
+            <div class="proc-toggle-list" id="proc-toggle-list"></div>
+          </div>
+
+          <div class="register-readout">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <span class="label">ALOKASI MEMORI (RAM)</span>
+                <span class="reg-val" id="ram-usage-label">0.0 / 8.0 GB</span>
+              </div>
+              <div class="ram-meter-track" id="ram-meter-track" style="margin-top: var(--space-xs);"></div>
+              <p class="helper-text" id="ram-status-note" style="margin-top: var(--space-xs);"></p>
+            </div>
+
+            <div>
+              <span class="label">PENJADWALAN TIME-SLICE CPU (8 SLOT KUARTUM WAKTU)</span>
+              <div class="cpu-timeline-track" id="cpu-timeline-track"></div>
+              <p class="helper-text" style="margin-top: var(--space-xs);">
+                Meskipun hanya memiliki 1 inti eksekusi pada jalur ini, OS menukar proses setiap beberapa milidetik (<em>context switching</em>) sehingga seluruh aplikasi aktif terasa berjalan bersamaan.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AKTIVITAS 4.3B -->
+      <div class="lab-panel" id="lab-4-3b">
+        <div class="lab-header">
+          <div>
+            <span class="label">AKTIVITAS 4.3B · DIAGNOSTIK KOMUNIKASI PERANGKAT &amp; DRIVER</span>
+            <h3 class="subhead" style="margin: var(--space-xs) 0 0 0;">Uji Alur Kerja Aplikasi → OS → Driver → Perangkat Keras</h3>
+          </div>
+          <span class="tag" id="tag-lab-4-3b">Siap diuji</span>
+        </div>
+
+        <div class="driver-controls">
+          <div class="field-group">
+            <label class="field-label" for="drv-device">1. Pilih Perangkat Eksternal</label>
+            <select class="carbon-select" id="drv-device" onchange="runDriverDiagnostic()">
+              <option value="printer">Printer Laser Jaringan Lab</option>
+              <option value="storage">External SSD / Flashdisk Proyek</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="drv-driver-state">2. Kondisi Device Driver</label>
+            <select class="carbon-select" id="drv-driver-state" onchange="runDriverDiagnostic()">
+              <option value="ok">Terpasang &amp; Versi Terbaru</option>
+              <option value="missing">Belum Terpasang (Generic / Unknown)</option>
+              <option value="outdated">Terpasang, tetapi Versi Usang (Bug)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="drv-cable-state">3. Koneksi Fisik &amp; Update OS</label>
+            <select class="carbon-select" id="drv-cable-state" onchange="runDriverDiagnostic()">
+              <option value="ok">Kabel USB Baik · OS Mutakhir</option>
+              <option value="loose">Port USB Longgar / Kabel Putus</option>
+              <option value="os-old">Kabel Baik · OS Belum Diperbarui</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pipeline-row" id="driver-pipeline"></div>
+
+        <div class="console-log" id="driver-console" aria-live="polite"></div>
+
+        <div id="driver-advice" class="notice-strip">
+          <i data-lucide="wrench" class="notice-icon" aria-hidden="true"></i>
+          <div>
+            <strong id="driver-advice-title">Status Komunikasi</strong>
+            <p class="helper-text" id="driver-advice-body"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- BAGIAN 04: LATIHAN PEMAHAMAN SMK -->
+    <!-- =================================================================== -->
+    <section class="chapter-section" id="latihan-pemahaman" aria-labelledby="title-quiz">
+      <div class="section-head">
+        <div>
+          <span class="label">BAGIAN 04 · EVALUASI FORMATIF</span>
+          <h2 class="section-title" id="title-quiz"><strong>Latihan Pemahaman</strong> Sistem Komputer Kelas X SMK</h2>
+        </div>
+        <div class="section-meta">
+          <span class="label">10 Soal Berbasis Kasus</span>
+          <p class="helper-text">Jawab setiap soal untuk mendapatkan pembahasan teknis instan dan pemetaan penguasaan materi.</p>
+        </div>
+      </div>
+
+      <div class="quiz-summary-bar" aria-label="Rincian skor latihan per sub-bab">
+        <div class="kpi-tile">
+          <span class="label">Total Benar</span>
+          <span class="kpi-value" id="quiz-total-correct">0 / 10</span>
+          <span class="helper-text" id="quiz-status-text">Belum dikerjakan</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="label">Sub-Bab 4.1 · Komponen</span>
+          <span class="kpi-value" id="quiz-score-41">0 / 4</span>
+          <span class="helper-text">Hardware &amp; Von Neumann</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="label">Sub-Bab 4.2 · HCI</span>
+          <span class="kpi-value" id="quiz-score-42">0 / 3</span>
+          <span class="helper-text">Antarmuka &amp; Ergonomi</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="label">Sub-Bab 4.3 · OS &amp; Driver</span>
+          <span class="kpi-value" id="quiz-score-43">0 / 3</span>
+          <span class="helper-text">Multitasking &amp; Driver</span>
+        </div>
+      </div>
+
+      <div id="quiz-recommendation" class="notice-strip" style="display: none;">
+        <i data-lucide="award" class="notice-icon" aria-hidden="true"></i>
+        <div>
+          <strong id="quiz-rec-title">Rekomendasi Belajar</strong>
+          <p class="helper-text" id="quiz-rec-body"></p>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: var(--space-md);" id="quiz-container"></div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="exportLearningReport()">Unduh Ringkasan Hasil Belajar (.txt)</button>
+        <button type="button" class="btn btn-secondary" onclick="handleResetQuiz(this)" id="btn-reset-quiz">Ulangi Semua Soal Latihan</button>
+      </div>
+    </section>
+
+    <!-- SOURCE FOOTER -->
+    <footer class="source-footer">
+      <div>
+        <span class="label">REFERENSI &amp; KESELARASAN KURIKULUM</span>
+        <p class="helper-text" style="margin-top: var(--space-xs);">
+          Materi disusun berdasarkan kerangka Capaian Pembelajaran Informatika Fase E (Kelas X SMK/MAK), meliputi Buku Siswa Informatika untuk SMK/MAK Kelas X (Kemendikbudristek), Dokumen Alur Tujuan Pembelajaran Elemen Sistem Komputer (SK-01, SK-02, SK-03), serta pembaruan Capaian Pembelajaran BSKAP mengenai dinamika Input–Process–Output model Von Neumann dan peran sistem operasi.
+        </p>
+      </div>
+      <div>
+        <span class="label">PENYIMPANAN PROGRES</span>
+        <p class="helper-text" style="margin-top: var(--space-xs);">
+          Progres aktivitas laboratorium dan jawaban latihan pemahaman disimpan secara otomatis selama sesi belajar melalui API aplikasi terintegrasi, dan dapat diekspor sebagai catatan belajar berformat teks.
+        </p>
+      </div>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =====================================================================
+       DATA DEFINITIONS (backtick template literals, zero trailing commas)
+       ===================================================================== */
+
+    var CLASSIFICATION_ITEMS = [
+      {
+        id: `c1`,
+        name: `Barcode Scanner Kasir`,
+        desc: `Membaca kode batang produk dan mengirim angkanya ke komputer kasir.`,
+        correct: `Input`,
+        explain: `Barcode scanner menangkap data optik dari luar dan mengubahnya menjadi masukan digital bagi sistem.`
+      },
+      {
+        id: `c2`,
+        name: `ALU (Arithmetic Logic Unit)`,
+        desc: `Bagian dalam CPU yang menghitung perkalian harga dan membandingkan syarat logika.`,
+        correct: `Process`,
+        explain: `ALU merupakan unit pemroses inti di dalam CPU untuk operasi matematika dan logika.`
+      },
+      {
+        id: `c3`,
+        name: `RAM DDR4 (8 GB)`,
+        desc: `Menyimpan sementara instruksi program dan data aktif yang sedang dieksekusi CPU.`,
+        correct: `Storage`,
+        explain: `RAM adalah penyimpanan primer (memori utama volatil) tempat program dan data menunggu diproses CPU.`
+      },
+      {
+        id: `c4`,
+        name: `Monitor IPS 24 Inci`,
+        desc: `Menampilkan antarmuka grafis, kode program, dan hasil perhitungan kepada pengguna.`,
+        correct: `Output`,
+        explain: `Monitor mengubah sinyal digital dari kartu grafis menjadi tampilan visual bagi pengguna.`
+      },
+      {
+        id: `c5`,
+        name: `Solid State Drive (SSD)`,
+        desc: `Menyimpan berkas sistem operasi dan proyek siswa secara permanen meski listrik mati.`,
+        correct: `Storage`,
+        explain: `SSD adalah media penyimpanan sekunder non-volatil untuk menyimpan data jangka panjang.`
+      },
+      {
+        id: `c6`,
+        name: `Device Driver Printer`,
+        desc: `Program kecil yang menerjemahkan perintah cetak dari sistem operasi ke bahasa printer.`,
+        correct: `Software`,
+        explain: `Driver termasuk kategori perangkat lunak (software) penghubung antara OS dan perangkat keras.`
+      },
+      {
+        id: `c7`,
+        name: `Teknisi Jaringan SMK`,
+        desc: `Manusia yang merancang topologi kabel, menguji koneksi, dan merawat perangkat keras.`,
+        correct: `Brainware`,
+        explain: `Brainware adalah unsur manusia yang mengoperasikan, mengelola, atau mengembangkan sistem komputer.`
+      },
+      {
+        id: `c8`,
+        name: `Sistem Operasi Linux`,
+        desc: `Mengatur alokasi RAM, penjadwalan proses CPU, dan akses berkas di disk.`,
+        correct: `Software`,
+        explain: `Sistem operasi adalah perangkat lunak sistem utama yang mengelola seluruh sumber daya komputer.`
+      }
+    ];
+
+    var VN_SCENARIOS = {
+      luas: {
+        inputLabel: `Keyboard`,
+        inputVal: `P=7, L=4`,
+        outputLabel: `Monitor`,
+        ramA: `0x01: P = 7`,
+        ramB: `0x02: L = 4`,
+        ramInstr: `0x03: MUL P, L`,
+        resultText: `28 m²`,
+        steps: [
+          {
+            title: `Tahap 1: Masukan Data (Input)`,
+            desc: `Pengguna mengetik angka panjang = 7 dan lebar = 4 pada kibor. Sinyal input dikirim melalui bus masuk ke alamat memori utama RAM (0x01 dan 0x02).`,
+            activeNodes: [`node-input`, `node-ram`],
+            activeBus: [`bus-input-ram`],
+            pc: `0x01`,
+            ir: `LOAD INPUT`,
+            acc: `0`,
+            busText: `Input → RAM`,
+            cuState: `Menyiapkan alokasi RAM`,
+            aluOp: `Menunggu data`,
+            ramRes: `0x04: HASIL = -`,
+            outVal: `Menunggu`
+          },
+          {
+            title: `Tahap 2: Pengambilan Instruksi (Fetch)`,
+            desc: `Control Unit (CU) membaca alamat pada Program Counter (0x03), lalu mengambil instruksi MUL P, L dari RAM melalui Data Bus untuk disimpan di Instruction Register (IR).`,
+            activeNodes: [`node-ram`, `node-cu`],
+            activeBus: [`bus-ram-cu`],
+            pc: `0x03`,
+            ir: `MUL 0x01, 0x02`,
+            acc: `0`,
+            busText: `RAM → CU (Data Bus)`,
+            cuState: `Mengambil instruksi 0x03`,
+            aluOp: `Siaga`,
+            ramRes: `0x04: HASIL = -`,
+            outVal: `Menunggu`
+          },
+          {
+            title: `Tahap 3: Penerjemahan Instruksi (Decode)`,
+            desc: `Control Unit menerjemahkan kode operasi MUL sebagai perintah perkalian dan memerintahkan ALU untuk mengambil nilai 7 serta 4 dari memori.`,
+            activeNodes: [`node-cu`, `node-alu`],
+            activeBus: [`bus-cu-alu`],
+            pc: `0x03`,
+            ir: `MUL (Perkalian)`,
+            acc: `7`,
+            busText: `CU → ALU (Control Bus)`,
+            cuState: `Decode: Operasi MUL`,
+            aluOp: `Muat operand: 7 & 4`,
+            ramRes: `0x04: HASIL = -`,
+            outVal: `Menunggu`
+          },
+          {
+            title: `Tahap 4: Eksekusi & Simpan (Execute)`,
+            desc: `ALU menghitung 7 × 4 = 28 dan menempatkan hasil sementara di Register Accumulator (ACC), lalu menulis nilai 28 kembali ke alamat RAM 0x04.`,
+            activeNodes: [`node-alu`, `node-ram`],
+            activeBus: [`bus-alu-ram`],
+            pc: `0x04`,
+            ir: `STORE 0x04`,
+            acc: `28`,
+            busText: `ALU → RAM (Data Bus)`,
+            cuState: `Mengarahkan tulis RAM`,
+            aluOp: `7 × 4 = 28`,
+            ramRes: `0x04: HASIL = 28`,
+            outVal: `Menunggu`
+          },
+          {
+            title: `Tahap 5: Penyajian Keluaran (Output)`,
+            desc: `Nilai dari alamat RAM 0x04 dikirim ke perangkat keluaran monitor sehingga pengguna melihat hasil Luas Kamar = 28 m².`,
+            activeNodes: [`node-ram`, `node-output`],
+            activeBus: [`bus-ram-output`],
+            pc: `0x05`,
+            ir: `HALT / OUT`,
+            acc: `28`,
+            busText: `RAM → Output Unit`,
+            cuState: `Siklus selesai`,
+            aluOp: `Selesai`,
+            ramRes: `0x04: HASIL = 28`,
+            outVal: `Luas = 28 m²`
+          }
+        ]
+      },
+      kasir: {
+        inputLabel: `Barcode`,
+        inputVal: `Rp15rb, Qty 3`,
+        outputLabel: `Printer Struk`,
+        ramA: `0x01: HARGA=15000`,
+        ramB: `0x02: QTY = 3`,
+        ramInstr: `0x03: MUL HRG, QTY`,
+        resultText: `Rp45.000`,
+        steps: [
+          {
+            title: `Tahap 1: Masukan Data (Input)`,
+            desc: `Barcode scanner memindai barang seharga 15.000 dengan jumlah 3 unit. Data digital masuk ke alamat RAM 0x01 dan 0x02.`,
+            activeNodes: [`node-input`, `node-ram`],
+            activeBus: [`bus-input-ram`],
+            pc: `0x01`,
+            ir: `SCAN ITEM`,
+            acc: `0`,
+            busText: `Scanner → RAM`,
+            cuState: `Menyimpan data transaksi`,
+            aluOp: `Menunggu data`,
+            ramRes: `0x04: TOTAL = -`,
+            outVal: `Siap cetak`
+          },
+          {
+            title: `Tahap 2: Pengambilan Instruksi (Fetch)`,
+            desc: `Control Unit mengambil instruksi perhitungan subtotal (MUL HRG, QTY) dari alamat RAM 0x03 ke Instruction Register.`,
+            activeNodes: [`node-ram`, `node-cu`],
+            activeBus: [`bus-ram-cu`],
+            pc: `0x03`,
+            ir: `MUL 0x01, 0x02`,
+            acc: `0`,
+            busText: `RAM → CU (Data Bus)`,
+            cuState: `Fetch instruksi kasir`,
+            aluOp: `Siaga`,
+            ramRes: `0x04: TOTAL = -`,
+            outVal: `Siap cetak`
+          },
+          {
+            title: `Tahap 3: Penerjemahan Instruksi (Decode)`,
+            desc: `CU menerjemahkan instruksi perkalian dan mengirim sinyal kendali ke ALU agar memproses nilai 15.000 dan 3.`,
+            activeNodes: [`node-cu`, `node-alu`],
+            activeBus: [`bus-cu-alu`],
+            pc: `0x03`,
+            ir: `DECODE MUL`,
+            acc: `15000`,
+            busText: `CU → ALU (Control Bus)`,
+            cuState: `Decode: Hitung subtotal`,
+            aluOp: `Muat 15000 & 3`,
+            ramRes: `0x04: TOTAL = -`,
+            outVal: `Siap cetak`
+          },
+          {
+            title: `Tahap 4: Eksekusi & Simpan (Execute)`,
+            desc: `ALU menghitung 15.000 × 3 = 45.000 di Register ACC lalu menyimpannya ke RAM alamat 0x04.`,
+            activeNodes: [`node-alu`, `node-ram`],
+            activeBus: [`bus-alu-ram`],
+            pc: `0x04`,
+            ir: `STORE 0x04`,
+            acc: `45000`,
+            busText: `ALU → RAM (Data Bus)`,
+            cuState: `Simpan ke RAM`,
+            aluOp: `15000 × 3 = 45000`,
+            ramRes: `0x04: TOTAL = 45000`,
+            outVal: `Siap cetak`
+          },
+          {
+            title: `Tahap 5: Penyajian Keluaran (Output)`,
+            desc: `OS meneruskan data total 45.000 dari RAM melalui driver menuju Printer Struk untuk dicetak bagi pelanggan.`,
+            activeNodes: [`node-ram`, `node-output`],
+            activeBus: [`bus-ram-output`],
+            pc: `0x05`,
+            ir: `PRINT OUT`,
+            acc: `45000`,
+            busText: `RAM → Printer Struk`,
+            cuState: `Transaksi selesai`,
+            aluOp: `Selesai`,
+            ramRes: `0x04: TOTAL = 45000`,
+            outVal: `Struk: Rp45.000`
+          }
+        ]
+      },
+      sensor: {
+        inputLabel: `Sensor Suhu`,
+        inputVal: `34°C`,
+        outputLabel: `Kipas & Alarm`,
+        ramA: `0x01: SUHU = 34`,
+        ramB: `0x02: BATAS = 30`,
+        ramInstr: `0x03: CMP A > B`,
+        resultText: `KIPAS ON`,
+        steps: [
+          {
+            title: `Tahap 1: Masukan Data (Input)`,
+            desc: `Sensor ruang server membaca suhu 34°C dan mengirimkan data digital ke RAM alamat 0x01 (batas aman tersimpan di 0x02 = 30°C).`,
+            activeNodes: [`node-input`, `node-ram`],
+            activeBus: [`bus-input-ram`],
+            pc: `0x01`,
+            ir: `READ SENSOR`,
+            acc: `0`,
+            busText: `Sensor → RAM`,
+            cuState: `Menerima telemetri`,
+            aluOp: `Menunggu data`,
+            ramRes: `0x04: STATUS = -`,
+            outVal: `Kipas: OFF`
+          },
+          {
+            title: `Tahap 2: Pengambilan Instruksi (Fetch)`,
+            desc: `CU mengambil instruksi perbandingan logika (CMP A > B) dari alamat RAM 0x03 ke Instruction Register.`,
+            activeNodes: [`node-ram`, `node-cu`],
+            activeBus: [`bus-ram-cu`],
+            pc: `0x03`,
+            ir: `CMP 0x01, 0x02`,
+            acc: `0`,
+            busText: `RAM → CU (Data Bus)`,
+            cuState: `Fetch instruksi logika`,
+            aluOp: `Siaga`,
+            ramRes: `0x04: STATUS = -`,
+            outVal: `Kipas: OFF`
+          },
+          {
+            title: `Tahap 3: Penerjemahan Instruksi (Decode)`,
+            desc: `CU menerjemahkan instruksi CMP dan mengaktifkan sirkuit pembanding logika pada ALU untuk membandingkan 34 terhadap 30.`,
+            activeNodes: [`node-cu`, `node-alu`],
+            activeBus: [`bus-cu-alu`],
+            pc: `0x03`,
+            ir: `DECODE CMP`,
+            acc: `34`,
+            busText: `CU → ALU (Control Bus)`,
+            cuState: `Decode: Uji ambang`,
+            aluOp: `Bandingkan 34 > 30`,
+            ramRes: `0x04: STATUS = -`,
+            outVal: `Kipas: OFF`
+          },
+          {
+            title: `Tahap 4: Eksekusi & Simpan (Execute)`,
+            desc: `ALU mengevaluasi 34 > 30 bernilai BENAR (1), mengisi flag status aktif, dan menyimpan status NYALA (1) ke RAM 0x04.`,
+            activeNodes: [`node-alu`, `node-ram`],
+            activeBus: [`bus-alu-ram`],
+            pc: `0x04`,
+            ir: `STORE FLAG=1`,
+            acc: `1 (TRUE)`,
+            busText: `ALU → RAM (Data Bus)`,
+            cuState: `Catat status aktif`,
+            aluOp: `34 > 30 → TRUE`,
+            ramRes: `0x04: STATUS = 1`,
+            outVal: `Kipas: OFF`
+          },
+          {
+            title: `Tahap 5: Penyajian Keluaran (Output)`,
+            desc: `Sinyal kendali dikirim dari RAM ke aktuator kipas pendingin dan alarm ruang server sehingga kipas berputar otomatis.`,
+            activeNodes: [`node-ram`, `node-output`],
+            activeBus: [`bus-ram-output`],
+            pc: `0x05`,
+            ir: `ACTUATE OUT`,
+            acc: `1 (TRUE)`,
+            busText: `RAM → Aktuator`,
+            cuState: `Kontrol aktif`,
+            aluOp: `Selesai`,
+            ramRes: `0x04: STATUS = 1`,
+            outVal: `Kipas: ON (34°C)`
+          }
+        ]
+      }
+    };
+
+    var HCI_SCENARIOS = [
+      {
+        id: `h1`,
+        title: `Teknisi TKJ mengonfigurasi 20 router melalui koneksi SSH jarak jauh`,
+        best: `CLI`,
+        reason: `CLI jauh lebih ringan di jaringan jarak jauh dan memungkinkan teknisi menjalankan skrip konfigurasi berulang dengan sangat cepat.`
+      },
+      {
+        id: `h2`,
+        title: `Siswa DKV menyunting tata letak warna dan kurva vektor brosur produk`,
+        best: `GUI`,
+        reason: `GUI menyediakan pratinjau visual langsung (WYSIWYG), palet warna, dan manipulasi presisi dengan tetikus atau pen tablet.`
+      },
+      {
+        id: `h3`,
+        title: `Pelanggan memesan menu makanan mandiri di kios lobi kantin sekolah`,
+        best: `Touch`,
+        reason: `Layar sentuh (Touch) dengan tombol besar langsung merespons jari tanpa memerlukan kibor atau tetikus terpisah yang rawan rusak di ruang publik.`
+      },
+      {
+        id: `h4`,
+        title: `Pengguna tunanetra mencari jadwal kereta pada aplikasi layanan informasi`,
+        best: `VUI`,
+        reason: `Antarmuka suara (VUI) mendukung interaksi bebas-pandang sehingga memenuhi prinsip aksesibilitas dan inklusivitas HCI.`
+      }
+    ];
+
+    var HCI_PROFILES = {
+      CLI: { speed: 95, learn: 35, mem: 95, note: `CLI unggul pada kecepatan eksekusi ahli dan otomatisasi skrip, tetapi membutuhkan pemahaman sintaks bagi pemula.` },
+      GUI: { speed: 75, learn: 85, mem: 55, note: `GUI menyeimbangkan kemudahan belajar melalui ikon visual (WIMP) dan fleksibilitas kerja kreatif.` },
+      Touch: { speed: 70, learn: 95, mem: 65, note: `Touch sangat mudah dipahami pengguna awam (learnability tinggi) karena menunjuk objek secara langsung.` },
+      VUI: { speed: 60, learn: 80, mem: 50, note: `VUI memudahkan interaksi tanpa tangan atau layar, penting untuk aksesibilitas meskipun sensitif terhadap kebisingan.` }
+    };
+
+    var OS_PROCESSES = [
+      { id: `p-ide`, name: `Code Editor (C++ / Python)`, ram: 1.8, colorVar: `--data-1`, activeDefault: true },
+      { id: `p-browser`, name: `Peramban Web (Dokumentasi)`, ram: 2.6, colorVar: `--data-2`, activeDefault: true },
+      { id: `p-design`, name: `Aplikasi Desain Grafis 2D`, ram: 3.1, colorVar: `--data-3`, activeDefault: false },
+      { id: `p-scan`, name: `Pemindai Keamanan & Update`, ram: 1.4, colorVar: `--data-4`, activeDefault: false }
+    ];
+
+    var QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        sub: `4.1`,
+        prompt: `Di bengkel TKR, seorang teknisi mengetik data kode kerusakan mesin melalui kibor, komputer mencocokkan kode tersebut dengan tabel di memori, lalu menampilkan penjelasannya di layar. Urutan komponen yang berperan sebagai Input, Process, dan Output pada kasus ini adalah…`,
+        options: [
+          `Monitor, RAM, dan Keyboard`,
+          `Keyboard, CPU, dan Monitor`,
+          `SSD, Printer, dan Control Unit`,
+          `Mouse, Harddisk, dan ALU`,
+          `Scanner, Monitor, dan Register`
+        ],
+        answer: 1,
+        rationale: `Keyboard berfungsi sebagai perangkat Input, CPU (bersama ALU dan CU) memproses pencocokan data (Process), dan Monitor menyajikan hasilnya kepada teknisi (Output).`
+      },
+      {
+        id: `q2`,
+        sub: `4.1`,
+        prompt: `Pada model arsitektur Von Neumann, unit di dalam CPU yang bertugas menerjemahkan kode instruksi (decode) dan mengatur aliran data antara memori dan unit eksekusi adalah…`,
+        options: [
+          `Arithmetic Logic Unit (ALU)`,
+          `Random Access Memory (RAM)`,
+          `Control Unit (CU)`,
+          `Solid State Drive (SSD)`,
+          `Power Supply Unit (PSU)`
+        ],
+        answer: 2,
+        rationale: `Control Unit (CU) berperan mengambil instruksi dari memori (fetch), menerjemahkannya (decode), dan mengirimkan sinyal kendali ke ALU maupun memori.`
+      },
+      {
+        id: `q3`,
+        sub: `4.1`,
+        prompt: `Ketika listrik lab komputer tiba-tiba padam sebelum siswa menekan tombol Save pada pengolah kata, dokumen yang belum disimpan hilang. Mengapa hal tersebut terjadi?`,
+        options: [
+          `Dokumen masih berada di RAM yang bersifat volatil`,
+          `SSD otomatis menghapus file yang belum ditutup`,
+          `Control Unit merusak sektor penyimpanan sekunder`,
+          `Monitor menyimpan data sementara di kabel HDMI`,
+          `Register CPU hanya menyimpan gambar tanpa teks`
+        ],
+        answer: 0,
+        rationale: `Selama dokumen sedang dikerjakan dan belum disimpan ke SSD/HDD, data berada di RAM (memori primer volatil) yang isinya terhapus ketika arus listrik terputus.`
+      },
+      {
+        id: `q4`,
+        sub: `4.1`,
+        prompt: `Dalam siklus eksekusi CPU, tahap ketika ALU melakukan perhitungan matematika seperti menghitung luas 7 × 4 = 28 disebut tahap…`,
+        options: [
+          `Fetch`,
+          `Decode`,
+          `Execute`,
+          `Formatting`,
+          `Booting`
+        ],
+        answer: 2,
+        rationale: `Siklus instruksi CPU terdiri atas Fetch (ambil instruksi), Decode (terjemahkan), dan Execute (laksanakan perhitungan/logika oleh ALU).`
+      },
+      {
+        id: `q5`,
+        sub: `4.2`,
+        prompt: `Mengapa seorang administrator server Linux di ruang server lebih sering menggunakan Command Line Interface (CLI) dibanding Graphical User Interface (GUI) saat mengelola layanan jarak jauh?`,
+        options: [
+          `Karena CLI menampilkan animasi 3D lebih halus`,
+          `Karena CLI hemat sumber daya jaringan, cepat, dan mendukung otomatisasi skrip`,
+          `Karena GUI tidak dapat dijalankan pada sistem operasi Linux`,
+          `Karena CLI tidak membutuhkan pengguna (brainware)`,
+          `Karena CLI hanya bekerja jika layar sentuh terpasang`
+        ],
+        answer: 1,
+        rationale: `CLI hanya mengirim teks ringan, tidak membebani bandwidth atau RAM dengan grafis berat, serta efisien untuk tugas administrasi berulang melalui skrip.`
+      },
+      {
+        id: `q6`,
+        sub: `4.2`,
+        prompt: `Sebuah aplikasi kasir menampilkan dialog konfirmasi "Yakin ingin membatalkan transaksi Rp250.000?" sebelum menghapus keranjang belanja. Fitur ini menerapkan prinsip usability HCI berupa…`,
+        options: [
+          `Efisiensi perangkat keras`,
+          `Kompresi berkas sistem`,
+          `Pencegahan kesalahan (error prevention)`,
+          `Penjadwalan prosesor`,
+          `Konektivitas jaringan lokal`
+        ],
+        answer: 2,
+        rationale: `Meminta konfirmasi pada aksi destruktif mencegah pengguna melakukan kesalahan yang merugikan secara tidak sengaja (error prevention).`
+      },
+      {
+        id: `q7`,
+        sub: `4.2`,
+        prompt: `Penerapan ergonomi dan K3 yang tepat saat siswa SMK bekerja di depan komputer laboratorium dalam waktu lama adalah…`,
+        options: [
+          `Meletakkan monitor tepat di bawah lampu sorot agar memantul`,
+          `Mengatur bagian atas layar sejajar pandangan mata pada jarak sekitar 50–70 cm`,
+          `Membungkukkan punggung agar jarak mata ke layar kurang dari 20 cm`,
+          `Mematikan seluruh penerangan ruangan agar layar terlihat paling terang`,
+          `Menghilangkan sandaran kursi agar otot selalu tegang`
+        ],
+        answer: 1,
+        rationale: `Posisi monitor sejajar mata dengan jarak 50–70 cm serta postur duduk tegak mengurangi kelelahan mata dan cedera leher/punggung.`
+      },
+      {
+        id: `q8`,
+        sub: `4.3`,
+        prompt: `Siswa dapat menulis laporan di aplikasi pengolah kata sambil memutar musik dan mengunduh bahan ajar di peramban secara bersamaan meskipun inti CPU terbatas. Mekanisme sistem operasi yang memungkinkan hal ini adalah…`,
+        options: [
+          `Defragmentasi harddisk`,
+          `Multitasking melalui penjadwalan time-sharing CPU`,
+          `Pemutusan daya perangkat input`,
+          `Penghapusan otomatis register ALU`,
+          `Konversi bilangan heksadesimal`
+        ],
+        answer: 1,
+        rationale: `Sistem operasi menjalankan multitasking dengan membagi waktu eksekusi CPU (time-sharing) dan berpindah antarproses sangat cepat (context switching).`
+      },
+      {
+        id: `q9`,
+        sub: `4.3`,
+        prompt: `Setelah instalasi ulang sistem operasi pada komputer lab, printer baru tidak mau mencetak dan muncul status "Unknown Device" di pengelola perangkat. Tindakan teknis yang paling tepat dilakukan siswa adalah…`,
+        options: [
+          `Mengganti monitor dengan ukuran lebih besar`,
+          `Menghapus seluruh aplikasi pengolah kata`,
+          `Menginstal device driver resmi sesuai model printer dan versi sistem operasi`,
+          `Mengubah format tanggal dan waktu di BIOS`,
+          `Mematikan kipas pendingin CPU`
+        ],
+        answer: 2,
+        rationale: `Driver berfungsi menerjemahkan perintah cetak standar OS menjadi instruksi spesifik bagi model printer. Tanpa driver yang sesuai, OS tidak dapat berkomunikasi dengan printer secara penuh.`
+      },
+      {
+        id: `q10`,
+        sub: `4.3`,
+        prompt: `Selain menambah fitur baru, alasan terpenting siswa dan teknisi harus rutin melakukan pembaruan (update) perangkat lunak aplikasi dan sistem operasi adalah…`,
+        options: [
+          `Agar kapasitas RAM fisik bertambah dua kali lipat secara otomatis`,
+          `Untuk menutup celah keamanan (security patch) dan memperbaiki bug sistem`,
+          `Supaya komputer tidak lagi membutuhkan aliran listrik`,
+          `Untuk menghapus seluruh data di penyimpanan eksternal`,
+          `Agar perangkat keras berubah fungsi menjadi perangkat lunak`
+        ],
+        answer: 1,
+        rationale: `Pembaruan perangkat lunak memperbaiki kesalahan program (bug), menjaga kompatibilitas driver/perangkat baru, serta menambal celah keamanan terhadap serangan siber.`
+      }
+    ];
+
+    /* =====================================================================
+       APPLICATION STATE (Persisted via notebookAppApi)
+       ===================================================================== */
+
+    var appState = {
+      classifySelections: {},
+      classifyChecked: false,
+      vnScenario: `luas`,
+      vnStep: 0,
+      vnVisited: [`luas:0`],
+      hciSelections: {},
+      hciActiveType: `CLI`,
+      osActiveProcs: [`p-ide`, `p-browser`],
+      driverConfig: {
+        device: `printer`,
+        driver: `ok`,
+        cable: `ok`,
+        tested: false
+      },
+      quizAnswers: {}
+    };
+
+    var hciChartInstance = null;
+
+    function getCssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    async function persistState() {
+      updateGlobalKpis();
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        /* Fail gracefully in standalone preview without blocking interactions */
+      }
+    }
+
+    function updateGlobalKpis() {
+      var labsDone = 0;
+      if (appState.classifyChecked) labsDone += 1;
+      if (appState.vnVisited && appState.vnVisited.length >= 4) labsDone += 1;
+      if (Object.keys(appState.hciSelections).length === HCI_SCENARIOS.length) labsDone += 1;
+      if (appState.driverConfig && appState.driverConfig.tested) labsDone += 1;
+
+      var labsEl = document.getElementById(`kpi-labs-done`);
+      if (labsEl) labsEl.textContent = labsDone + `/4`;
+
+      var answeredCount = 0;
+      var correctCount = 0;
+      var s41 = 0;
+      var s42 = 0;
+      var s43 = 0;
+
+      for (var i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        var q = QUIZ_QUESTIONS[i];
+        var chosen = appState.quizAnswers[q.id];
+        if (typeof chosen === `number`) {
+          answeredCount += 1;
+          if (chosen === q.answer) {
+            correctCount += 1;
+            if (q.sub === `4.1`) s41 += 1;
+            if (q.sub === `4.2`) s42 += 1;
+            if (q.sub === `4.3`) s43 += 1;
+          }
+        }
+      }
+
+      var pct = Math.round((correctCount / QUIZ_QUESTIONS.length) * 100);
+      var kpiScore = document.getElementById(`kpi-quiz-score`);
+      var kpiCount = document.getElementById(`kpi-quiz-count`);
+      if (kpiScore) kpiScore.textContent = pct + `%`;
+      if (kpiCount) kpiCount.textContent = answeredCount + `/10 terjawab`;
+
+      var totEl = document.getElementById(`quiz-total-correct`);
+      var stEl = document.getElementById(`quiz-status-text`);
+      var e41 = document.getElementById(`quiz-score-41`);
+      var e42 = document.getElementById(`quiz-score-42`);
+      var e43 = document.getElementById(`quiz-score-43`);
+      if (totEl) totEl.textContent = correctCount + ` / 10`;
+      if (e41) e41.textContent = s41 + ` / 4`;
+      if (e42) e42.textContent = s42 + ` / 3`;
+      if (e43) e43.textContent = s43 + ` / 3`;
+      if (stEl) {
+        if (answeredCount === 0) stEl.textContent = `Belum dikerjakan`;
+        else if (answeredCount < 10) stEl.textContent = answeredCount + ` soal dijawab`;
+        else if (pct >= 80) stEl.textContent = `Sangat Baik (Tuntas)`;
+        else if (pct >= 60) stEl.textContent = `Cukup — ulas pembahasan`;
+        else stEl.textContent = `Perlu pendalaman materi`;
+      }
+
+      var recBox = document.getElementById(`quiz-recommendation`);
+      var recTitle = document.getElementById(`quiz-rec-title`);
+      var recBody = document.getElementById(`quiz-rec-body`);
+      if (recBox && recTitle && recBody) {
+        if (answeredCount === QUIZ_QUESTIONS.length) {
+          recBox.style.display = `flex`;
+          recBox.className = `notice-strip ` + (pct >= 70 ? `notice-strip--success` : `notice-strip--warning`);
+          var weak = [];
+          if (s41 < 3) weak.push(`4.1 Komponen & Von Neumann`);
+          if (s42 < 2) weak.push(`4.2 Interaksi Manusia & Komputer`);
+          if (s43 < 2) weak.push(`4.3 Sistem Operasi & Driver`);
+          if (weak.length === 0) {
+            recTitle.textContent = `Kompetensi Bab 4 Tercapai (` + pct + `%)`;
+            recBody.textContent = `Seluruh capaian sub-bab 4.1, 4.2, dan 4.3 telah dikuasai dengan baik. Kamu siap mempraktikkan instalasi dan troubleshooting perangkat keras/lunak di lab SMK.`;
+          } else {
+            recTitle.textContent = `Fokus Penguatan Materi (` + pct + `%)`;
+            recBody.textContent = `Disarankan mengulas kembali simulasi pada bagian: ` + weak.join(`, `) + ` untuk memperkuat pemahaman sebelum asesmen sumatif.`;
+          }
+        } else {
+          recBox.style.display = `none`;
+        }
+      }
+
+      var nav1 = document.getElementById(`nav-subbab-1`);
+      var nav2 = document.getElementById(`nav-subbab-2`);
+      var nav3 = document.getElementById(`nav-subbab-3`);
+      var nav4 = document.getElementById(`nav-latihan`);
+      if (nav1) nav1.classList.toggle(`is-done`, appState.classifyChecked && appState.vnVisited.length >= 4);
+      if (nav2) nav2.classList.toggle(`is-done`, Object.keys(appState.hciSelections).length === HCI_SCENARIOS.length);
+      if (nav3) nav3.classList.toggle(`is-done`, Boolean(appState.driverConfig && appState.driverConfig.tested));
+      if (nav4) nav4.classList.toggle(`is-done`, answeredCount === QUIZ_QUESTIONS.length);
+    }
+
+    /* =====================================================================
+       LAB 4.1A: CLASSIFICATION
+       ===================================================================== */
+
+    function renderClassificationLab() {
+      var grid = document.getElementById(`classify-grid`);
+      if (!grid) return;
+
+      var categories = [`Input`, `Process`, `Storage`, `Output`, `Software`, `Brainware`];
+      var html = ``;
+      var correctCount = 0;
+
+      for (var i = 0; i < CLASSIFICATION_ITEMS.length; i++) {
+        var item = CLASSIFICATION_ITEMS[i];
+        var chosen = appState.classifySelections[item.id] || ``;
+        var cardClass = `classify-item`;
+        var fb = ``;
+
+        if (appState.classifyChecked) {
+          if (chosen === item.correct) {
+            cardClass += ` is-correct`;
+            fb = `Tepat: ` + item.explain;
+            correctCount += 1;
+          } else {
+            cardClass += ` is-wrong`;
+            fb = `Seharusnya ` + item.correct + `. ` + item.explain;
+          }
+        }
+
+        html += `<div class="` + cardClass + `">`;
+        html += `<div>`;
+        html += `<strong style="display:block; margin-bottom:4px;">` + item.name + `</strong>`;
+        html += `<p class="helper-text" style="font-size:0.8125rem;">` + item.desc + `</p>`;
+        html += `</div>`;
+        html += `<div class="field-group">`;
+        html += `<label class="field-label" for="sel-` + item.id + `">Kategori</label>`;
+        html += `<select class="carbon-select" id="sel-` + item.id + `" onchange="setClassifySelection('` + item.id + `', this.value)">`;
+        html += `<option value="">-- Pilih kategori --</option>`;
+        for (var c = 0; c < categories.length; c++) {
+          var cat = categories[c];
+          var selAttr = chosen === cat ? ` selected` : ``;
+          html += `<option value="` + cat + `"` + selAttr + `>` + cat + `</option>`;
+        }
+        html += `</select>`;
+        html += `</div>`;
+        html += `<div class="classify-feedback">` + fb + `</div>`;
+        html += `</div>`;
+      }
+
+      grid.innerHTML = html;
+
+      var tag = document.getElementById(`tag-lab-4-1a`);
+      var sumBox = document.getElementById(`classify-summary`);
+      var sumTitle = document.getElementById(`classify-summary-title`);
+      var sumBody = document.getElementById(`classify-summary-body`);
+
+      if (appState.classifyChecked) {
+        if (tag) {
+          tag.textContent = correctCount + `/` + CLASSIFICATION_ITEMS.length + ` tepat`;
+          tag.className = `tag ` + (correctCount >= 6 ? `tag--done` : `tag--err`);
+        }
+        if (sumBox && sumTitle && sumBody) {
+          sumBox.style.display = `flex`;
+          sumBox.className = `notice-strip ` + (correctCount === CLASSIFICATION_ITEMS.length ? `notice-strip--success` : `notice-strip--warning`);
+          sumTitle.textContent = `Hasil Klasifikasi: ` + correctCount + ` dari ` + CLASSIFICATION_ITEMS.length + ` komponen benar`;
+          sumBody.textContent = correctCount === CLASSIFICATION_ITEMS.length
+            ? `Luar biasa! Kamu sudah mampu membedakan peran perangkat input, proses, penyimpanan, output, software, dan brainware.`
+            : `Periksa umpan balik berwarna merah pada kartu untuk memahami perbedaan Storage (RAM/SSD), Process (ALU), dan Software (Driver/OS).`;
+        }
+      } else {
+        if (tag) {
+          var filled = Object.keys(appState.classifySelections).filter(function (k) { return appState.classifySelections[k] !== ``; }).length;
+          tag.textContent = filled + `/` + CLASSIFICATION_ITEMS.length + ` dipilih`;
+          tag.className = `tag`;
+        }
+        if (sumBox) sumBox.style.display = `none`;
+      }
+    }
+
+    function setClassifySelection(itemId, value) {
+      appState.classifySelections[itemId] = value;
+      appState.classifyChecked = false;
+      renderClassificationLab();
+      persistState();
+    }
+
+    function checkClassificationLab() {
+      appState.classifyChecked = true;
+      renderClassificationLab();
+      persistState();
+    }
+
+    function resetClassificationLab() {
+      appState.classifySelections = {};
+      appState.classifyChecked = false;
+      renderClassificationLab();
+      persistState();
+    }
+
+    /* =====================================================================
+       LAB 4.1B: VON NEUMANN SIMULATOR
+       ===================================================================== */
+
+    function renderVnSimulator() {
+      var scen = VN_SCENARIOS[appState.vnScenario] || VN_SCENARIOS.luas;
+      var stepIdx = Math.max(0, Math.min(4, appState.vnStep || 0));
+      var step = scen.steps[stepIdx];
+
+      var selEl = document.getElementById(`vn-scenario`);
+      if (selEl) selEl.value = appState.vnScenario;
+
+      var tagEl = document.getElementById(`tag-lab-4-1b`);
+      if (tagEl) tagEl.textContent = `Langkah ` + (stepIdx + 1) + ` / 5`;
+
+      var setText = function (id, txt) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+
+      setText(`svg-input-label`, scen.inputLabel);
+      setText(`svg-input-val`, scen.inputVal);
+      setText(`svg-output-label`, scen.outputLabel);
+      setText(`svg-output-val`, step.outVal);
+      setText(`svg-ram-addr0`, scen.ramA);
+      setText(`svg-ram-addr1`, scen.ramB);
+      setText(`svg-ram-instr`, scen.ramInstr);
+      setText(`svg-ram-res`, step.ramRes);
+      setText(`svg-cu-state`, step.cuState);
+      setText(`svg-cu-ir`, `IR: ` + step.ir);
+      setText(`svg-alu-op`, step.aluOp);
+      setText(`svg-alu-acc`, `ACC: ` + step.acc);
+      setText(`svg-alu-flag`, `STATUS: ` + (stepIdx === 4 ? `DONE` : `ACTIVE`));
+
+      setText(`vn-step-title`, step.title);
+      setText(`vn-step-desc`, step.desc);
+      setText(`reg-pc`, step.pc);
+      setText(`reg-ir`, step.ir);
+      setText(`reg-acc`, step.acc);
+      setText(`reg-bus`, step.busText);
+
+      var allNodes = [`node-input`, `node-output`, `node-ram`, `node-cu`, `node-alu`];
+      for (var n = 0; n < allNodes.length; n++) {
+        var nEl = document.getElementById(allNodes[n]);
+        if (nEl) nEl.classList.toggle(`is-active`, step.activeNodes.indexOf(allNodes[n]) !== -1);
+      }
+
+      var allBuses = [`bus-input-ram`, `bus-ram-cu`, `bus-cu-alu`, `bus-alu-ram`, `bus-ram-output`];
+      for (var b = 0; b < allBuses.length; b++) {
+        var bEl = document.getElementById(allBuses[b]);
+        if (bEl) bEl.classList.toggle(`is-active`, step.activeBus.indexOf(allBuses[b]) !== -1);
+      }
+
+      var pipsWrap = document.getElementById(`vn-step-pips`);
+      if (pipsWrap) {
+        var pips = pipsWrap.querySelectorAll(`.step-pip`);
+        for (var p = 0; p < pips.length; p++) {
+          pips[p].classList.toggle(`is-active`, p === stepIdx);
+          pips[p].classList.toggle(`is-passed`, p < stepIdx);
+        }
+      }
+
+      var prevBtn = document.getElementById(`btn-vn-prev`);
+      var nextBtn = document.getElementById(`btn-vn-next`);
+      if (prevBtn) prevBtn.disabled = stepIdx === 0;
+      if (nextBtn) nextBtn.disabled = stepIdx === 4;
+    }
+
+    function markVnVisit() {
+      var key = appState.vnScenario + `:` + appState.vnStep;
+      if (appState.vnVisited.indexOf(key) === -1) {
+        appState.vnVisited.push(key);
+      }
+    }
+
+    function changeVnScenario(val) {
+      appState.vnScenario = val;
+      appState.vnStep = 0;
+      markVnVisit();
+      renderVnSimulator();
+      persistState();
+    }
+
+    function nextVnStep() {
+      if (appState.vnStep < 4) {
+        appState.vnStep += 1;
+        markVnVisit();
+        renderVnSimulator();
+        persistState();
+      }
+    }
+
+    function prevVnStep() {
+      if (appState.vnStep > 0) {
+        appState.vnStep -= 1;
+        renderVnSimulator();
+        persistState();
+      }
+    }
+
+    function jumpVnStep(idx) {
+      appState.vnStep = idx;
+      markVnVisit();
+      renderVnSimulator();
+      persistState();
+    }
+
+    /* =====================================================================
+       LAB 4.2: HCI STUDIO & CHART.JS
+       ===================================================================== */
+
+    function renderHciLab() {
+      var listEl = document.getElementById(`hci-scenario-list`);
+      if (!listEl) return;
+
+      var types = [`CLI`, `GUI`, `Touch`, `VUI`];
+      var solvedCount = 0;
+      var html = ``;
+
+      for (var i = 0; i < HCI_SCENARIOS.length; i++) {
+        var sc = HCI_SCENARIOS[i];
+        var chosen = appState.hciSelections[sc.id] || ``;
+        var cardClass = `scenario-card`;
+        if (chosen === sc.best) {
+          cardClass += ` is-solved`;
+          solvedCount += 1;
+        } else if (chosen !== ``) {
+          cardClass += ` is-wrong`;
+        }
+
+        html += `<div class="` + cardClass + `">`;
+        html += `<span class="label">KASUS ` + (i + 1) + `</span>`;
+        html += `<strong style="font-size:0.9375rem;">` + sc.title + `</strong>`;
+        html += `<div class="hci-options">`;
+        for (var t = 0; t < types.length; t++) {
+          var tp = types[t];
+          var cls = `hci-chip` + (chosen === tp ? ` is-selected` : ``);
+          html += `<button type="button" class="` + cls + `" onclick="selectHciOption('` + sc.id + `', '` + tp + `')">` + tp + `</button>`;
+        }
+        html += `</div>`;
+        if (chosen !== ``) {
+          if (chosen === sc.best) {
+            html += `<p class="helper-text" style="color: var(--tertiary); font-size:0.8125rem;">Tepat (` + sc.best + `): ` + sc.reason + `</p>`;
+          } else {
+            html += `<p class="helper-text" style="color: var(--error); font-size:0.8125rem;">Kurang optimal. Coba bandingkan tuntutan kecepatan/visual/aksesibilitas kasus ini.</p>`;
+          }
+        }
+        html += `</div>`;
+      }
+
+      listEl.innerHTML = html;
+
+      var tag = document.getElementById(`tag-lab-4-2`);
+      if (tag) {
+        tag.textContent = solvedCount + ` / ` + HCI_SCENARIOS.length + ` kasus tepat`;
+        tag.className = `tag ` + (solvedCount === HCI_SCENARIOS.length ? `tag--done` : ``);
+      }
+
+      var insightText = document.getElementById(`hci-insight-text`);
+      var prof = HCI_PROFILES[appState.hciActiveType] || HCI_PROFILES.CLI;
+      if (insightText) {
+        insightText.textContent = `[` + appState.hciActiveType + `] ` + prof.note;
+      }
+
+      updateHciChart();
+    }
+
+    function selectHciOption(scenarioId, type) {
+      appState.hciSelections[scenarioId] = type;
+      appState.hciActiveType = type;
+      renderHciLab();
+      persistState();
+    }
+
+    function updateHciChart() {
+      var canvas = document.getElementById(`hciChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      var labels = [`CLI`, `GUI`, `Touch`, `VUI`];
+      var speedData = [HCI_PROFILES.CLI.speed, HCI_PROFILES.GUI.speed, HCI_PROFILES.Touch.speed, HCI_PROFILES.VUI.speed];
+      var learnData = [HCI_PROFILES.CLI.learn, HCI_PROFILES.GUI.learn, HCI_PROFILES.Touch.learn, HCI_PROFILES.VUI.learn];
+
+      var cBlue = getCssVar(`--data-1`);
+      var cPurple = getCssVar(`--data-2`);
+      var cGrid = getCssVar(`--outline-variant`);
+      var cText = getCssVar(`--on-surface-variant`);
+      var cCtx = getCssVar(`--data-context`);
+
+      var speedColors = labels.map(function (lb) {
+        return lb === appState.hciActiveType ? cBlue : cCtx;
+      });
+
+      if (hciChartInstance) {
+        hciChartInstance.data.datasets[0].backgroundColor = speedColors;
+        hciChartInstance.update();
+        return;
+      }
+
+      hciChartInstance = new Chart(canvas.getContext(`2d`), {
+        type: `bar`,
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `Kecepatan Kerja Ahli`,
+              data: speedData,
+              backgroundColor: speedColors,
+              borderRadius: 0,
+              barPercentage: 0.78,
+              categoryPercentage: 0.72
+            },
+            {
+              label: `Kemudahan Pemula`,
+              data: learnData,
+              backgroundColor: cPurple,
+              borderRadius: 0,
+              barPercentage: 0.78,
+              categoryPercentage: 0.72
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: `top`,
+              align: `start`,
+              labels: {
+                boxWidth: 12,
+                boxHeight: 12,
+                color: cText,
+                font: { family: `IBM Plex Mono`, size: 11 }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              grid: { color: cGrid },
+              ticks: { color: cText, font: { family: `IBM Plex Mono`, size: 11 } }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { color: cText, font: { family: `IBM Plex Mono`, size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    /* =====================================================================
+       LAB 4.3A: OS MULTITASKING SIMULATOR
+       ===================================================================== */
+
+    function renderOsSimulator() {
+      var listEl = document.getElementById(`proc-toggle-list`);
+      var meterEl = document.getElementById(`ram-meter-track`);
+      var usageEl = document.getElementById(`ram-usage-label`);
+      var noteEl = document.getElementById(`ram-status-note`);
+      var cpuEl = document.getElementById(`cpu-timeline-track`);
+      var tagEl = document.getElementById(`tag-lab-4-3a`);
+      if (!listEl || !meterEl || !cpuEl) return;
+
+      var activeProcs = [];
+      var usedRam = 1.2; /* OS Kernel overhead */
+      var html = ``;
+
+      for (var i = 0; i < OS_PROCESSES.length; i++) {
+        var pr = OS_PROCESSES[i];
+        var isOn = appState.osActiveProcs.indexOf(pr.id) !== -1;
+        if (isOn) {
+          activeProcs.push(pr);
+          usedRam += pr.ram;
+        }
+        html += `<button type="button" class="proc-btn` + (isOn ? ` is-running` : ``) + `" onclick="toggleOsProcess('` + pr.id + `')">`;
+        html += `<span><strong>` + pr.name + `</strong></span>`;
+        html += `<span class="col-mono">` + (isOn ? `AKTIF · ` : `MATI · `) + pr.ram.toFixed(1) + ` GB</span>`;
+        html += `</button>`;
+      }
+      listEl.innerHTML = html;
+
+      var totalCap = 8.0;
+      var meterHtml = `<div class="ram-seg" style="width:` + ((1.2 / totalCap) * 100) + `%; background: var(--outline);" title="Kernel OS 1.2 GB"></div>`;
+      for (var a = 0; a < activeProcs.length; a++) {
+        var ap = activeProcs[a];
+        var pct = Math.min(100, (ap.ram / totalCap) * 100);
+        meterHtml += `<div class="ram-seg" style="width:` + pct + `%; background: var(` + ap.colorVar + `);" title="` + ap.name + `"></div>`;
+      }
+      meterEl.innerHTML = meterHtml;
+
+      if (usageEl) usageEl.textContent = usedRam.toFixed(1) + ` / 8.0 GB`;
+      if (tagEl) tagEl.textContent = activeProcs.length + ` proses aktif`;
+
+      if (noteEl) {
+        if (usedRam > totalCap) {
+          noteEl.textContent = `Peringatan: Kebutuhan RAM (` + usedRam.toFixed(1) + ` GB) melampaui 8.0 GB! OS harus memindahkan sebagian memori ke Virtual Memory (Swap di SSD), sehingga sistem melambat.`;
+          noteEl.style.color = `var(--error)`;
+        } else {
+          noteEl.textContent = `Memori aman: Kernel OS (1.2 GB) + ` + activeProcs.length + ` proses aktif dialokasikan di ruang RAM terpisah tanpa saling menimpa.`;
+          noteEl.style.color = `var(--on-surface-variant)`;
+        }
+      }
+
+      var cpuHtml = ``;
+      for (var slot = 0; slot < 8; slot++) {
+        if (activeProcs.length === 0) {
+          cpuHtml += `<div class="cpu-slice">OS IDLE</div>`;
+        } else {
+          var target = activeProcs[slot % activeProcs.length];
+          var shortName = target.name.split(` `)[0];
+          cpuHtml += `<div class="cpu-slice" style="background: var(` + target.colorVar + `); color: var(--on-primary);">T` + (slot + 1) + `: ` + shortName + `</div>`;
+        }
+      }
+      cpuEl.innerHTML = cpuHtml;
+    }
+
+    function toggleOsProcess(procId) {
+      var idx = appState.osActiveProcs.indexOf(procId);
+      if (idx === -1) {
+        appState.osActiveProcs.push(procId);
+      } else {
+        appState.osActiveProcs.splice(idx, 1);
+      }
+      renderOsSimulator();
+      persistState();
+    }
+
+    /* =====================================================================
+       LAB 4.3B: DRIVER & PERIPHERAL DIAGNOSTIC
+       ===================================================================== */
+
+    function renderDriverDiagnostic() {
+      var cfg = appState.driverConfig;
+      var devEl = document.getElementById(`drv-device`);
+      var drvEl = document.getElementById(`drv-driver-state`);
+      var cabEl = document.getElementById(`drv-cable-state`);
+      if (devEl) devEl.value = cfg.device;
+      if (drvEl) drvEl.value = cfg.driver;
+      if (cabEl) cabEl.value = cfg.cable;
+
+      var devName = cfg.device === `printer` ? `Printer Laser Lab` : `External SSD Proyek`;
+      var actionName = cfg.device === `printer` ? `Cetak Dokumen (.pdf)` : `Salin Berkas Proyek`;
+
+      var s1 = { label: `1. APLIKASI`, name: actionName, status: `is-ok`, detail: `Mengirim instruksi standar ke API Sistem Operasi.` };
+      var s2 = {
+        label: `2. KERNEL OS`,
+        name: `Manajemen I/O`,
+        status: cfg.cable === `os-old` ? `is-warn` : `is-ok`,
+        detail: cfg.cable === `os-old` ? `OS menerima perintah, tetapi protokol keamanan/USB belum mutakhir.` : `OS mencari driver yang cocok untuk ` + devName + `.`
+      };
+      var s3 = {
+        label: `3. DEVICE DRIVER`,
+        name: `Penerjemah Perangkat`,
+        status: cfg.driver === `ok` ? `is-ok` : (cfg.driver === `outdated` ? `is-warn` : `is-fail`),
+        detail: cfg.driver === `ok`
+          ? `Driver valid menerjemahkan perintah menjadi sinyal perangkat.`
+          : (cfg.driver === `outdated` ? `Driver usang memicu galat fitur atau kegagalan spooler.` : `Driver tidak ditemukan! OS tidak mengenal bahasa perangkat.`)
+      };
+      var s4 = {
+        label: `4. PERANGKAT KERAS`,
+        name: devName,
+        status: (cfg.cable === `ok` && cfg.driver === `ok`) ? `is-ok` : (cfg.cable === `loose` || cfg.driver === `missing` ? `is-fail` : `is-warn`),
+        detail: cfg.cable === `loose`
+          ? `Sinyal terputus di jalur fisik/port USB.`
+          : (cfg.driver === `missing` ? `Perangkat terhubung listrik, tetapi tidak dapat mengeksekusi perintah.` : (cfg.driver === `ok` && cfg.cable === `ok` ? `Tugas berhasil dijalankan sempurna.` : `Berjalan tidak stabil / berisiko gagal.`))
+      };
+
+      var stages = [s1, s2, s3, s4];
+      var pipeEl = document.getElementById(`driver-pipeline`);
+      if (pipeEl) {
+        var pHtml = ``;
+        for (var i = 0; i < stages.length; i++) {
+          var st = stages[i];
+          pHtml += `<div class="pipe-stage ` + st.status + `">`;
+          pHtml += `<span class="label">` + st.label + `</span>`;
+          pHtml += `<strong style="font-size:0.9375rem;">` + st.name + `</strong>`;
+          pHtml += `<p class="helper-text" style="font-size:0.8125rem;">` + st.detail + `</p>`;
+          pHtml += `</div>`;
+        }
+        pipeEl.innerHTML = pHtml;
+      }
+
+      var logEl = document.getElementById(`driver-console`);
+      if (logEl) {
+        var lines = [];
+        lines.push(`<span class="log-info">[APP] Mengirim permintaan: ` + actionName + `</span>`);
+        if (cfg.cable === `os-old`) {
+          lines.push(`<span class="log-info">[OS] Peringatan: Patch sistem operasi tertunda (build lama terdeteksi).</span>`);
+        } else {
+          lines.push(`<span class="log-ok">[OS] Permintaan I/O diterima oleh Kernel.</span>`);
+        }
+
+        if (cfg.driver === `missing`) {
+          lines.push(`<span class="log-err">[DRIVER] ERROR 0x1C: Driver untuk ` + devName + ` belum terinstal (Unknown Device).</span>`);
+        } else if (cfg.driver === `outdated`) {
+          lines.push(`<span class="log-err">[DRIVER] WARN: Versi driver usang; sebagian fitur perangkat gagal diterjemahkan.</span>`);
+        } else {
+          lines.push(`<span class="log-ok">[DRIVER] Driver resmi aktif menerjemahkan perintah ke sinyal biner.</span>`);
+        }
+
+        if (cfg.cable === `loose`) {
+          lines.push(`<span class="log-err">[HARDWARE] TIMEOUT: Port USB/kabel tidak merespons. Periksa sambungan fisik!</span>`);
+        } else if (cfg.driver === `ok` && cfg.cable === `ok`) {
+          lines.push(`<span class="log-ok">[HARDWARE] OK: ` + devName + ` menyelesaikan perintah dengan sukses.</span>`);
+        } else {
+          lines.push(`<span class="log-err">[HARDWARE] GAGAL: Komunikasi antarperangkat terhenti sebelum eksekusi tuntas.</span>`);
+        }
+        logEl.innerHTML = lines.join(`<br>`);
+      }
+
+      var advBox = document.getElementById(`driver-advice`);
+      var advTitle = document.getElementById(`driver-advice-title`);
+      var advBody = document.getElementById(`driver-advice-body`);
+      var tagEl = document.getElementById(`tag-lab-4-3b`);
+
+      if (advBox && advTitle && advBody) {
+        if (cfg.driver === `ok` && cfg.cable === `ok`) {
+          advBox.className = `notice-strip notice-strip--success`;
+          advTitle.textContent = `Komunikasi Antarperangkat Optimal`;
+          advBody.textContent = `Aplikasi, OS, driver, dan koneksi fisik bekerja selaras sehingga perangkat keras mengeksekusi perintah secara penuh.`;
+          if (tagEl) {
+            tagEl.textContent = `Terhubung optimal`;
+            tagEl.className = `tag tag--done`;
+          }
+        } else {
+          advBox.className = `notice-strip notice-strip--error`;
+          advTitle.textContent = `Gangguan Komunikasi Terdeteksi`;
+          var fixes = [];
+          if (cfg.cable === `loose`) fixes.push(`periksa kabel dan pindahkan ke port USB lain`);
+          if (cfg.driver === `missing`) fixes.push(`unduh serta pasang device driver resmi pabrikan`);
+          if (cfg.driver === `outdated`) fixes.push(`perbarui (update) driver ke versi terbaru`);
+          if (cfg.cable === `os-old`) fixes.push(`lakukan pembaruan keamanan sistem operasi`);
+          advBody.textContent = `Langkah perbaikan teknisi SMK: ` + fixes.join(`; `) + `.`;
+          if (tagEl) {
+            tagEl.textContent = `Perlu perbaikan`;
+            tagEl.className = `tag tag--err`;
+          }
+        }
+      }
+    }
+
+    function runDriverDiagnostic() {
+      var devEl = document.getElementById(`drv-device`);
+      var drvEl = document.getElementById(`drv-driver-state`);
+      var cabEl = document.getElementById(`drv-cable-state`);
+      appState.driverConfig = {
+        device: devEl ? devEl.value : `printer`,
+        driver: drvEl ? drvEl.value : `ok`,
+        cable: cabEl ? cabEl.value : `ok`,
+        tested: true
+      };
+      renderDriverDiagnostic();
+      persistState();
+    }
+
+    /* =====================================================================
+       SECTION 04: QUIZ / LATIHAN PEMAHAMAN
+       ===================================================================== */
+
+    function renderQuiz() {
+      var container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      var letters = [`A`, `B`, `C`, `D`, `E`];
+      var html = ``;
+
+      for (var i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        var q = QUIZ_QUESTIONS[i];
+        var chosen = appState.quizAnswers[q.id];
+        var answered = typeof chosen === `number`;
+        var isCorrect = answered && chosen === q.answer;
+
+        var itemClass = `quiz-item`;
+        if (answered) itemClass += isCorrect ? ` is-answered-ok` : ` is-answered-bad`;
+
+        html += `<article class="` + itemClass + `" id="card-` + q.id + `">`;
+        html += `<div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">`;
+        html += `<span class="label">SOAL ` + (i + 1) + ` · SUB-BAB ` + q.sub + `</span>`;
+        if (answered) {
+          html += `<span class="tag ` + (isCorrect ? `tag--done` : `tag--err`) + `">` + (isCorrect ? `Benar` : `Perlu ditinjau`) + `</span>`;
+        }
+        html += `</div>`;
+        html += `<p class="prose" style="font-weight:500;">` + q.prompt + `</p>`;
+        html += `<div class="quiz-options">`;
+
+        for (var o = 0; o < q.options.length; o++) {
+          var btnClass = `quiz-opt-btn`;
+          if (answered) {
+            if (o === q.answer) btnClass += ` is-right`;
+            else if (o === chosen) btnClass += ` is-wrong`;
+          } else if (chosen === o) {
+            btnClass += ` is-chosen`;
+          }
+          html += `<button type="button" class="` + btnClass + `" onclick="answerQuiz('` + q.id + `', ` + o + `)">`;
+          html += `<span class="opt-letter">` + letters[o] + `.</span>`;
+          html += `<span>` + q.options[o] + `</span>`;
+          html += `</button>`;
+        }
+        html += `</div>`;
+
+        if (answered) {
+          html += `<div class="quiz-rationale">`;
+          html += `<strong>Pembahasan:</strong> ` + q.rationale;
+          html += `</div>`;
+        }
+
+        html += `</article>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik sekali lagi untuk mengulang semua soal`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Ulangi Semua Soal Latihan`;
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    function exportLearningReport() {
+      var correctCount = 0;
+      var lines = [
+        `RINGKASAN HASIL BELAJAR — INFORMATIKA FASE E (KELAS X SMK)`,
+        `BAB 4: SISTEM KOMPUTER`,
+        `============================================================`,
+        ``
+      ];
+
+      for (var i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        var q = QUIZ_QUESTIONS[i];
+        var chosen = appState.quizAnswers[q.id];
+        var ok = typeof chosen === `number` && chosen === q.answer;
+        if (ok) correctCount += 1;
+        var status = typeof chosen !== `number` ? `Belum dijawab` : (ok ? `BENAR` : `KELIRU`);
+        lines.push(`Soal ` + (i + 1) + ` (Sub-bab ` + q.sub + `): ` + status);
+      }
+
+      var pct = Math.round((correctCount / QUIZ_QUESTIONS.length) * 100);
+      lines.push(``);
+      lines.push(`Skor Latihan Pemahaman: ` + correctCount + `/10 (` + pct + `%)`);
+      lines.push(`Status Klasifikasi Komponen (4.1A): ` + (appState.classifyChecked ? `Selesai diperiksa` : `Belum diperiksa`));
+      lines.push(`Status Studio HCI (4.2): ` + Object.keys(appState.hciSelections).length + `/4 kasus dicoba`);
+      lines.push(`Status Diagnostik Driver (4.3B): ` + (appState.driverConfig.tested ? `Sudah diuji` : `Belum diuji`));
+
+      var contentStr = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: contentStr,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `hasil-belajar-bab4-sistem-komputer.txt`
+        });
+      }
+    }
+
+    /* =====================================================================
+       INITIALIZATION
+       ===================================================================== */
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.classifySelections) appState.classifySelections = saved.classifySelections;
+            if (typeof saved.classifyChecked === `boolean`) appState.classifyChecked = saved.classifyChecked;
+            if (saved.vnScenario && VN_SCENARIOS[saved.vnScenario]) appState.vnScenario = saved.vnScenario;
+            if (typeof saved.vnStep === `number`) appState.vnStep = saved.vnStep;
+            if (Array.isArray(saved.vnVisited)) appState.vnVisited = saved.vnVisited;
+            if (saved.hciSelections) appState.hciSelections = saved.hciSelections;
+            if (saved.hciActiveType && HCI_PROFILES[saved.hciActiveType]) appState.hciActiveType = saved.hciActiveType;
+            if (Array.isArray(saved.osActiveProcs)) appState.osActiveProcs = saved.osActiveProcs;
+            if (saved.driverConfig) appState.driverConfig = saved.driverConfig;
+            if (saved.quizAnswers) appState.quizAnswers = saved.quizAnswers;
+          }
+        }
+      } catch (err) {
+        /* Proceed with clean default state */
+      }
+
+      renderClassificationLab();
+      renderVnSimulator();
+      renderHciLab();
+      renderOsSimulator();
+      renderDriverDiagnostic();
+      renderQuiz();
+      updateGlobalKpis();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

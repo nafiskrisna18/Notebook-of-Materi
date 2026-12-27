@@ -1,0 +1,2589 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>BAB 1: Informatika dan Keterampilan Generik — Kelas X SMK Fase E</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Bauhaus) */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+
+      /* Ink */
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      /* Lines */
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      /* Accents */
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      /* Fonts */
+      --font-headline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Grotesk', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Shared semantic & focus tokens */
+      --positive: #137333;
+      --positive-bg: #e3f2e7;
+      --warning: #9a7300;
+      --error-bg: #fce8e8;
+      --focus: #0055ff;
+
+      /* Type scale (Narrative pushed for Bauhaus) */
+      --display-size: clamp(2.5rem, 1.5rem + 4.2vw, 4.75rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.85rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    p + p {
+      margin-top: var(--space-md);
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .kicker--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .kicker--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    /* Header & Progress Strip */
+    .masthead {
+      border-bottom: var(--rule-heavy);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .tag--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .tag--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: var(--on-surface);
+    }
+
+    .title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-xs);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .lede {
+      margin-top: var(--space-lg);
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--on-surface);
+      max-width: 58ch;
+    }
+
+    .progress-panel {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .progress-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .progress-figure {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 2.25rem;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 18px;
+      background: var(--background);
+      border: var(--border-medium);
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--border-medium);
+    }
+
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .toc-link:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translate(-2px, -2px);
+    }
+
+    /* Section Architecture */
+    .section-open {
+      --section-accent: var(--tertiary);
+      border-top: var(--space-sm) solid var(--section-accent);
+      padding-top: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .section-open--red { --section-accent: var(--secondary); }
+    .section-open--blue { --section-accent: var(--tertiary); }
+    .section-open--yellow { --section-accent: var(--primary-container); }
+    .section-open--black { --section-accent: var(--primary); }
+
+    .section-head-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-top: var(--space-sm);
+    }
+
+    /* Bauhaus Blocks & Cards */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+
+    .block--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .block--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .block--paper {
+      background: var(--background);
+    }
+
+    .block--red-edge {
+      border-left: 10px solid var(--secondary);
+    }
+
+    .asymmetric-2-1 {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .asymmetric-1-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .figure-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-lg);
+      border-top: var(--border-thick);
+      padding-top: var(--space-lg);
+    }
+
+    .figure-card {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .figure-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 2.35rem;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .figure-caption {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-2px, -2px);
+      box-shadow: var(--offset-shadow);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn--secondary {
+      background: var(--background);
+      color: var(--on-surface);
+    }
+
+    .btn--blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Interactive 8-Element Building Schematic */
+    .building-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .house-roof {
+      border: var(--border-thick);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-md);
+      text-align: left;
+      margin-bottom: var(--space-sm);
+    }
+
+    .house-roof-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .pillar-btn {
+      min-height: 82px;
+      padding: var(--space-sm);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      box-shadow: var(--offset-shadow-sm);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .pillar-btn:hover {
+      transform: translate(-2px, -2px);
+      background: var(--surface-container-high);
+    }
+
+    .pillar-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--outline);
+    }
+
+    .pillar-code {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: inline-block;
+      padding: 2px 6px;
+      background: var(--primary);
+      color: var(--on-primary);
+      align-self: flex-start;
+    }
+
+    .pillar-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.2;
+    }
+
+    .foundation-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .foundation-btn {
+      min-height: 68px;
+    }
+
+    .element-detail {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .detail-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border-thick);
+      background: var(--background);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    thead th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--surface-container-high);
+      padding: var(--space-md);
+      border-bottom: var(--border-thick);
+    }
+
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Forms & Interactive Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+    }
+
+    .field-hint {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    .input-line, .select-line, .textarea-line {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-sm);
+      background: var(--background);
+      border: none;
+      border-bottom: 3px solid var(--outline);
+      border-radius: 0;
+      font-size: 1rem;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .select-line {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+
+    .textarea-line {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .input-line:focus, .select-line:focus, .textarea-line:focus {
+      border-bottom-color: var(--tertiary);
+      background: var(--surface-container-low);
+    }
+
+    /* Activity Feedback Panels */
+    .feedback-box {
+      padding: var(--space-md);
+      border: var(--border-medium);
+      border-left: 8px solid var(--primary);
+      background: var(--background);
+      font-size: 0.95rem;
+    }
+
+    .feedback-box--ok {
+      border-left-color: var(--positive);
+      background: var(--positive-bg);
+    }
+
+    .feedback-box--err {
+      border-left-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    /* Matching & Role Lab Rows */
+    .lab-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--border-medium);
+    }
+
+    .lab-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Checklist Interactive Cards */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border: var(--border-medium);
+      background: var(--background);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .check-item:hover {
+      background: var(--surface-container-high);
+    }
+
+    .check-item.is-checked {
+      background: var(--primary-container);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Communication Scenario Switcher */
+    .scenario-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .scenario-tab {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: var(--border-medium);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+
+    .scenario-tab.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    /* Documentation Preview */
+    .doc-preview {
+      border: var(--border-thick);
+      background: var(--background);
+      padding: var(--space-lg);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    .doc-row {
+      display: grid;
+      grid-template-columns: 160px minmax(0, 1fr);
+      gap: var(--space-sm);
+      padding: var(--space-xs) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.9375rem;
+    }
+
+    .doc-row:last-child { border-bottom: none; }
+
+    .doc-key {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Quiz Styling */
+    .quiz-card {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background: var(--background);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      transform: translate(-2px, -2px);
+    }
+
+    .quiz-opt.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    .quiz-opt.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      box-shadow: 3px 3px 0 var(--positive);
+    }
+
+    .quiz-opt.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      box-shadow: 3px 3px 0 var(--error);
+    }
+
+    .opt-letter {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border: var(--border-medium);
+      background: var(--surface-container);
+      flex-shrink: 0;
+    }
+
+    .quiz-opt.is-selected .opt-letter {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .quiz-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Collapsible details */
+    details.bauhaus-details {
+      border: var(--border-medium);
+      background: var(--background);
+      padding: var(--space-md);
+    }
+
+    details.bauhaus-details summary {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.bauhaus-details[open] summary {
+      border-bottom: var(--border-medium);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--rule-heavy);
+      padding-top: var(--space-xl);
+      padding-bottom: var(--space-2xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+
+    .source-list {
+      margin: var(--space-sm) 0 0 0;
+      padding-left: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    .source-list li + li {
+      margin-top: var(--space-xs);
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 1;
+      transform: translateX(0);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    /* Container query on workshop cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 440px) {
+      .lab-row { grid-template-columns: 1fr; }
+      .doc-row { grid-template-columns: 1fr; }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .masthead,
+      .section-head-grid,
+      .asymmetric-2-1,
+      .asymmetric-1-2,
+      .building-grid,
+      .source-footer {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .pillars-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .foundation-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .lab-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- MASTHEAD / HERO -->
+    <header class="masthead">
+      <div>
+        <div class="masthead-meta">
+          <span class="tag tag--yellow">BAB 1 · FASE E · KELAS X SMK</span>
+          <span class="tag tag--blue">TEKNIK INFORMATIKA</span>
+          <span class="tag">KURIKULUM MERDEKA</span>
+        </div>
+        <h1 class="title">Informatika &amp; <mark>Keterampilan Generik</mark></h1>
+        <p class="lede">
+          Modul belajar interaktif untuk siswa SMK Teknik Informatika: memahami peran Informatika di dunia kerja industri modern dan melatih tiga fondasi kerja tim—kolaborasi, komunikasi, serta dokumentasi proyek.
+        </p>
+        <nav class="toc-nav" aria-label="Navigasi Bab 1">
+          <a href="#subbab-1" class="toc-link">01 · Informatika untuk SMK</a>
+          <a href="#subbab-2" class="toc-link">02 · Keterampilan Generik</a>
+          <a href="#bengkel-dokumentasi" class="toc-link">03 · Bengkel Observasi</a>
+          <a href="#latihan-pemahaman" class="toc-link">04 · Latihan Pemahaman</a>
+        </nav>
+      </div>
+
+      <aside class="progress-panel" aria-label="Pelacak Kemajuan Belajar">
+        <div class="progress-label-row">
+          <span>Kemajuan Belajar Bab 1</span>
+          <span id="progress-status-tag" class="tag">Mulai Belajar</span>
+        </div>
+        <div class="progress-figure" id="progress-percent">0%</div>
+        <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-bar-aria">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="field-hint" id="progress-detail">
+          Selesaikan 4 aktivitas interaktif &amp; 8 soal latihan pemahaman. Progres tersimpan otomatis.
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn--secondary" id="btn-reset-all" onclick="handleResetAll(this)">
+            <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+            Reset Progres
+          </button>
+        </div>
+      </aside>
+    </header>
+
+    <!-- KEY NUMBERS ROW -->
+    <section aria-label="Peta Kompetensi Utama Bab 1">
+      <div class="figure-row">
+        <div class="figure-card">
+          <span class="kicker kicker--yellow">Elemen Bangunan</span>
+          <div class="figure-val">8 Elemen</div>
+          <div class="figure-caption">Kesatuan keilmuan Informatika Fase E (BK, TIK, SK, JKI, AD, AP, DSI, PLB).</div>
+        </div>
+        <div class="figure-card">
+          <span class="kicker">Rumpun Profesi</span>
+          <div class="figure-val">5 Bidang</div>
+          <div class="figure-caption">Teknik Informatika, Sistem Informasi, Teknik Komputer, Ilmu Komputer, Manajemen Informatika.</div>
+        </div>
+        <div class="figure-card">
+          <span class="kicker kicker--blue">Keterampilan Generik</span>
+          <div class="figure-val">3 Pilar</div>
+          <div class="figure-caption">Kolaborasi tim proyek, komunikasi lisan/visual efektif, dan dokumentasi terstruktur.</div>
+        </div>
+        <div class="figure-card">
+          <span class="kicker">Target Lulusan</span>
+          <div class="figure-val">8 Dimensi</div>
+          <div class="figure-caption">Profil Lulusan berkarakter kritis, kreatif, kolaboratif, mandiri, dan bijak digital.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUB-BAB 1: INFORMATIKA UNTUK SISWA SMK -->
+    <section id="subbab-1" class="section-open section-open--blue">
+      <div class="section-head-grid">
+        <div>
+          <span class="kicker kicker--blue">Sub-Bab 1 · Konteks Vokasi &amp; Industri 4.0</span>
+          <h2 class="section-title">Informatika untuk Siswa SMK: Dari Pengguna Menjadi Pencipta Solusi</h2>
+        </div>
+        <div class="block block--red-edge block--paper">
+          <p>
+            Di sekolah kejuruan (SMK), Informatika bukan sekadar mata pelajaran mengoperasikan komputer. Tujuannya mengantarkan siswa menjadi <strong>computationally literate creators</strong> sekaligus warga digital yang beretika—mampu merancang artefak komputasional nyata sesuai kebutuhan dunia kerja dan Revolusi Industri 4.0.
+          </p>
+        </div>
+      </div>
+
+      <!-- Prose + Context -->
+      <div class="asymmetric-2-1">
+        <div class="block block--paper">
+          <h3 style="font-size: var(--subhead-size); margin-bottom: var(--space-sm);">Mengapa Siswa SMK Wajib Menguasai Informatika?</h3>
+          <p>
+            Perkembangan teknologi komputer mengubah kegiatan sektor industri ke arah <strong>automatisasi dan digitalisasi</strong> (Revolusi Industri 4.0). Baik di bengkel manufaktur, studio desain, bisnis ritel, maupun pengembangan perangkat lunak, pekerjaan kini bertumpu pada pengolahan data, konektivitas jaringan, serta sistem terotomasi.
+          </p>
+          <p>
+            Melalui Kurikulum Merdeka (Fase E Kelas X, selaras dengan pembaruan BSKAP 2025), siswa SMK dibekali fondasi berpikir komputasional, literasi digital yang aman, analisis data, serta pemrograman prosedural dasar. Siswa didorong untuk tidak hanya memakai aplikasi, tetapi memadukan logika komputasi dengan bidang kejuruannya masing-masing.
+          </p>
+        </div>
+
+        <div class="block block--yellow">
+          <span class="kicker" style="margin-bottom: var(--space-sm);">Peta Semester Kelas X SMK</span>
+          <p style="font-size: 0.96rem;">
+            <strong>Semester 1:</strong> Berpikir Komputasional (proposisi, logika, sistem bilangan biner/heksadesimal), TIK (integrasi aplikasi perkantoran), Sistem Komputer, dan Jaringan Komputer &amp; Internet.
+          </p>
+          <p style="font-size: 0.96rem;">
+            <strong>Semester 2:</strong> Algoritma &amp; Pemrograman (notasi alur, sekuensial, percabangan, perulangan), Analisis Data, Dampak Sosial Informatika, dan Praktik Lintas Bidang.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive 1: 8-Element Building Explorer -->
+      <div class="block">
+        <div style="margin-bottom: var(--space-lg);">
+          <span class="kicker kicker--yellow">Aktivitas Interaktif 1 · Eksplorator Bangunan Informatika</span>
+          <h3 style="font-size: var(--subhead-size); margin-top: var(--space-xs);">Klik setiap bagian bangunan untuk memahami 8 Elemen Informatika Fase E</h3>
+          <p class="field-hint" style="margin-top: var(--space-xs);">
+            Kedelapan elemen saling menopang dari fondasi Berpikir Komputasional dan TIK hingga atap Praktik Lintas Bidang.
+          </p>
+        </div>
+
+        <div class="building-grid">
+          <!-- Left: Architectural Schematic -->
+          <div>
+            <div class="house-roof">
+              <div class="field-label" style="color: var(--primary-container);">Atap Integrasi Karya</div>
+              <div class="house-roof-title">Praktik Lintas Bidang (PLB) &amp; Dampak Sosial (DSI)</div>
+            </div>
+
+            <div class="pillars-grid" role="group" aria-label="Pilar Elemen Informatika">
+              <button type="button" class="pillar-btn is-active" data-el="PLB" onclick="selectElement('PLB')">
+                <span class="pillar-code">PLB</span>
+                <span class="pillar-name">Praktik Lintas Bidang</span>
+              </button>
+              <button type="button" class="pillar-btn" data-el="DSI" onclick="selectElement('DSI')">
+                <span class="pillar-code">DSI</span>
+                <span class="pillar-name">Dampak Sosial Informatika</span>
+              </button>
+              <button type="button" class="pillar-btn" data-el="AP" onclick="selectElement('AP')">
+                <span class="pillar-code">AP</span>
+                <span class="pillar-name">Algoritma &amp; Pemrograman</span>
+              </button>
+              <button type="button" class="pillar-btn" data-el="AD" onclick="selectElement('AD')">
+                <span class="pillar-code">AD</span>
+                <span class="pillar-name">Analisis Data</span>
+              </button>
+              <button type="button" class="pillar-btn" data-el="JKI" onclick="selectElement('JKI')">
+                <span class="pillar-code">JKI</span>
+                <span class="pillar-name">Jaringan &amp; Internet</span>
+              </button>
+              <button type="button" class="pillar-btn" data-el="SK" onclick="selectElement('SK')">
+                <span class="pillar-code">SK</span>
+                <span class="pillar-name">Sistem Komputer</span>
+              </button>
+            </div>
+
+            <div class="foundation-row" role="group" aria-label="Fondasi Informatika">
+              <button type="button" class="pillar-btn foundation-btn" data-el="BK" onclick="selectElement('BK')">
+                <span class="pillar-code">BK · FONDASI</span>
+                <span class="pillar-name">Berpikir Komputasional</span>
+              </button>
+              <button type="button" class="pillar-btn foundation-btn" data-el="TIK" onclick="selectElement('TIK')">
+                <span class="pillar-code">TIK · PERKAKAS</span>
+                <span class="pillar-name">Teknologi Informasi &amp; Komunikasi</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Detail Panel -->
+          <div class="block block--paper element-detail" id="element-detail-panel" aria-live="polite">
+            <div>
+              <div class="detail-meta">
+                <span class="tag tag--yellow" id="el-code-tag">ELEMEN PLB</span>
+                <span class="tag" id="el-sem-tag">Semester 2</span>
+              </div>
+              <h4 style="font-size: 1.45rem; margin-top: var(--space-sm);" id="el-title">Praktik Lintas Bidang (PLB)</h4>
+              <p style="margin-top: var(--space-sm);" id="el-desc">
+                Melatih siswa bergotong royong dalam tim inklusif untuk menghasilkan artefak komputasional dengan menerapkan proses rekayasa (merancang, mengimplementasi, menguji, menyempurnakan) serta mendokumentasikan dan mengomunikasikannya.
+              </p>
+              <div class="feedback-box" style="margin-top: var(--space-md);">
+                <div class="field-label">Penerapan di Jurusan SMK</div>
+                <p style="margin-top: var(--space-xs); font-size: 0.95rem;" id="el-smk">
+                  Siswa merancang aplikasi pencatatan pemesanan digital untuk Unit Produksi/Jasa sekolah secara berkelompok.
+                </p>
+              </div>
+            </div>
+            <div class="field-hint" id="el-explored-count">
+              Telah dijelajahi: 1 dari 8 elemen.
+            </div>
+          </div>
+        </div>
+
+        <details class="bauhaus-details" style="margin-top: var(--space-lg);">
+          <summary>Catatan Pembaruan Kurikulum 2025 (Kepka BSKAP 046/H/KR/2025)</summary>
+          <p style="font-size: 0.95rem;">
+            Pada pembaruan Capaian Pembelajaran BSKAP 2025 untuk Fase E, penguatan diarahkan pada dua fokus utama di mata pelajaran Informatika—yakni <strong>Berpikir Komputasional</strong> (struktur data, algoritma, pseudocode, dan model Input-Process-Output Von Neumann) serta <strong>Literasi Digital</strong> (verifikasi fakta/membaca lateral, keamanan jaringan, manajemen kata sandi, autentikasi dua langkah, dan penghargaan Hak Kekayaan Intelektual)—yang di SMK diperdalam lagi melalui mata pelajaran Koding dan Kecerdasan Artifisial serta dasar kejuruan PPLG/TJKT.
+          </p>
+        </details>
+      </div>
+
+      <!-- 5 Bidang Studi & Profesi Informatika + Interactive Matching -->
+      <div class="asymmetric-1-2">
+        <div class="block block--blue">
+          <span class="kicker kicker--yellow" style="margin-bottom: var(--space-sm);">Prospek Karier &amp; Studi Lanjut</span>
+          <h3 style="font-size: var(--subhead-size); color: var(--on-primary);">5 Rumpun Bidang Studi &amp; Profesi Informatika</h3>
+          <p style="margin-top: var(--space-sm); color: var(--on-primary); font-size: 0.98rem;">
+            Setelah lulus SMK Teknik Informatika, kompetensi kalian terhubung langsung dengan lima rumpun keilmuan dan profesi di industri digital—mulai dari perancang sistem, teknisi jaringan, hingga pengelola bisnis daring.
+          </p>
+          <p style="margin-top: var(--space-md); color: var(--on-primary); font-size: 0.92rem; opacity: 0.92;">
+            Disarikan dari Tabel 2.11 Buku Siswa Informatika SMK Kelas X.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bidang Studi</th>
+                <th>Fokus Keilmuan</th>
+                <th>Contoh Penerapan Nyata</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Teknik Informatika</strong></td>
+                <td>Teknis penerapan sistem komputasi, perancangan, serta pengembangan sistem perangkat lunak.</td>
+                <td>Sistem e-KTP yang menyinkronkan data kependudukan dan input foto kamera langsung ke basis data.</td>
+              </tr>
+              <tr>
+                <td><strong>Sistem Informasi</strong></td>
+                <td>Perpaduan keilmuan komputer dengan ekonomi dan administrasi bisnis demi efisiensi proses usaha.</td>
+                <td>Pengembangan <em>Learning Management System</em> (LMS) atau portal pembelajaran daring sekolah.</td>
+              </tr>
+              <tr>
+                <td><strong>Teknik Komputer</strong></td>
+                <td>Perangkat keras, instalasi dan pembangunan jaringan komputer, keamanan, hingga <em>troubleshooting</em>.</td>
+                <td>Penyiapan infrastruktur dan koneksi internet komputer untuk pelaksanaan Asesmen Kompetensi Minimum (AKM).</td>
+              </tr>
+              <tr>
+                <td><strong>Ilmu Komputer</strong></td>
+                <td>Pengetahuan fundamental komputasi, penelitian, dan logika informatika (bukan sekadar aplikasi).</td>
+                <td>Penerapan logika IF pada pengolah angka (Excel) atau penulisan algoritma pemrograman terstruktur.</td>
+              </tr>
+              <tr>
+                <td><strong>Manajemen Informatika</strong></td>
+                <td>Rancang bangun sistem informasi manajemen, pemasaran daring, <em>e-commerce</em>, dan visualisasi bisnis.</td>
+                <td>Pembuatan dan pengelolaan aplikasi transaksi jual beli daring atau lokapasar (<em>marketplace</em>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Interactive 2: Career Matching Lab -->
+      <div class="block card-wrapper">
+        <div style="margin-bottom: var(--space-md);">
+          <span class="kicker kicker--yellow">Aktivitas Interaktif 2 · Penjodoh Kasus &amp; Bidang Profesi</span>
+          <h3 style="font-size: var(--subhead-size); margin-top: var(--space-xs);">Cocokkan situasi kerja di sekolah/industri dengan bidang Informatika yang paling tepat</h3>
+        </div>
+
+        <div class="lab-list" id="career-match-list">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="btn-row" style="margin-top: var(--space-md);">
+          <button type="button" class="btn" onclick="checkCareerMatches()">
+            <i data-lucide="check-square" width="16" height="16" aria-hidden="true"></i>
+            Periksa Jawaban
+          </button>
+          <button type="button" class="btn btn--secondary" onclick="resetCareerMatches()">
+            Ulangi Pencocokan
+          </button>
+        </div>
+
+        <div id="career-match-feedback" class="feedback-box" style="margin-top: var(--space-md); display: none;" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SUB-BAB 2: KETERAMPILAN GENERIK -->
+    <section id="subbab-2" class="section-open section-open--red">
+      <div class="section-head-grid">
+        <div>
+          <span class="kicker">Sub-Bab 2 · Soft Skills Kerja Industri</span>
+          <h2 class="section-title">Keterampilan Generik: Kolaborasi, Komunikasi, dan Dokumentasi</h2>
+        </div>
+        <div class="block block--yellow">
+          <p>
+            Kemampuan menulis kode atau merakit jaringan (<em>hard skills</em>) tidak akan berdampak maksimal jika kalian bekerja sendiri tanpa arah. Di dunia industri dan Praktik Lintas Bidang (PLB) SMK, tiga <strong>keterampilan generik</strong> menjadi pengikat kerja tim.
+          </p>
+        </div>
+      </div>
+
+      <!-- Three Pillars Overview Cards -->
+      <div class="card-grid">
+        <article class="block block--paper">
+          <span class="kicker kicker--blue">01 · Kolaborasi</span>
+          <h3 style="font-size: 1.3rem; margin-top: var(--space-sm);">Gotong Royong Tim Proyek</h3>
+          <p style="margin-top: var(--space-sm); font-size: 0.98rem;">
+            Proyek informatika dikerjakan dalam kelompok inklusif (umumnya 5–6 siswa) dengan pembagian peran jelas: <strong>Project Manager</strong>, <strong>Analisis Sistem</strong>, <strong>Desain Sistem</strong>, <strong>Programmer</strong>, dan <strong>Tester</strong>. Setiap anggota bertanggung jawab atas kualitas bagiannya sekaligus saling membantu.
+          </p>
+        </article>
+
+        <article class="block block--paper">
+          <span class="kicker kicker--yellow">02 · Komunikasi</span>
+          <h3 style="font-size: 1.3rem; margin-top: var(--space-sm);">Presentasi &amp; Etika Digital</h3>
+          <p style="margin-top: var(--space-sm); font-size: 0.98rem;">
+            Karya sebaik apa pun perlu dijelaskan manfaat, rancangan, dan prosesnya secara lisan maupun tertulis. Presentasi efektif memadukan salindia ringkas, pemanfaatan teknologi (misalnya <em>handle remote</em>), <strong>kontak mata</strong> dengan audiens, serta etika kewargaan digital.
+          </p>
+        </article>
+
+        <article class="block block--paper">
+          <span class="kicker">03 · Dokumentasi</span>
+          <h3 style="font-size: 1.3rem; margin-top: var(--space-sm);">Rekam Jejak &amp; Pengarsipan</h3>
+          <p style="margin-top: var(--space-sm); font-size: 0.98rem;">
+            Setiap tahap—perencanaan, hasil observasi lapangan, desain antarmuka, kode sumber, hingga catatan uji coba (<em>test case</em>)—harus dicatat rapi. Dokumentasi memudahkan tim lain melanjutkan sistem dan menjadi bukti autentik laporan proyek.
+          </p>
+        </article>
+      </div>
+
+      <!-- Interactive 3: Collaboration Team Role Lab -->
+      <div class="block card-wrapper">
+        <div style="margin-bottom: var(--space-md);">
+          <span class="kicker kicker--yellow">Aktivitas Interaktif 3 · Simulasi Pembagian Peran Tim Proyek (PLB)</span>
+          <h3 style="font-size: var(--subhead-size); margin-top: var(--space-xs);">Studi Kasus: Digitalisasi Pemesanan Unit Produksi SMK</h3>
+          <p style="margin-top: var(--space-xs);">
+            Unit Produksi sekolah masih menyebarkan brosur cetak dan mencatat pesanan secara manual di buku tulis. Kalian membentuk tim proyek beranggotakan 5 orang. Pasangkan setiap tugas di bawah ini ke peran tim yang tepat!
+          </p>
+        </div>
+
+        <div class="lab-list" id="role-lab-list">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="btn-row" style="margin-top: var(--space-md);">
+          <button type="button" class="btn" onclick="checkRoleLab()">
+            <i data-lucide="users" width="16" height="16" aria-hidden="true"></i>
+            Validasi Susunan Tim
+          </button>
+          <button type="button" class="btn btn--secondary" onclick="resetRoleLab()">
+            Reset Peran
+          </button>
+        </div>
+
+        <div id="role-lab-feedback" class="feedback-box" style="margin-top: var(--space-md); display: none;" aria-live="polite"></div>
+      </div>
+
+      <!-- Communication Interactive Workshop -->
+      <div class="asymmetric-2-1">
+        <div class="block block--paper">
+          <span class="kicker kicker--blue">Bengkel Komunikasi · Presentasi &amp; Warga Digital</span>
+          <h3 style="font-size: var(--subhead-size); margin-top: var(--space-sm);">Simulasi Keputusan Komunikasi Siswa SMK</h3>
+          <p style="margin-top: var(--space-xs);">
+            Pilih situasi komunikasi di bawah ini dan tentukan tindakan paling profesional berdasarkan prinsip presentasi efektif dan kewargaan digital.
+          </p>
+
+          <div class="scenario-tabs" style="margin-top: var(--space-md);" role="tablist" aria-label="Skenario Komunikasi">
+            <button type="button" class="scenario-tab is-active" data-sc="0" onclick="selectScenario(0)">Situasi 1: Presentasi Kelas</button>
+            <button type="button" class="scenario-tab" data-sc="1" onclick="selectScenario(1)">Situasi 2: Bahan Tayangan</button>
+            <button type="button" class="scenario-tab" data-sc="2" onclick="selectScenario(2)">Situasi 3: Diskusi Daring Tim</button>
+          </div>
+
+          <div id="scenario-box" style="margin-top: var(--space-md);">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <div class="block">
+          <span class="kicker kicker--yellow">Ceklis Kesiapan Presentasi</span>
+          <h4 style="font-size: 1.15rem; margin-top: var(--space-sm); margin-bottom: var(--space-sm);">Tandai poin yang sudah kalian kuasai:</h4>
+          <div class="lab-list" id="comm-checklist">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="field-hint" id="comm-checklist-status" style="margin-top: var(--space-sm);">
+            0 dari 4 poin kesiapan terpenuhi.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUB-BAB 2C: BENGKEL DOKUMENTASI & OBSERVASI LAPANGAN -->
+    <section id="bengkel-dokumentasi" class="section-open section-open--yellow">
+      <div class="section-head-grid">
+        <div>
+          <span class="kicker kicker--yellow">Aktivitas Interaktif 4 · Praktik Dokumentasi Proyek</span>
+          <h2 class="section-title">Bengkel Form Observasi Lapangan &amp; Catatan Pengujian</h2>
+        </div>
+        <div class="block block--paper">
+          <p>
+            Berdasarkan panduan Praktik Lintas Bidang (Tabel 3.10 Buku Siswa Informatika SMK), sebelum merancang aplikasi atau produk digital, tim proyek wajib turun melakukan <strong>observasi lapangan</strong> dan mendokumentasikan hasilnya secara terstruktur.
+          </p>
+        </div>
+      </div>
+
+      <div class="asymmetric-1-2">
+        <!-- Form Inputs -->
+        <form class="block" onsubmit="return false;" aria-label="Form Latihan Observasi Lapangan">
+          <div class="btn-row" style="margin-bottom: var(--space-md); justify-content: space-between;">
+            <span class="kicker">Isian Form Observasi</span>
+            <button type="button" class="btn btn--secondary" onclick="loadSampleObservation()">
+              <i data-lucide="file-text" width="16" height="16" aria-hidden="true"></i>
+              Muat Contoh Tabel 3.10
+            </button>
+          </div>
+
+          <div class="lab-list">
+            <div class="field-group">
+              <label class="field-label" for="obs-waktu">Waktu Observasi</label>
+              <input type="text" id="obs-waktu" class="input-line" placeholder="Contoh: 24 Januari 2026" oninput="updateObservationDoc()">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="obs-peserta">Peserta Observasi (Tim Proyek)</label>
+              <input type="text" id="obs-peserta" class="input-line" placeholder="Contoh: Imam, Andi, Dewi, Udin, Dian" oninput="updateObservationDoc()">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="obs-responden">Nama &amp; Jabatan Responden</label>
+              <input type="text" id="obs-responden" class="input-line" placeholder="Contoh: Pak Ahmad — Ketua Konsentrasi Keahlian" oninput="updateObservationDoc()">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="obs-masalah">Permasalahan Saat Ini (Pemasaran &amp; Pemesanan)</label>
+              <textarea id="obs-masalah" class="textarea-line" placeholder="Jelaskan kendala proses manual yang ditemukan di lapangan..." oninput="updateObservationDoc()"></textarea>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="obs-solusi">Rencana Tindak Lanjut Digitalisasi</label>
+              <textarea id="obs-solusi" class="textarea-line" placeholder="Tuliskan solusi TIK/Informatika yang diusulkan tim..." oninput="updateObservationDoc()"></textarea>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn--blue" onclick="exportObservationDoc()">
+              <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+              Unduh Dokumen (.TXT)
+            </button>
+            <button type="button" class="btn btn--secondary" onclick="clearObservationDoc()">
+              Kosongkan Form
+            </button>
+          </div>
+          <div id="obs-export-msg" class="field-hint" style="margin-top: var(--space-sm);" aria-live="polite"></div>
+        </form>
+
+        <!-- Live Structured Preview -->
+        <div class="doc-preview">
+          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: var(--border-thick); padding-bottom: var(--space-sm); margin-bottom: var(--space-md);">
+            <div>
+              <span class="kicker kicker--yellow">Pratinjau Dokumen Resmi</span>
+              <h3 style="font-size: 1.3rem; margin-top: var(--space-xs);">Form Hasil Observasi Lapangan</h3>
+            </div>
+            <span class="tag" id="doc-completeness-badge">0 / 5 Terisi</span>
+          </div>
+
+          <div id="doc-preview-body">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="feedback-box" style="margin-top: var(--space-lg);">
+            <div class="field-label">Standar Dokumentasi Proyek SMK</div>
+            <p style="margin-top: var(--space-xs); font-size: 0.92rem;">
+              Dalam praktik nyata di SMK, dokumen observasi ini dilengkapi dengan fitur <em>Table of Content</em> (daftar isi otomatis) pada aplikasi pengolah kata, tangkapan layar prototipe desain (Menu Profil, Produk, Pemesanan), serta tabel kasus uji (<em>test case</em>) sebelum diekspor ke format <code>.pdf</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LATIHAN PEMAHAMAN (8 SOAL) -->
+    <section id="latihan-pemahaman" class="section-open section-open--black">
+      <div class="section-head-grid">
+        <div>
+          <span class="kicker kicker--yellow">Evaluasi Mandiri · 8 Soal Konteks SMK</span>
+          <h2 class="section-title">Latihan Pemahaman Bab 1: Uji Penguasaan Materi</h2>
+        </div>
+        <div class="block block--paper">
+          <p>
+            Pilih satu jawaban paling tepat pada setiap soal di bawah ini, lalu tekan tombol periksa untuk melihat umpan balik dan pembahasan materi.
+          </p>
+        </div>
+      </div>
+
+      <!-- Score Summary Header -->
+      <div class="quiz-summary-grid">
+        <div class="figure-card">
+          <span class="kicker">Skor Saat Ini</span>
+          <div class="figure-val" id="quiz-score-val">0 / 8</div>
+          <div class="figure-caption" id="quiz-score-caption">Belum ada soal yang diperiksa.</div>
+        </div>
+        <div class="figure-card">
+          <span class="kicker kicker--blue">Sub-Bab 1 (Informatika SMK)</span>
+          <div class="figure-val" id="quiz-sub1-val">0 / 4</div>
+          <div class="figure-caption">Pemahaman elemen, industri 4.0, dan profesi.</div>
+        </div>
+        <div class="figure-card">
+          <span class="kicker kicker--yellow">Sub-Bab 2 (Generik)</span>
+          <div class="figure-val" id="quiz-sub2-val">0 / 4</div>
+          <div class="figure-caption">Kolaborasi tim PLB, komunikasi, dan dokumentasi.</div>
+        </div>
+      </div>
+
+      <div id="quiz-container" class="lab-list">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- SOURCES FOOTER -->
+    <footer class="source-footer">
+      <div>
+        <span class="kicker">Referensi Sumber Kurikulum</span>
+        <h3 style="font-size: 1.25rem; margin-top: var(--space-sm);">Landasan Materi &amp; Regulasi Pembelajaran</h3>
+        <ul class="source-list">
+          <li><strong>Buku Siswa Informatika untuk SMK/MAK Kelas X</strong> (Semester 1 &amp; Semester 2), Kemendikbudristek (SIBI) — materi Dampak Sosial Informatika, Revolusi Industri 4.0, Bidang Studi &amp; Profesi (Tabel 2.11), serta Praktik Lintas Bidang &amp; Observasi Lapangan (Tabel 3.10).</li>
+          <li><strong>Dokumen Capaian Pembelajaran Informatika Fase E</strong> — deskripsi 8 elemen bangunan Informatika (BK, TIK, SK, JKI, AD, AP, DSI, PLB) dan tujuan <em>computationally literate creators</em>.</li>
+          <li><strong>Keputusan Kepala BSKAP Nomor 046/H/KR/2025</strong> tentang Capaian Pembelajaran Fase E — penekanan Berpikir Komputasional, Literasi Digital, dan penguatan konteks kejuruan SMK.</li>
+          <li><strong>Alur Tujuan Pembelajaran (ATP) Informatika Fase E &amp; Panduan Modul Ajar Kurikulum Merdeka</strong> — pemetaan kompetensi operasional dan keterampilan generik abad ke-21.</li>
+        </ul>
+      </div>
+      <div class="block block--paper">
+        <span class="kicker kicker--yellow">Ringkasan Kelulusan Bab 1</span>
+        <p style="margin-top: var(--space-sm); font-size: 0.95rem;">
+          Pastikan kalian telah menjelajahi minimal 4 elemen bangunan Informatika, menuntaskan aktivitas pencocokan profesi &amp; peran tim, mengisi simulasi form observasi, serta meraih skor latihan minimal 6 dari 8 sebelum melangkah ke Bab 2 (Berpikir Komputasional).
+        </p>
+      </div>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // DATA LAYER (All strings in backtick template literals for defensive JS)
+    // =========================================================================
+
+    const ELEMENTS_DATA = {
+      BK: {
+        code: `BK`,
+        sem: `Semester 1`,
+        title: `Berpikir Komputasional (BK)`,
+        desc: `Mengasah keterampilan problem solving yang efektif, efisien, dan optimal untuk menyelesaikan persoalan dengan data diskrit bervolume tidak kecil menggunakan strategi algoritmik standar, logika proposisi, dan sistem bilangan.`,
+        smk: `Menguraikan alur perbaikan perangkat atau merancang logika algoritma pemrosesan pesanan sebelum menulis kode program.`
+      },
+      TIK: {
+        code: `TIK`,
+        sem: `Semester 1`,
+        title: `Teknologi Informasi dan Komunikasi (TIK)`,
+        desc: `Memanfaatkan berbagai aplikasi perkantoran secara bersamaan dan optimal (pengolah kata, angka, dan presentasi) beserta fitur lanjut dan otomasinya (seperti mail merge dan Table of Content) untuk mengintegrasikan konten.`,
+        smk: `Menghubungkan data rekap penjualan dari lembar kerja ke laporan resmi otomatis dan salindia presentasi proyek.`
+      },
+      SK: {
+        code: `SK`,
+        sem: `Semester 1`,
+        title: `Sistem Komputer (SK)`,
+        desc: `Memahami peran sistem operasi serta mekanisme internal yang terjadi pada interaksi antara perangkat keras (hardware), perangkat lunak (software), dan pengguna (model Input-Process-Output Von Neumann).`,
+        smk: `Mendiagnosis kecocokan spesifikasi prosesor, memori, dan sistem operasi untuk menjalankan perangkat lunak kejuruan.`
+      },
+      JKI: {
+        code: `JKI`,
+        sem: `Semester 1`,
+        title: `Jaringan Komputer dan Internet (JKI)`,
+        desc: `Menerapkan konektivitas jaringan lokal dan internet melalui kabel maupun nirkabel (bluetooth, Wi-Fi), komunikasi data via ponsel, serta menerapkan keamanan dan enkripsi dasar saat menyambungkan perangkat.`,
+        smk: `Mengonfigurasi koneksi LAN/Wi-Fi lab komputer sekolah dengan enkripsi aman agar siap dipakai ujian atau kolaborasi tim.`
+      },
+      AD: {
+        code: `AD`,
+        sem: `Semester 2`,
+        title: `Analisis Data (AD)`,
+        desc: `Memahami privasi dan keamanan data, mengumpulkan data dari berbagai sumber secara manual atau otomatis, serta menerapkan siklus pengolahan data: pengumpulan, pengolahan, visualisasi grafik, analisis, interpretasi, dan publikasi.`,
+        smk: `Mengolah data survei kepuasan pelanggan Unit Produksi menjadi grafik interaktif untuk mengambil keputusan usaha.`
+      },
+      AP: {
+        code: `AP`,
+        sem: `Semester 2`,
+        title: `Algoritma dan Pemrograman (AP)`,
+        desc: `Menuliskan langkah penyelesaian solusi secara runtut dalam notasi algoritma (flowchart atau pseudocode) dan mengembangkannya ke dalam bahasa pemrograman prosedural tekstual (seperti C/C++) mencakup sekuensial, percabangan, perulangan, dan fungsi.`,
+        smk: `Membangun program kasir atau penghitung stok sederhana berbasis teks menggunakan percabangan IF-ELSE dan perulangan FOR.`
+      },
+      DSI: {
+        code: `DSI`,
+        sem: `Semester 2`,
+        title: `Dampak Sosial Informatika (DSI)`,
+        desc: `Memahami sejarah perkembangan komputer dan tokohnya, Hak Kekayaan Intelektual (paten, merek, hak cipta, desain industri, rahasia dagang), kewargaan digital yang beretika, serta mengenal bidang studi dan profesi Informatika.`,
+        smk: `Menghindari plagiarisme aset digital dalam berkarya dan merencanakan jalur karier sebagai teknisi IT atau wirausaha digital.`
+      },
+      PLB: {
+        code: `PLB`,
+        sem: `Semester 2`,
+        title: `Praktik Lintas Bidang (PLB)`,
+        desc: `Melatih siswa bergotong royong dalam tim inklusif untuk mengerjakan proyek nyata dengan proses rekayasa (merancang, mengimplementasi, menguji, menyempurnakan) serta mendokumentasikan dan mengomunikasikan produk dan manfaatnya.`,
+        smk: `Membuat sistem informasi pemesanan Unit Produksi/Jasa sekolah secara tim mulai dari observasi lapangan hingga presentasi.`
+      }
+    };
+
+    const CAREER_ITEMS = [
+      {
+        id: `c1`,
+        caseText: `Mengembangkan sistem e-KTP yang menyinkronkan data kependudukan dan tangkapan kamera foto ke dalam satu basis data terpadu.`,
+        answer: `Teknik Informatika`,
+        explain: `Teknik Informatika berfokus pada teknis dan penerapan sistem komputasi, perancangan, serta pengembangan sistem.`
+      },
+      {
+        id: `c2`,
+        caseText: `Membangun Learning Management System (LMS) agar pengelolaan tugas, jadwal, dan administrasi belajar sekolah berjalan efisien.`,
+        answer: `Sistem Informasi`,
+        explain: `Sistem Informasi memadukan ilmu komputer dengan administrasi bisnis/organisasi untuk efektivitas dan efisiensi proses.`
+      },
+      {
+        id: `c3`,
+        caseText: `Memasang jaringan internet lab, mengatur keamanan koneksi, serta menangani troubleshooting perangkat keras saat kegiatan AKM.`,
+        answer: `Teknik Komputer`,
+        explain: `Teknik Komputer berfokus pada perangkat keras, instalasi jaringan komputer, pengaturan keamanan, hingga troubleshooting.`
+      },
+      {
+        id: `c4`,
+        caseText: `Merancang logika IF bercabang pada pengolah angka dan meneliti algoritma dasar sebelum diterapkan ke kode program.`,
+        answer: `Ilmu Komputer`,
+        explain: `Ilmu Komputer mempelajari pengetahuan fundamental sistem komputasi dan logika informatika sebagai landasan keilmuan.`
+      },
+      {
+        id: `c5`,
+        caseText: `Mengelola aplikasi transaksi jual beli online (marketplace), strategi pemasaran digital, dan visualisasi laporan penjualan.`,
+        answer: `Manajemen Informatika`,
+        explain: `Manajemen Informatika mempelajari rancang bangun sistem informasi manajemen, marketing online, dan e-commerce.`
+      }
+    ];
+
+    const CAREER_OPTIONS = [
+      `Teknik Informatika`,
+      `Sistem Informasi`,
+      `Teknik Komputer`,
+      `Ilmu Komputer`,
+      `Manajemen Informatika`
+    ];
+
+    const ROLE_ITEMS = [
+      {
+        id: `r1`,
+        task: `Mengawasi jadwal pengerjaan proyek agar seluruh tugas observasi, desain, dan koding selesai tepat waktu sesuai rencana.`,
+        answer: `Project Manager`,
+        explain: `Project Manager bertugas mengawasi dan memastikan semua tugas tim dikerjakan sesuai rencana.`
+      },
+      {
+        id: `r2`,
+        task: `Mewawancarai Ketua Unit Produksi, mengidentifikasi masalah brosur & catatan manual, lalu merumuskan solusi optimal.`,
+        answer: `Analisis Sistem`,
+        explain: `Analisis Sistem menganalisis permasalahan nyata di lapangan dan menemukan solusi alternatif yang optimal.`
+      },
+      {
+        id: `r3`,
+        task: `Membuat prototipe tampilan menu Profil, menu Produk, dan alur Menu Pemesanan sebelum program mulai diketik.`,
+        answer: `Desain Sistem`,
+        explain: `Desain Sistem bertugas menyusun prototipe produk atau rancangan antarmuka terkait solusi pemecahan masalah.`
+      },
+      {
+        id: `r4`,
+        task: `Menulis kode program menu pemesanan, perhitungan harga, serta penyimpanan data pesanan sesuai rancangan prototipe.`,
+        answer: `Programmer`,
+        explain: `Programmer membangun dan mengimplementasikan produk komputasional berdasarkan desain prototipe.`
+      },
+      {
+        id: `r5`,
+        task: `Menyusun kasus uji (test case) saat pelanggan menekan huruf Y untuk memesan, menguji bug, dan mendokumentasikan hasilnya.`,
+        answer: `Tester`,
+        explain: `Tester merancang kasus uji, menguji produk untuk memastikan tidak ada kesalahan, serta mencatat hasil pengujian.`
+      }
+    ];
+
+    const ROLE_OPTIONS = [
+      `Project Manager`,
+      `Analisis Sistem`,
+      `Desain Sistem`,
+      `Programmer`,
+      `Tester`
+    ];
+
+    const COMM_SCENARIOS = [
+      {
+        title: `Situasi 1: Presentasi di Depan Kelas (Audiens Puluhan Orang)`,
+        prompt: `Tim kalian akan memaparkan prototipe aplikasi pemesanan di depan guru dan 35 teman sekelas. Agar presentasi tidak monoton dan audiens merasa terlibat, teknik apa yang paling tepat diterapkan?`,
+        choices: [
+          {
+            text: `Menunduk membaca seluruh paragraf di kertas catatan agar tidak ada kalimat yang terlewat.`,
+            correct: false,
+            feedback: `Membaca catatan sambil menunduk memutus koneksi dengan audiens. Fokuslah pada kontak mata dan poin inti.`
+          },
+          {
+            text: `Menggunakan alat bantu seperti handle remote agar bebas bergerak dan tetap menjaga kontak mata dengan audiens.`,
+            correct: true,
+            feedback: `Tepat! Memanfaatkan teknologi (seperti handle remote) membuat penyampaian interaktif sekaligus menjaga kontak mata dengan puluhan audiens.`
+          },
+          {
+            text: `Mematikan lampu ruangan sepenuhnya dan hanya memutar rekaman suara tanpa berbicara langsung.`,
+            correct: false,
+            feedback: `Komunikasi lisan membutuhkan interaksi langsung dan kontak mata untuk membangun hubungan yang intens dengan audiens.`
+          }
+        ]
+      },
+      {
+        title: `Situasi 2: Menyusun Bahan Tayangan (Salindia / Slide)`,
+        prompt: `Kalian hanya memiliki waktu 7 menit untuk mempresentasikan hasil observasi lapangan hingga hasil uji coba aplikasi. Bagaimana format salindia yang paling efektif?`,
+        choices: [
+          {
+            text: `Menyalin seluruh isi laporan bab 1 sampai bab 3 ke dalam 5 slide berhuruf kecil.`,
+            correct: false,
+            feedback: `Teks yang terlalu padat menyulitkan audiens membaca dan membuat presentasi membosankan.`
+          },
+          {
+            text: `Menampilkan poin-poin inti, alur diagram/tangkapan layar prototipe, serta grafik hasil data secara ringkas.`,
+            correct: true,
+            feedback: `Benar! Bahan tayangan harus ringkas, visual, dan menonjolkan poin penting agar mudah dicerna audiens.`
+          },
+          {
+            text: `Memasukkan banyak animasi berkedip dan GIF lucu di setiap sudut slide meski tidak relevan dengan proyek.`,
+            correct: false,
+            feedback: `Hiasan berlebihan justru mengalihkan perhatian audiens dari substansi produk dan proses proyek.`
+          }
+        ]
+      },
+      {
+        title: `Situasi 3: Komunikasi Daring & Etika Kewargaan Digital`,
+        prompt: `Saat anggota tim berdiskusi lewat grup pesan daring untuk mengintegrasikan kode program, salah satu teman melakukan kesalahan logika. Bagaimana sikap komunikasi yang sesuai etika kewargaan digital?`,
+        choices: [
+          {
+            text: `Menyampaikan letak kesalahan kode secara spesifik dan sopan di grup tim sambil menawarkan solusi perbaikan bersama.`,
+            correct: true,
+            feedback: `Tepat! Kolaborasi sehat dan kewargaan digital menekankan empati, tanggung jawab, serta komunikasi konstruktif.`
+          },
+          {
+            text: `Menyebarkan tangkapan layar kesalahan teman tersebut ke media sosial publik sebagai bahan bercanda.`,
+            correct: false,
+            feedback: `Tindakan tersebut melanggar etika kewargaan digital dan termasuk perilaku perundungan digital yang merusak tim.`
+          },
+          {
+            text: `Mengeluarkan teman tersebut dari kelompok tanpa berdiskusi terlebih dahulu.`,
+            correct: false,
+            feedback: `Tim inklusif menyelesaikan kendala secara musyawarah dan saling mendukung untuk menyempurnakan karya.`
+          }
+        ]
+      }
+    ];
+
+    const COMM_CHECKLIST_ITEMS = [
+      { id: `chk1`, label: `Menyiapkan bahan tayangan ringkas berisi poin penting & visualisasi produk.` },
+      { id: `chk2`, label: `Melatih kontak mata dengan seluruh audiens saat memaparkan rancangan.` },
+      { id: `chk3`, label: `Memanfaatkan teknologi pendukung (misalnya pengendali slide / demonstrasi langsung).` },
+      { id: `chk4`, label: `Menerapkan bahasa santun, objektif, dan menghargai hak kekayaan intelektual sumber.` }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        sub: 1,
+        question: `Tujuan utama mata pelajaran Informatika Fase E di SMK adalah mengantarkan siswa menjadi "computationally literate creators". Apa makna ungkapan tersebut bagi siswa SMK?`,
+        options: [
+          `Siswa cukup mampu mengetik cepat dan menggunakan aplikasi media sosial untuk hiburan.`,
+          `Siswa menguasai konsep dan praktik Informatika untuk menciptakan solusi atau artefak komputasional nyata bagi persoalan di bidang kejuruannya.`,
+          `Siswa wajib menghafal seluruh sejarah komputer tanpa perlu mempraktikkan pemecahan masalah.`,
+          `Siswa hanya mempelajari perakitan perangkat keras tanpa memperhatikan dampak sosial dan etika.`
+        ],
+        correct: 1,
+        explain: `Computationally literate creators berarti siswa tidak hanya menjadi pengguna pasif, melainkan mampu berpikir komputasional, menguasai dasar ilmu Informatika, dan berkarya menciptakan artefak komputasional yang bermanfaat.`
+      },
+      {
+        id: `q2`,
+        sub: 1,
+        question: `Dalam bangunan Informatika Fase E, elemen manakah yang berfokus melatih siswa bergotong royong merancang, mengimplementasi, menguji, serta mengomunikasikan artefak komputasional?`,
+        options: [
+          `Sistem Komputer (SK)`,
+          `Jaringan Komputer dan Internet (JKI)`,
+          `Praktik Lintas Bidang (PLB)`,
+          `Teknologi Informasi dan Komunikasi (TIK)`
+        ],
+        correct: 2,
+        explain: `Praktik Lintas Bidang (PLB) merupakan puncak integrasi yang melatih kerja sama tim inklusif melalui siklus rekayasa proyek dari perancangan hingga komunikasi hasil.`
+      },
+      {
+        id: `q3`,
+        sub: 1,
+        question: `Sebuah bengkel otomotif sekolah ingin beralih dari pencatatan servis di kertas ke sistem manajemen servis online dan pemasaran digital. Sesuai Tabel 2.11, perancangan sistem aplikasi manajemen bisnis dan transaksi daring tersebut erat kaitannya dengan bidang…`,
+        options: [
+          `Teknik Komputer`,
+          `Ilmu Komputer`,
+          `Manajemen Informatika`,
+          `Teknik Pengelasan`
+        ],
+        correct: 2,
+        explain: `Manajemen Informatika mempelajari rancang bangun sistem informasi manajemen, marketing online, e-commerce, dan pengelolaan aplikasi transaksi.`
+      },
+      {
+        id: `q4`,
+        sub: 1,
+        question: `Pada Revolusi Industri 4.0 dan pembaruan CP BSKAP 2025, mengapa literasi digital seperti autentikasi dua langkah dan verifikasi fakta sangat ditekankan bagi siswa SMK?`,
+        options: [
+          `Karena seluruh kegiatan industri beralih ke digitalisasi dan konektivitas internet sehingga keamanan data serta kredibilitas informasi menjadi krusial.`,
+          `Karena siswa SMK tidak lagi membutuhkan keterampilan berkomunikasi secara tatap muka.`,
+          `Agar siswa dapat membuat kata sandi yang sama di semua akun supaya mudah diingat.`,
+          `Supaya siswa bebas menyalin karya digital orang lain tanpa izin hak cipta.`
+        ],
+        correct: 0,
+        explain: `Digitalisasi industri membuat pertukaran data berlangsung masif di jaringan internet. Kemampuan melindungi data pribadi, autentikasi dua langkah, membaca lateral, dan menghormati HKI menjadi fondasi warga digital yang bijak.`
+      },
+      {
+        id: `q5`,
+        sub: 2,
+        question: `Dalam tim proyek Informatika yang terdiri dari 5 siswa SMK, anggota yang bertugas membuat prototipe rancangan antarmuka (UI/UX) sebelum kode ditulis adalah…`,
+        options: [
+          `Tester`,
+          `Desain Sistem`,
+          `Project Manager`,
+          `Administrator Jaringan`
+        ],
+        correct: 1,
+        explain: `Desain Sistem bertugas menyusun prototipe produk sebagai rancangan solusi sebelum dibangun oleh Programmer dan diuji oleh Tester.`
+      },
+      {
+        id: `q6`,
+        sub: 2,
+        question: `Mengapa peran Tester harus terpisah atau memiliki langkah khusus menyusun kasus uji (test case) dalam proyek kolaborasi tim?`,
+        options: [
+          `Agar Programmer tidak perlu memahami desain sistem sama sekali.`,
+          `Untuk memastikan produk yang dibuat telah diuji secara objektif, menemukan cacat logika, dan mendokumentasikan bukti pengujiannya.`,
+          `Supaya proses pengerjaan proyek menjadi lebih lama dan rumit.`,
+          `Karena Tester bertugas menggantikan Project Manager dalam mencari responden wawancara.`
+        ],
+        correct: 1,
+        explain: `Sesuai indikator PLB-05, Tester merancang kasus uji, melakukan pengujian terhadap artefak komputasional, dan mendokumentasikan hasilnya agar kualitas produk terjamin.`
+      },
+      {
+        id: `q7`,
+        sub: 2,
+        question: `Manakah pernyataan yang paling tepat mengenai fungsi Form Hasil Observasi Lapangan (seperti pada Tabel 3.10 Buku Siswa SMK)?`,
+        options: [
+          `Hanya digunakan sebagai hiasan lampiran tanpa memengaruhi rancangan aplikasi.`,
+          `Menjadi dokumentasi resmi identitas responden, alur proses saat ini, permasalahan nyata, dan dasar rencana tindak lanjut solusi digital.`,
+          `Berisi kode program C++ lengkap yang langsung dijalankan tanpa perencanaan.`,
+          `Digunakan untuk menggantikan presentasi lisan di depan audiens.`
+        ],
+        correct: 1,
+        explain: `Observasi lapangan merekam bukti kebutuhan nyata pengguna (proses pemasaran, pemesanan, permasalahan) agar solusi digital yang dirancang tim tepat sasaran.`
+      },
+      {
+        id: `q8`,
+        sub: 2,
+        question: `Saat mempresentasikan proyek akhir Informatika di depan 40 orang, Andi menggunakan pengendali slide (handle remote) dan menatap audiens secara bergantian. Manfaat utama perilaku komunikasi tersebut adalah…`,
+        options: [
+          `Membuat presentasi lebih interaktif, bebas bergerak, serta menjalin hubungan intens dengan audiens melalui kontak mata.`,
+          `Menghindari pertanyaan dari guru dan teman sekelas setelah presentasi selesai.`,
+          `Menunjukkan bahwa teks di layar tidak perlu dibaca sama sekali oleh audiens.`,
+          `Menggantikan kebutuhan akan dokumentasi tertulis dalam format PDF.`
+        ],
+        correct: 0,
+        explain: `Buku Siswa SMK menekankan pemanfaatan teknologi (seperti handle remote) dan kontak mata dengan audiens—baik sedikit maupun puluhan—untuk menjalin interaksi yang hidup dan efektif.`
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE (Persisted via notebookAppApi)
+    // =========================================================================
+
+    let appState = {
+      activeElement: `PLB`,
+      exploredElements: [`PLB`],
+      careerAnswers: {},
+      careerChecked: false,
+      roleAnswers: {},
+      roleChecked: false,
+      activeScenario: 0,
+      scenarioChoices: {},
+      commChecklist: {},
+      observation: {
+        waktu: ``,
+        peserta: ``,
+        responden: ``,
+        masalah: ``,
+        solusi: ``
+      },
+      quizAnswers: {},
+      quizChecked: {}
+    };
+
+    function getDefaultState() {
+      return {
+        activeElement: `PLB`,
+        exploredElements: [`PLB`],
+        careerAnswers: {},
+        careerChecked: false,
+        roleAnswers: {},
+        roleChecked: false,
+        activeScenario: 0,
+        scenarioChoices: {},
+        commChecklist: {},
+        observation: {
+          waktu: ``,
+          peserta: ``,
+          responden: ``,
+          masalah: ``,
+          solusi: ``
+        },
+        quizAnswers: {},
+        quizChecked: {}
+      };
+    }
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Silent fail in standalone preview if shim unavailable
+      }
+    }
+
+    // =========================================================================
+    // PROGRESS TRACKING
+    // =========================================================================
+
+    function updateProgress() {
+      let points = 0;
+      const maxPoints = 100;
+
+      // 1. Explored elements (up to 20 pts)
+      const exploredCount = Array.isArray(appState.exploredElements) ? appState.exploredElements.length : 1;
+      points += Math.min(20, Math.round((exploredCount / 8) * 20));
+
+      // 2. Career matching checked (15 pts)
+      if (appState.careerChecked) points += 15;
+
+      // 3. Role lab checked (15 pts)
+      if (appState.roleChecked) points += 15;
+
+      // 4. Scenario + Checklist + Observation (20 pts)
+      const scDone = Object.keys(appState.scenarioChoices || {}).length;
+      const chkDone = Object.values(appState.commChecklist || {}).filter(Boolean).length;
+      const obsValues = Object.values(appState.observation || {}).filter(v => String(v).trim().length > 0).length;
+      points += Math.min(7, Math.round((scDone / 3) * 7));
+      points += Math.min(6, Math.round((chkDone / 4) * 6));
+      points += Math.min(7, Math.round((obsValues / 5) * 7));
+
+      // 5. Quiz checked (up to 30 pts)
+      const quizDone = Object.keys(appState.quizChecked || {}).length;
+      points += Math.min(30, Math.round((quizDone / QUIZ_QUESTIONS.length) * 30));
+
+      const pct = Math.min(100, points);
+      const pctEl = document.getElementById(`progress-percent`);
+      const fillEl = document.getElementById(`progress-fill`);
+      const ariaEl = document.getElementById(`progress-bar-aria`);
+      const tagEl = document.getElementById(`progress-status-tag`);
+
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (ariaEl) ariaEl.setAttribute(`aria-valuenow`, String(pct));
+      if (tagEl) {
+        if (pct >= 90) {
+          tagEl.textContent = `Tuntas`;
+          tagEl.className = `tag tag--yellow`;
+        } else if (pct >= 40) {
+          tagEl.textContent = `Aktif Belajar`;
+          tagEl.className = `tag tag--blue`;
+        } else {
+          tagEl.textContent = `Mulai Belajar`;
+          tagEl.className = `tag`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // INTERACTIVE 1: 8-ELEMENT BUILDING EXPLORER
+    // =========================================================================
+
+    function renderElementExplorer() {
+      const code = appState.activeElement && ELEMENTS_DATA[appState.activeElement] ? appState.activeElement : `PLB`;
+      const item = ELEMENTS_DATA[code];
+      if (!item) return;
+
+      const btns = document.querySelectorAll(`.pillar-btn`);
+      btns.forEach(btn => {
+        if (btn.dataset.el === code) {
+          btn.classList.add(`is-active`);
+        } else {
+          btn.classList.remove(`is-active`);
+        }
+      });
+
+      const codeTag = document.getElementById(`el-code-tag`);
+      const semTag = document.getElementById(`el-sem-tag`);
+      const titleEl = document.getElementById(`el-title`);
+      const descEl = document.getElementById(`el-desc`);
+      const smkEl = document.getElementById(`el-smk`);
+      const countEl = document.getElementById(`el-explored-count`);
+
+      if (codeTag) codeTag.textContent = `ELEMEN ${item.code}`;
+      if (semTag) semTag.textContent = item.sem;
+      if (titleEl) titleEl.textContent = item.title;
+      if (descEl) descEl.textContent = item.desc;
+      if (smkEl) smkEl.textContent = item.smk;
+      if (countEl) {
+        const count = Array.isArray(appState.exploredElements) ? appState.exploredElements.length : 1;
+        countEl.textContent = `Telah dijelajahi: ${count} dari 8 elemen.`;
+      }
+    }
+
+    function selectElement(code) {
+      if (!ELEMENTS_DATA[code]) return;
+      appState.activeElement = code;
+      if (!Array.isArray(appState.exploredElements)) appState.exploredElements = [];
+      if (!appState.exploredElements.includes(code)) {
+        appState.exploredElements.push(code);
+      }
+      renderElementExplorer();
+      updateProgress();
+      saveAppState();
+    }
+
+    // =========================================================================
+    // INTERACTIVE 2: CAREER MATCHING LAB
+    // =========================================================================
+
+    function renderCareerLab() {
+      const list = document.getElementById(`career-match-list`);
+      if (!list) return;
+
+      list.innerHTML = CAREER_ITEMS.map((item, idx) => {
+        const selected = appState.careerAnswers[item.id] || ``;
+        const optionsHtml = CAREER_OPTIONS.map(opt => {
+          const isSel = selected === opt ? `selected` : ``;
+          return `<option value="${opt}" ${isSel}>${opt}</option>`;
+        }).join(``);
+
+        let statusHtml = ``;
+        if (appState.careerChecked) {
+          const isRight = selected === item.answer;
+          const cls = isRight ? `feedback-box feedback-box--ok` : `feedback-box feedback-box--err`;
+          const prefix = isRight ? `Tepat!` : `Kurang tepat (Jawaban: ${item.answer}).`;
+          statusHtml = `<div class="${cls}" style="grid-column: 1 / -1; margin-top: var(--space-xs);"><strong>${prefix}</strong> ${item.explain}</div>`;
+        }
+
+        return `
+          <div class="lab-row">
+            <div>
+              <span class="field-label">Kasus ${idx + 1}</span>
+              <p style="margin-top: var(--space-xs); font-size: 0.96rem;">${item.caseText}</p>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="career-sel-${item.id}">Pilih Bidang Informatika</label>
+              <select id="career-sel-${item.id}" class="select-line" onchange="setCareerAnswer('${item.id}', this.value)">
+                <option value="">-- Pilih bidang studi --</option>
+                ${optionsHtml}
+              </select>
+            </div>
+            ${statusHtml}
+          </div>
+        `;
+      }).join(``);
+
+      renderCareerFeedbackSummary();
+    }
+
+    function setCareerAnswer(id, val) {
+      appState.careerAnswers[id] = val;
+      appState.careerChecked = false;
+      const fb = document.getElementById(`career-match-feedback`);
+      if (fb) fb.style.display = `none`;
+      saveAppState();
+    }
+
+    function renderCareerFeedbackSummary() {
+      const fb = document.getElementById(`career-match-feedback`);
+      if (!fb) return;
+      if (!appState.careerChecked) {
+        fb.style.display = `none`;
+        return;
+      }
+      let correctCount = 0;
+      CAREER_ITEMS.forEach(item => {
+        if (appState.careerAnswers[item.id] === item.answer) correctCount++;
+      });
+      fb.style.display = `block`;
+      fb.className = correctCount === CAREER_ITEMS.length ? `feedback-box feedback-box--ok` : `feedback-box`;
+      fb.innerHTML = `<strong>Hasil Pencocokan Profesi: ${correctCount} dari ${CAREER_ITEMS.length} kasus tepat.</strong> Periksa penjelasan di tiap baris untuk membedakan fokus perancangan sistem, bisnis, perangkat keras, logika dasar, dan e-commerce.`;
+    }
+
+    function checkCareerMatches() {
+      appState.careerChecked = true;
+      renderCareerLab();
+      updateProgress();
+      saveAppState();
+    }
+
+    function resetCareerMatches() {
+      appState.careerAnswers = {};
+      appState.careerChecked = false;
+      renderCareerLab();
+      updateProgress();
+      saveAppState();
+    }
+
+    // =========================================================================
+    // INTERACTIVE 3: COLLABORATION TEAM ROLE LAB
+    // =========================================================================
+
+    function renderRoleLab() {
+      const list = document.getElementById(`role-lab-list`);
+      if (!list) return;
+
+      list.innerHTML = ROLE_ITEMS.map((item, idx) => {
+        const selected = appState.roleAnswers[item.id] || ``;
+        const optionsHtml = ROLE_OPTIONS.map(opt => {
+          const isSel = selected === opt ? `selected` : ``;
+          return `<option value="${opt}" ${isSel}>${opt}</option>`;
+        }).join(``);
+
+        let statusHtml = ``;
+        if (appState.roleChecked) {
+          const isRight = selected === item.answer;
+          const cls = isRight ? `feedback-box feedback-box--ok` : `feedback-box feedback-box--err`;
+          const prefix = isRight ? `Sesuai!` : `Seharusnya: ${item.answer}.`;
+          statusHtml = `<div class="${cls}" style="grid-column: 1 / -1; margin-top: var(--space-xs);"><strong>${prefix}</strong> ${item.explain}</div>`;
+        }
+
+        return `
+          <div class="lab-row">
+            <div>
+              <span class="field-label">Tugas Tim #${idx + 1}</span>
+              <p style="margin-top: var(--space-xs); font-size: 0.96rem;">${item.task}</p>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="role-sel-${item.id}">Tugaskan ke Peran</label>
+              <select id="role-sel-${item.id}" class="select-line" onchange="setRoleAnswer('${item.id}', this.value)">
+                <option value="">-- Pilih peran tim --</option>
+                ${optionsHtml}
+              </select>
+            </div>
+            ${statusHtml}
+          </div>
+        `;
+      }).join(``);
+
+      renderRoleFeedbackSummary();
+    }
+
+    function setRoleAnswer(id, val) {
+      appState.roleAnswers[id] = val;
+      appState.roleChecked = false;
+      const fb = document.getElementById(`role-lab-feedback`);
+      if (fb) fb.style.display = `none`;
+      saveAppState();
+    }
+
+    function renderRoleFeedbackSummary() {
+      const fb = document.getElementById(`role-lab-feedback`);
+      if (!fb) return;
+      if (!appState.roleChecked) {
+        fb.style.display = `none`;
+        return;
+      }
+      let correctCount = 0;
+      ROLE_ITEMS.forEach(item => {
+        if (appState.roleAnswers[item.id] === item.answer) correctCount++;
+      });
+      fb.style.display = `block`;
+      fb.className = correctCount === ROLE_ITEMS.length ? `feedback-box feedback-box--ok` : `feedback-box`;
+      fb.innerHTML = `<strong>Hasil Simulasi Tim Proyek: ${correctCount} dari ${ROLE_ITEMS.length} tugas tepat.</strong> Pembagian peran yang jelas membuat proyek PLB berjalan terstruktur dari perencanaan hingga pengujian.`;
+    }
+
+    function checkRoleLab() {
+      appState.roleChecked = true;
+      renderRoleLab();
+      updateProgress();
+      saveAppState();
+    }
+
+    function resetRoleLab() {
+      appState.roleAnswers = {};
+      appState.roleChecked = false;
+      renderRoleLab();
+      updateProgress();
+      saveAppState();
+    }
+
+    // =========================================================================
+    // COMMUNICATION SCENARIO & CHECKLIST
+    // =========================================================================
+
+    function renderScenarioBox() {
+      const idx = typeof appState.activeScenario === `number` ? appState.activeScenario : 0;
+      const sc = COMM_SCENARIOS[idx] || COMM_SCENARIOS[0];
+
+      const tabs = document.querySelectorAll(`.scenario-tab`);
+      tabs.forEach(t => {
+        if (Number(t.dataset.sc) === idx) t.classList.add(`is-active`);
+        else t.classList.remove(`is-active`);
+      });
+
+      const box = document.getElementById(`scenario-box`);
+      if (!box) return;
+
+      const chosenIdx = appState.scenarioChoices[String(idx)];
+      const choicesHtml = sc.choices.map((ch, cIdx) => {
+        let cls = `quiz-opt`;
+        if (chosenIdx === cIdx) {
+          cls += ch.correct ? ` is-correct` : ` is-wrong`;
+        }
+        const letter = [`A`, `B`, `C`][cIdx] || `A`;
+        return `
+          <button type="button" class="${cls}" onclick="chooseScenarioOption(${idx}, ${cIdx})">
+            <span class="opt-letter">${letter}</span>
+            <span>${ch.text}</span>
+          </button>
+        `;
+      }).join(``);
+
+      let fbHtml = ``;
+      if (typeof chosenIdx === `number` && sc.choices[chosenIdx]) {
+        const picked = sc.choices[chosenIdx];
+        const fbCls = picked.correct ? `feedback-box feedback-box--ok` : `feedback-box feedback-box--err`;
+        fbHtml = `<div class="${fbCls}" style="margin-top: var(--space-md);">${picked.feedback}</div>`;
+      }
+
+      box.innerHTML = `
+        <div class="block block--paper" style="box-shadow: none;">
+          <h4 style="font-size: 1.15rem;">${sc.title}</h4>
+          <p style="margin-top: var(--space-xs); margin-bottom: var(--space-md); font-size: 0.96rem;">${sc.prompt}</p>
+          <div class="quiz-options">
+            ${choicesHtml}
+          </div>
+          ${fbHtml}
+        </div>
+      `;
+    }
+
+    function selectScenario(idx) {
+      appState.activeScenario = idx;
+      renderScenarioBox();
+      saveAppState();
+    }
+
+    function chooseScenarioOption(scIdx, choiceIdx) {
+      appState.scenarioChoices[String(scIdx)] = choiceIdx;
+      renderScenarioBox();
+      updateProgress();
+      saveAppState();
+    }
+
+    function renderCommChecklist() {
+      const container = document.getElementById(`comm-checklist`);
+      const statusEl = document.getElementById(`comm-checklist-status`);
+      if (!container) return;
+
+      container.innerHTML = COMM_CHECKLIST_ITEMS.map(item => {
+        const checked = Boolean(appState.commChecklist[item.id]);
+        return `
+          <label class="check-item ${checked ? `is-checked` : ``}" for="chk-input-${item.id}">
+            <input type="checkbox" id="chk-input-${item.id}" ${checked ? `checked` : ``} onchange="toggleCommCheck('${item.id}', this.checked)">
+            <span style="font-size: 0.94rem;">${item.label}</span>
+          </label>
+        `;
+      }).join(``);
+
+      const doneCount = COMM_CHECKLIST_ITEMS.filter(i => Boolean(appState.commChecklist[i.id])).length;
+      if (statusEl) {
+        statusEl.textContent = `${doneCount} dari ${COMM_CHECKLIST_ITEMS.length} poin kesiapan terpenuhi.`;
+      }
+    }
+
+    function toggleCommCheck(id, isChecked) {
+      appState.commChecklist[id] = Boolean(isChecked);
+      renderCommChecklist();
+      updateProgress();
+      saveAppState();
+    }
+
+    // =========================================================================
+    // INTERACTIVE 4: DOCUMENTATION & OBSERVATION FORM
+    // =========================================================================
+
+    function syncObservationInputsFromState() {
+      const o = appState.observation || {};
+      const wEl = document.getElementById(`obs-waktu`);
+      const pEl = document.getElementById(`obs-peserta`);
+      const rEl = document.getElementById(`obs-responden`);
+      const mEl = document.getElementById(`obs-masalah`);
+      const sEl = document.getElementById(`obs-solusi`);
+
+      if (wEl) wEl.value = o.waktu || ``;
+      if (pEl) pEl.value = o.peserta || ``;
+      if (rEl) rEl.value = o.responden || ``;
+      if (mEl) mEl.value = o.masalah || ``;
+      if (sEl) sEl.value = o.solusi || ``;
+    }
+
+    function renderObservationPreview() {
+      const o = appState.observation || {};
+      const preview = document.getElementById(`doc-preview-body`);
+      const badge = document.getElementById(`doc-completeness-badge`);
+      if (!preview) return;
+
+      const fields = [
+        { label: `Waktu Observasi`, val: o.waktu },
+        { label: `Peserta Tim`, val: o.peserta },
+        { label: `Identitas Responden`, val: o.responden },
+        { label: `Permasalahan Lapangan`, val: o.masalah },
+        { label: `Rencana Tindak Lanjut`, val: o.solusi }
+      ];
+
+      let filled = 0;
+      preview.innerHTML = fields.map(f => {
+        const text = String(f.val || ``).trim();
+        if (text.length > 0) filled++;
+        const display = text.length > 0
+          ? escapeHtml(text)
+          : `<span style="color: var(--on-surface-variant); font-style: italic;">Belum diisi — lengkapi di kolom sebelah kiri.</span>`;
+        return `
+          <div class="doc-row">
+            <div class="doc-key">${f.label}</div>
+            <div>${display}</div>
+          </div>
+        `;
+      }).join(``);
+
+      if (badge) {
+        badge.textContent = `${filled} / 5 Terisi`;
+        badge.className = filled === 5 ? `tag tag--yellow` : `tag`;
+      }
+    }
+
+    function updateObservationDoc() {
+      const wEl = document.getElementById(`obs-waktu`);
+      const pEl = document.getElementById(`obs-peserta`);
+      const rEl = document.getElementById(`obs-responden`);
+      const mEl = document.getElementById(`obs-masalah`);
+      const sEl = document.getElementById(`obs-solusi`);
+
+      appState.observation = {
+        waktu: wEl ? wEl.value : ``,
+        peserta: pEl ? pEl.value : ``,
+        responden: rEl ? rEl.value : ``,
+        masalah: mEl ? mEl.value : ``,
+        solusi: sEl ? sEl.value : ``
+      };
+
+      const msgEl = document.getElementById(`obs-export-msg`);
+      if (msgEl) msgEl.textContent = ``;
+
+      renderObservationPreview();
+      updateProgress();
+      saveAppState();
+    }
+
+    function loadSampleObservation() {
+      appState.observation = {
+        waktu: `24 Januari 2022 (Contoh Tabel 3.10)`,
+        peserta: `Imam, Andi, Dewi, Udin, Dian`,
+        responden: `Ahmad — Ketua Konsentrasi Keahlian`,
+        masalah: `Proses pemasaran unit produksi masih dilakukan dengan menyebarkan brosur ke warga sekolah serta pencatatan pesanan masih dilakukan secara manual pada buku.`,
+        solusi: `Memanfaatkan teknologi informasi untuk membangun aplikasi pemasaran produk/jasa dan pencatatan pemesanan secara digital.`
+      };
+      syncObservationInputsFromState();
+      renderObservationPreview();
+      updateProgress();
+      saveAppState();
+      const msgEl = document.getElementById(`obs-export-msg`);
+      if (msgEl) msgEl.textContent = `Contoh data observasi dari Tabel 3.10 berhasil dimuat. Silakan ubah sesuai proyek kalian.`;
+    }
+
+    function clearObservationDoc() {
+      appState.observation = {
+        waktu: ``,
+        peserta: ``,
+        responden: ``,
+        masalah: ``,
+        solusi: ``
+      };
+      syncObservationInputsFromState();
+      renderObservationPreview();
+      updateProgress();
+      saveAppState();
+      const msgEl = document.getElementById(`obs-export-msg`);
+      if (msgEl) msgEl.textContent = `Form observasi dikosongkan.`;
+    }
+
+    function exportObservationDoc() {
+      const o = appState.observation || {};
+      const msgEl = document.getElementById(`obs-export-msg`);
+      const hasAny = Object.values(o).some(v => String(v).trim().length > 0);
+      if (!hasAny) {
+        if (msgEl) msgEl.textContent = `Isi minimal satu kolom atau tekan "Muat Contoh Tabel 3.10" terlebih dahulu sebelum mengunduh.`;
+        return;
+      }
+
+      const content = [
+        `DOKUMENTASI FORM HASIL OBSERVASI LAPANGAN — INFORMATIKA SMK KELAS X`,
+        `====================================================================`,
+        `Waktu Observasi       : ${o.waktu || `-`}`,
+        `Peserta Tim Proyek    : ${o.peserta || `-`}`,
+        `Identitas Responden   : ${o.responden || `-`}`,
+        ``,
+        `PERMASALAHAN LAPANGAN:`,
+        `${o.masalah || `-`}`,
+        ``,
+        `RENCANA TINDAK LANJUT DIGITALISASI:`,
+        `${o.solusi || `-`}`,
+        `====================================================================`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `observasi-lapangan-smk.txt`
+        });
+        if (msgEl) msgEl.textContent = `Dokumen observasi-lapangan-smk.txt berhasil diunduh.`;
+      } else {
+        if (msgEl) msgEl.textContent = `Pratinjau dokumen siap; fitur unduhan aktif penuh saat dijalankan di host Notebook.`;
+      }
+    }
+
+    // =========================================================================
+    // LATIHAN PEMAHAMAN (8 FORMATIVE QUESTIONS)
+    // =========================================================================
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      container.innerHTML = QUIZ_QUESTIONS.map((q, idx) => {
+        const picked = appState.quizAnswers[q.id];
+        const isChecked = Boolean(appState.quizChecked[q.id]);
+        const subTag = q.sub === 1 ? `Sub-Bab 1 · Informatika SMK` : `Sub-Bab 2 · Keterampilan Generik`;
+
+        const optionsHtml = q.options.map((optText, oIdx) => {
+          const letter = [`A`, `B`, `C`, `D`][oIdx] || `A`;
+          let cls = `quiz-opt`;
+          if (isChecked) {
+            if (oIdx === q.correct) cls += ` is-correct`;
+            else if (picked === oIdx) cls += ` is-wrong`;
+          } else if (picked === oIdx) {
+            cls += ` is-selected`;
+          }
+          return `
+            <button type="button" class="${cls}" onclick="selectQuizOption('${q.id}', ${oIdx})">
+              <span class="opt-letter">${letter}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join(``);
+
+        let fbHtml = ``;
+        if (isChecked) {
+          const isRight = picked === q.correct;
+          const cls = isRight ? `feedback-box feedback-box--ok` : `feedback-box feedback-box--err`;
+          const label = isRight
+            ? `Jawaban Benar!`
+            : `Belum Tepat (Jawaban benar: ${[`A`, `B`, `C`, `D`][q.correct]}).`;
+          fbHtml = `<div class="${cls}"><strong>${label}</strong> ${q.explain}</div>`;
+        }
+
+        const disableCheck = typeof picked !== `number` ? `disabled` : ``;
+
+        return `
+          <article class="quiz-card">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); align-items: center;">
+              <span class="kicker ${q.sub === 1 ? `kicker--blue` : `kicker--yellow`}">Soal ${idx + 1} dari ${QUIZ_QUESTIONS.length}</span>
+              <span class="tag">${subTag}</span>
+            </div>
+            <h3 style="font-size: 1.15rem; line-height: 1.4;">${q.question}</h3>
+            <div class="quiz-options">
+              ${optionsHtml}
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn" ${disableCheck} onclick="checkQuizQuestion('${q.id}')">
+                Periksa Jawaban
+              </button>
+            </div>
+            ${fbHtml}
+          </article>
+        `;
+      }).join(``);
+
+      renderQuizScores();
+    }
+
+    function selectQuizOption(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      // Allow re-checking if student changes selection
+      if (appState.quizChecked[qId]) {
+        delete appState.quizChecked[qId];
+      }
+      renderQuiz();
+      updateProgress();
+      saveAppState();
+    }
+
+    function checkQuizQuestion(qId) {
+      if (typeof appState.quizAnswers[qId] !== `number`) return;
+      appState.quizChecked[qId] = true;
+      renderQuiz();
+      updateProgress();
+      saveAppState();
+    }
+
+    function renderQuizScores() {
+      let totalCorrect = 0;
+      let checkedCount = 0;
+      let sub1Correct = 0;
+      let sub2Correct = 0;
+
+      QUIZ_QUESTIONS.forEach(q => {
+        if (appState.quizChecked[q.id]) {
+          checkedCount++;
+          if (appState.quizAnswers[q.id] === q.correct) {
+            totalCorrect++;
+            if (q.sub === 1) sub1Correct++;
+            else sub2Correct++;
+          }
+        }
+      });
+
+      const scoreEl = document.getElementById(`quiz-score-val`);
+      const capEl = document.getElementById(`quiz-score-caption`);
+      const sub1El = document.getElementById(`quiz-sub1-val`);
+      const sub2El = document.getElementById(`quiz-sub2-val`);
+
+      if (scoreEl) scoreEl.textContent = `${totalCorrect} / ${QUIZ_QUESTIONS.length}`;
+      if (sub1El) sub1El.textContent = `${sub1Correct} / 4`;
+      if (sub2El) sub2El.textContent = `${sub2Correct} / 4`;
+
+      if (capEl) {
+        if (checkedCount === 0) {
+          capEl.textContent = `Belum ada soal yang diperiksa.`;
+        } else if (checkedCount < QUIZ_QUESTIONS.length) {
+          capEl.textContent = `${checkedCount} dari ${QUIZ_QUESTIONS.length} soal telah diperiksa.`;
+        } else if (totalCorrect >= 6) {
+          capEl.textContent = `Kompeten! Pemahaman Bab 1 sudah kuat.`;
+        } else {
+          capEl.textContent = `Selesai diperiksa — ulangi materi pada bagian yang masih keliru.`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // RESET & UTILITIES
+    // =========================================================================
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik Sekali Lagi untuk Reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i> Reset Progres`;
+
+      appState = getDefaultState();
+      renderAll();
+      saveAppState();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function renderAll() {
+      renderElementExplorer();
+      renderCareerLab();
+      renderRoleLab();
+      renderScenarioBox();
+      renderCommChecklist();
+      syncObservationInputsFromState();
+      renderObservationPreview();
+      renderQuiz();
+      updateProgress();
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(getDefaultState(), saved);
+            if (!appState.observation || typeof appState.observation !== `object`) {
+              appState.observation = getDefaultState().observation;
+            }
+          }
+        }
+      } catch (e) {
+        // Fallback to default state
+      }
+
+      renderAll();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,2376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>Bab 6: Pemanfaatan dan Pengembangan Kecerdasan Artifisial — KKA Fase E Kelas 10 SMK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Bauhaus Page & Surfaces */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+
+      /* Ink */
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      /* Lines */
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      /* Accents */
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      /* Fonts */
+      --font-headline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Grotesk', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Shared Semantic & Focus Tokens */
+      --positive: #156f36;
+      --on-positive: #ffffff;
+      --warning: #9a7300;
+      --focus: var(--tertiary);
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.75rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 2vw, 2.65rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus Ring Accessibility */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+    .title {
+      font-size: var(--display-size);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      text-align: left;
+    }
+    .title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-xs);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin-top: var(--space-md);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded);
+    }
+    .kicker-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+    .kicker-blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .label-text {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .mono-text {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Layout Grids (Asymmetric Bauhaus) */
+    .asym-2-1 {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .asym-1-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .asym-3-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Bauhaus Blocks & Treatments */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .block-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .block-blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .block-blue h3,
+    .block-blue .label-text,
+    .block-blue p {
+      color: var(--on-primary);
+    }
+    .block-ink {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .block-ink h3,
+    .block-ink p,
+    .block-ink .label-text {
+      color: var(--on-primary);
+    }
+    .block-flat {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      padding: var(--space-lg);
+    }
+
+    /* Section Openings */
+    .section-open {
+      --section-accent: var(--tertiary);
+      border-top: var(--space-sm) solid var(--section-accent);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .section-open.accent-red { --section-accent: var(--secondary); }
+    .section-open.accent-blue { --section-accent: var(--tertiary); }
+    .section-open.accent-yellow { --section-accent: var(--primary-container); }
+    .section-open.accent-ink { --section-accent: var(--primary); }
+
+    .divider {
+      border: 0;
+      border-top: var(--rule-heavy);
+      margin-block: var(--space-lg);
+      width: 100%;
+    }
+    .figure-rule {
+      border-top: var(--border-thick);
+      padding-top: var(--space-md);
+    }
+
+    /* Header & Jump Nav */
+    .masthead {
+      border-bottom: var(--rule-heavy);
+      padding-bottom: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+      border-top: var(--border-thick);
+      padding-top: var(--space-md);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .nav-btn:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-1px, -1px);
+    }
+    .nav-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      cursor: pointer;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-2px, -2px);
+      box-shadow: var(--offset-shadow);
+    }
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-blue {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+    }
+
+    /* Key Figures */
+    .key-figure-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(2rem, 1.5rem + 1.8vw, 2.75rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      margin-block: var(--space-xs);
+    }
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .status-tag.done {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+    .status-tag.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Form Controls — Always-visible label above input, bottom-border Bauhaus style */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+    }
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 0;
+      border-bottom: var(--border-thick);
+      border-radius: 0;
+      font-size: 1rem;
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .field-select {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    .field-textarea {
+      min-height: 88px;
+      resize: vertical;
+      border: var(--border-medium);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      outline: 3px solid var(--tertiary);
+      outline-offset: 2px;
+      border-color: var(--tertiary);
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    /* Tabs / Segmented Controls */
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .tab-btn.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    /* Progress Bar */
+    .meter-track {
+      width: 100%;
+      height: 18px;
+      background: var(--surface-container-high);
+      border: var(--border-medium);
+      position: relative;
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .meter-fill.high { background: var(--positive); }
+    .meter-fill.mid { background: var(--primary-container); }
+    .meter-fill.low { background: var(--secondary); }
+
+    /* Prompt Output Box */
+    .prompt-box {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      line-height: 1.55;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-md);
+      border: var(--border-thick);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--surface-container-high);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-thick);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-mono);
+    }
+
+    /* Checklist Items */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-medium);
+      background: var(--background);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--tertiary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Design Thinking Step Strip */
+    .dt-steps-bar {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .dt-step-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .dt-step-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .dt-step-btn.is-active {
+      background: var(--primary-container);
+      box-shadow: var(--offset-shadow-sm);
+      transform: translate(-2px, -2px);
+    }
+    .dt-step-btn.is-filled {
+      border-left: 8px solid var(--positive);
+    }
+
+    /* Quiz Options */
+    .quiz-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-medium);
+      background: var(--background);
+      text-align: left;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .quiz-opt.is-picked {
+      background: var(--primary-container);
+      font-weight: 600;
+    }
+    .quiz-opt.is-correct {
+      background: var(--positive);
+      color: var(--on-positive);
+      font-weight: 600;
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Inline Feedback Banners */
+    .feedback-box {
+      padding: var(--space-md);
+      border: var(--border-thick);
+      background: var(--surface-container);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .feedback-box.ok {
+      border-left: 10px solid var(--positive);
+    }
+    .feedback-box.warn {
+      border-left: 10px solid var(--warning);
+    }
+    .feedback-box.err {
+      border-left: 10px solid var(--error);
+    }
+
+    /* SVG Chart Container */
+    .chart-frame {
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      min-height: 320px;
+    }
+    .chart-bar-btn {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .chart-bar-btn:hover {
+      opacity: 0.85;
+    }
+
+    /* Container Queries for Interactive Cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 520px) {
+      .dual-pane {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-lg);
+      }
+    }
+    @container (max-width: 519px) {
+      .dual-pane {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateX(-12px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Stack helper */
+    .stack-xs { display: flex; flex-direction: column; gap: var(--space-xs); }
+    .stack-sm { display: flex; flex-direction: column; gap: var(--space-sm); }
+    .stack-md { display: flex; flex-direction: column; gap: var(--space-md); }
+    .stack-lg { display: flex; flex-direction: column; gap: var(--space-lg); }
+    .inline-row { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .asym-2-1, .asym-1-2, .asym-3-2, .grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .dt-steps-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .grid-4, .dt-steps-bar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .block, .block-flat, .chart-frame {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD / HEADER -->
+    <header class="masthead">
+      <div class="inline-row">
+        <span class="kicker">FASE E • KELAS 10 SMK • ELEMEN 3.6</span>
+        <span class="kicker kicker-yellow">KURIKULUM MERDEKA • CP 2025</span>
+      </div>
+
+      <div class="asym-2-1">
+        <div>
+          <h1 class="title">Bab 6: Pemanfaatan dan Pengembangan <mark>Kecerdasan Artifisial</mark></h1>
+          <p class="lede">
+            Modul praktik pembelajaran mendalam (Mindful, Meaningful, Joyful Learning) untuk siswa SMK.
+            Pelajari cara merancang instruksi KA generatif yang presisi, merencanakan sistem KA berbasis
+            Design Thinking, serta mengkaji penerapannya secara etis di dunia kerja.
+          </p>
+        </div>
+        <aside class="block block-ink stack-sm" aria-label="Ringkasan Kompetensi">
+          <span class="label-text">Capaian Pembelajaran (BSKAP 46/2025)</span>
+          <p>
+            Pada akhir Fase E, murid mampu menerapkan <strong>prompt engineering</strong> pada KA generatif,
+            <strong>mengevaluasi konten</strong> berbasis KA, dan memahami <strong>AI system design</strong>
+            melalui proses <strong>design thinking</strong> dengan tanggung jawab etis manusia.
+          </p>
+          <span class="label-text">Alokasi: 2 JP / Minggu • Mata Pelajaran KKA</span>
+        </aside>
+      </div>
+
+      <!-- Pelacak Kemajuan & Navigasi Cepat -->
+      <nav class="nav-strip" aria-label="Navigasi Sub-Bab dan Kemajuan">
+        <div class="nav-links">
+          <a href="#subbab-1" class="nav-btn">1. Prompt Engineering</a>
+          <a href="#subbab-2" class="nav-btn">2. Design Thinking Sistem KA</a>
+          <a href="#subbab-3" class="nav-btn">3. Penerapan di Berbagai Bidang</a>
+          <a href="#asesmen" class="nav-btn is-active">Uji Pemahaman</a>
+        </div>
+        <div class="inline-row">
+          <span id="global-progress-badge" class="status-tag">Progres Belajar: 0/4</span>
+          <button type="button" id="btn-reset-all" class="btn btn-sm" onclick="handleResetAll(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            Reset Progres
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- PENDEKATAN PEMBELAJARAN MENDALAM -->
+    <section aria-labelledby="heading-deep-learning" class="stack-md reveal">
+      <div class="inline-row">
+        <span class="kicker">PENDEKATAN PEMBELAJARAN MENDALAM</span>
+      </div>
+      <h2 id="heading-deep-learning">Tiga Sikap Belajar Seorang Kreator Teknologi SMK</h2>
+      <div class="grid-3">
+        <article class="block stack-sm">
+          <div class="inline-row">
+            <i data-lucide="eye" aria-hidden="true"></i>
+            <span class="label-text">01 • Mindful Learning</span>
+          </div>
+          <h3>Berkesadaran & Kritis</h3>
+          <p>
+            Tidak menelan mentah-mentah keluaran KA. Siswa memeriksa keakuratan fakta, mendeteksi potensi bias,
+            menjaga privasi data, serta menyadari bahwa kendali etika dan hukum tetap berada di tangan manusia.
+          </p>
+        </article>
+        <article class="block block-yellow stack-sm">
+          <div class="inline-row">
+            <i data-lucide="wrench" aria-hidden="true"></i>
+            <span class="label-text">02 • Meaningful Learning</span>
+          </div>
+          <h3>Bermakna untuk Kejuruan</h3>
+          <p>
+            Setiap teknik koding, perancangan prompt, dan desain sistem KA dihubungkan langsung dengan
+            persoalan nyata di kompetensi keahlian SMK: RPL, TKJ, DKV, Akuntansi, Otomotif, hingga Agribisnis.
+          </p>
+        </article>
+        <article class="block stack-sm">
+          <div class="inline-row">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            <span class="label-text">03 • Joyful Learning</span>
+          </div>
+          <h3>Eksplorasi Interaktif</h3>
+          <p>
+            Belajar sambil bereksperimen melalui studio perakit prompt, kanvas perancang sistem KA, dan studi
+            kasus industri agar pemahaman tumbuh dari praktik nyata, bukan sekadar hafalan teori.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ========================================================= -->
+    <!-- SUB-BAB 1: PROMPT ENGINEERING                             -->
+    <!-- ========================================================= -->
+    <section id="subbab-1" aria-labelledby="heading-subbab-1" class="stack-lg reveal">
+      <div class="section-open accent-blue">
+        <div class="inline-row">
+          <span class="kicker kicker-blue">SUB-BAB 1 • LITERASI & KENDALI KA GENERATIF</span>
+          <span id="status-subbab-1" class="status-tag">Belum Selesai</span>
+        </div>
+        <h2 id="heading-subbab-1">Kualitas Jawaban KA Ditentukan oleh Struktur Instruksi Manusia</h2>
+        <p class="lede">
+          KA Generatif bekerja dengan memprediksi lanjutan pola bahasa, gambar, atau kode berdasarkan instruksi
+          yang diberikan pengguna. Teknik menyusun, menguji, dan menyempurnakan instruksi agar KA menghasilkan
+          keluaran yang akurat, relevan, dan aman disebut <strong>Prompt Engineering</strong>.
+        </p>
+      </div>
+
+      <!-- Penjelasan 4 Komponen R-T-K-F & Perbandingan Teknik -->
+      <div class="asym-2-1">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Komponen R-T-K-F</th>
+                <th>Fungsi dalam Instruksi</th>
+                <th>Contoh Konteks Siswa SMK</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>R — Role (Peran)</strong></td>
+                <td>Menentukan sudut pandang keahlian yang harus diambil model KA.</td>
+                <td>“Bertindaklah sebagai guru pembimbing pemrograman Python kelas 10 SMK…”</td>
+              </tr>
+              <tr>
+                <td><strong>T — Task (Tugas)</strong></td>
+                <td>Menyebutkan kata kerja aksi yang spesifik dan terukur.</td>
+                <td>“…temukan 2 kesalahan logika pada kode perulangan berikut dan perbaiki…”</td>
+              </tr>
+              <tr>
+                <td><strong>K — Context (Konteks & Batasan)</strong></td>
+                <td>Memberi latar belakang situasi, audiens, dan aturan batasan.</td>
+                <td>“…untuk siswa pemula, gunakan bahasa Indonesia sederhana maksimal 150 kata…”</td>
+              </tr>
+              <tr>
+                <td><strong>F — Format (Format Keluaran)</strong></td>
+                <td>Menentukan bentuk akhir jawaban agar mudah dipakai ulang.</td>
+                <td>“…sajikan dalam tabel perbandingan: Baris Salah, Penyebab, dan Kode Perbaikan.”</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="block block-blue stack-md">
+          <span class="label-text">Tiga Teknik Prompt Penting</span>
+          <div class="stack-sm">
+            <div>
+              <h3>1. Zero-Shot Prompting</h3>
+              <p>Memberi perintah langsung tanpa contoh. Cocok untuk tugas umum yang singkat.</p>
+            </div>
+            <div>
+              <h3>2. Few-Shot Prompting</h3>
+              <p>Menyertakan 1–3 contoh pola input-output agar gaya atau format KA konsisten.</p>
+            </div>
+            <div>
+              <h3>3. Chain-of-Thought (CoT)</h3>
+              <p>Meminta KA menjabarkan langkah berpikir secara berurutan sebelum menarik kesimpulan.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Studio Interaktif 1: Prompt Engineering Lab -->
+      <div class="block card-wrapper stack-lg" aria-labelledby="lab1-title">
+        <div class="inline-row" style="justify-content: space-between;">
+          <div>
+            <span class="kicker kicker-yellow">AKTIVITAS PRAKTIK 1 • STUDIO RAKIT PROMPT</span>
+            <h3 id="lab1-title" style="margin-top: var(--space-xs);">Uji Dampak Struktur R-T-K-F terhadap Keluaran KA</h3>
+          </div>
+          <span id="prompt-score-badge" class="status-tag">Skor Instruksi: 0/100</span>
+        </div>
+
+        <p>
+          Pilih skenario jurusan SMK di bawah ini, lalu lengkapi komponen instruksi. Perhatikan bagaimana
+          skor kejelasan prompt meningkat dan bandingkan keluaran KA antara prompt yang terlalu umum vs prompt terstruktur.
+        </p>
+
+        <div class="dual-pane">
+          <!-- Kolom Kiri: Kontrol Builder -->
+          <div class="stack-md">
+            <div class="field-group">
+              <label for="prompt-scenario" class="field-label">1. Pilih Skenario Jurusan SMK</label>
+              <select id="prompt-scenario" class="field-select" onchange="onScenarioChange(this.value)">
+                <option value="pplg">PPLG / RPL — Debugging Kode Python</option>
+                <option value="dkv">DKV — Konsep Kampanye Poster Produk UMKM</option>
+                <option value="akl">AKL / Bisnis — Analisis Laporan Kas Kantin</option>
+                <option value="tjkt">TJKT — Troubleshooting Jaringan Lab Komputer</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="prompt-technique" class="field-label">2. Pilih Teknik Prompting</label>
+              <select id="prompt-technique" class="field-select" onchange="updatePromptLab()">
+                <option value="zero">Zero-Shot (Perintah langsung tanpa contoh)</option>
+                <option value="few">Few-Shot (Menyertakan contoh pola jawaban)</option>
+                <option value="cot">Chain-of-Thought (Berpikir langkah demi langkah)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="input-role" class="field-label">3. Peran (Role)</label>
+              <input type="text" id="input-role" class="field-input" oninput="updatePromptLab()">
+            </div>
+
+            <div class="field-group">
+              <label for="input-task" class="field-label">4. Tugas Spesifik (Task)</label>
+              <input type="text" id="input-task" class="field-input" oninput="updatePromptLab()">
+            </div>
+
+            <div class="field-group">
+              <label for="input-context" class="field-label">5. Konteks & Batasan (Context)</label>
+              <textarea id="input-context" class="field-textarea" oninput="updatePromptLab()"></textarea>
+            </div>
+
+            <div class="field-group">
+              <label for="input-format" class="field-label">6. Format Output (Format)</label>
+              <input type="text" id="input-format" class="field-input" oninput="updatePromptLab()">
+            </div>
+
+            <div class="inline-row">
+              <button type="button" class="btn btn-primary" onclick="loadWeakPromptDemo()">
+                <i data-lucide="zap-off" aria-hidden="true"></i>
+                Bandingkan Prompt Lemah
+              </button>
+              <button type="button" class="btn btn-blue" onclick="loadStrongPromptDemo()">
+                <i data-lucide="sliders-horizontal" aria-hidden="true"></i>
+                Isi Contoh R-T-K-F Optimal
+              </button>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Output & Evaluasi -->
+          <div class="stack-md">
+            <div class="stack-xs">
+              <div class="inline-row" style="justify-content: space-between;">
+                <span class="label-text">Kekuatan Struktur Prompt</span>
+                <span id="prompt-meter-label" class="mono-text">0%</span>
+              </div>
+              <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prompt-meter-track">
+                <div id="prompt-meter-fill" class="meter-fill"></div>
+              </div>
+            </div>
+
+            <div class="stack-xs">
+              <div class="inline-row" style="justify-content: space-between;">
+                <span class="label-text">Pratinjau Prompt Terstruktur</span>
+                <button type="button" class="btn btn-sm" id="btn-copy-prompt" onclick="copyPromptText()">
+                  <i data-lucide="copy" aria-hidden="true"></i>
+                  Salin Prompt
+                </button>
+              </div>
+              <div id="prompt-preview" class="prompt-box"></div>
+              <span id="copy-feedback" class="label-text" aria-live="polite"></span>
+            </div>
+
+            <div class="block-flat stack-sm">
+              <span class="label-text">Simulasi Respon KA Berdasarkan Kualitas Prompt</span>
+              <p id="prompt-sim-output"></p>
+            </div>
+
+            <!-- Mindful Evaluation Checklist -->
+            <div class="stack-sm figure-rule">
+              <span class="label-text">Evaluasi Konten KA (Mindful Check — Centang Semua untuk Selesai)</span>
+              <label class="check-item">
+                <input type="checkbox" id="chk-eval-1" onchange="onEvalCheckChange()">
+                <span><strong>Cek Fakta & Halusinasi:</strong> Apakah hasil KA sesuai data/sintaks nyata dan tidak mengarang sumber?</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="chk-eval-2" onchange="onEvalCheckChange()">
+                <span><strong>Cek Konteks & Bias:</strong> Apakah bahasa, contoh, dan solusi cocok dengan kebutuhan lokal siswa SMK tanpa bias?</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="chk-eval-3" onchange="onEvalCheckChange()">
+                <span><strong>Cek Privasi & Hak Cipta:</strong> Saya memastikan tidak memasukkan data pribadi/rahasia sekolah ke prompt publik.</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ========================================================= -->
+    <!-- SUB-BAB 2: PERENCANAAN SISTEM KA (DESIGN THINKING)        -->
+    <!-- ========================================================= -->
+    <section id="subbab-2" aria-labelledby="heading-subbab-2" class="stack-lg reveal">
+      <div class="section-open accent-red">
+        <div class="inline-row">
+          <span class="kicker">SUB-BAB 2 • AI SYSTEM DESIGN</span>
+          <span id="status-subbab-2" class="status-tag">Belum Selesai</span>
+        </div>
+        <h2 id="heading-subbab-2">Sistem KA yang Berhasil Dimulai dari Empati Masalah, Bukan dari Kode</h2>
+        <p class="lede">
+          Membangun sistem kecerdasan artifisial tidak cukup dengan memilih model paling canggih. Melalui
+          pendekatan <strong>Design Thinking</strong>, tim SMK memastikan solusi KA menjawab kebutuhan nyata pengguna,
+          memiliki data input yang layak, serta menjaga kendali keputusan manusia (<em>human-in-the-loop</em>).
+        </p>
+      </div>
+
+      <!-- 5 Tahap Design Thinking Step Explorer -->
+      <div class="block card-wrapper stack-lg" aria-labelledby="lab2-title">
+        <div class="inline-row" style="justify-content: space-between;">
+          <div>
+            <span class="kicker kicker-yellow">AKTIVITAS PRAKTIK 2 • KANVAS PERANCANG SISTEM KA</span>
+            <h3 id="lab2-title" style="margin-top: var(--space-xs);">Rancang Blueprint Sistem KA untuk Proyek Kejuruan SMK</h3>
+          </div>
+          <span id="dt-progress-badge" class="status-tag">Tahap Terisi: 0/5</span>
+        </div>
+
+        <div class="control-row" style="justify-content: space-between;">
+          <div class="field-group" style="flex: 1 1 280px;">
+            <label for="dt-preset" class="field-label">Muat Studi Kasus Pemantik (atau Isi Sendiri)</label>
+            <select id="dt-preset" class="field-select" onchange="loadDtPreset(this.value)">
+              <option value="custom">Proyek Kustom Siswa (Kosong / Edit Bebas)</option>
+              <option value="kantin">Kasus 1: Klasifikasi Sampah Otomatis di Kantin Sekolah</option>
+              <option value="bengkel">Kasus 2: Deteksi Keausan Kampas Rem Bengkel Otomotif</option>
+              <option value="pkl">Kasus 3: Asisten Tanya-Jawab Panduan PKL / Magang SMK</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="exportDtBlueprint()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            Unduh Blueprint (.TXT)
+          </button>
+        </div>
+
+        <!-- 5 Stage Buttons -->
+        <div class="dt-steps-bar" role="tablist" aria-label="Lima Tahap Design Thinking">
+          <button type="button" class="dt-step-btn is-active" id="dt-btn-0" onclick="selectDtStage(0)">
+            <span class="label-text">Tahap 01</span>
+            <strong>Empathize</strong>
+            <span class="label-text" id="dt-tag-0">Belum diisi</span>
+          </button>
+          <button type="button" class="dt-step-btn" id="dt-btn-1" onclick="selectDtStage(1)">
+            <span class="label-text">Tahap 02</span>
+            <strong>Define</strong>
+            <span class="label-text" id="dt-tag-1">Belum diisi</span>
+          </button>
+          <button type="button" class="dt-step-btn" id="dt-btn-2" onclick="selectDtStage(2)">
+            <span class="label-text">Tahap 03</span>
+            <strong>Ideate</strong>
+            <span class="label-text" id="dt-tag-2">Belum diisi</span>
+          </button>
+          <button type="button" class="dt-step-btn" id="dt-btn-3" onclick="selectDtStage(3)">
+            <span class="label-text">Tahap 04</span>
+            <strong>Prototype</strong>
+            <span class="label-text" id="dt-tag-3">Belum diisi</span>
+          </button>
+          <button type="button" class="dt-step-btn" id="dt-btn-4" onclick="selectDtStage(4)">
+            <span class="label-text">Tahap 05</span>
+            <strong>Test</strong>
+            <span class="label-text" id="dt-tag-4">Belum diisi</span>
+          </button>
+        </div>
+
+        <!-- Active Stage Workspace -->
+        <div class="asym-1-2">
+          <aside class="block-flat stack-sm" id="dt-guide-panel">
+            <span class="label-text" id="dt-guide-kicker">Panduan Tahap 01</span>
+            <h3 id="dt-guide-title">Empathize (Berempati pada Pengguna)</h3>
+            <p id="dt-guide-desc"></p>
+            <div class="figure-rule stack-xs">
+              <span class="label-text">Pertanyaan Kunci</span>
+              <p id="dt-guide-question"></p>
+            </div>
+          </aside>
+
+          <div class="stack-md">
+            <div class="field-group">
+              <label for="dt-stage-input" class="field-label" id="dt-input-label">Catatan Rancangan Anda untuk Tahap Ini</label>
+              <textarea id="dt-stage-input" class="field-textarea" oninput="saveCurrentDtInput(this.value)"></textarea>
+            </div>
+
+            <div class="field-group">
+              <label for="dt-ai-type" class="field-label">Pendekatan Data / Kemampuan KA Utama yang Dipilih</label>
+              <select id="dt-ai-type" class="field-select" onchange="onDtMetaChange()">
+                <option value="vision">Pengenalan Pola Citra (Computer Vision)</option>
+                <option value="nlp">KA Generatif / Pemrosesan Bahasa (NLP)</option>
+                <option value="tabular">Analisis & Prediksi Data Numerik/Basis Data</option>
+                <option value="audio">Pengenalan Pola Suara (Audio Recognition)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="dt-human-gate" class="field-label">Batas Kendali Manusia (Human-in-the-Loop)</label>
+              <input type="text" id="dt-human-gate" class="field-input" oninput="onDtMetaChange()">
+            </div>
+
+            <div class="inline-row" style="justify-content: space-between;">
+              <button type="button" class="btn btn-sm" onclick="prevDtStage()" id="dt-prev-btn">Sebelumnya</button>
+              <span id="dt-save-feedback" class="label-text" aria-live="polite">Tersimpan otomatis</span>
+              <button type="button" class="btn btn-blue btn-sm" onclick="nextDtStage()" id="dt-next-btn">Tahap Berikutnya</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ringkasan Blueprint Langsung -->
+        <div class="figure-rule stack-sm">
+          <span class="label-text">Pratinjau Blueprint Sistem KA (Terisi Otomatis)</span>
+          <div id="dt-blueprint-summary" class="grid-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ========================================================= -->
+    <!-- SUB-BAB 3: PENERAPAN KA DI BERBAGAI BIDANG                -->
+    <!-- ========================================================= -->
+    <section id="subbab-3" aria-labelledby="heading-subbab-3" class="stack-lg reveal">
+      <div class="section-open accent-yellow">
+        <div class="inline-row">
+          <span class="kicker kicker-yellow">SUB-BAB 3 • EKOSISTEM INDUSTRI & ETIKA</span>
+          <span id="status-subbab-3" class="status-tag">Belum Selesai</span>
+        </div>
+        <h2 id="heading-subbab-3">Dari Bengkel Manufaktur hingga Layanan Kesehatan: KA Mengubah Cara Kerja Lintas Industri</h2>
+        <p class="lede">
+          Lulusan SMK bekerja di sektor industri yang beragam. Memahami bagaimana KA mengenali pola citra, suara,
+          teks, dan data—serta mengetahui profesi baru dan batas tanggung jawab etis—menjadikan siswa siap beradaptasi
+          di dunia kerja maupun berwirausaha.
+        </p>
+      </div>
+
+      <!-- Data Visualization + Sector Detail Side by Side -->
+      <div class="asym-3-2">
+        <div class="chart-frame stack-md">
+          <div class="inline-row" style="justify-content: space-between;">
+            <h3>Peta Fokus Kemampuan KA di Enam Sektor Kerja SMK</h3>
+            <span class="label-text">Klik batang untuk inspeksi sektor</span>
+          </div>
+          <p>
+            Setiap industri memanfaatkan kombinasi kemampuan KA yang berbeda. Sektor manufaktur banyak memakai
+            <strong>pengenalan citra & sensor</strong>, sedangkan layanan bisnis bertumpu pada <strong>pemrosesan bahasa & data</strong>.
+          </p>
+          <div style="min-height: 290px;">
+            <svg id="sector-svg-chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="100%" height="300" role="img" aria-label="Grafik batang horizontal fokus teknologi KA di enam sektor kerja">
+              <!-- Axes -->
+              <line x1="175" y1="20" x2="175" y2="255" stroke="var(--outline)" stroke-width="2" />
+              <line x1="175" y1="255" x2="620" y2="255" stroke="var(--outline)" stroke-width="2" />
+              <!-- Gridlines -->
+              <line x1="285" y1="20" x2="285" y2="255" stroke="var(--outline-variant)" stroke-width="1" />
+              <line x1="395" y1="20" x2="395" y2="255" stroke="var(--outline-variant)" stroke-width="1" />
+              <line x1="505" y1="20" x2="505" y2="255" stroke="var(--outline-variant)" stroke-width="1" />
+              <line x1="615" y1="20" x2="615" y2="255" stroke="var(--outline-variant)" stroke-width="1" />
+              <!-- Axis Ticks -->
+              <text x="175" y="275" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface-variant)" text-anchor="middle">0%</text>
+              <text x="285" y="275" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface-variant)" text-anchor="middle">25%</text>
+              <text x="395" y="275" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface-variant)" text-anchor="middle">50%</text>
+              <text x="505" y="275" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface-variant)" text-anchor="middle">75%</text>
+              <text x="615" y="275" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface-variant)" text-anchor="middle">100%</text>
+              <text x="395" y="294" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)" text-anchor="middle">INTENSITAS ADOPSI OTOMASI &amp; ANALITIK KA (SKALA KOMPARATIF)</text>
+              <!-- Bars rendered by JS -->
+              <g id="chart-bars-group"></g>
+            </svg>
+          </div>
+          <div class="inline-row">
+            <span class="status-tag" style="background: var(--data-1); color: var(--on-primary);">Citra &amp; Sensor</span>
+            <span class="status-tag" style="background: var(--data-2); color: var(--on-primary);">Bahasa &amp; Generatif</span>
+            <span class="status-tag" style="background: var(--data-3); color: var(--on-primary);">Prediksi Data</span>
+          </div>
+        </div>
+
+        <!-- Detail Sektor Aktif (Spatial Contiguity) -->
+        <aside class="block block-yellow stack-md" id="sector-spotlight" aria-live="polite">
+          <span class="label-text" id="spot-kicker">Sektor Terpilih</span>
+          <h3 id="spot-title">Teknologi Informasi & RPL</h3>
+          <p id="spot-example"></p>
+          <div class="figure-rule stack-xs">
+            <span class="label-text">Input Data & Model KA</span>
+            <p id="spot-tech"></p>
+          </div>
+          <div class="figure-rule stack-xs">
+            <span class="label-text">Profesi Baru Bidang KA (CP 3.5)</span>
+            <p id="spot-career"></p>
+          </div>
+          <div class="figure-rule stack-xs">
+            <span class="label-text">Batas Tanggung Jawab Etis Manusia</span>
+            <p id="spot-ethics"></p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Filterable Cards Grid (Explore & Mark Reviewed) -->
+      <div class="stack-md">
+        <div class="control-row" style="justify-content: space-between;">
+          <div class="stack-xs">
+            <span class="label-text">Penjelajah 6 Bidang Penerapan KA</span>
+            <p>Filter berdasarkan jenis teknologi KA atau klik kartu untuk menandai telah dipelajari.</p>
+          </div>
+          <div class="tab-row" role="group" aria-label="Filter Teknologi KA">
+            <button type="button" class="tab-btn is-selected" id="filter-all" onclick="filterSectors('all')">Semua (6)</button>
+            <button type="button" class="tab-btn" id="filter-vision" onclick="filterSectors('vision')">Citra &amp; Sensor</button>
+            <button type="button" class="tab-btn" id="filter-nlp" onclick="filterSectors('nlp')">Bahasa &amp; Generatif</button>
+            <button type="button" class="tab-btn" id="filter-data" onclick="filterSectors('data')">Analisis Data</button>
+          </div>
+        </div>
+
+        <div id="sector-cards-grid" class="card-grid"></div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ========================================================= -->
+    <!-- ASESMEN PEMAHAMAN MENDALAM                                -->
+    <!-- ========================================================= -->
+    <section id="asesmen" aria-labelledby="heading-asesmen" class="stack-lg reveal">
+      <div class="section-open accent-ink">
+        <div class="inline-row">
+          <span class="kicker">EVALUASI PEMAHAMAN MENDALAM</span>
+          <span id="status-subbab-4" class="status-tag">Skor Kuis: 0/5</span>
+        </div>
+        <h2 id="heading-asesmen">Uji Pengambilan Keputusan: Studi Kasus Nyata Siswa SMK</h2>
+        <p class="lede">
+          Lima skenario berikut menguji pemahaman konseptual dan kepekaan etis Anda—bukan sekadar hafalan.
+          Pilih jawaban terbaik untuk setiap kasus dan simak penjelasannya langsung.
+        </p>
+      </div>
+
+      <div id="quiz-container" class="stack-lg"></div>
+
+      <div class="block block-ink asym-2-1" id="quiz-summary-panel">
+        <div class="stack-sm">
+          <span class="label-text">Refleksi Akhir Bab 6</span>
+          <h3 id="quiz-summary-title">Selesaikan 5 Studi Kasus untuk Melihat Ringkasan Kompetensi</h3>
+          <p id="quiz-summary-desc">
+            Anda dapat menjawab kapan saja; setiap jawaban langsung tersimpan ke dalam progres belajar Anda.
+          </p>
+        </div>
+        <div class="stack-xs">
+          <span class="label-text">Skor Penguasaan</span>
+          <div class="key-figure-val" id="quiz-final-score">0 / 5</div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="resetQuizOnly()">Ulangi Kuis</button>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- FOOTER SUMBER -->
+    <footer class="stack-sm" style="padding-bottom: var(--space-2xl);">
+      <span class="label-text">Rujukan Resmi &amp; Kurikulum</span>
+      <p>
+        Materi disusun berdasarkan struktur kurikulum mata pelajaran pilihan Koding dan Kecerdasan Artifisial (KKA)
+        Permendikdasmen Nomor 13 Tahun 2025, Capaian Pembelajaran Fase E Keputusan Kepala BSKAP Nomor 46 Tahun 2025
+        (Elemen 3.5 Literasi dan Etika KA serta Elemen 3.6 Pemanfaatan dan Pengembangan KA), Modul Ajar Fase E Ruang GTK
+        Direktorat SMA/SMK Kemendikdasmen, dan kerangka Pembelajaran Mendalam (Mindful, Meaningful, Joyful Learning).
+      </p>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (Backtick template literals for safety)
+    // =========================================================================
+    const SCENARIOS = {
+      pplg: {
+        role: `Guru pembimbing pemrograman Python kelas 10 SMK jurusan PPLG`,
+        task: `Temukan kesalahan logika pada kode perulangan kasir sederhana, jelaskan penyebabnya, dan berikan perbaikan`,
+        context: `Siswa baru belajar perulangan for dan kondisi if-else. Gunakan bahasa Indonesia yang mudah dipahami, maksimal 180 kata, tanpa library eksternal.`,
+        format: `Tabel 3 kolom (Baris Salah, Penjelasan Singkat, Kode Perbaikan) diikuti 1 contoh input-output.`,
+        weakPrompt: `tolong perbaiki kode python saya dong`,
+        weakOutput: `Output terlalu umum: KA menebak-nebak kesalahan yang tidak relevan, memberi kode panjang dengan library lanjutan yang belum dipelajari kelas 10, dan tidak menjelaskan letak kesalahannya.`,
+        strongBase: `KA berperan sebagai pembimbing PPLG: ia langsung menyorot baris indeks/kondisi yang keliru dalam tabel 3 kolom, menjelaskan logikanya dengan bahasa sederhana, dan menyertakan contoh uji input-output.`
+      },
+      dkv: {
+        role: `Art Director dan konsultan pemasaran UMKM untuk siswa SMK jurusan DKV`,
+        task: `Rancang 3 konsep visual poster promosi minuman herbal lokal siap jual`,
+        context: `Target audiens anak muda usia 17-25 tahun di media sosial sekolah. Gunakan palet warna kontras tinggi dan hindari elemen visual yang melanggar hak cipta merek lain.`,
+        format: `Daftar bernomor berisi: Judul Konsep, Palet Warna Utama, Komposisi Teks, dan Slogan Singkat.`,
+        weakPrompt: `buatkan ide poster minuman enak`,
+        weakOutput: `Output klise dan kabur: KA hanya menjawab "gunakan warna segar dan foto botol besar" tanpa target audiens, komposisi teks, atau panduan warna yang bisa dieksekusi di software desain.`,
+        strongBase: `KA menghasilkan 3 konsep poster terstruktur lengkap dengan palet warna kontras, hierarki teks, dan slogan lokal yang langsung bisa dibuat sketsa oleh siswa DKV.`
+      },
+      akl: {
+        role: `Asisten analis keuangan dan akuntansi koperasi sekolah SMK`,
+        task: `Identifikasi tren pengeluaran dan saran efisiensi stok alat tulis selama 1 bulan terakhir`,
+        context: `Data berasal dari rekap kas internal koperasi siswa (tanpa mencantumkan nama pribadi pembeli). Sajikan analisis objektif dan tandai angka yang perlu diverifikasi ulang oleh bendahara.`,
+        format: `Ringkasan 3 poin utama, daftar kategori boros, dan 2 rekomendasi langkah penghematan.`,
+        weakPrompt: `cek laporan keuangan ini`,
+        weakOutput: `Output berisiko: KA memberikan saran umum yang tidak sesuai skala koperasi sekolah dan berpotensi menghasilkan angka perkiraan (halusinasi) jika batasan verifikasi tidak diminta.`,
+        strongBase: `KA merangkum kategori pengeluaran utama secara terstruktur dan secara sadar memberi penanda pada pos anggaran yang wajib diperiksa ulang oleh bendahara manusia.`
+      },
+      tjkt: {
+        role: `Teknisi senior jaringan komputer di laboratorium praktik SMK jurusan TJKT`,
+        task: `Susun urutan langkah pemeriksaan (troubleshooting) saat 10 komputer siswa gagal mendapat alamat IP dari DHCP server`,
+        context: `Topologi lab menggunakan 1 router mikrotik dan 1 switch unmanaged. Siswa perlu panduan aman sebelum menyentuh konfigurasi inti router.`,
+        format: `Urutan langkah bernomor dari lapisan fisik (kabel) ke lapisan konfigurasi logis.`,
+        weakPrompt: `kenapa wifi lab tidak bisa konek?`,
+        weakOutput: `Output melenceng: KA membahas perbaikan Wi-Fi rumah tangga (restart modem ISP), bukan topologi kabel lab sekolah dengan DHCP server dan switch.`,
+        strongBase: `KA menyusun SOP pengecekan sistematis mulai dari lampu indikator switch, kabel LAN, status layanan DHCP, hingga rentang IP pool sesuai kondisi nyata lab TJKT.`
+      }
+    };
+
+    const DT_STAGES = [
+      {
+        title: `Empathize (Berempati pada Pengguna)`,
+        desc: `Pahami pengalaman nyata warga sekolah, pelanggan, atau teknisi bengkel yang mengalami masalah. Amati alur kerja mereka sebelum memikirkan teknologi apa pun.`,
+        question: `Siapa pengguna utama sistem ini, dan hambatan apa yang paling menyita waktu atau berisiko menimbulkan kesalahan?`,
+        placeholder: `Contoh: Petugas kebersihan dan siswa kesulitan memilah sampah plastik dan organik saat jam istirahat ramai.`
+      },
+      {
+        title: `Define (Merumuskan Masalah)`,
+        desc: `Saring hasil pengamatan menjadi satu pernyataan masalah yang tajam. Pastikan apakah masalah tersebut benar-benar membutuhkan KA (pengenalan pola/bahasa/prediksi) atau cukup aturan sederhana.`,
+        question: `Apa kalimat masalah spesifiknya, dan mengapa aturan if-else biasa belum cukup menyelesaikannya?`,
+        placeholder: `Contoh: Kantin membutuhkan asisten visual cepat untuk mengenali jenis sampah dari kamera karena bentuk kemasan sangat beragam.`
+      },
+      {
+        title: `Ideate (Merancang Arsitektur Input-Proses-Output)`,
+        desc: `Tentukan data masukan (input), jenis kemampuan KA yang memprosesnya (citra, teks, suara, atau tabel), serta keluaran (output) yang mudah dipahami pengguna.`,
+        question: `Data apa yang harus dikumpulkan agar model tidak bias, dan bagaimana bentuk keluarannya di layar pengguna?`,
+        placeholder: `Contoh: Input foto kemasan dari webcam -> Model klasifikasi citra -> Output lampu indikator dan suara panduan tempat sampah.`
+      },
+      {
+        title: `Prototype (Membuat Purwarupa Cepat)`,
+        desc: `Bangun model atau simulasi sederhana terlebih dahulu (misalnya sketsa layar, alur prompt teruji, atau model klasifikasi mini dengan 50 foto sampel) sebelum membangun aplikasi penuh.`,
+        question: `Purwarupa terkecil apa yang bisa dibuat dalam 1 minggu untuk menguji apakah ide ini bekerja?`,
+        placeholder: `Contoh: Mengumpulkan 60 foto sampel sampah kantin dan menguji antarmuka web sederhana dengan 2 tombol kategori.`
+      },
+      {
+        title: `Test (Uji Coba, Evaluasi Etis & Iterasi)`,
+        desc: `Uji purwarupa di kondisi nyata. Catat tingkat kesalahan (misclassification), dampak pencahayaan atau bahasa, serta tetapkan kapan manusia harus mengambil alih keputusan.`,
+        question: `Jika sistem KA salah memprediksi, apa dampaknya dan bagaimana manusia memverifikasinya?`,
+        placeholder: `Contoh: Diuji selama 3 hari di kantin; jika keyakinan model di bawah 75%, layar meminta siswa mengecek label manual.`
+      }
+    ];
+
+    const DT_PRESETS = {
+      kantin: {
+        stages: [
+          `Siswa sering terburu-buru saat istirahat sehingga membuang botol plastik dan sisa makanan ke tong yang sama, membuat petugas kebersihan harus memilah ulang.`,
+          `Bagaimana membantu siswa mengenali kategori sampah (organik, plastik, kertas) dalam 2 detik melalui kamera sederhana di atas tempat sampah?`,
+          `Input: foto objek dari kamera -> Proses: model klasifikasi citra (Computer Vision) -> Output: warna indikator hijau/kuning/biru dan teks jenis sampah.`,
+          `Purwarupa menggunakan webcam laptop dan 90 foto sampah asli kantin sekolah sebagai data latih uji coba.`,
+          `Diuji oleh 20 siswa; ditemukan botol bening memantulkan cahaya, sehingga pencahayaan ditambah dan ambang keyakinan ditetapkan 80%.`
+        ],
+        aiType: `vision`,
+        humanGate: `Jika skor keyakinan KA di bawah 80%, sistem menampilkan status ragu dan petugas/siswa menentukan kategori secara manual.`
+      },
+      bengkel: {
+        stages: [
+          `Siswa praktik otomotif kelas 10 sering ragu membedakan ketebalan kampas rem yang masih layak pakai dan yang wajib diganti saat inspeksi cepat.`,
+          `Diperlukan alat bantu visual awal bagi siswa untuk memeriksa kondisi permukaan kampas rem sebelum dicek oleh instruktur bengkel.`,
+          `Input: foto makro kampas rem -> Proses: deteksi pola citra (retak/ketebalan) -> Output: rekomendasi status Layak / Perlu Cek Instruktur.`,
+          `Purwarupa aplikasi web kamera HP yang membandingkan 60 foto kampas rem baru dan aus dengan panduan jarak foto tetap.`,
+          `Uji coba 15 unit motor praktik; keputusan penggantian komponen keselamatan tetap wajib disahkan oleh instruktur bengkel.`
+        ],
+        aiType: `vision`,
+        humanGate: `Sistem hanya memberi peringatan awal; instruktur bengkel memegang keputusan akhir kelayakan rem demi keselamatan berkendara.`
+      },
+      pkl: {
+        stages: [
+          `Siswa kelas 10 dan 11 sering menanyakan hal berulang tentang syarat berkas, jadwal, dan tata tertib PKL kepada guru koordinator magang.`,
+          `Koordinator PKL kewalahan menjawab pertanyaan administratif yang sama, padahal seluruh aturan sudah ada di dokumen panduan PDF sekolah.`,
+          `Input: pertanyaan teks siswa -> Proses: KA generatif berbasis dokumen resmi sekolah (RAG/Prompt terstruktur) -> Output: jawaban ringkas beserta nomor halaman panduan.`,
+          `Purwarupa chatbot tanya-jawab dengan 15 contoh pertanyaan uji dan prompt ketat agar hanya menjawab dari buku panduan resmi.`,
+          `Uji coba dengan 25 siswa; ditambahkan aturan penolakan otomatis jika siswa menanyakan data nilai atau informasi pribadi.`
+        ],
+        aiType: `nlp`,
+        humanGate: `Pertanyaan terkait sanksi, perpindahan tempat PKL, atau persetujuan surat resmi wajib ditangani langsung oleh guru koordinator PKL.`
+      },
+      custom: {
+        stages: [``, ``, ``, ``, ``],
+        aiType: `nlp`,
+        humanGate: ``
+      }
+    };
+
+    const SECTORS = [
+      {
+        id: `ti`,
+        name: `Teknologi Informasi & RPL`,
+        shortName: `TI & Perangkat Lunak`,
+        category: `nlp`,
+        score: 92,
+        colorVar: `var(--data-2)`,
+        techBadge: `Bahasa & Generatif`,
+        example: `Asisten penulisan kode, pendeteksi bug otomatis (debugging), dan pemantauan lalu lintas jaringan untuk mendeteksi serangan siber sejak dini.`,
+        tech: `Input kode sumber & log jaringan -> KA generatif dan deteksi anomali -> Saran perbaikan fungsi dan peringatan ancaman.`,
+        career: `AI-Assisted Software Developer, Prompt Engineer, Teknisi Integrasi Sistem KA.`,
+        ethics: `Programmer wajib meninjau keamanan, lisensi kode, dan melakukan pengujian unit; dilarang langsung merilis kode hasil KA tanpa audit.`
+      },
+      {
+        id: `manufaktur`,
+        name: `Manufaktur & Teknik Otomotif`,
+        shortName: `Manufaktur & Teknik`,
+        category: `vision`,
+        score: 88,
+        colorVar: `var(--data-1)`,
+        techBadge: `Citra & Sensor`,
+        example: `Kamera inspeksi cacat produk di lini perakitan pabrik dan prediksi kerusakan mesin (predictive maintenance) dari getaran serta suhu sensor.`,
+        tech: `Input citra kamera industri & data sensor IoT -> Pengenalan pola citra & prediksi deret waktu -> Peringatan jadwal servis.`,
+        career: `Teknisi Otomasi Industri, Pengawas Kualitas Berbasis Visi Komputer.`,
+        ethics: `Keputusan penghentian mesin darurat dan kelayakan keselamatan kendaraan atau alat berat harus selalu disahkan oleh teknisi bersertifikat.`
+      },
+      {
+        id: `kreatif`,
+        name: `Industri Kreatif, DKV & Pemasaran`,
+        shortName: `Kreatif & Pemasaran`,
+        category: `nlp`,
+        score: 84,
+        colorVar: `var(--data-2)`,
+        techBadge: `Bahasa & Generatif`,
+        example: `Pembuatan variasi sketsa konsep (moodboard), penyusunan draf naskah iklan UMKM, dan analisis sentimen ulasan pelanggan di lokapasar.`,
+        tech: `Input prompt teks & ulasan pembeli -> KA generatif multimedia & klasifikasi sentimen -> Draf aset dan ringkasan tren pasar.`,
+        career: `Creative Technologist, Spesialis Konten KA Etis, Analis Pemasaran Digital.`,
+        ethics: `Desainer wajib jujur terhadap penggunaan aset KA, menghindari peniruan gaya seniman tanpa izin, serta memastikan tidak ada hoaks/deepfake.`
+      },
+      {
+        id: `keuangan`,
+        name: `Keuangan, Akuntansi & Perkantoran`,
+        shortName: `Keuangan & Bisnis`,
+        category: `data`,
+        score: 79,
+        colorVar: `var(--data-3)`,
+        techBadge: `Analisis Data`,
+        example: `Pembacaan nota/faktur otomatis (OCR) ke basis data akuntansi, deteksi pola transaksi janggal, dan klasifikasi arsip surat masuk.`,
+        tech: `Input pindaian dokumen & tabel transaksi -> Ekstraksi pola teks dan model klasifikasi risiko -> Rekap pembukuan terstruktur.`,
+        career: `Analis Data Bisnis Junior, Spesialis Otomasi Administrasi Perkantoran.`,
+        ethics: `Persetujuan kredit, audit pajak, dan sanksi administratif memiliki konsekuensi hukum sehingga tidak boleh diserahkan sepenuhnya kepada KA.`
+      },
+      {
+        id: `agribisnis`,
+        name: `Pertanian, Agribisnis & Pangan`,
+        shortName: `Pertanian & Pangan`,
+        category: `vision`,
+        score: 72,
+        colorVar: `var(--data-1)`,
+        techBadge: `Citra & Sensor`,
+        example: `Deteksi dini penyakit daun tanaman melalui foto kamera ponsel serta perhitungan kebutuhan air irigasi berdasarkan data kelembapan dan cuaca.`,
+        tech: `Input foto daun & data sensor tanah -> Klasifikasi citra penyakit tanaman -> Rekomendasi penanganan hama yang tepat takaran.`,
+        career: `Teknisi Pertanian Presisi, Anotator Data Agritech.`,
+        ethics: `Penggunaan pestisida atau keputusan panen skala besar tetap divalidasi oleh penyuluh atau petani agar tidak merusak ekosistem lokal.`
+      },
+      {
+        id: `kesehatan`,
+        name: `Kesehatan & Layanan Publik`,
+        shortName: `Kesehatan & Publik`,
+        category: `data`,
+        score: 75,
+        colorVar: `var(--data-3)`,
+        techBadge: `Analisis Data`,
+        example: `Asisten penjadwalan antrean pasien, terjemahan layanan wisata multibahasa, dan penandaan awal area mencurigakan pada citra medis.`,
+        tech: `Input suara, teks keluhan, & citra radiologi -> Pemrosesan bahasa & pengenalan pola -> Ringkasan awal bagi petugas.`,
+        career: `Pengelola Data Kesehatan Digital, Spesialis Etika & Kepatuhan Data KA.`,
+        ethics: `Diagnosis medis dan keputusan hukum/layanan publik menyangkut nyawa dan hak warga negara; manusia memegang 100% tanggung jawab final.`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        prompt: `Seorang siswa PPLG mengetik prompt: "Buatkan program kasir". Hasil yang diberikan KA ternyata menggunakan bahasa Java, terlalu panjang, dan tidak sesuai materi kelas 10. Perbaikan paling tepat sesuai prinsip Prompt Engineering adalah…`,
+        options: [
+          `Mengulang prompt yang sama berkali-kali hingga KA mengerti sendiri.`,
+          `Menambahkan komponen Role, Task, Context (bahasa Python, level pemula), dan Format output yang diinginkan.`,
+          `Menulis seluruh kode sendiri lalu meminta KA hanya mengganti nama variabelnya.`,
+          `Meminta KA menggunakan seluruh fitur lanjutan agar terlihat profesional.`
+        ],
+        correct: 1,
+        explanation: `Prompt yang lemah kekurangan konteks dan batasan. Melengkapi Role, Task, Context (Python pemula), serta Format membuat hasil KA akurat dan siap digunakan belajar.`
+      },
+      {
+        id: `q2`,
+        prompt: `Saat menggunakan KA generatif untuk merangkum regulasi keselamatan kerja bengkel, KA menyertakan nomor pasal undang-undang yang terdengar meyakinkan tetapi sebenarnya fiktif (halusinasi). Sikap Mindful Learning yang wajib dilakukan siswa adalah…`,
+        options: [
+          `Langsung menyalin ke laporan karena bahasa KA terlihat resmi.`,
+          `Menghapus seluruh isi laporan dan melarang penggunaan KA di sekolah.`,
+          `Memverifikasi nomor pasal tersebut ke dokumen resmi sumber asli sebelum dipakai.`,
+          `Mengganti angka pasalnya secara acak agar berbeda dari hasil KA.`
+        ],
+        correct: 2,
+        explanation: `KA generatif memprediksi pola kata, bukan menjamin kebenaran hukum. Evaluasi konten berbasis KA mewajibkan verifikasi fakta terhadap sumber resmi.`
+      },
+      {
+        id: `q3`,
+        prompt: `Tim SMK ingin membuat sistem KA pendeteksi kerusakan komponen mesin. Pada tahap mana tim harus mewawancarai teknisi bengkel untuk memahami masalah nyata sebelum merancang model KA?`,
+        options: [
+          `Empathize`,
+          `Prototype`,
+          `Test`,
+          `Deployment`
+        ],
+        correct: 0,
+        explanation: `Tahap pertama Design Thinking adalah Empathize: memahami pengguna dan kendala di lapangan sebelum merumuskan masalah atau membangun sistem.`
+      },
+      {
+        id: `q4`,
+        prompt: `Sebuah perusahaan agribisnis memotret ribuan daun cabai menggunakan kamera untuk mendeteksi bercak jamur secara otomatis. Kemampuan KA utama yang bekerja pada sistem tersebut adalah…`,
+        options: [
+          `Pengenalan pola suara (Audio Recognition)`,
+          `Pengenalan pola citra (Computer Vision)`,
+          `Pembuatan teks iklan otomatis`,
+          `Enkripsi basis data keuangan`
+        ],
+        correct: 1,
+        explanation: `Mendeteksi pola visual penyakit dari foto daun adalah penerapan pengenalan pola citra (Computer Vision).`
+      },
+      {
+        id: `q5`,
+        prompt: `Mengacu pada elemen Literasi & Etika KA serta Pemanfaatan KA di dunia kerja, manakah keputusan berikut yang TIDAK BOLEH diserahkan sepenuhnya kepada sistem KA tanpa persetujuan akhir manusia?`,
+        options: [
+          `Menyarankan daftar kata kunci pencarian materi belajar.`,
+          `Mengelompokkan foto kegiatan ekstrakurikuler berdasarkan tanggal.`,
+          `Menetapkan diagnosis medis pasien atau keputusan sanksi hukum terhadap seseorang.`,
+          `Merapikan format tanda baca pada draf catatan rapat.`
+        ],
+        correct: 2,
+        explanation: `Manusia memikul tanggung jawab etika dan hukum atas penggunaan KA. Keputusan berdampak besar pada keselamatan, kesehatan, dan hak hukum tidak boleh diserahkan penuh pada mesin.`
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    let appState = {
+      subbab1Done: false,
+      subbab2Done: false,
+      subbab3Done: false,
+      promptLab: {
+        scenario: `pplg`,
+        technique: `cot`,
+        role: SCENARIOS.pplg.role,
+        task: SCENARIOS.pplg.task,
+        context: SCENARIOS.pplg.context,
+        format: SCENARIOS.pplg.format,
+        evalChecks: [false, false, false]
+      },
+      dtCanvas: {
+        preset: `kantin`,
+        activeStage: 0,
+        stages: DT_PRESETS.kantin.stages.slice(),
+        aiType: DT_PRESETS.kantin.aiType,
+        humanGate: DT_PRESETS.kantin.humanGate
+      },
+      sectors: {
+        filter: `all`,
+        activeId: `ti`,
+        reviewed: []
+      },
+      quiz: {
+        answers: {}
+      }
+    };
+
+    let persistTimeout = null;
+
+    function schedulePersist() {
+      if (persistTimeout) clearTimeout(persistTimeout);
+      persistTimeout = setTimeout(async () => {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          try {
+            await window.notebookAppApi.setAppState(appState);
+          } catch (err) {
+            // Silent fallback if host unavailable
+          }
+        }
+      }, 250);
+    }
+
+    async function persistNow() {
+      if (persistTimeout) clearTimeout(persistTimeout);
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Silent fallback
+        }
+      }
+    }
+
+    // =========================================================================
+    // GLOBAL PROGRESS TRACKER
+    // =========================================================================
+    function updateGlobalProgress() {
+      const checks = appState.promptLab.evalChecks;
+      appState.subbab1Done = Array.isArray(checks) && checks.every(Boolean);
+
+      const dtFilledCount = appState.dtCanvas.stages.filter((s) => s.trim().length >= 12).length;
+      appState.subbab2Done = dtFilledCount >= 3 && appState.dtCanvas.humanGate.trim().length >= 8;
+
+      appState.subbab3Done = appState.sectors.reviewed.length >= 2;
+
+      const quizAnsweredCount = Object.keys(appState.quiz.answers).length;
+      const quizDone = quizAnsweredCount === QUIZ_QUESTIONS.length;
+
+      let completedModules = 0;
+      if (appState.subbab1Done) completedModules += 1;
+      if (appState.subbab2Done) completedModules += 1;
+      if (appState.subbab3Done) completedModules += 1;
+      if (quizDone) completedModules += 1;
+
+      const badge = document.getElementById('global-progress-badge');
+      if (badge) {
+        badge.textContent = `Progres Belajar: ${completedModules}/4`;
+        badge.className = completedModules === 4 ? `status-tag done` : `status-tag`;
+      }
+
+      const s1 = document.getElementById('status-subbab-1');
+      if (s1) {
+        s1.textContent = appState.subbab1Done ? `Selesai (Evaluasi Lengkap)` : `Belum Selesai`;
+        s1.className = appState.subbab1Done ? `status-tag done` : `status-tag`;
+      }
+
+      const s2 = document.getElementById('status-subbab-2');
+      if (s2) {
+        s2.textContent = appState.subbab2Done ? `Blueprint Siap` : `Isi Min. 3 Tahap & Batas Etis`;
+        s2.className = appState.subbab2Done ? `status-tag done` : `status-tag`;
+      }
+
+      const s3 = document.getElementById('status-subbab-3');
+      if (s3) {
+        s3.textContent = appState.subbab3Done
+          ? `Selesai (${appState.sectors.reviewed.length}/6 Sektor)`
+          : `Tandai Min. 2 Sektor (${appState.sectors.reviewed.length}/6)`;
+        s3.className = appState.subbab3Done ? `status-tag done` : `status-tag`;
+      }
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Klik Lagi untuk Reset`;
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> Reset Progres`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 3500);
+        return;
+      }
+
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> Reset Progres`;
+
+      appState = {
+        subbab1Done: false,
+        subbab2Done: false,
+        subbab3Done: false,
+        promptLab: {
+          scenario: `pplg`,
+          technique: `cot`,
+          role: SCENARIOS.pplg.role,
+          task: SCENARIOS.pplg.task,
+          context: SCENARIOS.pplg.context,
+          format: SCENARIOS.pplg.format,
+          evalChecks: [false, false, false]
+        },
+        dtCanvas: {
+          preset: `kantin`,
+          activeStage: 0,
+          stages: DT_PRESETS.kantin.stages.slice(),
+          aiType: DT_PRESETS.kantin.aiType,
+          humanGate: DT_PRESETS.kantin.humanGate
+        },
+        sectors: {
+          filter: `all`,
+          activeId: `ti`,
+          reviewed: []
+        },
+        quiz: {
+          answers: {}
+        }
+      };
+
+      hydrateUI();
+      persistNow();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // =========================================================================
+    // SUB-BAB 1: PROMPT ENGINEERING LAB
+    // =========================================================================
+    function onScenarioChange(val) {
+      const sc = SCENARIOS[val] || SCENARIOS.pplg;
+      appState.promptLab.scenario = val;
+      appState.promptLab.role = sc.role;
+      appState.promptLab.task = sc.task;
+      appState.promptLab.context = sc.context;
+      appState.promptLab.format = sc.format;
+      syncPromptInputsFromState();
+      updatePromptLab();
+    }
+
+    function syncPromptInputsFromState() {
+      const scEl = document.getElementById('prompt-scenario');
+      const techEl = document.getElementById('prompt-technique');
+      const roleEl = document.getElementById('input-role');
+      const taskEl = document.getElementById('input-task');
+      const ctxEl = document.getElementById('input-context');
+      const fmtEl = document.getElementById('input-format');
+
+      if (scEl) scEl.value = appState.promptLab.scenario;
+      if (techEl) techEl.value = appState.promptLab.technique;
+      if (roleEl) roleEl.value = appState.promptLab.role;
+      if (taskEl) taskEl.value = appState.promptLab.task;
+      if (ctxEl) ctxEl.value = appState.promptLab.context;
+      if (fmtEl) fmtEl.value = appState.promptLab.format;
+
+      appState.promptLab.evalChecks.forEach((checked, idx) => {
+        const chk = document.getElementById(`chk-eval-${idx + 1}`);
+        if (chk) chk.checked = Boolean(checked);
+      });
+    }
+
+    function loadWeakPromptDemo() {
+      appState.promptLab.technique = `zero`;
+      appState.promptLab.role = ``;
+      appState.promptLab.task = (SCENARIOS[appState.promptLab.scenario] || SCENARIOS.pplg).weakPrompt;
+      appState.promptLab.context = ``;
+      appState.promptLab.format = ``;
+      syncPromptInputsFromState();
+      updatePromptLab();
+    }
+
+    function loadStrongPromptDemo() {
+      const sc = SCENARIOS[appState.promptLab.scenario] || SCENARIOS.pplg;
+      appState.promptLab.technique = `cot`;
+      appState.promptLab.role = sc.role;
+      appState.promptLab.task = sc.task;
+      appState.promptLab.context = sc.context;
+      appState.promptLab.format = sc.format;
+      syncPromptInputsFromState();
+      updatePromptLab();
+    }
+
+    function updatePromptLab() {
+      const techEl = document.getElementById('prompt-technique');
+      const roleEl = document.getElementById('input-role');
+      const taskEl = document.getElementById('input-task');
+      const ctxEl = document.getElementById('input-context');
+      const fmtEl = document.getElementById('input-format');
+
+      const tech = techEl ? techEl.value : `zero`;
+      const role = roleEl ? roleEl.value.trim() : ``;
+      const task = taskEl ? taskEl.value.trim() : ``;
+      const context = ctxEl ? ctxEl.value.trim() : ``;
+      const format = fmtEl ? fmtEl.value.trim() : ``;
+
+      appState.promptLab.technique = tech;
+      appState.promptLab.role = roleEl ? roleEl.value : ``;
+      appState.promptLab.task = taskEl ? taskEl.value : ``;
+      appState.promptLab.context = ctxEl ? ctxEl.value : ``;
+      appState.promptLab.format = fmtEl ? fmtEl.value : ``;
+
+      // Calculate completeness score (0-100)
+      let score = 0;
+      if (role.length >= 6) score += 25;
+      if (task.length >= 10) score += 25;
+      if (context.length >= 12) score += 25;
+      if (format.length >= 8) score += 15;
+      if (tech === `few` || tech === `cot`) score += 10;
+
+      // Build formatted prompt
+      const parts = [];
+      if (role) parts.push(`[PERAN]\nBertindaklah sebagai ${role}.`);
+      if (task) parts.push(`[TUGAS]\n${task}.`);
+      if (context) parts.push(`[KONTEKS & BATASAN]\n${context}`);
+      if (tech === `few`) {
+        parts.push(`[CONTOH POLA / FEW-SHOT]\nContoh Input -> Output Singkat: (Sertakan 1-2 contoh kasus nyata agar pola jawaban konsisten).`);
+      } else if (tech === `cot`) {
+        parts.push(`[PENALARAN / CHAIN-OF-THOUGHT]\nJelaskan alasan dan langkah analisis Anda secara berurutan sebelum menuliskan kesimpulan akhir.`);
+      }
+      if (format) parts.push(`[FORMAT KELUARAN]\n${format}`);
+
+      const previewEl = document.getElementById('prompt-preview');
+      if (previewEl) {
+        previewEl.textContent = parts.length > 0
+          ? parts.join(`\n\n`)
+          : `Lengkapi minimal kolom Tugas agar pratinjau prompt muncul di sini.`;
+      }
+
+      const meterFill = document.getElementById('prompt-meter-fill');
+      const meterTrack = document.getElementById('prompt-meter-track');
+      const meterLabel = document.getElementById('prompt-meter-label');
+      const scoreBadge = document.getElementById('prompt-score-badge');
+
+      if (meterFill) {
+        meterFill.style.width = `${score}%`;
+        meterFill.className = score >= 80 ? `meter-fill high` : score >= 50 ? `meter-fill mid` : `meter-fill low`;
+      }
+      if (meterTrack) meterTrack.setAttribute('aria-valuenow', String(score));
+      if (meterLabel) meterLabel.textContent = `${score}%`;
+      if (scoreBadge) {
+        scoreBadge.textContent = `Skor Instruksi: ${score}/100`;
+        scoreBadge.className = score >= 80 ? `status-tag done` : score >= 50 ? `status-tag active` : `status-tag`;
+      }
+
+      const sc = SCENARIOS[appState.promptLab.scenario] || SCENARIOS.pplg;
+      const simEl = document.getElementById('prompt-sim-output');
+      if (simEl) {
+        if (score < 45) {
+          simEl.textContent = sc.weakOutput;
+        } else if (score < 80) {
+          simEl.textContent = `Cukup jelas, namun masih ada komponen yang kosong (Peran, Konteks, atau Format). Keluaran KA sudah relevan tetapi mungkin masih membutuhkan penyuntingan ulang agar pas dengan tugas SMK.`;
+        } else {
+          const techNote = tech === `cot`
+            ? ` Dengan Chain-of-Thought, KA juga menampilkan alur logikanya langkah demi langkah sehingga mudah diaudit siswa.`
+            : tech === `few`
+              ? ` Dengan Few-Shot, gaya keluaran KA mengikuti contoh pola yang Anda berikan.`
+              : ``;
+          simEl.textContent = `${sc.strongBase}${techNote}`;
+        }
+      }
+
+      updateGlobalProgress();
+      schedulePersist();
+    }
+
+    function copyPromptText() {
+      const previewEl = document.getElementById('prompt-preview');
+      const fbEl = document.getElementById('copy-feedback');
+      if (!previewEl) return;
+      const text = previewEl.textContent || ``;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          if (fbEl) fbEl.textContent = `Prompt berhasil disalin ke papan klip.`;
+        }).catch(() => {
+          if (fbEl) fbEl.textContent = `Pilih teks di kotak hitam dan tekan Ctrl+C untuk menyalin.`;
+        });
+      } else if (fbEl) {
+        fbEl.textContent = `Pilih teks di kotak hitam dan tekan Ctrl+C untuk menyalin.`;
+      }
+      setTimeout(() => {
+        if (fbEl) fbEl.textContent = ``;
+      }, 3000);
+    }
+
+    function onEvalCheckChange() {
+      appState.promptLab.evalChecks = [1, 2, 3].map((i) => {
+        const el = document.getElementById(`chk-eval-${i}`);
+        return Boolean(el && el.checked);
+      });
+      updateGlobalProgress();
+      schedulePersist();
+    }
+
+    // =========================================================================
+    // SUB-BAB 2: DESIGN THINKING CANVAS
+    // =========================================================================
+    function loadDtPreset(val) {
+      const preset = DT_PRESETS[val] || DT_PRESETS.custom;
+      appState.dtCanvas.preset = val;
+      appState.dtCanvas.stages = preset.stages.slice();
+      appState.dtCanvas.aiType = preset.aiType;
+      appState.dtCanvas.humanGate = preset.humanGate;
+      renderDtCanvas();
+      updateGlobalProgress();
+      schedulePersist();
+    }
+
+    function selectDtStage(idx) {
+      appState.dtCanvas.activeStage = idx;
+      renderDtCanvas();
+      schedulePersist();
+    }
+
+    function prevDtStage() {
+      if (appState.dtCanvas.activeStage > 0) {
+        selectDtStage(appState.dtCanvas.activeStage - 1);
+      }
+    }
+
+    function nextDtStage() {
+      if (appState.dtCanvas.activeStage < 4) {
+        selectDtStage(appState.dtCanvas.activeStage + 1);
+      }
+    }
+
+    function saveCurrentDtInput(val) {
+      const idx = appState.dtCanvas.activeStage;
+      appState.dtCanvas.stages[idx] = val;
+      updateDtBadgesAndSummary();
+      updateGlobalProgress();
+      schedulePersist();
+    }
+
+    function onDtMetaChange() {
+      const aiEl = document.getElementById('dt-ai-type');
+      const gateEl = document.getElementById('dt-human-gate');
+      if (aiEl) appState.dtCanvas.aiType = aiEl.value;
+      if (gateEl) appState.dtCanvas.humanGate = gateEl.value;
+      updateDtBadgesAndSummary();
+      updateGlobalProgress();
+      schedulePersist();
+    }
+
+    function renderDtCanvas() {
+      const idx = appState.dtCanvas.activeStage;
+      const meta = DT_STAGES[idx];
+
+      const presetEl = document.getElementById('dt-preset');
+      if (presetEl) presetEl.value = appState.dtCanvas.preset;
+
+      const aiEl = document.getElementById('dt-ai-type');
+      if (aiEl) aiEl.value = appState.dtCanvas.aiType;
+
+      const gateEl = document.getElementById('dt-human-gate');
+      if (gateEl) gateEl.value = appState.dtCanvas.humanGate;
+
+      const kicker = document.getElementById('dt-guide-kicker');
+      const title = document.getElementById('dt-guide-title');
+      const desc = document.getElementById('dt-guide-desc');
+      const question = document.getElementById('dt-guide-question');
+      const inputEl = document.getElementById('dt-stage-input');
+      const inputLabel = document.getElementById('dt-input-label');
+
+      if (kicker) kicker.textContent = `Panduan Tahap 0${idx + 1}`;
+      if (title) title.textContent = meta.title;
+      if (desc) desc.textContent = meta.desc;
+      if (question) question.textContent = meta.question;
+      if (inputLabel) inputLabel.textContent = `Catatan Rancangan Tahap 0${idx + 1} (${meta.title.split(' ')[0]})`;
+      if (inputEl) {
+        inputEl.placeholder = meta.placeholder;
+        inputEl.value = appState.dtCanvas.stages[idx] || ``;
+      }
+
+      const prevBtn = document.getElementById('dt-prev-btn');
+      const nextBtn = document.getElementById('dt-next-btn');
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === 4;
+
+      updateDtBadgesAndSummary();
+    }
+
+    function updateDtBadgesAndSummary() {
+      const activeIdx = appState.dtCanvas.activeStage;
+      let filledCount = 0;
+
+      DT_STAGES.forEach((st, i) => {
+        const text = (appState.dtCanvas.stages[i] || ``).trim();
+        const isFilled = text.length >= 12;
+        if (isFilled) filledCount += 1;
+
+        const btn = document.getElementById(`dt-btn-${i}`);
+        const tag = document.getElementById(`dt-tag-${i}`);
+        if (btn) {
+          btn.classList.toggle('is-active', i === activeIdx);
+          btn.classList.toggle('is-filled', isFilled);
+        }
+        if (tag) {
+          tag.textContent = isFilled ? `Terisi` : `Belum diisi`;
+        }
+      });
+
+      const badge = document.getElementById('dt-progress-badge');
+      if (badge) {
+        badge.textContent = `Tahap Terisi: ${filledCount}/5`;
+        badge.className = filledCount === 5 ? `status-tag done` : filledCount >= 3 ? `status-tag active` : `status-tag`;
+      }
+
+      const summaryEl = document.getElementById('dt-blueprint-summary');
+      if (summaryEl) {
+        const labels = [`1. Empathize`, `2. Define`, `3. Ideate`, `4. Prototype`, `5. Test`];
+        const cardsHtml = labels.slice(0, 4).map((lbl, i) => {
+          const val = (appState.dtCanvas.stages[i] || ``).trim();
+          return `
+            <div class="block-flat stack-xs">
+              <span class="label-text">${lbl}</span>
+              <p>${escapeHtml(val ? truncateText(val, 95) : `Belum ada catatan.`)}</p>
+            </div>
+          `;
+        }).join(``);
+        summaryEl.innerHTML = cardsHtml;
+      }
+    }
+
+    function exportDtBlueprint() {
+      const aiMap = {
+        vision: `Pengenalan Pola Citra (Computer Vision)`,
+        nlp: `KA Generatif / Pemrosesan Bahasa (NLP)`,
+        tabular: `Analisis & Prediksi Data Numerik/Basis Data`,
+        audio: `Pengenalan Pola Suara (Audio Recognition)`
+      };
+      const lines = [
+        `BLUEPRINT PERENCANAAN SISTEM KA (DESIGN THINKING) — BAB 6 KKA KELAS 10 SMK`,
+        `=========================================================================`,
+        `Pendekatan Kemampuan KA: ${aiMap[appState.dtCanvas.aiType] || appState.dtCanvas.aiType}`,
+        `Batas Kendali Manusia (Human-in-the-Loop): ${appState.dtCanvas.humanGate || `(Belum diisi)`}`,
+        ``,
+        `1. EMPATHIZE: ${appState.dtCanvas.stages[0] || `(Belum diisi)`}`,
+        `2. DEFINE: ${appState.dtCanvas.stages[1] || `(Belum diisi)`}`,
+        `3. IDEATE: ${appState.dtCanvas.stages[2] || `(Belum diisi)`}`,
+        `4. PROTOTYPE: ${appState.dtCanvas.stages[3] || `(Belum diisi)`}`,
+        `5. TEST: ${appState.dtCanvas.stages[4] || `(Belum diisi)`}`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `blueprint-sistem-ka-bab6.txt`
+        });
+      } else {
+        const blob = new Blob([lines], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `blueprint-sistem-ka-bab6.txt`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }
+
+      const fb = document.getElementById('dt-save-feedback');
+      if (fb) {
+        fb.textContent = `Blueprint .TXT diunduh.`;
+        setTimeout(() => {
+          if (fb) fb.textContent = `Tersimpan otomatis`;
+        }, 3000);
+      }
+    }
+
+    // =========================================================================
+    // SUB-BAB 3: SECTOR EXPLORER & SVG BAUHAUS BAR CHART
+    // =========================================================================
+    function renderSectorChart() {
+      const group = document.getElementById('chart-bars-group');
+      if (!group) return;
+
+      const maxBarWidth = 420;
+      const barHeight = 24;
+      const gap = 14;
+      const startY = 30;
+      const startX = 175;
+
+      const svgParts = SECTORS.map((sec, idx) => {
+        const y = startY + idx * (barHeight + gap);
+        const w = Math.round((sec.score / 100) * maxBarWidth);
+        const isActive = appState.sectors.activeId === sec.id;
+        const fill = isActive ? `var(--primary-container)` : sec.colorVar;
+        const textFill = isActive ? `var(--on-primary-container)` : `var(--on-surface)`;
+        return `
+          <g class="chart-bar-btn" role="button" tabindex="0" aria-label="Pilih sektor ${sec.name}" onclick="selectSector('${sec.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSector('${sec.id}');}">
+            <text x="166" y="${y + 16}" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)" text-anchor="end">${sec.shortName}</text>
+            <rect x="${startX}" y="${y}" width="${w}" height="${barHeight}" fill="${fill}" stroke="var(--outline)" stroke-width="2" />
+            <text x="${startX + w + 8}" y="${y + 16}" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="${textFill}">${sec.score}</text>
+          </g>
+        `;
+      }).join(``);
+
+      group.innerHTML = svgParts;
+    }
+
+    function selectSector(id) {
+      appState.sectors.activeId = id;
+      if (!appState.sectors.reviewed.includes(id)) {
+        appState.sectors.reviewed.push(id);
+      }
+      renderSectorSpotlight();
+      renderSectorChart();
+      renderSectorCards();
+      updateGlobalProgress();
+      schedulePersist();
+    }
+
+    function filterSectors(cat) {
+      appState.sectors.filter = cat;
+      [`all`, `vision`, `nlp`, `data`].forEach((key) => {
+        const btn = document.getElementById(`filter-${key}`);
+        if (btn) btn.classList.toggle('is-selected', key === cat);
+      });
+      renderSectorCards();
+      schedulePersist();
+    }
+
+    function renderSectorSpotlight() {
+      const sec = SECTORS.find((s) => s.id === appState.sectors.activeId) || SECTORS[0];
+      const kicker = document.getElementById('spot-kicker');
+      const title = document.getElementById('spot-title');
+      const ex = document.getElementById('spot-example');
+      const tech = document.getElementById('spot-tech');
+      const career = document.getElementById('spot-career');
+      const ethics = document.getElementById('spot-ethics');
+
+      if (kicker) kicker.textContent = `Fokus Sektor • ${sec.techBadge}`;
+      if (title) title.textContent = sec.name;
+      if (ex) ex.textContent = sec.example;
+      if (tech) tech.textContent = sec.tech;
+      if (career) career.textContent = sec.career;
+      if (ethics) ethics.textContent = sec.ethics;
+    }
+
+    function renderSectorCards() {
+      const grid = document.getElementById('sector-cards-grid');
+      if (!grid) return;
+
+      const list = appState.sectors.filter === `all`
+        ? SECTORS
+        : SECTORS.filter((s) => s.category === appState.sectors.filter);
+
+      grid.innerHTML = list.map((sec) => {
+        const isReviewed = appState.sectors.reviewed.includes(sec.id);
+        const isActive = appState.sectors.activeId === sec.id;
+        return `
+          <article class="block ${isActive ? 'block-yellow' : ''} stack-sm">
+            <div class="inline-row" style="justify-content: space-between;">
+              <span class="label-text">${sec.techBadge}</span>
+              <span class="status-tag ${isReviewed ? 'done' : ''}">${isReviewed ? 'Dipahami' : 'Belum Dibuka'}</span>
+            </div>
+            <h3>${sec.name}</h3>
+            <p>${sec.example}</p>
+            <div class="figure-rule stack-xs">
+              <span class="label-text">Tanggung Jawab Etis</span>
+              <p>${sec.ethics}</p>
+            </div>
+            <button type="button" class="btn btn-sm ${isActive ? 'btn-blue' : ''}" onclick="selectSector('${sec.id}')">
+              ${isActive ? 'Sedang Ditampilkan' : 'Inspeksi & Tandai Dipahami'}
+            </button>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // QUIZ / ASESMEN PEMAHAMAN MENDALAM
+    // =========================================================================
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      container.innerHTML = QUIZ_QUESTIONS.map((q, qIdx) => {
+        const picked = appState.quiz.answers[q.id];
+        const hasAnswered = typeof picked === 'number';
+        const isRight = hasAnswered && picked === q.correct;
+
+        const optionsHtml = q.options.map((optText, oIdx) => {
+          let cls = `quiz-opt`;
+          if (hasAnswered) {
+            if (oIdx === q.correct) cls += ` is-correct`;
+            else if (oIdx === picked) cls += ` is-wrong`;
+          }
+          const prefix = [`A`, `B`, `C`, `D`][oIdx];
+          return `
+            <button type="button" class="${cls}" onclick="answerQuiz('${q.id}', ${oIdx})">
+              <strong class="mono-text">${prefix}.</strong>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const feedbackHtml = hasAnswered ? `
+          <div class="feedback-box ${isRight ? 'ok' : 'err'}" aria-live="polite">
+            <strong>${isRight ? 'Tepat — Pemahaman Mendalam Terbukti' : 'Perlu Ditinjau Ulang'}</strong>
+            <p>${q.explanation}</p>
+          </div>
+        ` : ``;
+
+        return `
+          <article class="block stack-md">
+            <div class="inline-row" style="justify-content: space-between;">
+              <span class="label-text">Studi Kasus 0${qIdx + 1}</span>
+              <span class="status-tag ${hasAnswered ? (isRight ? 'done' : 'active') : ''}">
+                ${hasAnswered ? (isRight ? 'Benar' : 'Tinjau') : 'Belum Dijawab'}
+              </span>
+            </div>
+            <h3>${q.prompt}</h3>
+            <div class="stack-sm">${optionsHtml}</div>
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join(``);
+
+      updateQuizSummary();
+    }
+
+    function answerQuiz(qId, optionIdx) {
+      appState.quiz.answers[qId] = optionIdx;
+      renderQuiz();
+      updateGlobalProgress();
+      schedulePersist();
+    }
+
+    function resetQuizOnly() {
+      appState.quiz.answers = {};
+      renderQuiz();
+      updateGlobalProgress();
+      schedulePersist();
+    }
+
+    function updateQuizSummary() {
+      let correctCount = 0;
+      let answeredCount = 0;
+      QUIZ_QUESTIONS.forEach((q) => {
+        if (typeof appState.quiz.answers[q.id] === 'number') {
+          answeredCount += 1;
+          if (appState.quiz.answers[q.id] === q.correct) correctCount += 1;
+        }
+      });
+
+      const statusBadge = document.getElementById('status-subbab-4');
+      const finalScore = document.getElementById('quiz-final-score');
+      const sumTitle = document.getElementById('quiz-summary-title');
+      const sumDesc = document.getElementById('quiz-summary-desc');
+
+      if (statusBadge) {
+        statusBadge.textContent = `Skor Kuis: ${correctCount}/${QUIZ_QUESTIONS.length}`;
+        statusBadge.className = answeredCount === QUIZ_QUESTIONS.length && correctCount >= 4 ? `status-tag done` : `status-tag`;
+      }
+      if (finalScore) finalScore.textContent = `${correctCount} / ${QUIZ_QUESTIONS.length}`;
+
+      if (sumTitle && sumDesc) {
+        if (answeredCount < QUIZ_QUESTIONS.length) {
+          sumTitle.textContent = `Progres Kuis: ${answeredCount} dari ${QUIZ_QUESTIONS.length} Studi Kasus Dijawab`;
+          sumDesc.textContent = `Lanjutkan menjawab seluruh studi kasus di atas untuk melengkapi asesmen Bab 6.`;
+        } else if (correctCount >= 4) {
+          sumTitle.textContent = `Penguasaan Sangat Baik — Siap Merancang Proyek KA Sekolah`;
+          sumDesc.textContent = `Anda telah memahami prinsip Prompt Engineering, perancangan sistem berbasis Design Thinking, dan batas tanggung jawab etis KA di dunia kerja SMK.`;
+        } else {
+          sumTitle.textContent = `Masih Ada Konsep yang Perlu Diperkuat`;
+          sumDesc.textContent = `Cermati kembali kotak umpan balik merah pada soal yang keliru, lalu klik "Ulangi Kuis" untuk menguji ulang pemahaman Anda.`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // UTILITIES & SCROLL REVEAL
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function truncateText(str, max) {
+      if (str.length <= max) return str;
+      return str.slice(0, max).trim() + `…`;
+    }
+
+    function setupScrollReveal() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+      const io = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      els.forEach((el) => io.observe(el));
+    }
+
+    function hydrateUI() {
+      syncPromptInputsFromState();
+      updatePromptLab();
+      renderDtCanvas();
+      renderSectorChart();
+      renderSectorSpotlight();
+      renderSectorCards();
+      renderQuiz();
+      updateGlobalProgress();
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.promptLab) appState.promptLab = Object.assign(appState.promptLab, saved.promptLab);
+            if (saved.dtCanvas) appState.dtCanvas = Object.assign(appState.dtCanvas, saved.dtCanvas);
+            if (saved.sectors) appState.sectors = Object.assign(appState.sectors, saved.sectors);
+            if (saved.quiz && saved.quiz.answers) appState.quiz.answers = saved.quiz.answers;
+          }
+        } catch (err) {
+          // Proceed with default state
+        }
+      }
+
+      hydrateUI();
+      setupScrollReveal();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

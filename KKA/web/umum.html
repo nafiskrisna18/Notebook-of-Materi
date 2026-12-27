@@ -1,0 +1,2621 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>Koding dan Kecerdasan Artifisial (KKA) Fase E — Modul Interaktif Kelas 10 SMK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+
+      /* Ink */
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      /* Lines */
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      /* Accents */
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --on-tertiary: #ffffff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #156f36;
+      --on-positive: #ffffff;
+      --warning: #8a5300;
+      --focus: #0055ff;
+
+      /* Data series */
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      /* Fonts */
+      --font-headline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Grotesk', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.75rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+    ul, ol {
+      margin: 0 0 var(--space-md) 0;
+      padding-left: var(--space-lg);
+      max-width: 68ch;
+    }
+    li + li { margin-top: var(--space-xs); }
+    code, pre {
+      font-family: var(--font-mono);
+    }
+    pre {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      overflow-x: auto;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      margin: var(--space-sm) 0 var(--space-md) 0;
+    }
+    code.inline {
+      background: var(--surface-container-high);
+      border: 1px solid var(--outline-variant);
+      padding: 0.1rem 0.35rem;
+      font-size: 0.9em;
+      border-radius: var(--rounded);
+    }
+
+    /* Bauhaus Title & Hero */
+    .hero {
+      border-top: var(--rule-heavy);
+      padding-top: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+    }
+    .kicker.yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+    .kicker.blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: var(--on-surface);
+      margin-bottom: var(--space-lg);
+    }
+    .title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-xs);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Bauhaus Block */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+    .block-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .block-blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .block-blue h3, .block-blue p, .block-blue .figure-label, .block-blue .figure-caption {
+      color: var(--on-tertiary);
+    }
+
+    /* Key Figures */
+    .figure-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-caption {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Deep Learning Tri-Pillar */
+    .triad-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .accent-bar-red {
+      height: 10px;
+      background: var(--secondary);
+      border-bottom: var(--border-medium);
+      margin: calc(-1 * var(--space-lg)) calc(-1 * var(--space-lg)) var(--space-md) calc(-1 * var(--space-lg));
+    }
+    .accent-bar-blue {
+      height: 10px;
+      background: var(--tertiary);
+      border-bottom: var(--border-medium);
+      margin: calc(-1 * var(--space-lg)) calc(-1 * var(--space-lg)) var(--space-md) calc(-1 * var(--space-lg));
+    }
+    .accent-bar-yellow {
+      height: 10px;
+      background: var(--primary-container);
+      border-bottom: var(--border-medium);
+      margin: calc(-1 * var(--space-lg)) calc(-1 * var(--space-lg)) var(--space-md) calc(-1 * var(--space-lg));
+    }
+
+    /* Quick Jump Nav */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-top: var(--border-thick);
+      border-bottom: var(--border-thick);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-1px, -1px);
+    }
+    .nav-pill.done {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Section Openings */
+    .chapter-section {
+      padding-top: var(--space-xl);
+      margin-top: var(--space-lg);
+    }
+    .section-open {
+      --accent: var(--tertiary);
+      border-top: var(--space-sm) solid var(--accent);
+      padding-top: var(--space-lg);
+      margin-bottom: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+    }
+    .section-open.accent-blue { --accent: var(--tertiary); }
+    .section-open.accent-red { --accent: var(--secondary); }
+    .section-open.accent-yellow { --accent: var(--primary-container); }
+    .section-open.accent-black { --accent: var(--primary); }
+
+    .section-open h2 {
+      font-size: var(--headline-size);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-top: var(--space-xs);
+    }
+    .section-meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+
+    /* Asymmetric Content Grids */
+    .asymmetric-2-1 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .asymmetric-1-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .sub-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      margin-bottom: var(--space-sm);
+    }
+    .sub-num {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 0.15rem 0.45rem;
+      margin-right: var(--space-xs);
+      vertical-align: middle;
+    }
+
+    /* Buttons */
+    button, .btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    button.btn-primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    button.btn-blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    button:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-1px, -1px);
+    }
+    button:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    button.active-tab {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .field-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: flex-end;
+    }
+    .field-row .field-group {
+      flex: 1 1 180px;
+      margin-bottom: 0;
+    }
+    label.field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+      display: block;
+    }
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: none;
+      border-bottom: var(--border-thick);
+      border-top: 1px solid var(--outline-variant);
+      border-left: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      border-radius: 0;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      width: 100%;
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      border-bottom-color: var(--tertiary);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--tertiary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-thick);
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    td.num, th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tags & Status */
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.2rem 0.5rem;
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .tag.blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .tag.yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag.positive {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+    .tag.error {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .status-box {
+      padding: var(--space-md);
+      border: var(--border-medium);
+      background: var(--surface-container);
+      margin-top: var(--space-md);
+      font-size: 0.95rem;
+    }
+    .status-box.ok {
+      border-left: 8px solid var(--positive);
+    }
+    .status-box.warn {
+      border-left: 8px solid var(--primary-container);
+      background: var(--surface-container-low);
+    }
+    .status-box.err {
+      border-left: 8px solid var(--error);
+    }
+
+    /* Interactive Lab Panel */
+    .lab-panel {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-bottom: var(--border-thick);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Bab 1 Flowchart Visual */
+    .flow-diagram {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--border-medium);
+      min-height: 360px;
+    }
+    .flow-node {
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      text-align: center;
+      width: 100%;
+      max-width: 280px;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .flow-node.oval { border-radius: var(--rounded-full); }
+    .flow-node.decision {
+      background: var(--surface-container-high);
+      border-style: dashed;
+    }
+    .flow-node.active-step {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translate(-2px, -2px);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .flow-arrow {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+
+    /* Block Coding Visuals */
+    .code-block-chip {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-sm);
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .code-block-chip.placed {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    /* Bab 2 Pharmacy Label Preview */
+    .etiket-preview {
+      border: var(--border-thick);
+      background: var(--background);
+      padding: var(--space-md);
+    }
+    .etiket-head {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: calc(-1 * var(--space-md)) calc(-1 * var(--space-md)) var(--space-md) calc(-1 * var(--space-md));
+      border-bottom: var(--border-thick);
+    }
+    .etiket-row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-xs) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Bab 3 Algorithm Array Bars */
+    .array-stage {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--border-medium);
+      min-height: 120px;
+      align-items: center;
+    }
+    .array-cell {
+      width: 40px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.875rem;
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+    }
+    .array-cell.checking {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .array-cell.eliminated {
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      opacity: 0.45;
+    }
+    .array-cell.found {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    /* Desktop App Mockup */
+    .desktop-window {
+      border: var(--border-thick);
+      background: var(--background);
+      box-shadow: var(--offset-shadow);
+    }
+    .desktop-titlebar {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .desktop-body {
+      padding: var(--space-md);
+    }
+
+    /* Bab 5 Chart Bar */
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--border-medium);
+      min-height: 180px;
+    }
+    .bar-track {
+      height: 28px;
+      background: var(--surface-container-high);
+      border: var(--border-medium);
+      position: relative;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .bar-fill.data-1 { background: var(--data-1); }
+    .bar-fill.data-2 { background: var(--data-2); }
+    .bar-fill.data-3 { background: var(--data-3); }
+
+    /* Quiz Styling */
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      text-align: left;
+      text-transform: none;
+      letter-spacing: normal;
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 0.95rem;
+      margin-bottom: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .quiz-option.selected-correct {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+    .quiz-option.selected-wrong {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .divider {
+      border-top: var(--rule-heavy);
+      margin-block: var(--space-xl);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateX(-12px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Container query */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 440px) {
+      .lab-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Responsive Media Queries */
+    @media (max-width: 860px) {
+      .hero,
+      .section-open,
+      .asymmetric-2-1,
+      .asymmetric-1-2,
+      .triad-grid,
+      .lab-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .block, .lab-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- HERO / ORIENTASI PEMBELAJARAN -->
+    <header class="hero">
+      <div>
+        <span class="kicker">Fase E · Kelas 10 SMK · 2 JP/Minggu</span>
+        <h1 class="title">Koding dan <mark>Kecerdasan Artifisial</mark></h1>
+        <p class="hero-lede">
+          Panduan belajar interaktif Kurikulum Merdeka (Permendikdasmen No. 13 Tahun 2025 &amp; BSKAP No. 46 Tahun 2025) dengan pendekatan Pembelajaran Mendalam: sadar konsep, bermakna di dunia kerja SMK, dan eksploratif.
+        </p>
+        <div class="field-row">
+          <a href="#bab-1" class="nav-pill" style="background: var(--primary-container); color: var(--on-primary-container);">
+            <i data-lucide="play" aria-hidden="true" width="16" height="16"></i> Mulai Bab 1
+          </a>
+          <a href="#evaluasi-akhir" class="nav-pill">
+            <i data-lucide="check-square" aria-hidden="true" width="16" height="16"></i> Kuis Evaluasi
+          </a>
+        </div>
+      </div>
+
+      <aside class="block block-yellow" aria-label="Ringkasan Progres Belajar">
+        <div class="figure-label">Progres Belajar Kamu</div>
+        <div class="figure-value" id="progress-percent">0%</div>
+        <p class="figure-caption" id="progress-summary">0 dari 6 bab ditandai selesai · Skor kuis belum tercatat.</p>
+        <div class="field-row" style="margin-top: var(--space-md);">
+          <button type="button" onclick="exportLearningReport()">
+            <i data-lucide="download" aria-hidden="true" width="16" height="16"></i> Ekspor CSV
+          </button>
+          <button type="button" id="reset-progress-btn" onclick="resetAllProgress(this)">
+            Reset
+          </button>
+        </div>
+        <div id="global-status-msg" class="figure-caption" style="margin-top: var(--space-sm); font-weight: 600;"></div>
+      </aside>
+    </header>
+
+    <!-- PENDEKATAN PEMBELAJARAN MENDALAM -->
+    <section aria-label="Pendekatan Deep Learning Kurikulum">
+      <div class="triad-grid">
+        <article class="block">
+          <div class="accent-bar-blue"></div>
+          <div class="figure-label">Pilar 01 · Deep Learning</div>
+          <h2 class="sub-heading">Mindful Learning (Sadar &amp; Reflektif)</h2>
+          <p>Memahami alasan di balik setiap baris kode, struktur data, dan keputusan kecerdasan artifisial—bukan sekadar menghafal sintaks, melainkan sadar akan dampak etis dan hukumnya.</p>
+        </article>
+        <article class="block">
+          <div class="accent-bar-red"></div>
+          <div class="figure-label">Pilar 02 · Deep Learning</div>
+          <h2 class="sub-heading">Meaningful Learning (Bermakna)</h2>
+          <p>Menghubungkan teori langsung ke konteks kompetensi keahlian SMK: manajemen bengkel, etiket obat farmasi, inventaris laboratorium, dan otomatisasi layanan industri.</p>
+        </article>
+        <article class="block">
+          <div class="accent-bar-yellow"></div>
+          <div class="figure-label">Pilar 03 · Deep Learning</div>
+          <h2 class="sub-heading">Joyful Learning (Eksploratif)</h2>
+          <p>Belajar aktif melalui 6 laboratorium simulasi interaktif di tiap bab, tantangan pencarian bug, serta kuis umpan balik langsung yang menyenangkan.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PETA NAVIGASI 6 BAB -->
+    <nav class="chapter-nav" aria-label="Navigasi Cepat Bab">
+      <a href="#bab-1" class="nav-pill" id="nav-bab-1">Bab 1: Berpikir Komputasional</a>
+      <a href="#bab-2" class="nav-pill" id="nav-bab-2">Bab 2: Literasi Digital</a>
+      <a href="#bab-3" class="nav-pill" id="nav-bab-3">Bab 3: Algoritma Pemrograman</a>
+      <a href="#bab-4" class="nav-pill" id="nav-bab-4">Bab 4: Analisis Data</a>
+      <a href="#bab-5" class="nav-pill" id="nav-bab-5">Bab 5: Literasi &amp; Etika KA</a>
+      <a href="#bab-6" class="nav-pill" id="nav-bab-6">Bab 6: Pemanfaatan &amp; Pengembangan KA</a>
+      <a href="#evaluasi-akhir" class="nav-pill" id="nav-evaluasi">Kuis Evaluasi</a>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- BAB 1: BERPIKIR KOMPUTASIONAL -->
+    <!-- ========================================================= -->
+    <section id="bab-1" class="chapter-section reveal">
+      <div class="section-open accent-blue">
+        <div>
+          <span class="kicker blue">Bab 01 · Elemen 3.1 BSKAP</span>
+          <h2>Berpikir Komputasional: Memecah Masalah Kompleks Menjadi Alur Terukur</h2>
+        </div>
+        <div class="section-meta">
+          <button type="button" id="btn-done-1" onclick="toggleChapterDone(1)">Tandai Bab 1 Selesai</button>
+          <span class="figure-caption">3 Sub-Materi · Lab Simulasi Alur &amp; Koding Blok</span>
+        </div>
+      </div>
+
+      <div class="asymmetric-2-1">
+        <div class="block">
+          <h3 class="sub-heading"><span class="sub-num">1.1</span> Diagram Alur (Flowchart)</h3>
+          <p><strong>Diagram alur</strong> adalah representasi visual langkah-langkah penyelesaian masalah menggunakan simbol standar internasional agar alur logika program mudah dibaca oleh seluruh tim.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Simbol</th>
+                  <th>Fungsi Utama</th>
+                  <th>Contoh di Dunia SMK</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Terminator (Oval)</strong></td>
+                  <td>Menandai titik <em>Mulai</em> dan <em>Selesai</em> program.</td>
+                  <td>Mulai proses cek stok gudang.</td>
+                </tr>
+                <tr>
+                  <td><strong>Input / Output (Jajar Genjang)</strong></td>
+                  <td>Menerima data masukan atau menampilkan hasil.</td>
+                  <td>Baca input biaya servis; cetak struk.</td>
+                </tr>
+                <tr>
+                  <td><strong>Proses (Persegi Panjang)</strong></td>
+                  <td>Melakukan perhitungan atau pengolahan nilai.</td>
+                  <td><code>total = biaya * 0.9</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Keputusan (Belah Ketupat)</strong></td>
+                  <td>Cabang logika Ya/Tidak berdasarkan kondisi.</td>
+                  <td>Apakah <code>biaya &gt;= 100000</code>?</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="block block-blue">
+          <div class="figure-label">1.3 · Praktik Problem Solving</div>
+          <h3>4 Pilar Berpikir Komputasional</h3>
+          <ul>
+            <li><strong>Dekomposisi:</strong> Memecah masalah besar (mis. antrean bengkel lambat) menjadi bagian kecil (pendaftaran, diagnosa, perbaikan, kasir).</li>
+            <li><strong>Pengenalan Pola:</strong> Mengamati kesamaan keluhan servis rutin tiap bulan.</li>
+            <li><strong>Abstraksi:</strong> Mengambil data inti (biaya, suku cadang) dan mengabaikan detail tidak relevan.</li>
+            <li><strong>Algoritma:</strong> Menyusun langkah terurut yang pasti menghasilkan solusi.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="block" style="margin-top: var(--space-lg);">
+        <h3 class="sub-heading"><span class="sub-num">1.2</span> Praktik Komputasi dengan Koding Blok</h3>
+        <p>Sebelum menulis kode berbasis teks, <strong>koding blok</strong> melatih logika terstruktur menggunakan tiga kendali dasar: <strong>Urutan (Sequence)</strong> yang berjalan dari atas ke bawah, <strong>Percabangan (Conditional)</strong> seperti <code class="inline">JIKA... MAKA... LAINNYA</code>, dan <strong>Perulangan (Looping)</strong> seperti <code class="inline">ULANGI N KALI</code> untuk tugas berulang tanpa menulis instruksi ganda.</p>
+      </div>
+
+      <!-- LAB INTERAKTIF BAB 1 -->
+      <div class="lab-panel card-wrapper">
+        <div class="lab-header">
+          <div>
+            <span class="tag blue">Lab Interaktif Bab 1</span>
+            <h3 class="sub-heading" style="margin-top: var(--space-xs);">Simulator Diagram Alur &amp; Susun Blok Kasir Bengkel SMK</h3>
+          </div>
+          <button type="button" onclick="resetBab1Lab()">Reset Simulasi</button>
+        </div>
+
+        <div class="lab-grid">
+          <div>
+            <p><strong>Tantangan 1 (Susun Koding Blok):</strong> Klik blok logika di bawah ini sesuai urutan algoritma kasir yang benar (Input -&gt; Cek Kondisi -&gt; Proses -&gt; Output):</p>
+            <div id="block-bank">
+              <button type="button" class="code-block-chip" data-block="3" onclick="pickCodeBlock(this, 3)">3. JIKA biaya &gt;= 100000 MAKA diskon = 10% LAINNYA 0%</button>
+              <button type="button" class="code-block-chip" data-block="1" onclick="pickCodeBlock(this, 1)">1. BACA input biaya_servis dari kasir</button>
+              <button type="button" class="code-block-chip" data-block="4" onclick="pickCodeBlock(this, 4)">4. TAMPILKAN total_bayar pada struk pelanggan</button>
+              <button type="button" class="code-block-chip" data-block="2" onclick="pickCodeBlock(this, 2)">2. VALIDASI biaya_servis &gt; 0</button>
+            </div>
+            <div id="block-sequence-feedback" class="status-box warn">Urutan terpasang: belum ada blok dipilih. Klik mulai dari langkah 1.</div>
+
+            <div class="field-row" style="margin-top: var(--space-lg);">
+              <div class="field-group">
+                <label class="field-label" for="bab1-biaya">Uji Nilai Biaya Servis (Rp)</label>
+                <input type="number" id="bab1-biaya" value="150000" min="10000" step="10000">
+              </div>
+              <button type="button" class="btn-primary" onclick="runFlowchartSim()">
+                <i data-lucide="play" aria-hidden="true" width="16" height="16"></i> Jalankan Alur
+              </button>
+            </div>
+            <div id="bab1-sim-result" class="status-box ok" style="margin-top: var(--space-md);">
+              Masukkan nominal biaya servis lalu tekan Jalankan Alur untuk melihat jalur keputusan flowchart.
+            </div>
+          </div>
+
+          <div class="flow-diagram" aria-label="Visualisasi Flowchart Interaktif">
+            <div class="figure-label">Diagram Alur Eksekusi</div>
+            <div class="flow-node oval" id="flow-start">MULAI</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-node" id="flow-input">INPUT: biaya_servis</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-node decision" id="flow-decide">KEPUTUSAN: biaya &gt;= 100.000?</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-node" id="flow-process">PROSES: Hitung Diskon 10% / 0%</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-node" id="flow-output">OUTPUT: Cetak Total Bayar</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-node oval" id="flow-end">SELESAI</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ========================================================= -->
+    <!-- BAB 2: LITERASI DIGITAL -->
+    <!-- ========================================================= -->
+    <section id="bab-2" class="chapter-section reveal">
+      <div class="section-open accent-red">
+        <div>
+          <span class="kicker">Bab 02 · Elemen 3.2 BSKAP</span>
+          <h2>Literasi Digital: Produksi Multimedia, Etika Publik, dan Etiket Obat</h2>
+        </div>
+        <div class="section-meta">
+          <button type="button" id="btn-done-2" onclick="toggleChapterDone(2)">Tandai Bab 2 Selesai</button>
+          <span class="figure-caption">4 Sub-Materi · Simulator Etiket Obat &amp; Audit Etika</span>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="block">
+          <h3 class="sub-heading"><span class="sub-num">2.1</span> Produksi Konten Digital</h3>
+          <p>Produksi konten multimedia memadukan teks terstruktur, tipografi terbaca, ilustrasi vektor, audio jernih, dan video berdurasi efektif. Konten bermakna di SMK selalu menetapkan <strong>tujuan komunikasi</strong> dan <strong>profil audiens</strong> sebelum memilih format.</p>
+        </article>
+        <article class="block">
+          <h3 class="sub-heading"><span class="sub-num">2.2</span> Diseminasi Konten Digital</h3>
+          <p>Diseminasi adalah penyebaran konten melalui kanal digital yang tepat (portofolio web, LMS sekolah, media sosial profesional). Sebelum membagikan konten, terapkan metode <strong>Saring Sebelum Sharing</strong>: cek sumber asli, tanggal publikasi, dan keabsahan data.</p>
+        </article>
+        <article class="block">
+          <h3 class="sub-heading"><span class="sub-num">2.3</span> Etika Konten Digital</h3>
+          <p>Kreator wajib menghormati hak cipta (menggunakan aset berlisensi terbuka/Creative Commons dengan atribusi), menghindari plagiarisme dan ujaran kebencian, serta menjaga kerahasiaan data pribadi orang lain (NIK, alamat, rekam medis).</p>
+        </article>
+      </div>
+
+      <div class="block block-yellow" style="margin-top: var(--space-lg);">
+        <h3 class="sub-heading"><span class="sub-num">2.4</span> Penggunaan Label dalam Etiket Obat (Studi Kasus Kritis)</h3>
+        <p>Dalam bidang kesehatan dan layanan masyarakat, literasi digital menentukan keselamatan jiwa. <strong>Etiket obat</strong> memuat informasi vital yang harus akurat secara isi dan jelas secara desain label: (1) Identitas Pasien &amp; Tanggal, (2) Nama Obat &amp; Kekuatan Dosis, (3) Frekuensi &amp; Cara Pakai, (4) Waktu Konsumsi (sebelum/sesudah makan), (5) Peringatan Khusus (mis. <em>Habiskan antibiotik</em> atau <em>Menyebabkan kantuk</em>), serta (6) Tanggal Kedaluwarsa.</p>
+      </div>
+
+      <!-- LAB INTERAKTIF BAB 2 -->
+      <div class="lab-panel card-wrapper">
+        <div class="lab-header">
+          <div>
+            <span class="tag yellow">Lab Interaktif Bab 2</span>
+            <h3 class="sub-heading" style="margin-top: var(--space-xs);">Generator &amp; Validator Etiket Obat Digital + Cek Etika Konten</h3>
+          </div>
+          <button type="button" onclick="loadMedicinePreset()">Isi Contoh Resep Antibiotik</button>
+        </div>
+
+        <div class="lab-grid">
+          <div>
+            <div class="field-group">
+              <label class="field-label" for="med-patient">Nama Pasien</label>
+              <input type="text" id="med-patient" value="Budi Santoso" oninput="updateMedicineLabel()">
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label" for="med-name">Nama Obat &amp; Dosis</label>
+                <input type="text" id="med-name" value="Amoksisilin 500 mg" oninput="updateMedicineLabel()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="med-freq">Aturan Pakai</label>
+                <select id="med-freq" onchange="updateMedicineLabel()">
+                  <option value="3 x 1 tablet sehari (tiap 8 jam)">3 x 1 tablet sehari (tiap 8 jam)</option>
+                  <option value="2 x 1 kapsul sehari (tiap 12 jam)">2 x 1 kapsul sehari (tiap 12 jam)</option>
+                  <option value="1 x 1 tablet malam hari">1 x 1 tablet malam hari</option>
+                  <option value="">-- Pilih aturan pakai --</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row" style="margin-top: var(--space-md);">
+              <div class="field-group">
+                <label class="field-label" for="med-timing">Waktu Konsumsi</label>
+                <select id="med-timing" onchange="updateMedicineLabel()">
+                  <option value="Sesudah makan — WAJIB DIHABISKAN">Sesudah makan — WAJIB DIHABISKAN</option>
+                  <option value="Sebelum makan (perut kosong)">Sebelum makan (perut kosong)</option>
+                  <option value="Bila demam / nyeri saja">Bila demam / nyeri saja</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="med-exp">Tanggal Kedaluwarsa (EXP)</label>
+                <input type="date" id="med-exp" value="2027-08-15" onchange="updateMedicineLabel()">
+              </div>
+            </div>
+
+            <div style="margin-top: var(--space-lg); border-top: var(--border-medium); padding-top: var(--space-md);">
+              <div class="figure-label">Uji Etika Diseminasi Konten (Pilih Keputusan Tepat)</div>
+              <p style="font-size: 0.9375rem;">Kamu membuat infografis etiket obat dan menemukan foto apoteker di internet tanpa keterangan lisensi. Apa tindakan etis yang tepat?</p>
+              <div class="field-row">
+                <button type="button" onclick="checkEthicsCase('copy')">Pakai langsung tanpa nama</button>
+                <button type="button" onclick="checkEthicsCase('cc')">Gunakan aset berlisensi CC-BY &amp; tulis atribusi</button>
+              </div>
+              <div id="ethics-feedback" class="status-box warn" style="margin-top: var(--space-sm);">Pilih salah satu tindakan untuk melihat evaluasi etika digital.</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="etiket-preview" aria-live="polite">
+              <div class="etiket-head">
+                <span>APOTEK LAB FARMASI SMK</span>
+                <span style="font-family: var(--font-mono); font-size: 0.8rem;">ETIKET OBAT DALAM</span>
+              </div>
+              <div class="etiket-row"><strong>Nama Pasien:</strong> <span id="prev-patient">Budi Santoso</span></div>
+              <div class="etiket-row"><strong>Obat / Dosis:</strong> <span id="prev-name">Amoksisilin 500 mg</span></div>
+              <div class="etiket-row"><strong>Aturan Pakai:</strong> <span id="prev-freq">3 x 1 tablet sehari (tiap 8 jam)</span></div>
+              <div class="etiket-row"><strong>Keterangan:</strong> <span id="prev-timing">Sesudah makan — WAJIB DIHABISKAN</span></div>
+              <div class="etiket-row"><strong>Kedaluwarsa:</strong> <span id="prev-exp">2027-08-15</span></div>
+            </div>
+            <div id="med-validation-box" class="status-box ok">
+              Status Label: Lengkap dan aman untuk diseminasi kepada pasien.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ========================================================= -->
+    <!-- BAB 3: ALGORITMA PEMROGRAMAN -->
+    <!-- ========================================================= -->
+    <section id="bab-3" class="chapter-section reveal">
+      <div class="section-open accent-yellow">
+        <div>
+          <span class="kicker yellow">Bab 03 · Elemen 3.3 BSKAP</span>
+          <h2>Algoritma Pemrograman: Python Berbasis Teks, Aplikasi Desktop &amp; Kolaborasi</h2>
+        </div>
+        <div class="section-meta">
+          <button type="button" id="btn-done-3" onclick="toggleChapterDone(3)">Tandai Bab 3 Selesai</button>
+          <span class="figure-caption">4 Sub-Materi · Lab Pencarian &amp; Simulasi Aplikasi Desktop</span>
+        </div>
+      </div>
+
+      <div class="asymmetric-1-2">
+        <div class="block">
+          <h3 class="sub-heading"><span class="sub-num">3.1</span> Algoritma Tingkat Menengah</h3>
+          <p>Pada tingkat menengah, kita membandingkan efisiensi algoritma. <strong>Linear Search</strong> memeriksa data satu per satu dari awal hingga akhir (maksimal <em>N</em> langkah), sedangkan <strong>Binary Search</strong> membelah data terurut menjadi dua setiap langkah (maksimal sekitar <em>log₂ N</em> langkah) serta jauh lebih cepat untuk ribuan data.</p>
+          <p>Keterampilan <strong>debugging</strong> juga krusial: membedakan <em>Syntax Error</em> (salah ejaan kode), <em>Runtime Error</em> (pembagian dengan nol), dan <em>Logic Error</em> (rumus benar secara sintaks tetapi hasilnya keliru).</p>
+        </div>
+
+        <div class="block">
+          <h3 class="sub-heading"><span class="sub-num">3.2</span> Algoritma dalam Pemrograman Teks (Python)</h3>
+          <p>Sesuai sumber belajar Ruang Murid Fase E, Python dipilih karena sintaksnya ramah pemula sekaligus menjadi fondasi Kecerdasan Artifisial. Struktur dasarnya meliputi <strong>variabel</strong>, <strong>kondisional</strong> (<code class="inline">if-elif-else</code>), <strong>perulangan</strong> (<code class="inline">for</code>), dan <strong>fungsi</strong> (<code class="inline">def</code>).</p>
+<pre><code>def cek_kelulusan(nilai_praktik):
+    if nilai_praktik &gt;= 75:
+        return "Kompeten"
+    else:
+        return "Perlu Pendalaman"</code></pre>
+        </div>
+      </div>
+
+      <div class="asymmetric-2-1" style="margin-top: var(--space-lg);">
+        <div class="block">
+          <h3 class="sub-heading"><span class="sub-num">3.3</span> Membuat Aplikasi Desktop</h3>
+          <p>Aplikasi desktop (misalnya dengan pustaka Python <strong>Tkinter</strong> atau PyQt) membungkus algoritma ke dalam antarmuka grafis (GUI): <em>Window</em> utama, <em>Label</em> penjelas, kotak <em>Entry</em> masukan pengguna, <em>Button</em> pemicu fungsi, dan area hasil. Siswa SMK dapat membangun kalkulator upah lembur, konverter satuan teknik, atau aplikasi kasir lokal tanpa perlu browser.</p>
+        </div>
+        <div class="block">
+          <h3 class="sub-heading"><span class="sub-num">3.4</span> Berbagi Aplikasi Bersama</h3>
+          <p>Agar aplikasi dapat digunakan rekan satu tim atau bengkel sekolah, lakukan praktik berbagi kode yang rapi: sertakan berkas <code class="inline">README.md</code> berisi cara instalasi, daftar dependensi (<code class="inline">requirements.txt</code>), kontrol versi (Git commit yang jelas), dan uji coba lintas komputer sebelum rilis.</p>
+        </div>
+      </div>
+
+      <!-- LAB INTERAKTIF BAB 3 -->
+      <div class="lab-panel card-wrapper">
+        <div class="lab-header">
+          <div>
+            <span class="tag blue">Lab Interaktif Bab 3</span>
+            <h3 class="sub-heading" style="margin-top: var(--space-xs);">Komparator Efisiensi Algoritma &amp; Simulator Aplikasi Desktop Python</h3>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <div>
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label" for="algo-type">Pilih Algoritma Pencarian</label>
+                <select id="algo-type">
+                  <option value="linear">Linear Search (Periksa Berurutan)</option>
+                  <option value="binary">Binary Search (Bagi Dua Data Terurut)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="algo-target">Target Angka Dicari</label>
+                <select id="algo-target">
+                  <option value="88">88 (Di Posisi Akhir)</option>
+                  <option value="44">44 (Di Tengah)</option>
+                  <option value="12">12 (Di Awal)</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-top: var(--space-md);">
+              <button type="button" class="btn-primary" onclick="runSearchComparison()">
+                <i data-lucide="cpu" aria-hidden="true" width="16" height="16"></i> Simulasikan Pencarian
+              </button>
+            </div>
+
+            <div class="array-stage" id="algo-array-stage" style="margin-top: var(--space-md);" aria-live="polite">
+              <!-- Populated by JS -->
+            </div>
+            <div id="algo-result" class="status-box ok">
+              Klik "Simulasikan Pencarian" untuk membandingkan jumlah langkah Linear Search vs Binary Search pada 12 data terurut.
+            </div>
+          </div>
+
+          <div class="desktop-window">
+            <div class="desktop-titlebar">
+              <span>Tkinter_Nilai_SMK.py — Aplikasi Desktop</span>
+              <span>[ v1.0 ]</span>
+            </div>
+            <div class="desktop-body">
+              <p style="font-size: 0.9rem; margin-bottom: var(--space-sm);">Simulasi GUI Desktop: Hitung predikat kompetensi praktik menggunakan fungsi Python.</p>
+              <div class="field-group">
+                <label class="field-label" for="gui-student">Nama Siswa</label>
+                <input type="text" id="gui-student" value="Siti Rahmawati">
+              </div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label class="field-label" for="gui-score">Nilai Praktik (0–100)</label>
+                  <input type="number" id="gui-score" value="86" min="0" max="100">
+                </div>
+                <button type="button" class="btn-blue" onclick="runDesktopAppSim()">Proses Nilai</button>
+              </div>
+              <div id="desktop-output" class="status-box ok" style="margin-top: var(--space-md);">
+                Output GUI: Siti Rahmawati — Predikat: Kompeten (Lulus Fase E).
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ========================================================= -->
+    <!-- BAB 4: ANALISIS DATA -->
+    <!-- ========================================================= -->
+    <section id="bab-4" class="chapter-section reveal">
+      <div class="section-open accent-black">
+        <div>
+          <span class="kicker">Bab 04 · Elemen 3.4 BSKAP</span>
+          <h2>Analisis Data: Basis Data Relasional, SQL CRUD &amp; Pengolah Data Excel</h2>
+        </div>
+        <div class="section-meta">
+          <button type="button" id="btn-done-4" onclick="toggleChapterDone(4)">Tandai Bab 4 Selesai</button>
+          <span class="figure-caption">4 Sub-Materi · Workbench CRUD SQL &amp; Rumus Spreadsheet</span>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="block">
+          <h3 class="sub-heading"><span class="sub-num">4.1</span> Konsep Basis Data</h3>
+          <p><strong>Basis data</strong> menyimpan data secara terstruktur dalam bentuk tabel. Setiap baris disebut <em>record</em> (entitas), setiap kolom disebut <em>field</em> (atribut), dan setiap baris memiliki pengenal unik bernama <strong>Primary Key</strong> (misalnya <code class="inline">id_barang</code>) agar tidak terjadi duplikasi data.</p>
+        </article>
+        <article class="block">
+          <h3 class="sub-heading"><span class="sub-num">4.2</span> Perintah SQL Dasar</h3>
+          <p><strong>SQL (Structured Query Language)</strong> adalah bahasa standar untuk membaca dan menyaring basis data. Contoh: <code class="inline">SELECT nama, stok FROM inventaris WHERE stok &lt; 5 ORDER BY stok ASC;</code> untuk menemukan alat praktik yang hampir habis.</p>
+        </article>
+        <article class="block">
+          <h3 class="sub-heading"><span class="sub-num">4.3</span> Pengolahan Data Menengah dengan CRUD</h3>
+          <p>Aplikasi basis data bertumpu pada empat operasi <strong>CRUD</strong>: <strong>Create</strong> (<code class="inline">INSERT INTO</code>), <strong>Read</strong> (<code class="inline">SELECT</code>), <strong>Update</strong> (<code class="inline">UPDATE ... SET ... WHERE</code>), dan <strong>Delete</strong> (<code class="inline">DELETE FROM ... WHERE</code>). Klausa <code class="inline">WHERE</code> wajib disertakan saat ubah/hapus agar tidak menimpa seluruh tabel.</p>
+        </article>
+        <article class="block">
+          <h3 class="sub-heading"><span class="sub-num">4.4</span> Aplikasi Pengolah Data Excel</h3>
+          <p>Selain SQL, spreadsheet (Excel/LibreOffice Calc) mempermudah analisis cepat dengan fungsi <code class="inline">=SUM()</code>, <code class="inline">=AVERAGE()</code>, logika <code class="inline">=IF(kondisi; benar; salah)</code>, <code class="inline">=COUNTIF()</code>, dan validasi sel untuk laporan stok maupun rekap nilai praktik.</p>
+        </article>
+      </div>
+
+      <!-- LAB INTERAKTIF BAB 4 -->
+      <div class="lab-panel card-wrapper">
+        <div class="lab-header">
+          <div>
+            <span class="tag blue">Lab Interaktif Bab 4</span>
+            <h3 class="sub-heading" style="margin-top: var(--space-xs);">Workbench CRUD Basis Data Lab SMK &amp; Simulator Rumus Excel</h3>
+          </div>
+          <button type="button" onclick="resetDbTable()">Reset Tabel Awal</button>
+        </div>
+
+        <div class="lab-grid">
+          <div>
+            <div class="figure-label">1. Operasi SQL &amp; CRUD (Tabel: inventaris_lab)</div>
+            <div class="field-row" style="margin-bottom: var(--space-md);">
+              <button type="button" onclick="filterDbLowStock()">SELECT stok &lt; 5</button>
+              <button type="button" onclick="showAllDb()">SELECT * (Semua)</button>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label" for="db-item-name">Tambah Alat (INSERT)</label>
+                <input type="text" id="db-item-name" placeholder="Contoh: Multimeter Digital" value="Kabel Tester LAN">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="db-item-qty">Jumlah Stok</label>
+                <input type="number" id="db-item-qty" value="8" min="1" max="100">
+              </div>
+              <button type="button" class="btn-primary" onclick="insertDbRow()">INSERT Data</button>
+            </div>
+            <div id="sql-preview-box" style="margin-top: var(--space-sm);">
+              <pre><code>SELECT * FROM inventaris_lab;</code></pre>
+            </div>
+
+            <div style="margin-top: var(--space-lg); border-top: var(--border-medium); padding-top: var(--space-md);">
+              <div class="figure-label">2. Simulator Rumus Excel (=SUM, =AVERAGE, =IF)</div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label class="field-label" for="xl-formula">Pilih Rumus Spreadsheet</label>
+                  <select id="xl-formula" onchange="evalExcelSim()">
+                    <option value="sum">=SUM(C2:C5) — Total Stok Semua Alat</option>
+                    <option value="avg">=AVERAGE(C2:C5) — Rata-rata Stok Per Item</option>
+                    <option value="if">=IF(MIN(C2:C5)&lt;5, "Perlu Pengadaan", "Stok Aman")</option>
+                  </select>
+                </div>
+                <button type="button" class="btn-blue" onclick="evalExcelSim()">Hitung Rumus</button>
+              </div>
+              <div id="excel-result" class="status-box ok" style="margin-top: var(--space-sm);">
+                Hasil Rumus Excel akan dihitung langsung dari isi tabel di sebelah kanan.
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID (PK)</th>
+                    <th>Nama Perangkat</th>
+                    <th class="num">Stok</th>
+                    <th>Aksi CRUD</th>
+                  </tr>
+                </thead>
+                <tbody id="db-table-body">
+                  <!-- Rendered dynamically by JS -->
+                </tbody>
+              </table>
+            </div>
+            <div id="db-status" class="status-box ok" style="margin-top: var(--space-sm);">
+              Menampilkan 4 baris data awal inventaris laboratorium SMK.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ========================================================= -->
+    <!-- BAB 5: LITERASI DAN ETIKA KECERDASAN ARTIFISIAL -->
+    <!-- ========================================================= -->
+    <section id="bab-5" class="chapter-section reveal">
+      <div class="section-open accent-blue">
+        <div>
+          <span class="kicker blue">Bab 05 · Elemen 3.5 BSKAP</span>
+          <h2>Literasi dan Etika KA: Pola Citra-Suara, Profesi &amp; Tanggung Jawab Hukum</h2>
+        </div>
+        <div class="section-meta">
+          <button type="button" id="btn-done-5" onclick="toggleChapterDone(5)">Tandai Bab 5 Selesai</button>
+          <span class="figure-caption">4 Sub-Materi · Lab Kualitas Data &amp; Dilema Etis Manusia-KA</span>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="block">
+          <h3 class="sub-heading"><span class="sub-num">5.1</span> Mengenal Kecerdasan Artifisial</h3>
+          <p><strong>Kecerdasan Artifisial (KA)</strong> adalah sistem komputer yang mampu mempelajari pola data untuk mengambil prediksi atau keputusan. Berbeda dari mesin non-cerdas yang hanya menjalankan aturan kaku (<code class="inline">if-else</code> statis), KA beradaptasi dari contoh data.</p>
+        </article>
+        <article class="block">
+          <h3 class="sub-heading"><span class="sub-num">5.2</span> Cara Kerja KA (Citra &amp; Suara)</h3>
+          <p>KA mengenali <strong>citra</strong> dengan memecah gambar menjadi matriks piksel lalu mengekstrak tepi, bentuk, dan tekstur; sedangkan <strong>suara</strong> diubah menjadi spektrogram frekuensi untuk mengenali fonem ucapan. Akurasinya sangat bergantung pada kualitas dan keberagaman data latih.</p>
+        </article>
+        <article class="block">
+          <h3 class="sub-heading"><span class="sub-num">5.3</span> Profesi di Bidang KA</h3>
+          <p>Ekosistem industri membuka jalur karier baru: <strong>Data Annotator</strong> (pelabelan data citra/teks), <strong>Data Analyst</strong>, <strong>Prompt Engineer</strong>, <strong>Machine Learning Engineer</strong>, hingga <strong>AI Ethics &amp; Governance Specialist</strong>.</p>
+        </article>
+      </div>
+
+      <div class="block block-blue" style="margin-top: var(--space-lg);">
+        <div class="figure-label">5.4 · Prinsip Utama Capaian Pembelajaran 3.5</div>
+        <h3>Tanggung Jawab Etis dan Hukum Tetap di Tangan Manusia</h3>
+        <p>KA hanyalah alat bantu komputasi yang rentan terhadap <strong>bias data</strong> dan kesalahan prediksi. Oleh karena itu, <strong>manusia wajib memikul tanggung jawab etika dan hukum</strong> atas penggunaan KA—pada kondisi kritis (kesehatan, hukum, seleksi kerja, keselamatan kerja), keputusan akhir tidak boleh diserahkan sepenuhnya kepada KA.</p>
+      </div>
+
+      <!-- LAB INTERAKTIF BAB 5 -->
+      <div class="lab-panel card-wrapper">
+        <div class="lab-header">
+          <div>
+            <span class="tag blue">Lab Interaktif Bab 5</span>
+            <h3 class="sub-heading" style="margin-top: var(--space-xs);">Simulator Dampak Bias Data Latih &amp; Pengambil Keputusan Etis</h3>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <div>
+            <div class="field-group">
+              <label class="field-label" for="bias-slider">Proporsi Keragaman Data Latih Model KA (<span id="bias-val-label">80</span>%)</label>
+              <input type="range" id="bias-slider" min="20" max="100" step="10" value="80" oninput="updateAiBiasChart(this.value)">
+            </div>
+            <p style="font-size: 0.9375rem;">Geser proporsi keragaman data latih untuk melihat dampaknya terhadap akurasi deteksi pola citra dan risiko bias keputusan.</p>
+
+            <div class="bar-chart" aria-label="Grafik Akurasi vs Bias Data KA">
+              <div>
+                <div class="figure-label">Akurasi Pengenalan Pola Citra Umum (<span id="acc-general">82%</span>)</div>
+                <div class="bar-track"><div class="bar-fill data-2" id="bar-acc-general" style="width: 82%;"></div></div>
+              </div>
+              <div>
+                <div class="figure-label">Akurasi Kelompok Minoritas / Kondisi Khusus (<span id="acc-minor">78%</span>)</div>
+                <div class="bar-track"><div class="bar-fill data-3" id="bar-acc-minor" style="width: 78%;"></div></div>
+              </div>
+              <div>
+                <div class="figure-label">Tingkat Risiko Bias Algoritmik (<span id="risk-bias">20%</span>)</div>
+                <div class="bar-track"><div class="bar-fill data-1" id="bar-risk-bias" style="width: 20%;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="figure-label">Uji Tanggung Jawab Hukum &amp; Etis (Human-in-the-Loop)</div>
+            <p><strong>Kasus:</strong> Sistem KA rekrutmen PKL otomatis menolak calon siswa SMK hanya karena model dilatih dengan data lulusan sebelumnya yang tidak seimbang. Bagaimana sikap yang benar?</p>
+            <div class="field-group">
+              <button type="button" onclick="checkAiEthics('auto')">Terima keputusan KA sepenuhnya karena dianggap objektif</button>
+              <button type="button" onclick="checkAiEthics('human')">Audit data latih &amp; wajibkan verifikasi tim penilai manusia</button>
+            </div>
+            <div id="ai-ethics-feedback" class="status-box warn">
+              Pilih keputusan untuk menguji pemahaman prinsip tanggung jawab etis dan hukum penggunaan KA.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ========================================================= -->
+    <!-- BAB 6: PEMANFAATAN DAN PENGEMBANGAN KECERDASAN ARTIFISIAL -->
+    <!-- ========================================================= -->
+    <section id="bab-6" class="chapter-section reveal">
+      <div class="section-open accent-red">
+        <div>
+          <span class="kicker">Bab 06 · Elemen 3.6 BSKAP</span>
+          <h2>Pemanfaatan dan Pengembangan KA: Prompt Engineering &amp; Design Thinking</h2>
+        </div>
+        <div class="section-meta">
+          <button type="button" id="btn-done-6" onclick="toggleChapterDone(6)">Tandai Bab 6 Selesai</button>
+          <span class="figure-caption">3 Sub-Materi · Studio Prompt R-T-C-F &amp; Kanvas Sistem KA</span>
+        </div>
+      </div>
+
+      <div class="asymmetric-2-1">
+        <div class="block">
+          <h3 class="sub-heading"><span class="sub-num">6.1</span> Prompt Engineering &amp; Evaluasi Konten KA</h3>
+          <p><strong>Prompt Engineering</strong> adalah teknik menyusun instruksi terstruktur agar KA generatif menghasilkan keluaran akurat dan relevan. Kerangka efektifnya adalah <strong>R-T-C-F</strong>: <em>Role</em> (peran ahli), <em>Task</em> (tugas spesifik), <em>Context</em> (audiens/batasan), dan <em>Format</em> (tabel/poin/kode). Setiap hasil KA wajib dievaluasi kritis terhadap potensi <em>halusinasi</em> fakta.</p>
+          <h3 class="sub-heading" style="margin-top: var(--space-lg);"><span class="sub-num">6.2</span> Perencanaan Sistem KA via Design Thinking</h3>
+          <p>Perancangan sistem KA tidak dimulai dari coding, melainkan dari kebutuhan manusia melalui 5 tahap <strong>Design Thinking</strong>: <em>Empathize</em> (pahami masalah pengguna), <em>Define</em> (rumuskan masalah inti), <em>Ideate</em> (rancang solusi KA), <em>Prototype</em> (buat purwarupa alur), dan <em>Test</em> (uji akurasi &amp; kepuasan pengguna).</p>
+        </div>
+
+        <div class="block block-yellow">
+          <div class="figure-label">6.3 · Penerapan Lintas Bidang</div>
+          <h3>KA di Dunia Industri SMK</h3>
+          <ul>
+            <li><strong>Manufaktur &amp; Mesin:</strong> Prediksi perawatan mesin (<em>predictive maintenance</em>) dan deteksi cacat produk via kamera.</li>
+            <li><strong>Kesehatan &amp; Farmasi:</strong> Triase awal gejala, pembacaan citra medis, dan asisten pengecekan interaksi obat.</li>
+            <li><strong>Bisnis &amp; Pemasaran:</strong> Analisis tren stok toko, personalisasi layanan pelanggan, dan draf konten promosi.</li>
+            <li><strong>Pertanian Cerdas:</strong> Deteksi hama daun melalui pengenalan pola citra ponsel.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- LAB INTERAKTIF BAB 6 -->
+      <div class="lab-panel card-wrapper">
+        <div class="lab-header">
+          <div>
+            <span class="tag yellow">Lab Interaktif Bab 6</span>
+            <h3 class="sub-heading" style="margin-top: var(--space-xs);">Studio Prompt Engineering (R-T-C-F) &amp; Stepper Design Thinking</h3>
+          </div>
+          <button type="button" onclick="loadPromptPreset()">Isi Contoh Prompt Ideal</button>
+        </div>
+
+        <div class="lab-grid">
+          <div>
+            <div class="field-group">
+              <label class="field-label" for="p-role">1. Role (Peran yang Diminta)</label>
+              <input type="text" id="p-role" value="Guru Produktif TKJ SMK" oninput="evaluatePrompt()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="p-task">2. Task (Tugas Spesifik)</label>
+              <input type="text" id="p-task" value="Susun panduan langkah konfigurasi router dasar" oninput="evaluatePrompt()">
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label" for="p-context">3. Context (Konteks &amp; Audiens)</label>
+                <input type="text" id="p-context" value="Untuk siswa kelas 10 pemula dengan bahasa sederhana" oninput="evaluatePrompt()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="p-format">4. Format Output</label>
+                <select id="p-format" onchange="evaluatePrompt()">
+                  <option value="Tabel langkah kerja bernomor &amp; catatan keselamatan K3">Tabel langkah &amp; K3</option>
+                  <option value="Daftar poin ringkas maksimal 5 langkah">Daftar 5 poin</option>
+                  <option value="">(Kosongkan format)</option>
+                </select>
+              </div>
+            </div>
+            <div id="prompt-score-box" class="status-box ok" style="margin-top: var(--space-md);">
+              Skor Kualitas Prompt: 100% — Struktur R-T-C-F lengkap!
+            </div>
+          </div>
+
+          <div>
+            <div class="figure-label">Pratinjau Prompt Terstruktur &amp; Kanvas Design Thinking</div>
+            <pre id="prompt-preview-code"><code>Peran: Bertindaklah sebagai Guru Produktif TKJ SMK.
+Tugas: Susun panduan langkah konfigurasi router dasar.
+Konteks: Untuk siswa kelas 10 pemula dengan bahasa sederhana.
+Format: Tabel langkah kerja bernomor &amp; catatan keselamatan K3.</code></pre>
+
+            <div style="margin-top: var(--space-md); border-top: var(--border-medium); padding-top: var(--space-md);">
+              <div class="figure-label">Jelajahi 5 Tahap Design Thinking Sistem KA Sekolah</div>
+              <div class="field-row" style="margin-bottom: var(--space-sm);">
+                <button type="button" onclick="selectDtStage(0)">1. Empathize</button>
+                <button type="button" onclick="selectDtStage(1)">2. Define</button>
+                <button type="button" onclick="selectDtStage(2)">3. Ideate</button>
+                <button type="button" onclick="selectDtStage(3)">4. Prototype</button>
+                <button type="button" onclick="selectDtStage(4)">5. Test</button>
+              </div>
+              <div id="dt-stage-detail" class="status-box ok">
+                <strong>Tahap 1 — Empathize:</strong> Wawancarai siswa dan petugas perpustakaan SMK untuk menemukan kendala pencarian buku dan layanan peminjaman.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ========================================================= -->
+    <!-- REFLEKSI MINDFUL LEARNING & KUIS EVALUASI AKHIR -->
+    <!-- ========================================================= -->
+    <section id="evaluasi-akhir" class="chapter-section reveal">
+      <div class="section-open accent-black">
+        <div>
+          <span class="kicker yellow">Evaluasi &amp; Refleksi Pembelajaran Mendalam</span>
+          <h2>Refleksi Mindful Learning &amp; Kuis Uji Kompetensi (12 Soal)</h2>
+        </div>
+        <div class="section-meta">
+          <span class="figure-value" id="quiz-score-badge">0 / 12</span>
+          <span class="figure-caption">2 Soal Uji Kompetensi Per Bab</span>
+        </div>
+      </div>
+
+      <!-- Refleksi Mindful -->
+      <div class="block" style="margin-bottom: var(--space-xl);">
+        <h3 class="sub-heading">Jurnal Refleksi Mindful &amp; Meaningful Learning</h3>
+        <p>Tuliskan catatan pemahamanmu agar terhubung dengan jurusan SMK yang kamu tempuh (tersimpan otomatis):</p>
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label" for="ref-jurusan">Kompetensi Keahlian / Jurusan SMK</label>
+            <input type="text" id="ref-jurusan" placeholder="Contoh: PPLG / TJKT / Farmasi / AKL" oninput="saveReflectionInput()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ref-plan">Rencana Penerapan Nyata Koding &amp; KA di Jurusanmu</label>
+            <input type="text" id="ref-plan" placeholder="Contoh: Membuat sistem CRUD stok barang / prompt SOP" oninput="saveReflectionInput()">
+          </div>
+        </div>
+      </div>
+
+      <!-- Kuis Evaluasi -->
+      <div class="lab-panel">
+        <div class="lab-header">
+          <div>
+            <span class="tag blue">Asesmen Sumatif Fase E</span>
+            <h3 class="sub-heading" style="margin-top: var(--space-xs);">Kuis Evaluasi Lintas 6 Bab</h3>
+          </div>
+          <button type="button" id="reset-quiz-btn" onclick="resetQuiz(this)">Ulangi Kuis</button>
+        </div>
+
+        <div id="quiz-container">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div id="quiz-summary-panel" class="status-box warn" style="margin-top: var(--space-lg);">
+          Jawab seluruh 12 soal di atas untuk melihat rekap skor per bab dan status ketuntasan belajar.
+        </div>
+      </div>
+    </section>
+
+    <!-- SUMBER & RUJUKAN -->
+    <footer class="block" style="margin-top: var(--space-xl); background: var(--surface-container);">
+      <div class="figure-label">Sumber &amp; Landasan Kurikulum</div>
+      <p style="font-size: 0.9rem; color: var(--on-surface-variant);">
+        Materi ini disusun berdasarkan Permendikdasmen Nomor 13 Tahun 2025 tentang Struktur Kurikulum Koding dan Kecerdasan Artifisial, Keputusan Kepala BSKAP Nomor 46 Tahun 2025 tentang Capaian Pembelajaran KKA Fase E (Kelas 10 SMA/SMK), Modul Ajar Koding dan KA Fase E Ruang GTK &amp; Sumber Belajar Python Ruang Murid Kemendikdasmen, serta kerangka Pembelajaran Mendalam (Mindful, Meaningful, dan Joyful Learning).
+      </p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================
+    // STATE APLIKASI (Persisted via notebookAppApi)
+    // =========================================================
+    let appState = {
+      completedChapters: [],
+      quizAnswers: {},
+      dbRows: [
+        { id: 101, name: `Router Mikrotik RB941`, qty: 3 },
+        { id: 102, name: `Tang Crimping RJ45`, qty: 12 },
+        { id: 103, name: `Switch Gigabit 8-Port`, qty: 2 },
+        { id: 104, name: `Kabel UTP Cat6 (Box)`, qty: 6 }
+      ],
+      reflection: {
+        jurusan: ``,
+        plan: ``
+      }
+    };
+
+    const bab1State = {
+      expectedStep: 1,
+      completed: false
+    };
+
+    const dtStages = [
+      `<strong>Tahap 1 — Empathize:</strong> Wawancarai siswa dan petugas perpustakaan SMK untuk menemukan kendala pencarian buku dan layanan peminjaman.`,
+      `<strong>Tahap 2 — Define:</strong> Rumuskan inti masalah: "Siswa kesulitan menemukan buku referensi praktik yang sesuai topik tugas dengan cepat."`,
+      `<strong>Tahap 3 — Ideate:</strong> Rancang ide sistem asisten pencari katalog berbasis KA yang memahami bahasa alami dan kueri basis data.`,
+      `<strong>Tahap 4 — Prototype:</strong> Bangun prototipe antarmuka pencarian sederhana dan uji aturan Prompt R-T-C-F dengan 10 sampel judul buku.`,
+      `<strong>Tahap 5 — Test:</strong> Uji sistem bersama 15 siswa kelas 10, evaluasi akurasi rekomendasi buku, dan perbaiki jika terjadi halusinasi judul.`
+    ];
+
+    const quizQuestions = [
+      {
+        id: `q1`,
+        bab: `Bab 1`,
+        question: `Simbol diagram alur (flowchart) manakah yang digunakan untuk mengevaluasi kondisi percabangan Ya/Tidak seperti "Apakah biaya >= 100.000?"?`,
+        options: [
+          `Persegi Panjang (Proses)`,
+          `Belah Ketupat (Keputusan / Decision)`,
+          `Oval (Terminator)`,
+          `Jajar Genjang (Input / Output)`
+        ],
+        correct: 1,
+        explanation: `Belah ketupat (Decision) menandai percabangan logika yang menghasilkan jalur Ya atau Tidak.`
+      },
+      {
+        id: `q2`,
+        bab: `Bab 1`,
+        question: `Memecah masalah besar seperti antrean bengkel menjadi sub-proses pendaftaran, diagnosa, dan kasir merupakan penerapan pilar berpikir komputasional yaitu…`,
+        options: [
+          `Dekomposisi`,
+          `Enkripsi`,
+          `Kompilasi`,
+          `Overfitting`
+        ],
+        correct: 0,
+        explanation: `Dekomposisi adalah teknik memecah persoalan kompleks menjadi bagian-bagian kecil yang lebih mudah diselesaikan.`
+      },
+      {
+        id: `q3`,
+        bab: `Bab 2`,
+        question: `Pada etiket obat untuk pasien, komponen manakah yang paling krusial dicantumkan agar tidak terjadi kesalahan waktu dan dosis konsumsi?`,
+        options: [
+          `Warna kemasan luar dan nama kurir`,
+          `Nama pasien, nama obat & dosis, aturan pakai, waktu konsumsi, serta tanggal kedaluwarsa`,
+          `Harga grosir distributor dan kode rak gudang`,
+          `Riwayat nilai ujian apoteker`
+        ],
+        correct: 1,
+        explanation: `Etiket obat wajib memuat identitas pasien, nama & dosis obat, aturan/frekuensi pakai, waktu konsumsi, peringatan khusus, dan kedaluwarsa.`
+      },
+      {
+        id: `q4`,
+        bab: `Bab 2`,
+        question: `Tindakan paling etis saat menyebarkan ulang infografis kesehatan yang memakai foto karya orang lain dengan lisensi Creative Commons (CC-BY) adalah…`,
+        options: [
+          `Menghapus nama pembuat agar desain terlihat bersih`,
+          `Mencantumkan atribusi sumber/pencipta foto sesuai syarat lisensi dan memverifikasi keakuratan isi`,
+          `Mengubah warna foto lalu mengklaim sebagai karya pribadi`,
+          `Langsung membagikan tanpa membaca isinya`
+        ],
+        correct: 1,
+        explanation: `Lisensi CC-BY mewajibkan atribusi kepada pencipta asli dan literasi digital menuntut verifikasi fakta sebelum diseminasi.`
+      },
+      {
+        id: `q5`,
+        bab: `Bab 3`,
+        question: `Mengapa Binary Search jauh lebih efisien dibandingkan Linear Search pada kumpulan data yang sudah terurut?`,
+        options: [
+          `Karena Binary Search memeriksa seluruh data dua kali`,
+          `Karena Binary Search membelah ruang pencarian menjadi setengah pada setiap langkah`,
+          `Karena Linear Search hanya bekerja pada teks`,
+          `Karena Binary Search tidak memerlukan perbandingan nilai`
+        ],
+        correct: 1,
+        explanation: `Binary Search membagi dua rentang pencarian setiap iterasi sehingga jumlah langkah jauh lebih sedikit untuk data besar.`
+      },
+      {
+        id: `q6`,
+        bab: `Bab 3`,
+        question: `Dalam pembuatan aplikasi desktop sederhana dengan Python (misalnya Tkinter), komponen apa yang berfungsi sebagai penampung teks masukan dari pengguna?`,
+        options: [
+          `Entry / Input Field`,
+          `Terminator Oval`,
+          `Foreign Key`,
+          `Halftone Grid`
+        ],
+        correct: 0,
+        explanation: `Widget Entry digunakan pada GUI desktop Python untuk menerima masukan teks dari pengguna.`
+      },
+      {
+        id: `q7`,
+        bab: `Bab 4`,
+        question: `Perintah SQL manakah yang tepat untuk memperbarui stok barang ID 101 menjadi 10 buah tanpa mengubah baris data lainnya?`,
+        options: [
+          `UPDATE inventaris_lab SET qty = 10;`,
+          `UPDATE inventaris_lab SET qty = 10 WHERE id = 101;`,
+          `DELETE FROM inventaris_lab WHERE id = 101;`,
+          `SELECT qty = 10 FROM inventaris_lab;`
+        ],
+        correct: 1,
+        explanation: `Operasi UPDATE dalam CRUD wajib disertai klausa WHERE (Primary Key) agar perubahan hanya berlaku pada baris target.`
+      },
+      {
+        id: `q8`,
+        bab: `Bab 4`,
+        question: `Di aplikasi pengolah data Excel, fungsi mana yang digunakan untuk menentukan status "Kompeten" jika nilai pada sel B2 minimal 75 dan "Remidi" jika di bawah 75?`,
+        options: [
+          `=SUM(B2>=75)`,
+          `=IF(B2>=75, "Kompeten", "Remidi")`,
+          `=AVERAGE(B2, 75)`,
+          `=DELETE(B2<75)`
+        ],
+        correct: 1,
+        explanation: `Fungsi logika =IF(kondisi, nilai_jika_benar, nilai_jika_salah) mengevaluasi syarat nilai kelulusan secara otomatis.`
+      },
+      {
+        id: `q9`,
+        bab: `Bab 5`,
+        question: `Jika sebuah model KA pengenalan wajah atau seleksi magang dilatih dengan data yang tidak beragam, risiko utama yang muncul adalah…`,
+        options: [
+          `Kecepatan internet meningkat`,
+          `Bias algoritmik yang merugikan kelompok tertentu yang kurang terwakili`,
+          `Listrik komputer menjadi lebih hemat`,
+          `Model otomatis menghapus tabel SQL`
+        ],
+        correct: 1,
+        explanation: `Kualitas dan keberagaman data latih menentukan keadilan prediksi KA; data timpang menghasilkan bias algoritmik.`
+      },
+      {
+        id: `q10`,
+        bab: `Bab 5`,
+        question: `Sesuai capaian pembelajaran Etika KA Fase E, siapa yang memikul tanggung jawab etika dan hukum apabila penggunaan sistem KA menimbulkan kerugian?`,
+        options: [
+          `Perangkat keras server semata`,
+          `Manusia (pengembang dan pengguna yang mengambil keputusan), sehingga keputusan kritis tidak diserahkan sepenuhnya pada KA`,
+          `Algoritma tidak memiliki aturan hukum apa pun`,
+          `Kabel jaringan lokal`
+        ],
+        correct: 1,
+        explanation: `Prinsip Human-in-the-Loop menegaskan manusia tetap memikul tanggung jawab etika dan hukum atas pemanfaatan KA.`
+      },
+      {
+        id: `q11`,
+        bab: `Bab 6`,
+        question: `Dalam menyusun Prompt Engineering agar respons KA generatif terarah dan relevan, empat elemen utama kerangka R-T-C-F adalah…`,
+        options: [
+          `Read, Type, Copy, Forward`,
+          `Role, Task, Context, Format`,
+          `Root, Table, Column, File`,
+          `Random, Test, Code, Finish`
+        ],
+        correct: 1,
+        explanation: `Role (peran), Task (tugas), Context (konteks), dan Format membantu KA generatif menghasilkan jawaban akurat dan terstruktur.`
+      },
+      {
+        id: `q12`,
+        bab: `Bab 6`,
+        question: `Pada metode Design Thinking untuk merancang sistem KA sekolah, tahap pertama yang bertujuan memahami kebutuhan nyata pengguna sebelum membuat solusi adalah…`,
+        options: [
+          `Empathize`,
+          `Deployment`,
+          `Debugging`,
+          `Format`
+        ],
+        correct: 0,
+        explanation: `Tahap Empathize mengajak perancang mengamati dan mewawancarai pengguna agar sistem KA benar-benar memecahkan masalah nyata.`
+      }
+    ];
+
+    // =========================================================
+    // STATE PERSISTENCE HELPERS
+    // =========================================================
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        const msg = document.getElementById(`global-status-msg`);
+        if (msg) msg.textContent = `Catatan lokal aktif di sesi ini.`;
+      }
+    }
+
+    function updateProgressUI() {
+      const doneCount = appState.completedChapters.length;
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      const pct = Math.round(((doneCount / 6) * 70) + ((answeredCount / quizQuestions.length) * 30));
+
+      const pctEl = document.getElementById(`progress-percent`);
+      if (pctEl) pctEl.textContent = `${pct}%`;
+
+      let correctCount = 0;
+      quizQuestions.forEach(function(q) {
+        if (appState.quizAnswers[q.id] === q.correct) correctCount++;
+      });
+
+      const sumEl = document.getElementById(`progress-summary`);
+      if (sumEl) {
+        sumEl.textContent = `${doneCount} dari 6 bab selesai · Kuis terjawab ${answeredCount}/${quizQuestions.length} (Benar: ${correctCount}).`;
+      }
+
+      const badge = document.getElementById(`quiz-score-badge`);
+      if (badge) badge.textContent = `${correctCount} / ${quizQuestions.length}`;
+
+      for (let i = 1; i <= 6; i++) {
+        const btn = document.getElementById(`btn-done-${i}`);
+        const nav = document.getElementById(`nav-bab-${i}`);
+        const isDone = appState.completedChapters.indexOf(i) !== -1;
+        if (btn) {
+          btn.textContent = isDone ? `Bab ${i} Selesai (Tersimpan)` : `Tandai Bab ${i} Selesai`;
+          if (isDone) {
+            btn.classList.add(`btn-primary`);
+          } else {
+            btn.classList.remove(`btn-primary`);
+          }
+        }
+        if (nav) {
+          if (isDone) {
+            nav.classList.add(`done`);
+          } else {
+            nav.classList.remove(`done`);
+          }
+        }
+      }
+    }
+
+    function toggleChapterDone(babNum) {
+      const idx = appState.completedChapters.indexOf(babNum);
+      if (idx === -1) {
+        appState.completedChapters.push(babNum);
+      } else {
+        appState.completedChapters.splice(idx, 1);
+      }
+      updateProgressUI();
+      persistState();
+    }
+
+    function resetAllProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik lagi untuk reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset`;
+      appState.completedChapters = [];
+      appState.quizAnswers = {};
+      appState.reflection = { jurusan: ``, plan: `` };
+      const jEl = document.getElementById(`ref-jurusan`);
+      const pEl = document.getElementById(`ref-plan`);
+      if (jEl) jEl.value = ``;
+      if (pEl) pEl.value = ``;
+      resetDbTable();
+      renderQuiz();
+      updateProgressUI();
+      persistState();
+      const msg = document.getElementById(`global-status-msg`);
+      if (msg) msg.textContent = `Progres belajar berhasil direset ke kondisi awal.`;
+    }
+
+    function exportLearningReport() {
+      let correctCount = 0;
+      quizQuestions.forEach(function(q) {
+        if (appState.quizAnswers[q.id] === q.correct) correctCount++;
+      });
+      const rows = [
+        [`Komponen`, `Status / Nilai`],
+        [`Jurusan SMK`, appState.reflection.jurusan || `Belum diisi`],
+        [`Rencana Penerapan`, appState.reflection.plan || `Belum diisi`],
+        [`Bab Selesai`, `${appState.completedChapters.length} dari 6`],
+        [`Skor Kuis Evaluasi`, `${correctCount} dari ${quizQuestions.length}`]
+      ];
+      const csv = rows.map(function(r) {
+        return r.map(function(c) { return `"${String(c).replace(/"/g, `""`)}"`; }).join(`,`);
+      }).join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `laporan_belajar_kka_fase_e.csv`
+        });
+      }
+      const msg = document.getElementById(`global-status-msg`);
+      if (msg) msg.textContent = `Laporan belajar CSV siap diunduh.`;
+    }
+
+    // =========================================================
+    // LAB BAB 1: FLOWCHART & KODING BLOK
+    // =========================================================
+    function pickCodeBlock(btn, stepNum) {
+      const fb = document.getElementById(`block-sequence-feedback`);
+      if (!fb || !btn) return;
+      if (bab1State.completed) return;
+
+      if (stepNum === bab1State.expectedStep) {
+        btn.classList.add(`placed`);
+        btn.disabled = true;
+        bab1State.expectedStep++;
+        if (bab1State.expectedStep > 4) {
+          bab1State.completed = true;
+          fb.className = `status-box ok`;
+          fb.textContent = `Tepat! Urutan algoritma koding blok (1 -> 2 -> 3 -> 4) berhasil tersusun logis.`;
+        } else {
+          fb.className = `status-box ok`;
+          fb.textContent = `Langkah ${stepNum} benar! Lanjutkan memilih langkah ke-${bab1State.expectedStep}.`;
+        }
+      } else {
+        fb.className = `status-box err`;
+        fb.textContent = `Urutan belum tepat. Saat ini algoritma membutuhkan langkah ke-${bab1State.expectedStep} terlebih dahulu.`;
+      }
+    }
+
+    function resetBab1Lab() {
+      bab1State.expectedStep = 1;
+      bab1State.completed = false;
+      const bank = document.getElementById(`block-bank`);
+      if (bank) {
+        const btns = bank.querySelectorAll(`button`);
+        btns.forEach(function(b) {
+          b.classList.remove(`placed`);
+          b.disabled = false;
+        });
+      }
+      const fb = document.getElementById(`block-sequence-feedback`);
+      if (fb) {
+        fb.className = `status-box warn`;
+        fb.textContent = `Urutan terpasang: belum ada blok dipilih. Klik mulai dari langkah 1.`;
+      }
+      const nodes = [`flow-start`, `flow-input`, `flow-decide`, `flow-process`, `flow-output`, `flow-end`];
+      nodes.forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove(`active-step`);
+      });
+    }
+
+    function runFlowchartSim() {
+      const inputEl = document.getElementById(`bab1-biaya`);
+      const resEl = document.getElementById(`bab1-sim-result`);
+      if (!inputEl || !resEl) return;
+
+      const biaya = Number(inputEl.value) || 0;
+      if (biaya <= 0) {
+        resEl.className = `status-box err`;
+        resEl.textContent = `Kesalahan input: Masukkan biaya servis lebih dari Rp0 agar proses valid.`;
+        return;
+      }
+
+      const nodes = [`flow-start`, `flow-input`, `flow-decide`, `flow-process`, `flow-output`, `flow-end`];
+      nodes.forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove(`active-step`);
+      });
+
+      const getsDiscount = biaya >= 100000;
+      const diskon = getsDiscount ? biaya * 0.1 : 0;
+      const total = biaya - diskon;
+
+      const procEl = document.getElementById(`flow-process`);
+      if (procEl) {
+        procEl.textContent = getsDiscount
+          ? `PROSES (Cabang YA): Diskon 10% = Rp${diskon.toLocaleString(`id-ID`)}`
+          : `PROSES (Cabang TIDAK): Diskon 0%`;
+      }
+
+      nodes.forEach(function(id, idx) {
+        setTimeout(function() {
+          const el = document.getElementById(id);
+          if (el) el.classList.add(`active-step`);
+        }, idx * 140);
+      });
+
+      resEl.className = `status-box ok`;
+      resEl.textContent = getsDiscount
+        ? `Cabang YA aktif (biaya >= Rp100.000). Diskon 10% = Rp${diskon.toLocaleString(`id-ID`)}. Total bayar: Rp${total.toLocaleString(`id-ID`)}.`
+        : `Cabang TIDAK aktif (biaya < Rp100.000). Tanpa diskon. Total bayar: Rp${total.toLocaleString(`id-ID`)}.`;
+    }
+
+    // =========================================================
+    // LAB BAB 2: ETIKET OBAT & ETIKA DIGITAL
+    // =========================================================
+    function updateMedicineLabel() {
+      const patient = (document.getElementById(`med-patient`) || {}).value || ``;
+      const name = (document.getElementById(`med-name`) || {}).value || ``;
+      const freq = (document.getElementById(`med-freq`) || {}).value || ``;
+      const timing = (document.getElementById(`med-timing`) || {}).value || ``;
+      const exp = (document.getElementById(`med-exp`) || {}).value || ``;
+
+      const setTxt = function(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val || `[BELUM DIISI]`;
+      };
+      setTxt(`prev-patient`, patient.trim());
+      setTxt(`prev-name`, name.trim());
+      setTxt(`prev-freq`, freq.trim());
+      setTxt(`prev-timing`, timing.trim());
+      setTxt(`prev-exp`, exp.trim());
+
+      const box = document.getElementById(`med-validation-box`);
+      if (!box) return;
+
+      const missing = [];
+      if (!patient.trim()) missing.push(`Nama Pasien`);
+      if (!name.trim()) missing.push(`Nama Obat & Dosis`);
+      if (!freq.trim()) missing.push(`Aturan Pakai`);
+      if (!exp.trim()) missing.push(`Tanggal Kedaluwarsa`);
+
+      if (missing.length > 0) {
+        box.className = `status-box err`;
+        box.textContent = `Label belum aman! Lengkapi kolom wajib: ${missing.join(`, `)} agar pasien tidak salah konsumsi.`;
+      } else {
+        box.className = `status-box ok`;
+        box.textContent = `Status Label: Lengkap, terbaca jelas, dan aman untuk diseminasi kepada pasien.`;
+      }
+    }
+
+    function loadMedicinePreset() {
+      const p = document.getElementById(`med-patient`);
+      const n = document.getElementById(`med-name`);
+      const f = document.getElementById(`med-freq`);
+      const t = document.getElementById(`med-timing`);
+      const e = document.getElementById(`med-exp`);
+      if (p) p.value = `Ananda Putri`;
+      if (n) n.value = `Cefadroxil 500 mg`;
+      if (f) f.value = `2 x 1 kapsul sehari (tiap 12 jam)`;
+      if (t) t.value = `Sesudah makan — WAJIB DIHABISKAN`;
+      if (e) e.value = `2027-11-20`;
+      updateMedicineLabel();
+    }
+
+    function checkEthicsCase(choice) {
+      const fb = document.getElementById(`ethics-feedback`);
+      if (!fb) return;
+      if (choice === `cc`) {
+        fb.className = `status-box ok`;
+        fb.textContent = `Tepat! Menggunakan aset berlisensi terbuka dan mencantumkan atribusi menghargai hak cipta kreator sekaligus menjaga kredibilitas konten.`;
+      } else {
+        fb.className = `status-box err`;
+        fb.textContent = `Kurang tepat. Mengambil karya tanpa izin atau tanpa atribusi melanggar etika konten digital dan hak kekayaan intelektual.`;
+      }
+    }
+
+    // =========================================================
+    // LAB BAB 3: ALGORITMA PENCARIAN & DESKTOP GUI
+    // =========================================================
+    const sortedSampleData = [12, 18, 25, 31, 37, 44, 52, 60, 68, 75, 81, 88];
+
+    function renderArrayStage(highlights) {
+      const stage = document.getElementById(`algo-array-stage`);
+      if (!stage) return;
+      stage.innerHTML = ``;
+      sortedSampleData.forEach(function(val, idx) {
+        const cell = document.createElement(`div`);
+        cell.className = `array-cell`;
+        if (highlights && highlights[idx]) {
+          cell.classList.add(highlights[idx]);
+        }
+        cell.textContent = val;
+        stage.appendChild(cell);
+      });
+    }
+
+    function runSearchComparison() {
+      const typeEl = document.getElementById(`algo-type`);
+      const targetEl = document.getElementById(`algo-target`);
+      const resEl = document.getElementById(`algo-result`);
+      if (!typeEl || !targetEl || !resEl) return;
+
+      const algo = typeEl.value;
+      const target = Number(targetEl.value);
+      const highlights = {};
+      let steps = 0;
+
+      if (algo === `linear`) {
+        for (let i = 0; i < sortedSampleData.length; i++) {
+          steps++;
+          if (sortedSampleData[i] === target) {
+            highlights[i] = `found`;
+            break;
+          } else {
+            highlights[i] = `checking`;
+          }
+        }
+        renderArrayStage(highlights);
+        resEl.className = `status-box warn`;
+        resEl.textContent = `Linear Search menemukan angka ${target} dalam ${steps} langkah pemeriksaan berurutan (dari indeks 0).`;
+      } else {
+        let low = 0;
+        let high = sortedSampleData.length - 1;
+        while (low <= high) {
+          steps++;
+          const mid = Math.floor((low + high) / 2);
+          if (sortedSampleData[mid] === target) {
+            highlights[mid] = `found`;
+            break;
+          } else if (sortedSampleData[mid] < target) {
+            for (let k = low; k <= mid; k++) highlights[k] = `eliminated`;
+            highlights[mid] = `checking`;
+            low = mid + 1;
+          } else {
+            for (let k = mid; k <= high; k++) highlights[k] = `eliminated`;
+            highlights[mid] = `checking`;
+            high = mid - 1;
+          }
+        }
+        renderArrayStage(highlights);
+        resEl.className = `status-box ok`;
+        resEl.textContent = `Binary Search menemukan angka ${target} hanya dalam ${steps} langkah dengan membelah dua data terurut!`;
+      }
+    }
+
+    function runDesktopAppSim() {
+      const nameEl = document.getElementById(`gui-student`);
+      const scoreEl = document.getElementById(`gui-score`);
+      const outEl = document.getElementById(`desktop-output`);
+      if (!nameEl || !scoreEl || !outEl) return;
+
+      const name = nameEl.value.trim() || `Siswa SMK`;
+      const score = Number(scoreEl.value);
+      if (isNaN(score) || score < 0 || score > 100) {
+        outEl.className = `status-box err`;
+        outEl.textContent = `Validasi Error: Nilai praktik harus berada pada rentang 0 hingga 100.`;
+        return;
+      }
+
+      let predikat = `Perlu Pendalaman`;
+      if (score >= 90) predikat = `Sangat Kompeten`;
+      else if (score >= 75) predikat = `Kompeten (Lulus Fase E)`;
+
+      outEl.className = score >= 75 ? `status-box ok` : `status-box warn`;
+      outEl.textContent = `Output GUI: ${name} (Nilai: ${score}) — Predikat: ${predikat}.`;
+    }
+
+    // =========================================================
+    // LAB BAB 4: SQL CRUD & EXCEL SIMULATOR
+    // =========================================================
+    function renderDbTable(rowsToShow) {
+      const tbody = document.getElementById(`db-table-body`);
+      if (!tbody) return;
+      const list = rowsToShow || appState.dbRows;
+      tbody.innerHTML = ``;
+
+      if (list.length === 0) {
+        const tr = document.createElement(`tr`);
+        const td = document.createElement(`td`);
+        td.colSpan = 4;
+        td.textContent = `Tidak ada baris data yang cocok. Tambahkan item baru atau tekan Reset Tabel Awal.`;
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+
+      list.forEach(function(row) {
+        const safeName = String(row.name).replace(/&/g, `&amp;`).replace(/</g, `&lt;`).replace(/>/g, `&gt;`);
+        const tr = document.createElement(`tr`);
+        tr.innerHTML = `
+          <td><code>${row.id}</code></td>
+          <td>${safeName}</td>
+          <td class="num"><strong>${row.qty}</strong></td>
+          <td>
+            <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+              <button type="button" style="min-height: 44px; padding: var(--space-xs) var(--space-sm);" onclick="updateDbQty(${row.id}, 1)">+1</button>
+              <button type="button" style="min-height: 44px; padding: var(--space-xs) var(--space-sm);" onclick="deleteDbRow(${row.id})">Hapus</button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function showAllDb() {
+      const sqlBox = document.getElementById(`sql-preview-box`);
+      const status = document.getElementById(`db-status`);
+      if (sqlBox) sqlBox.innerHTML = `<pre><code>SELECT * FROM inventaris_lab ORDER BY id ASC;</code></pre>`;
+      renderDbTable(appState.dbRows);
+      if (status) {
+        status.className = `status-box ok`;
+        status.textContent = `Menampilkan seluruh ${appState.dbRows.length} baris dari tabel inventaris_lab.`;
+      }
+    }
+
+    function filterDbLowStock() {
+      const filtered = appState.dbRows.filter(function(r) { return r.qty < 5; });
+      const sqlBox = document.getElementById(`sql-preview-box`);
+      const status = document.getElementById(`db-status`);
+      if (sqlBox) sqlBox.innerHTML = `<pre><code>SELECT * FROM inventaris_lab WHERE qty &lt; 5;</code></pre>`;
+      renderDbTable(filtered);
+      if (status) {
+        status.className = `status-box warn`;
+        status.textContent = `Query WHERE qty < 5 menemukan ${filtered.length} perangkat yang perlu segera dipesan ulang.`;
+      }
+    }
+
+    function insertDbRow() {
+      const nameEl = document.getElementById(`db-item-name`);
+      const qtyEl = document.getElementById(`db-item-qty`);
+      const status = document.getElementById(`db-status`);
+      const sqlBox = document.getElementById(`sql-preview-box`);
+      if (!nameEl || !qtyEl) return;
+
+      const name = nameEl.value.trim();
+      const qty = Number(qtyEl.value);
+      if (!name || isNaN(qty) || qty < 0) {
+        if (status) {
+          status.className = `status-box err`;
+          status.textContent = `Gagal INSERT: Nama perangkat tidak boleh kosong dan jumlah stok minimal 0.`;
+        }
+        return;
+      }
+
+      const maxId = appState.dbRows.reduce(function(acc, r) { return Math.max(acc, r.id); }, 100);
+      const newId = maxId + 1;
+      appState.dbRows.push({ id: newId, name: name, qty: qty });
+
+      const safeSqlName = name.replace(/&/g, `&amp;`).replace(/</g, `&lt;`).replace(/>/g, `&gt;`);
+      if (sqlBox) sqlBox.innerHTML = `<pre><code>INSERT INTO inventaris_lab (id, nama, qty) VALUES (${newId}, '${safeSqlName}', ${qty});</code></pre>`;
+      renderDbTable(appState.dbRows);
+      evalExcelSim();
+      persistState();
+      if (status) {
+        status.className = `status-box ok`;
+        status.textContent = `CREATE berhasil: Baris ID ${newId} (${name}) ditambahkan ke basis data.`;
+      }
+    }
+
+    function updateDbQty(id, delta) {
+      const row = appState.dbRows.find(function(r) { return r.id === id; });
+      if (!row) return;
+      row.qty = Math.max(0, row.qty + delta);
+      const sqlBox = document.getElementById(`sql-preview-box`);
+      const status = document.getElementById(`db-status`);
+      if (sqlBox) sqlBox.innerHTML = `<pre><code>UPDATE inventaris_lab SET qty = ${row.qty} WHERE id = ${id};</code></pre>`;
+      renderDbTable(appState.dbRows);
+      evalExcelSim();
+      persistState();
+      if (status) {
+        status.className = `status-box ok`;
+        status.textContent = `UPDATE berhasil: Stok ${row.name} (ID ${id}) sekarang ${row.qty}.`;
+      }
+    }
+
+    function deleteDbRow(id) {
+      appState.dbRows = appState.dbRows.filter(function(r) { return r.id !== id; });
+      const sqlBox = document.getElementById(`sql-preview-box`);
+      const status = document.getElementById(`db-status`);
+      if (sqlBox) sqlBox.innerHTML = `<pre><code>DELETE FROM inventaris_lab WHERE id = ${id};</code></pre>`;
+      renderDbTable(appState.dbRows);
+      evalExcelSim();
+      persistState();
+      if (status) {
+        status.className = `status-box warn`;
+        status.textContent = `DELETE berhasil: Baris ID ${id} dihapus dari tabel.`;
+      }
+    }
+
+    function resetDbTable() {
+      appState.dbRows = [
+        { id: 101, name: `Router Mikrotik RB941`, qty: 3 },
+        { id: 102, name: `Tang Crimping RJ45`, qty: 12 },
+        { id: 103, name: `Switch Gigabit 8-Port`, qty: 2 },
+        { id: 104, name: `Kabel UTP Cat6 (Box)`, qty: 6 }
+      ];
+      showAllDb();
+      evalExcelSim();
+      persistState();
+    }
+
+    function evalExcelSim() {
+      const sel = document.getElementById(`xl-formula`);
+      const out = document.getElementById(`excel-result`);
+      if (!sel || !out) return;
+
+      const qtys = appState.dbRows.map(function(r) { return r.qty; });
+      if (qtys.length === 0) {
+        out.className = `status-box warn`;
+        out.textContent = `Tabel kosong — tambahkan data untuk menghitung rumus Excel.`;
+        return;
+      }
+
+      const sum = qtys.reduce(function(a, b) { return a + b; }, 0);
+      const avg = (sum / qtys.length).toFixed(2);
+      const minVal = Math.min.apply(null, qtys);
+
+      if (sel.value === `sum`) {
+        out.className = `status-box ok`;
+        out.textContent = `Hasil =SUM(): Total seluruh stok adalah ${sum} unit dari ${qtys.length} jenis perangkat.`;
+      } else if (sel.value === `avg`) {
+        out.className = `status-box ok`;
+        out.textContent = `Hasil =AVERAGE(): Rata-rata stok per jenis perangkat adalah ${avg} unit.`;
+      } else {
+        const statusStr = minVal < 5 ? `Perlu Pengadaan` : `Stok Aman`;
+        out.className = minVal < 5 ? `status-box warn` : `status-box ok`;
+        out.textContent = `Hasil =IF(): Nilai stok minimum saat ini ${minVal} -> Status: "${statusStr}".`;
+      }
+    }
+
+    // =========================================================
+    // LAB BAB 5: BIAS DATA & ETIKA KA
+    // =========================================================
+    function updateAiBiasChart(val) {
+      const diversity = Number(val) || 80;
+      const lbl = document.getElementById(`bias-val-label`);
+      if (lbl) lbl.textContent = diversity;
+
+      const accGen = Math.min(96, Math.round(58 + diversity * 0.36));
+      const accMin = Math.min(94, Math.round(25 + diversity * 0.68));
+      const risk = Math.max(6, Math.round(100 - diversity * 0.9));
+
+      const setMetric = function(txtId, barId, pct) {
+        const t = document.getElementById(txtId);
+        const b = document.getElementById(barId);
+        if (t) t.textContent = `${pct}%`;
+        if (b) b.style.width = `${pct}%`;
+      };
+
+      setMetric(`acc-general`, `bar-acc-general`, accGen);
+      setMetric(`acc-minor`, `bar-acc-minor`, accMin);
+      setMetric(`risk-bias`, `bar-risk-bias`, risk);
+    }
+
+    function checkAiEthics(choice) {
+      const fb = document.getElementById(`ai-ethics-feedback`);
+      if (!fb) return;
+      if (choice === `human`) {
+        fb.className = `status-box ok`;
+        fb.textContent = `Benar! Sesuai CP Etika KA Fase E, keputusan seleksi manusia tidak boleh diserahkan sepenuhnya pada KA. Manusia bertanggung jawab secara etis dan hukum untuk mengaudit bias data.`;
+      } else {
+        fb.className = `status-box err`;
+        fb.textContent = `Keliru. KA bukan entitas netral karena ia meniru pola bias dalam data latihnya. Menyerahkan keputusan sepenuhnya pada KA berisiko menimbulkan diskriminasi hukum.`;
+      }
+    }
+
+    // =========================================================
+    // LAB BAB 6: PROMPT ENGINEERING & DESIGN THINKING
+    // =========================================================
+    function evaluatePrompt() {
+      const role = ((document.getElementById(`p-role`) || {}).value || ``).trim();
+      const task = ((document.getElementById(`p-task`) || {}).value || ``).trim();
+      const context = ((document.getElementById(`p-context`) || {}).value || ``).trim();
+      const format = ((document.getElementById(`p-format`) || {}).value || ``).trim();
+
+      let score = 0;
+      if (role.length >= 4) score += 25;
+      if (task.length >= 6) score += 25;
+      if (context.length >= 6) score += 25;
+      if (format.length >= 4) score += 25;
+
+      const preview = document.getElementById(`prompt-preview-code`);
+      if (preview) {
+        preview.innerHTML = `<code>Peran: Bertindaklah sebagai ${role || `[Belum diisi]`}.\nTugas: ${task || `[Belum diisi]`}.\nKonteks: ${context || `[Belum diisi]`}.\nFormat: ${format || `[Belum diisi]`}.</code>`;
+      }
+
+      const box = document.getElementById(`prompt-score-box`);
+      if (box) {
+        if (score === 100) {
+          box.className = `status-box ok`;
+          box.textContent = `Skor Kualitas Prompt: 100% — Struktur R-T-C-F lengkap, spesifik, dan siap diuji (tetap verifikasi fakta output KA).`;
+        } else if (score >= 50) {
+          box.className = `status-box warn`;
+          box.textContent = `Skor Kualitas Prompt: ${score}% — Lengkapi seluruh komponen Role, Task, Context, dan Format agar jawaban KA lebih akurat.`;
+        } else {
+          box.className = `status-box err`;
+          box.textContent = `Skor Kualitas Prompt: ${score}% — Prompt terlalu singkat dan berisiko menghasilkan jawaban umum atau halusinasi.`;
+        }
+      }
+    }
+
+    function loadPromptPreset() {
+      const r = document.getElementById(`p-role`);
+      const t = document.getElementById(`p-task`);
+      const c = document.getElementById(`p-context`);
+      const f = document.getElementById(`p-format`);
+      if (r) r.value = `Apoteker Pendamping Klinis`;
+      if (t) t.value = `Buatkan checklist verifikasi etiket obat harian`;
+      if (c) c.value = `Untuk siswa SMK Farmasi kelas 10 agar bebas kesalahan dosis`;
+      if (f) f.value = `Tabel langkah kerja bernomor & catatan keselamatan K3`;
+      evaluatePrompt();
+    }
+
+    function selectDtStage(idx) {
+      const el = document.getElementById(`dt-stage-detail`);
+      if (el && dtStages[idx]) {
+        el.innerHTML = dtStages[idx];
+      }
+    }
+
+    // =========================================================
+    // REFLEKSI & KUIS EVALUASI AKHIR (12 SOAL)
+    // =========================================================
+    function saveReflectionInput() {
+      const jEl = document.getElementById(`ref-jurusan`);
+      const pEl = document.getElementById(`ref-plan`);
+      appState.reflection.jurusan = jEl ? jEl.value : ``;
+      appState.reflection.plan = pEl ? pEl.value : ``;
+      persistState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      quizQuestions.forEach(function(q, qIdx) {
+        const card = document.createElement(`article`);
+        card.className = `block`;
+        card.style.marginBottom = `var(--space-md)`;
+        card.style.background = `var(--background)`;
+
+        const chosen = appState.quizAnswers[q.id];
+        let html = `<div class="figure-label">${q.bab} · Soal ${qIdx + 1} dari ${quizQuestions.length}</div>`;
+        html += `<p style="font-weight: 600; margin-bottom: var(--space-md);">${q.question}</p>`;
+        html += `<div>`;
+        q.options.forEach(function(opt, optIdx) {
+          let cls = `quiz-option`;
+          if (chosen !== undefined) {
+            if (optIdx === q.correct) cls += ` selected-correct`;
+            else if (optIdx === chosen && chosen !== q.correct) cls += ` selected-wrong`;
+          }
+          html += `<button type="button" class="${cls}" onclick="answerQuiz('${q.id}', ${optIdx})">${String.fromCharCode(65 + optIdx)}. ${opt}</button>`;
+        });
+        html += `</div>`;
+
+        if (chosen !== undefined) {
+          const isOk = chosen === q.correct;
+          html += `<div class="status-box ${isOk ? `ok` : `err`}">${isOk ? `Benar!` : `Belum tepat.`} ${q.explanation}</div>`;
+        }
+        card.innerHTML = html;
+        container.appendChild(card);
+      });
+
+      updateQuizSummary();
+    }
+
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      updateProgressUI();
+      persistState();
+    }
+
+    function updateQuizSummary() {
+      const panel = document.getElementById(`quiz-summary-panel`);
+      if (!panel) return;
+      const answered = Object.keys(appState.quizAnswers).length;
+      let correct = 0;
+      quizQuestions.forEach(function(q) {
+        if (appState.quizAnswers[q.id] === q.correct) correct++;
+      });
+
+      if (answered === 0) {
+        panel.className = `status-box warn`;
+        panel.textContent = `Jawab seluruh 12 soal di atas untuk melihat rekap skor per bab dan status ketuntasan belajar.`;
+        return;
+      }
+
+      const score100 = Math.round((correct / quizQuestions.length) * 100);
+      if (answered < quizQuestions.length) {
+        panel.className = `status-box warn`;
+        panel.textContent = `Progres Kuis: ${answered} dari ${quizQuestions.length} soal terjawab · Skor sementara: ${score100}/100 (${correct} benar).`;
+      } else {
+        panel.className = score100 >= 75 ? `status-box ok` : `status-box warn`;
+        panel.textContent = score100 >= 75
+          ? `Selamat! Kuis Evaluasi Selesai — Skor Akhir: ${score100}/100 (${correct} dari ${quizQuestions.length} benar). Capaian Kompeten Fase E!`
+          : `Kuis Evaluasi Selesai — Skor Akhir: ${score100}/100 (${correct} dari ${quizQuestions.length} benar). Silakan pelajari kembali bab terkait dan coba ulangi.`;
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik lagi untuk ulangi`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Ulangi Kuis`;
+      appState.quizAnswers = {};
+      renderQuiz();
+      updateProgressUI();
+      persistState();
+    }
+
+    // =========================================================
+    // INITIALIZATION & SCROLL OBSERVER
+    // =========================================================
+    function initScrollReveal() {
+      const items = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach(function(el) { el.classList.add(`visible`); });
+        return;
+      }
+      const obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      items.forEach(function(el) { obs.observe(el); });
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.completedChapters)) appState.completedChapters = saved.completedChapters;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+            if (Array.isArray(saved.dbRows) && saved.dbRows.length > 0) appState.dbRows = saved.dbRows;
+            if (saved.reflection && typeof saved.reflection === `object`) appState.reflection = saved.reflection;
+          }
+        }
+      } catch (e) {
+        // Fallback silently to default state
+      }
+
+      const jEl = document.getElementById(`ref-jurusan`);
+      const pEl = document.getElementById(`ref-plan`);
+      if (jEl) jEl.value = appState.reflection.jurusan || ``;
+      if (pEl) pEl.value = appState.reflection.plan || ``;
+
+      renderArrayStage({});
+      renderDbTable(appState.dbRows);
+      evalExcelSim();
+      updateMedicineLabel();
+      updateAiBiasChart(80);
+      evaluatePrompt();
+      renderQuiz();
+      updateProgressUI();
+      initScrollReveal();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,2915 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="carbon">
+  <title>Bab 7: Algoritma dan Pemrograman dalam Bahasa C++ — Informatika Fase E SMK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --primary-hover: #0353e9;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Semantic & code surfaces */
+      --positive: #198038;
+      --positive-container: #defbe6;
+      --warning: #8e6a00;
+      --warning-container: #fcf4d6;
+      --error-container: #fff1f1;
+      --focus: #0f62fe;
+
+      --code-bg: #161616;
+      --code-surface-alt: #262626;
+      --code-border: #393939;
+      --code-ink: #f4f4f4;
+      --code-muted: #a8a8a8;
+      --code-keyword: #78a9ff;
+      --code-string: #42be65;
+      --code-number: #be95ff;
+      --code-comment: #8d8d8d;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape (Carbon square geometry) */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.375rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      letter-spacing: 0;
+      line-height: 1.18;
+      margin: 0;
+    }
+    .headline strong {
+      font-weight: 600;
+    }
+
+    .key-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .measure {
+      max-width: 65ch;
+    }
+
+    /* Layout shell */
+    .page-grid {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Masthead */
+    .masthead {
+      grid-column: 1 / -1;
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-xl);
+      padding-top: var(--space-md);
+    }
+
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 0 var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .tag-neutral {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .tag-positive {
+      background: var(--positive-container);
+      color: var(--on-surface);
+    }
+
+    .tag-error {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    .masthead-title {
+      font-size: var(--display-size);
+      max-width: 24ch;
+      margin-bottom: var(--space-md);
+    }
+
+    .masthead-lede {
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      margin: 0 0 var(--space-xl);
+    }
+
+    /* Key figure tiles */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .layer {
+      background: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-md);
+    }
+    .layer .layer {
+      background: var(--surface-container-high);
+    }
+
+    .kpi-tile {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .kpi-tile.key-tile {
+      border-bottom: var(--indicator);
+    }
+
+    .kpi-caption {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Sidebar TOC (Desktop) */
+    .side-rail {
+      align-self: start;
+      position: sticky;
+      top: var(--space-lg);
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+    }
+
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      margin-top: var(--space-sm);
+    }
+
+    .side-nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-md);
+      text-decoration: none;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      line-height: 1.35;
+      border-left: 2px solid transparent;
+      border-bottom: var(--rule);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .side-nav-link:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .side-nav-link.is-active {
+      border-left: var(--indicator);
+      color: var(--on-surface);
+      font-weight: 600;
+      background: var(--surface-container);
+    }
+
+    .nav-status-dot {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+
+    .nav-status-dot.done {
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    .rail-progress-box {
+      margin-top: var(--space-lg);
+      padding: var(--space-md);
+      background: var(--surface-container);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container-high);
+      margin-top: var(--space-sm);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Mobile chapter jump bar (hidden on wide viewports, visible <= 900px) */
+    .mobile-toc {
+      display: none;
+      grid-column: 1 / -1;
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-md);
+    }
+
+    .mobile-toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .mobile-toc-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      border-bottom: 2px solid transparent;
+    }
+
+    .mobile-toc-link:hover {
+      background: var(--surface-container-high);
+      border-bottom: var(--indicator);
+    }
+
+    /* Main narrative column */
+    .narrative-main {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3xl);
+    }
+
+    .chapter-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+    }
+
+    .section-head {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+    }
+
+    .section-subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin: var(--space-sm) 0 0;
+      color: var(--on-surface);
+    }
+
+    .prose p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose ul, .prose ol {
+      margin: 0 0 var(--space-md);
+      padding-left: 1.25rem;
+      max-width: 65ch;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    code.inline-code {
+      font-family: var(--font-label);
+      font-size: 0.875em;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: 0.1em 0.35em;
+      border: 1px solid var(--outline-variant);
+    }
+
+    /* Concept grid cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .concept-card {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .concept-card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .concept-card p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Notification / Callout strip */
+    .callout {
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-width: 65ch;
+    }
+
+    .callout.callout-positive {
+      border-left-color: var(--positive);
+    }
+
+    .callout.callout-error {
+      border-left-color: var(--error);
+    }
+
+    .callout-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      margin: 0;
+    }
+
+    .callout p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Buttons (Carbon sharp corners, >=44px height) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 400;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+      border-radius: 0;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      padding-right: var(--space-md);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Tab strip (for switching presets/modes inside a lab) */
+    .lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: var(--rule);
+      gap: var(--space-xs);
+    }
+
+    .lab-tab {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .lab-tab:hover {
+      color: var(--on-surface);
+      background: var(--surface-container-high);
+    }
+
+    .lab-tab.is-active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+
+    /* Form controls */
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 160px;
+      flex: 1 1 180px;
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .field-input, .field-select {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: 0;
+      border-bottom: var(--field-rule);
+      border-radius: var(--rounded);
+      height: 44px;
+      padding: 0 var(--space-md);
+      width: 100%;
+    }
+
+    .field-select {
+      padding-right: var(--space-xl);
+    }
+
+    .field-input:focus-visible, .field-select:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 0;
+    }
+
+    .field-input.is-error {
+      border-bottom: 2px solid var(--error);
+    }
+
+    /* Interactive Lab Shell */
+    .lab-panel {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    .lab-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      margin: 0;
+    }
+
+    .lab-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+
+    @container (max-width: 680px) {
+      .lab-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Code viewer & console */
+    .code-box {
+      background: var(--code-bg);
+      color: var(--code-ink);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      padding: var(--space-md);
+      overflow-x: auto;
+      border: 1px solid var(--code-border);
+    }
+
+    .code-line {
+      display: grid;
+      grid-template-columns: 2.25rem minmax(0, 1fr);
+      gap: var(--space-sm);
+      padding: 2px var(--space-xs);
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: default;
+    }
+
+    button.code-line {
+      cursor: pointer;
+      min-height: 28px;
+      align-items: center;
+    }
+
+    button.code-line:hover {
+      background: var(--code-surface-alt);
+    }
+
+    .code-line.is-highlighted {
+      background: var(--code-surface-alt);
+      box-shadow: inset 3px 0 0 var(--code-keyword);
+    }
+
+    .line-num {
+      color: var(--code-muted);
+      user-select: none;
+      text-align: right;
+    }
+
+    .line-text {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .tok-kw { color: var(--code-keyword); }
+    .tok-str { color: var(--code-string); }
+    .tok-num { color: var(--code-number); }
+    .tok-cmt { color: var(--code-comment); }
+
+    .console-box {
+      background: var(--code-bg);
+      color: var(--code-ink);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      padding: var(--space-md);
+      min-height: 120px;
+      border-top: 2px solid var(--primary);
+      white-space: pre-wrap;
+    }
+
+    .console-prompt {
+      color: var(--code-string);
+    }
+
+    .console-error {
+      color: var(--error);
+      background: var(--error-container);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      border-left: 3px solid var(--error);
+    }
+
+    .console-success {
+      color: var(--on-surface);
+      background: var(--positive-container);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      border-left: 3px solid var(--positive);
+    }
+
+    /* Flowchart SVG container */
+    .flowchart-stage {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 310px;
+    }
+
+    .flowchart-svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+    }
+
+    .flow-node rect, .flow-node polygon {
+      fill: var(--surface-container);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+    }
+
+    .flow-node text {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface);
+    }
+
+    .flow-node.is-active rect, .flow-node.is-active polygon {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 2.5;
+    }
+
+    .flow-node.is-active text {
+      font-weight: 600;
+    }
+
+    .flow-edge {
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      fill: none;
+    }
+
+    .flow-edge-label {
+      font-family: var(--font-label);
+      font-size: 10px;
+      fill: var(--on-surface-variant);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-top: var(--rule);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      text-align: left;
+    }
+
+    .data-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+      background: var(--surface-container-high);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      white-space: nowrap;
+    }
+
+    .data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      vertical-align: top;
+    }
+
+    .data-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+
+    .data-table .mono-cell {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+    }
+
+    /* Variable & memory boxes */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .memory-cell {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .memory-cell.is-updated {
+      border-color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+      background: var(--primary-container);
+    }
+
+    .memory-val {
+      font-family: var(--font-label);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      word-break: break-word;
+    }
+
+    /* Rule checklist in 7.3 */
+    .rule-check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rule-check-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--rule);
+      font-size: 0.875rem;
+    }
+
+    /* Array cell strip */
+    .array-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(125px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .array-slot {
+      background: var(--background);
+      border: 1px solid var(--outline);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      cursor: pointer;
+      text-align: left;
+      min-height: 74px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .array-slot:hover {
+      background: var(--surface-container-high);
+    }
+
+    .array-slot.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: inset 0 -2px 0 var(--primary);
+    }
+
+    .array-idx {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .array-val {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      word-break: break-word;
+    }
+
+    .array-sub {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Quiz & Checklist */
+    .mastery-list {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-container);
+      padding: var(--space-md);
+    }
+
+    .mastery-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 44px;
+      padding: var(--space-sm) 0;
+      border-bottom: var(--rule);
+      cursor: pointer;
+    }
+
+    .mastery-item:last-child {
+      border-bottom: 0;
+    }
+
+    .mastery-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .quiz-card {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      border-left: 3px solid var(--outline-variant);
+    }
+
+    .quiz-card.is-correct {
+      border-left-color: var(--positive);
+    }
+
+    .quiz-card.is-wrong {
+      border-left-color: var(--error);
+    }
+
+    .quiz-q {
+      font-weight: 600;
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt:hover {
+      background: var(--surface-container-high);
+    }
+
+    .quiz-opt.is-picked-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      font-weight: 600;
+    }
+
+    .quiz-opt.is-picked-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+
+    .quiz-feedback {
+      font-size: 0.875rem;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border-left: 2px solid var(--outline);
+    }
+
+    .quiz-feedback.is-positive {
+      border-left-color: var(--positive);
+      background: var(--positive-container);
+    }
+
+    .quiz-feedback.is-error {
+      border-left-color: var(--error);
+      background: var(--error-container);
+    }
+
+    /* Footer */
+    .doc-footer {
+      border-top: var(--rule);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    @media (max-width: 900px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+      }
+      .side-rail {
+        display: none;
+      }
+      .mobile-toc {
+        display: block;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      aside {
+        display: none;
+      }
+      .lab-panel {
+        padding: var(--space-md);
+      }
+      .quiz-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-meta">
+        <span class="label">BAB 7 · TEKNIK INFORMATIKA FASE E · KELAS X SMK/MAK</span>
+        <span class="tag">Bahasa C++ Prosedural</span>
+        <span class="tag tag-neutral" id="header-progress-tag">Progres: 0/5 Sub-Bab</span>
+      </div>
+      <h1 class="headline masthead-title"><strong>Algoritma</strong> dan <strong>Pemrograman</strong> dalam Bahasa C++</h1>
+      <p class="masthead-lede measure">
+        Dari menyusun logika langkah demi langkah hingga mengolah kumpulan data dalam array satu dimensi. Jelajahi konsep inti Kurikulum Fase E melalui simulasi eksekusi kode, penguji sintaks, dan latihan pemahaman interaktif.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="layer kpi-tile key-tile">
+          <span class="label">CAKUPAN MATERI</span>
+          <p class="key-value">5 Sub-Bab</p>
+          <p class="kpi-caption">Algoritma, struktur C++, aturan, kontrol &amp; array</p>
+        </div>
+        <div class="layer kpi-tile">
+          <span class="label">EKSPLORASI KODE</span>
+          <p class="key-value">5 Lab</p>
+          <p class="kpi-caption">Simulator flowchart, anatomi C++, debugger &amp; memori</p>
+        </div>
+        <div class="layer kpi-tile">
+          <span class="label">LATIHAN MANDIRI</span>
+          <p class="key-value" id="kpi-quiz-score">0 / 8</p>
+          <p class="kpi-caption">Skor pemahaman soal studi kasus C++</p>
+        </div>
+        <div class="layer kpi-tile">
+          <span class="label">PENGUASAAN MATERI</span>
+          <p class="key-value" id="kpi-mastery-pct">0%</p>
+          <p class="kpi-caption">Tersimpan otomatis saat belajar</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- MOBILE JUMP NAVIGATION -->
+    <nav class="mobile-toc" aria-label="Navigasi Sub-Bab">
+      <p class="label">DAFTAR SUB-BAB</p>
+      <div class="mobile-toc-list">
+        <a class="mobile-toc-link" href="#sub-1">7.1 Algoritma</a>
+        <a class="mobile-toc-link" href="#sub-2">7.2 Struktur C++</a>
+        <a class="mobile-toc-link" href="#sub-3">7.3 Aturan Penulisan</a>
+        <a class="mobile-toc-link" href="#sub-4">7.4 Struktur Data</a>
+        <a class="mobile-toc-link" href="#sub-5">7.5 Array</a>
+        <a class="mobile-toc-link" href="#latihan">7.6 Latihan</a>
+      </div>
+    </nav>
+
+    <!-- SIDEBAR RAIL (DESKTOP) -->
+    <aside class="side-rail" aria-label="Daftar Isi Modul">
+      <p class="label">NAVIGASI BAB 7</p>
+      <nav class="side-nav" id="side-nav">
+        <a class="side-nav-link is-active" href="#sub-1" data-section="sub-1">
+          <span>7.1 Algoritma &amp; Pemrograman</span>
+          <span class="nav-status-dot" id="rail-status-1">01</span>
+        </a>
+        <a class="side-nav-link" href="#sub-2" data-section="sub-2">
+          <span>7.2 Struktur Program C++</span>
+          <span class="nav-status-dot" id="rail-status-2">02</span>
+        </a>
+        <a class="side-nav-link" href="#sub-3" data-section="sub-3">
+          <span>7.3 Aturan Penulisan C++</span>
+          <span class="nav-status-dot" id="rail-status-3">03</span>
+        </a>
+        <a class="side-nav-link" href="#sub-4" data-section="sub-4">
+          <span>7.4 Struktur Data Algoritma</span>
+          <span class="nav-status-dot" id="rail-status-4">04</span>
+        </a>
+        <a class="side-nav-link" href="#sub-5" data-section="sub-5">
+          <span>7.5 Struktur Data Array</span>
+          <span class="nav-status-dot" id="rail-status-5">05</span>
+        </a>
+        <a class="side-nav-link" href="#latihan" data-section="latihan">
+          <span>7.6 Latihan Pemahaman</span>
+          <span class="nav-status-dot" id="rail-status-quiz">0/8</span>
+        </a>
+      </nav>
+
+      <div class="rail-progress-box">
+        <p class="label">PROGRES PENGUASAAN</p>
+        <p style="margin: var(--space-xs) 0 0; font-size: 0.875rem;" id="rail-progress-text">0 dari 5 sub-bab ditandai selesai</p>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="rail-progress-bar"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN NARRATIVE COLUMN -->
+    <main class="narrative-main">
+
+      <!-- ============================================================
+           SUB-BAB 7.1: ALGORITMA DAN PEMROGRAMAN
+           ============================================================ -->
+      <section class="chapter-section" id="sub-1">
+        <div class="section-head">
+          <span class="label">SUB-BAB 7.1 · KONSEP DASAR</span>
+          <h2 class="headline section-title"><strong>Algoritma</strong> dan <strong>Pemrograman</strong></h2>
+        </div>
+
+        <div class="prose">
+          <p>
+            Sebelum menyentuh kode C++, seorang programmer wajib merancang <strong>algoritma</strong>—urutan langkah logis, terstruktur, dan terbatas untuk memecahkan persoalan. Analogi sederhananya adalah membuat kopi susu di rumah: menyiapkan gelas dan bahan, menuangkan kopi, susu, dan gula, menuang air panas, mengaduk, memeriksa apakah kurang manis, lalu menghidangkannya.
+          </p>
+          <p>
+            Agar dapat dijalankan oleh mesin, algoritma diterjemahkan menggunakan <strong>bahasa pemrograman</strong>—seperangkat instruksi dan sintaks standar (seperti C++) untuk memerintah komputer memproses masukan menjadi luaran yang efektif dan efisien.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="concept-card">
+            <span class="label">NOTASI 01 · PSEUDOCODE</span>
+            <h3 class="concept-card-title">Tiga Bagian Struktur Pseudocode</h3>
+            <p>
+              <strong>1. Judul</strong> (diawali <code class="inline-code">PROGRAM</code>), <strong>2. Deklarasi</strong> (mendata variabel dan tipe datanya di bawah <code class="inline-code">DEKLARASI</code>), serta <strong>3. Isi</strong> (urutan proses utama di bawah <code class="inline-code">ALGORITMA</code>).
+            </p>
+          </article>
+          <article class="concept-card">
+            <span class="label">NOTASI 02 · FLOWCHART</span>
+            <h3 class="concept-card-title">Diagram Alir Visual</h3>
+            <p>
+              Menggambarkan alur eksekusi dari <code class="inline-code">MULAI</code> hingga <code class="inline-code">SELESAI</code> menggunakan simbol terminal (oval), input/output (jajaran genjang), proses (persegi panjang), dan keputusan (belah ketupat).
+            </p>
+          </article>
+          <article class="concept-card">
+            <span class="label">SYARAT ALGORITMA</span>
+            <h3 class="concept-card-title">Efektif dan Efisien</h3>
+            <p>
+              Setiap langkah harus pasti, dapat dilaksanakan, memiliki titik berhenti, serta menyelesaikan masalah dengan jumlah instruksi dan memori yang hemat.
+            </p>
+          </article>
+        </div>
+
+        <!-- INTERAKTIF 7.1 -->
+        <div class="lab-panel" id="lab-1">
+          <div class="lab-header">
+            <div>
+              <span class="label">EKSPLORASI KODE 7.1</span>
+              <h3 class="lab-title">Simulator Alur Flowchart &amp; Pseudocode</h3>
+            </div>
+            <span class="tag" id="flow-step-badge">Langkah 1 / 6</span>
+          </div>
+
+          <div class="lab-tabs" role="tablist" aria-label="Pilih studi kasus algoritma">
+            <button type="button" class="lab-tab is-active" id="flow-tab-kopi" onclick="selectFlowPreset('kopi')">1. Membuat Kopi Susu</button>
+            <button type="button" class="lab-tab" id="flow-tab-luas" onclick="selectFlowPreset('luas')">2. Hitung Luas Persegi Panjang</button>
+            <button type="button" class="lab-tab" id="flow-tab-loop" onclick="selectFlowPreset('loop')">3. Perulangan FOR Cetak Nilai</button>
+          </div>
+
+          <div class="lab-split">
+            <div class="flowchart-stage">
+              <svg class="flowchart-svg" id="flowchart-svg" viewBox="0 0 320 330" aria-label="Diagram alir interaktif"></svg>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+              <div>
+                <p class="label" style="margin-bottom: var(--space-xs);">PSEUDOCODE &amp; BARIS AKTIF</p>
+                <div class="code-box" id="flow-pseudocode"></div>
+              </div>
+
+              <div class="layer" style="background: var(--background); border: var(--rule);">
+                <p class="label">STATUS EKSEKUSI SAAT INI</p>
+                <p style="margin: var(--space-xs) 0 0; font-size: 0.9375rem;" id="flow-explanation">
+                  Tekan "Langkah Berikutnya" untuk menelusuri alur algoritma dari MULAI hingga SELESAI.
+                </p>
+                <p style="margin: var(--space-sm) 0 0; font-family: var(--font-label); font-size: 0.8125rem; color: var(--primary);" id="flow-state-readout"></p>
+              </div>
+
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary" id="btn-flow-next" onclick="stepFlowNext()">Langkah Berikutnya</button>
+                <button type="button" class="btn btn-secondary" onclick="resetFlow()">Reset Alur</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SUB-BAB 7.2: STRUKTUR PROGRAM BAHASA C++
+           ============================================================ -->
+      <section class="chapter-section" id="sub-2">
+        <div class="section-head">
+          <span class="label">SUB-BAB 7.2 · ANATOMI KODE</span>
+          <h2 class="headline section-title"><strong>Struktur Program</strong> Bahasa C++</h2>
+        </div>
+
+        <div class="prose">
+          <p>
+            Di lingkungan praktik SMK (menggunakan Dev-C++ atau Visual Studio Code), setiap program C++ tersusun atas komponen baku yang saling terhubung: pustaka standar (<code class="inline-code">#include</code>), ruang nama (<code class="inline-code">using namespace std;</code>), serta fungsi utama <code class="inline-code">int main()</code> sebagai pintu masuk eksekusi.
+          </p>
+          <p>
+            Untuk berinteraksi dengan pengguna, C++ memakai <code class="inline-code">cout</code> guna menampilkan teks ke layar dan <code class="inline-code">cin</code> atau <code class="inline-code">getline</code> untuk membaca masukan. Perbedaan pentingnya: <code class="inline-code">cin</code> hanya menangkap <strong>1 kata</strong> sebelum spasi, sedangkan <code class="inline-code">getline(cin, variabel)</code> dapat menangkap kalimat panjang yang mengandung spasi.
+          </p>
+        </div>
+
+        <!-- INTERAKTIF 7.2 -->
+        <div class="lab-panel" id="lab-2">
+          <div class="lab-header">
+            <div>
+              <span class="label">EKSPLORASI KODE 7.2</span>
+              <h3 class="lab-title">Inspektor Anatomi &amp; Simulator Eksekusi Program C++</h3>
+            </div>
+            <span class="tag tag-neutral">Klik baris kode untuk melihat fungsi</span>
+          </div>
+
+          <div class="lab-tabs" role="tablist" aria-label="Pilih contoh program C++">
+            <button type="button" class="lab-tab is-active" id="prog-tab-kamar" onclick="selectCppProgram('kamar')">1. Luas &amp; Keliling Kamar (Sekuensial)</button>
+            <button type="button" class="lab-tab" id="prog-tab-biodata" onclick="selectCppProgram('biodata')">2. Biodata (cin vs getline)</button>
+            <button type="button" class="lab-tab" id="prog-tab-diskon" onclick="selectCppProgram('diskon')">3. Kasir Diskon (Nested IF)</button>
+          </div>
+
+          <div class="lab-split">
+            <div>
+              <p class="label" style="margin-bottom: var(--space-xs);">KODE SUMBER C++ (KLIK BARIS UNTUK PENJELASAN)</p>
+              <div class="code-box" id="cpp-anatomy-code"></div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+              <div class="layer" style="background: var(--background); border-left: 3px solid var(--primary);">
+                <span class="label" id="anatomy-line-label">PENJELASAN BARIS TERPILIH</span>
+                <h4 style="margin: var(--space-xs) 0; font-size: 1rem;" id="anatomy-line-title">Klik baris mana saja pada kode</h4>
+                <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);" id="anatomy-line-desc">
+                  Setiap baris dalam program C++ memiliki tugas spesifik—mulai dari deklarasi pustaka hingga pengembalian nilai akhir.
+                </p>
+              </div>
+
+              <div class="layer" style="background: var(--background); border: var(--rule);">
+                <p class="label" style="margin-bottom: var(--space-sm);">MASUKAN PENGGUNA (INPUT SIMULASI)</p>
+                <div class="control-row" id="cpp-sim-inputs">
+                  <div class="control-row" id="inputs-kamar" style="width: 100%;">
+                    <div class="field-group">
+                      <label class="field-label" for="sim-p">Panjang kamar (p)</label>
+                      <input type="number" class="field-input" id="sim-p" value="7">
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="sim-l">Lebar kamar (l)</label>
+                      <input type="number" class="field-input" id="sim-l" value="4">
+                    </div>
+                  </div>
+                  <div class="control-row" id="inputs-biodata" style="width: 100%; display: none;">
+                    <div class="field-group">
+                      <label class="field-label" for="sim-nama">Nama (getline - boleh spasi)</label>
+                      <input type="text" class="field-input" id="sim-nama" value="Kusmadi SmileCodes">
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="sim-kelas">Kelas (getline)</label>
+                      <input type="text" class="field-input" id="sim-kelas" value="X TKJ SMK">
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="sim-usia">Usia (cin - angka)</label>
+                      <input type="number" class="field-input" id="sim-usia" value="15">
+                    </div>
+                  </div>
+                  <div class="control-row" id="inputs-diskon" style="width: 100%; display: none;">
+                    <div class="field-group">
+                      <label class="field-label" for="sim-total">Total Belanja (Rp)</label>
+                      <input type="number" class="field-input" id="sim-total" value="100000">
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="sim-member">Kartu Member</label>
+                      <select class="field-select" id="sim-member">
+                        <option value="y">y (Punya Kartu Member)</option>
+                        <option value="t">t (Bukan Member)</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <div class="btn-row" style="margin-top: var(--space-md);">
+                  <button type="button" class="btn btn-primary" onclick="runCppSimulator()">Jalankan Program</button>
+                </div>
+              </div>
+
+              <div>
+                <p class="label" style="margin-bottom: var(--space-xs);">LUARAN KONSOL (OUTPUT)</p>
+                <div class="console-box" id="cpp-sim-console">Tekan "Jalankan Program" untuk melihat hasil eksekusi.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SUB-BAB 7.3: ATURAN PENULISAN BAHASA PEMROGRAMAN C++
+           ============================================================ -->
+      <section class="chapter-section" id="sub-3">
+        <div class="section-head">
+          <span class="label">SUB-BAB 7.3 · SINTAKS &amp; DISIPLIN KODE</span>
+          <h2 class="headline section-title"><strong>Aturan Penulisan</strong> Bahasa Pemrograman C++</h2>
+        </div>
+
+        <div class="prose">
+          <p>
+            Berbeda dengan bahasa manusia yang masih bisa dimaklumi jika salah eja, <em>compiler</em> C++ menuntut ketepatan sintaks mutlak. Satu huruf kapital yang keliru atau satu titik koma yang tertinggal akan menghentikan proses kompilasi.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Aturan Penulisan</th>
+                <th>Penjelasan Teknis</th>
+                <th>Benar</th>
+                <th>Salah (Error)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Case Sensitive</strong></td>
+                <td>Huruf besar dan kecil dianggap berbeda oleh C++.</td>
+                <td class="mono-cell">cout &lt;&lt; "Halo";</td>
+                <td class="mono-cell">Cout &lt;&lt; "Halo";</td>
+              </tr>
+              <tr>
+                <td><strong>Akhir Titik Koma (;)</strong></td>
+                <td>Setiap pernyataan wajib ditutup dengan semikolon (<code class="inline-code">;</code>).</td>
+                <td class="mono-cell">int usia = 16;</td>
+                <td class="mono-cell">int usia = 16</td>
+              </tr>
+              <tr>
+                <td><strong>Awalan Nama Variabel</strong></td>
+                <td>Boleh huruf, angka, <code class="inline-code">_</code>; tidak boleh diawali angka.</td>
+                <td class="mono-cell">nilai_1, luasKamar</td>
+                <td class="mono-cell">1nilai, harga-total</td>
+              </tr>
+              <tr>
+                <td><strong>Bukan Kata Kunci</strong></td>
+                <td>Dilarang memakai <em>reserved keyword</em> sebagai nama variabel.</td>
+                <td class="mono-cell">int angka_bulat;</td>
+                <td class="mono-cell">int int;</td>
+              </tr>
+              <tr>
+                <td><strong>Batas Panjang &amp; Kutip</strong></td>
+                <td>Nama variabel aman &le; 31 karakter. String pakai <code class="inline-code">"..."</code>, char pakai <code class="inline-code">'...'</code>.</td>
+                <td class="mono-cell">char jk = 'p';</td>
+                <td class="mono-cell">char jk = "p";</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- INTERAKTIF 7.3 -->
+        <div class="lab-panel" id="lab-3">
+          <div class="lab-header">
+            <div>
+              <span class="label">EKSPLORASI KODE 7.3</span>
+              <h3 class="lab-title">Penguji Nama Variabel &amp; Bengkel Debug Sintaks C++</h3>
+            </div>
+          </div>
+
+          <div class="lab-split">
+            <!-- Alat A: Validator Nama Variabel -->
+            <div class="layer" style="background: var(--background); border: var(--rule); display: flex; flex-direction: column; gap: var(--space-md);">
+              <div>
+                <span class="label">ALAT 1 · VALIDATOR IDENTIFIER</span>
+                <h4 style="margin: var(--space-xs) 0 0; font-size: 1rem;">Uji Aturan Penamaan Variabel</h4>
+              </div>
+
+              <div class="field-group" style="flex: 0 0 auto;">
+                <label class="field-label" for="var-tester-input">KETIK CALON NAMA VARIABEL</label>
+                <input type="text" id="var-tester-input" class="field-input" value="luas_kamar" oninput="validateVarName(this.value)">
+              </div>
+
+              <div class="btn-row">
+                <button type="button" class="btn btn-ghost" onclick="setVarSample('luas_kamar')">luas_kamar</button>
+                <button type="button" class="btn btn-ghost" onclick="setVarSample('1nilai_akhir')">1nilai_akhir</button>
+                <button type="button" class="btn btn-ghost" onclick="setVarSample('int')">int</button>
+                <button type="button" class="btn btn-ghost" onclick="setVarSample('harga-diskon')">harga-diskon</button>
+              </div>
+
+              <div id="var-tester-verdict" class="console-success">Valid: nama variabel memenuhi seluruh aturan C++.</div>
+
+              <ul class="rule-check-list" id="var-rule-checklist"></ul>
+            </div>
+
+            <!-- Alat B: Bengkel Debug Sintaks -->
+            <div class="layer" style="background: var(--background); border: var(--rule); display: flex; flex-direction: column; gap: var(--space-md);">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+                <div>
+                  <span class="label">ALAT 2 · BENGKEL DEBUG</span>
+                  <h4 style="margin: var(--space-xs) 0 0; font-size: 1rem;">Perbaiki Bug Kompilasi</h4>
+                </div>
+                <span class="tag tag-neutral" id="debug-case-counter">Kasus 1 / 4</span>
+              </div>
+
+              <div class="code-box" id="debug-code-view"></div>
+
+              <div>
+                <p class="label" style="margin-bottom: var(--space-xs);">PILIH PERBAIKAN YANG BENAR</p>
+                <div style="display: flex; flex-direction: column; gap: var(--space-sm);" id="debug-options"></div>
+              </div>
+
+              <div id="debug-result-box" class="console-error" style="display: none;"></div>
+
+              <div class="btn-row">
+                <button type="button" class="btn btn-secondary" onclick="prevDebugCase()">Sebelumnya</button>
+                <button type="button" class="btn btn-primary" onclick="nextDebugCase()">Kasus Berikutnya</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SUB-BAB 7.4: STRUKTUR DATA ALGORITMA
+           ============================================================ -->
+      <section class="chapter-section" id="sub-4">
+        <div class="section-head">
+          <span class="label">SUB-BAB 7.4 · TIPE DATA, VARIABEL &amp; KONTROL ALUR</span>
+          <h2 class="headline section-title"><strong>Struktur Data Algoritma</strong></h2>
+        </div>
+
+        <div class="prose">
+          <p>
+            C++ menganut konsep <strong>strongly typed programming language</strong>: setiap variabel wajib dijelaskan tipe datanya saat deklarasi sebelum atau bersamaan dengan inisialisasi nilai menggunakan operator penugasan (<code class="inline-code">=</code>). Pemahaman tipe data memastikan komputer menafsirkan dan mengalokasikan memori secara akurat.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Tipe Data</th>
+                <th>Kata Kunci C++</th>
+                <th>Fungsi Penyimpanan</th>
+                <th>Contoh Deklarasi &amp; Inisialisasi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Integer</strong></td>
+                <td class="mono-cell">int</td>
+                <td>Bilangan bulat tanpa pecahan atau desimal.</td>
+                <td class="mono-cell">int bilangan_bulat = 99;</td>
+              </tr>
+              <tr>
+                <td><strong>Floating Point / Double</strong></td>
+                <td class="mono-cell">float / double</td>
+                <td>Bilangan desimal atau pecahan (pakai titik <code class="inline-code">.</code>).</td>
+                <td class="mono-cell">double phi = 3.14;</td>
+              </tr>
+              <tr>
+                <td><strong>Character</strong></td>
+                <td class="mono-cell">char</td>
+                <td>Satu karakter tunggal (huruf, angka, simbol).</td>
+                <td class="mono-cell">char jenis_kelamin = 'p';</td>
+              </tr>
+              <tr>
+                <td><strong>String</strong></td>
+                <td class="mono-cell">string</td>
+                <td>Urutan teks (karakter, kata, atau kalimat).</td>
+                <td class="mono-cell">string sekolah = "Kemendikbud";</td>
+              </tr>
+              <tr>
+                <td><strong>Boolean</strong></td>
+                <td class="mono-cell">bool</td>
+                <td>Nilai kebenaran logika: benar (<code class="inline-code">true</code> / 1) atau salah (<code class="inline-code">false</code> / 0).</td>
+                <td class="mono-cell">bool lulus = true;</td>
+              </tr>
+              <tr>
+                <td><strong>Enumerated Type</strong></td>
+                <td class="mono-cell">enum</td>
+                <td>Kumpulan kecil nilai konstan yang ditentukan sebelumnya.</td>
+                <td class="mono-cell">enum Genre { rock, jazz };</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose">
+          <h3 class="section-subhead">Tiga Struktur Pengendali Algoritma &amp; Operator</h3>
+          <p>
+            Setelah data tersimpan di variabel, algoritma memprosesnya menggunakan <strong>operator</strong> (aritmetika <code class="inline-code">+ - * /</code>, relasi <code class="inline-code">== &lt;= &gt;</code>, logika <code class="inline-code">&amp;&amp; ||</code>, serta inkremen <code class="inline-code">++</code>) melalui tiga struktur kontrol utama:
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="concept-card">
+            <span class="label">STRUKTUR 01</span>
+            <h3 class="concept-card-title">Sekuensial (Berurutan)</h3>
+            <p>Instruksi dieksekusi satu per satu dari baris paling atas menuju baris bawah tanpa loncatan cabang, seperti menghitung luas dan keliling kamar.</p>
+          </article>
+          <article class="concept-card">
+            <span class="label">STRUKTUR 02</span>
+            <h3 class="concept-card-title">Percabangan (Kondisi)</h3>
+            <p>Menguji ekspresi bernilai benar/salah (<code class="inline-code">if-else</code>, <code class="inline-code">switch-case</code>, atau <code class="inline-code">nested if</code>) untuk menentukan blok perintah mana yang dijalankan.</p>
+          </article>
+          <article class="concept-card">
+            <span class="label">STRUKTUR 03</span>
+            <h3 class="concept-card-title">Perulangan (Looping)</h3>
+            <p>Mengulang aksi secara efisien tanpa menyalin baris kode berulang kali, menggunakan <code class="inline-code">for</code> (jumlah iterasi terukur), <code class="inline-code">while</code>, atau <code class="inline-code">do-while</code>.</p>
+          </article>
+        </div>
+
+        <!-- INTERAKTIF 7.4 -->
+        <div class="lab-panel" id="lab-4">
+          <div class="lab-header">
+            <div>
+              <span class="label">EKSPLORASI KODE 7.4</span>
+              <h3 class="lab-title">Lab Tipe Data Memori &amp; Simulator Perulangan FOR</h3>
+            </div>
+          </div>
+
+          <div class="lab-split">
+            <!-- Lab A: Penguji Tipe Data -->
+            <div class="layer" style="background: var(--background); border: var(--rule); display: flex; flex-direction: column; gap: var(--space-md);">
+              <div>
+                <span class="label">SIMULASI STRONGLY TYPED</span>
+                <h4 style="margin: var(--space-xs) 0 0; font-size: 1rem;">Uji Kecocokan Tipe Data &amp; Nilai</h4>
+              </div>
+
+              <div class="control-row">
+                <div class="field-group">
+                  <label class="field-label" for="dtype-select">TIPE DATA</label>
+                  <select id="dtype-select" class="field-select" onchange="evaluateDataType()">
+                    <option value="int">int (Bilangan Bulat)</option>
+                    <option value="double">double (Desimal)</option>
+                    <option value="char">char (1 Karakter)</option>
+                    <option value="string">string (Teks)</option>
+                    <option value="bool">bool (true / false)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="dtype-val">NILAI MASUKAN</label>
+                  <input type="text" id="dtype-val" class="field-input" value="99" oninput="evaluateDataType()">
+                </div>
+              </div>
+
+              <div class="code-box" id="dtype-code-preview"></div>
+              <div id="dtype-status-msg" class="console-success"></div>
+              <div class="memory-grid" id="dtype-memory-box"></div>
+            </div>
+
+            <!-- Lab B: Simulator Loop FOR (Aduk Teh Manis / Hitung Maju) -->
+            <div class="layer" style="background: var(--background); border: var(--rule); display: flex; flex-direction: column; gap: var(--space-md);">
+              <div>
+                <span class="label">SIMULASI KONTROL PERULANGAN</span>
+                <h4 style="margin: var(--space-xs) 0 0; font-size: 1rem;">Jejak Iterasi Perulangan FOR</h4>
+              </div>
+
+              <div class="control-row">
+                <div class="field-group">
+                  <label class="field-label" for="loop-start">NILAI AWAL (1–8)</label>
+                  <input type="number" id="loop-start" class="field-input" min="1" max="8" value="1" oninput="updateLoopPreview()">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="loop-end">NILAI AKHIR (1–10)</label>
+                  <input type="number" id="loop-end" class="field-input" min="1" max="10" value="5" oninput="updateLoopPreview()">
+                </div>
+                <button type="button" class="btn btn-primary" onclick="runForLoopSimulation()">Jalankan Loop</button>
+              </div>
+
+              <div class="code-box" id="loop-code-preview"></div>
+              <div class="console-box" id="loop-console-output"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SUB-BAB 7.5: STRUKTUR DATA SEDERHANA (ARRAY)
+           ============================================================ -->
+      <section class="chapter-section" id="sub-5">
+        <div class="section-head">
+          <span class="label">SUB-BAB 7.5 · KOLEKSI DATA BERINDEKS</span>
+          <h2 class="headline section-title"><strong>Struktur Data Sederhana</strong> (Array)</h2>
+        </div>
+
+        <div class="prose">
+          <p>
+            Ketika program perlu menyimpan banyak nilai sejenis—seperti daftar layanan Unit Produksi SMK atau daftar genre musik—membuat puluhan variabel terpisah sangat tidak efisien. <strong>Array</strong> menyimpan deretan elemen bertipe data sama di bawah satu nama variabel, di mana setiap elemen diakses lewat nomor urut yang disebut <strong>indeks</strong>.
+          </p>
+          <p>
+            Pada bahasa C++, penomoran indeks array selalu dimulai dari <strong>0</strong> (<em>zero-based index</em>). Jika sebuah array dideklarasikan berukuran <code class="inline-code">N</code>, maka indeks yang sah adalah <code class="inline-code">0</code> hingga <code class="inline-code">N - 1</code>.
+          </p>
+        </div>
+
+        <div class="callout">
+          <p class="callout-title">Contoh Nyata Unit Produksi SMK (Gambar 3.16 Buku Siswa)</p>
+          <p>
+            Aplikasi kasir sederhana SMK menggunakan dua array sejajar: <code class="inline-code">string prod[7]</code> untuk nama produk/jasa dan <code class="inline-code">int harga[7]</code> untuk daftar harganya. Indeks <code class="inline-code">1</code> hingga <code class="inline-code">6</code> ditelusuri memakai perulangan <code class="inline-code">for</code> agar menu tampil rapi di layar.
+          </p>
+        </div>
+
+        <!-- INTERAKTIF 7.5 -->
+        <div class="lab-panel" id="lab-5">
+          <div class="lab-header">
+            <div>
+              <span class="label">EKSPLORASI KODE 7.5</span>
+              <h3 class="lab-title">Visualizer Memori &amp; Manipulasi Array 1 Dimensi</h3>
+            </div>
+            <span class="tag" id="array-selected-badge">Indeks aktif: [1]</span>
+          </div>
+
+          <div class="lab-tabs" role="tablist" aria-label="Pilih dataset array">
+            <button type="button" class="lab-tab is-active" id="arr-tab-smk" onclick="selectArrayPreset('smk')">1. Produk &amp; Jasa SMK (prod[7], harga[7])</button>
+            <button type="button" class="lab-tab" id="arr-tab-genre" onclick="selectArrayPreset('genre')">2. Genre Musik (genre[4])</button>
+          </div>
+
+          <div>
+            <p class="label" style="margin-bottom: var(--space-xs);">KOTAK MEMORI ARRAY (KLIK INDEKS UNTUK MEMBACA / MENGUBAH)</p>
+            <div class="array-strip" id="array-memory-strip"></div>
+          </div>
+
+          <div class="lab-split">
+            <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+              <div class="layer" style="background: var(--background); border: var(--rule); display: flex; flex-direction: column; gap: var(--space-md);">
+                <p class="label">UBAH NILAI ELEMEN ARRAY</p>
+                <div class="control-row">
+                  <div class="field-group">
+                    <label class="field-label" for="arr-edit-val">NILAI BARU UNTUK INDEKS <span id="arr-edit-idx-label">[1]</span></label>
+                    <input type="text" id="arr-edit-val" class="field-input" value="Service Laptop">
+                  </div>
+                  <button type="button" class="btn btn-primary" onclick="updateArrayElement()">Simpan ke Array</button>
+                </div>
+                <p style="margin: 0; font-size: 0.8125rem; color: var(--on-surface-variant);" id="arr-access-snippet"></p>
+              </div>
+
+              <div>
+                <p class="label" style="margin-bottom: var(--space-xs);">DEKLARASI C++ TERKINI</p>
+                <div class="code-box" id="arr-code-view"></div>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+              <div class="btn-row">
+                <button type="button" class="btn btn-secondary" onclick="animateArrayLoop()">Telusuri dengan Loop FOR</button>
+                <button type="button" class="btn btn-ghost" onclick="resetArrayPreset()">Pulihkan Data Awal</button>
+              </div>
+              <div>
+                <p class="label" style="margin-bottom: var(--space-xs);">KONSOL KELUARAN LOOP ARRAY</p>
+                <div class="console-box" id="arr-console-output">Klik sel array di atas atau tekan "Telusuri dengan Loop FOR".</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SUB-BAB 7.6: LATIHAN PEMAHAMAN & PROGRES SISWA
+           ============================================================ -->
+      <section class="chapter-section" id="latihan">
+        <div class="section-head">
+          <span class="label">SUB-BAB 7.6 · EVALUASI MANDIRI</span>
+          <h2 class="headline section-title"><strong>Latihan Pemahaman</strong> Siswa SMK</h2>
+        </div>
+
+        <div class="prose">
+          <p>
+            Tandai sub-bab yang sudah kamu kuasai, lalu uji pemahamanmu pada 8 soal kasus pemrograman C++ di bawah ini. Seluruh jawaban dan progres penguasaanmu tersimpan otomatis.
+          </p>
+        </div>
+
+        <div class="mastery-list" id="mastery-checklist">
+          <p class="label" style="margin-bottom: var(--space-xs);">DAFTAR CEK PENGUASAAN SUB-BAB</p>
+          <label class="mastery-item">
+            <input type="checkbox" id="chk-sub-1" onchange="toggleSubMastery(1, this.checked)">
+            <span><strong>7.1</strong> Saya memahami konsep algoritma, bagian pseudocode, dan simbol flowchart.</span>
+          </label>
+          <label class="mastery-item">
+            <input type="checkbox" id="chk-sub-2" onchange="toggleSubMastery(2, this.checked)">
+            <span><strong>7.2</strong> Saya mampu menjelaskan struktur program C++ serta perbedaan <code>cin</code> dan <code>getline</code>.</span>
+          </label>
+          <label class="mastery-item">
+            <input type="checkbox" id="chk-sub-3" onchange="toggleSubMastery(3, this.checked)">
+            <span><strong>7.3</strong> Saya menguasai aturan penamaan variabel, sifat <em>case sensitive</em>, dan semikolon (<code>;</code>).</span>
+          </label>
+          <label class="mastery-item">
+            <input type="checkbox" id="chk-sub-4" onchange="toggleSubMastery(4, this.checked)">
+            <span><strong>7.4</strong> Saya dapat memilih tipe data C++ yang tepat serta membedakan sekuensial, percabangan, dan perulangan.</span>
+          </label>
+          <label class="mastery-item">
+            <input type="checkbox" id="chk-sub-5" onchange="toggleSubMastery(5, this.checked)">
+            <span><strong>7.5</strong> Saya memahami cara mendeklarasikan, mengakses indeks mulai 0, dan menelusuri array dengan loop <code>for</code>.</span>
+          </label>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); border-top: var(--rule); border-bottom: var(--rule); padding: var(--space-md) 0;">
+          <div>
+            <span class="label">HASIL LATIHAN PEMAHAMAN</span>
+            <p class="key-value" id="quiz-score-banner">0 dari 8 benar (0 dijawab)</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" id="btn-reset-all" onclick="handleResetClick(this)">Reset Progres &amp; Jawaban</button>
+          </div>
+        </div>
+
+        <div class="quiz-list" id="quiz-container"></div>
+      </section>
+
+      <footer class="doc-footer">
+        <p style="margin: 0;"><strong>Sumber Rujukan Kurikulum &amp; Materi:</strong></p>
+        <p style="margin: 0;">1. Buku Siswa <em>Informatika untuk SMK/MAK Kelas X Semester 2</em> (Kemendikbudristek / Kusmadi, 2022) — Bab Algoritma dan Pemrograman, Pseudocode, Tipe Data, Struktur Kontrol, serta Studi Kasus C++ Unit Produksi.</p>
+        <p style="margin: 0;">2. Capaian Pembelajaran Informatika Fase E (Keputusan Kepala BSKAP Nomor 046/H/KR/2025 &amp; Alur Tujuan Pembelajaran Fase E) — Elemen Algoritma dan Pemrograman (AP).</p>
+      </footer>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // STATE MODEL & PERSISTENCE (notebookAppApi)
+    // =========================================================================
+    const appState = {
+      mastered: { 1: false, 2: false, 3: false, 4: false, 5: false },
+      quizAnswers: {}
+    };
+
+    async function persistAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            mastered: appState.mastered,
+            quizAnswers: appState.quizAnswers
+          });
+        } catch (err) {
+          // Graceful fallback in non-host environments
+        }
+      }
+    }
+
+    async function loadAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.mastered && typeof saved.mastered === 'object') {
+              Object.keys(appState.mastered).forEach(function(k) {
+                if (typeof saved.mastered[k] === 'boolean') {
+                  appState.mastered[k] = saved.mastered[k];
+                }
+              });
+            }
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') {
+              appState.quizAnswers = saved.quizAnswers;
+            }
+          }
+        } catch (err) {
+          // Continue with empty state
+        }
+      }
+    }
+
+    // =========================================================================
+    // HELPERS: HTML ESCAPING & SIMPLE C++ TOKENIZER
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function highlightCppLine(raw) {
+      let s = escapeHtml(raw);
+      if (s.trim().startsWith('//') || s.trim().startsWith('#include')) {
+        if (s.trim().startsWith('//')) {
+          return `<span class="tok-cmt">${s}</span>`;
+        }
+      }
+      // Highlight strings
+      s = s.replace(/(".*?")/g, `<span class="tok-str">$1</span>`);
+      // Highlight single char literals
+      s = s.replace(/('[^']')/g, `<span class="tok-str">$1</span>`);
+      // Highlight keywords
+      s = s.replace(/\b(int|double|float|char|string|bool|void|return|using|namespace|std|if|else|for|while|do|switch|case|cout|cin|getline|endl|true|false|PROGRAM|DEKLARASI|ALGORITMA)\b/g, `<span class="tok-kw">$1</span>`);
+      return s;
+    }
+
+    // =========================================================================
+    // LAB 7.1: FLOWCHART & PSEUDOCODE SIMULATOR
+    // =========================================================================
+    const FLOW_PRESETS = {
+      kopi: {
+        nodes: [
+          { id: 'n0', type: 'oval', y: 20, label: 'MULAI' },
+          { id: 'n1', type: 'io', y: 74, label: 'Siapkan kopi, susu, gula, air' },
+          { id: 'n2', type: 'rect', y: 128, label: 'Tuang & aduk kopi susu' },
+          { id: 'n3', type: 'diamond', y: 182, label: 'Kurang manis?' },
+          { id: 'n4', type: 'rect', y: 236, label: 'Tambah gula & aduk lagi' },
+          { id: 'n5', type: 'oval', y: 288, label: 'SELESAI (Hidangkan)' }
+        ],
+        pseudo: [
+          `PROGRAM Membuat_Kopi_Susu`,
+          `DEKLARASI`,
+          `  bool kurang_manis`,
+          `ALGORITMA`,
+          `  Siapkan bahan dan air panas`,
+          `  Tuang dan aduk kopi susu`,
+          `  IF (kurang_manis == true) THEN`,
+          `    Tambah gula dan aduk lagi`,
+          `  Hidangkan kopi susu`
+        ],
+        steps: [
+          { node: 'n0', line: 0, msg: `Algoritma dimulai dari titik terminal MULAI.`, state: `status = "MULAI"` },
+          { node: 'n1', line: 4, msg: `Tahap masukan/persiapan: gelas, sendok, kopi, susu, gula, dan air panas disiapkan.`, state: `bahan_siap = true` },
+          { node: 'n2', line: 5, msg: `Proses pencampuran: kopi, susu, gula, dan air panas diaduk hingga larut.`, state: `tercampur = true` },
+          { node: 'n3', line: 6, msg: `Pengujian kondisi percabangan: apakah kopi susu kurang manis? (Hasil uji: Ya).`, state: `kurang_manis = true` },
+          { node: 'n4', line: 7, msg: `Karena kondisi bernilai benar, cabang tambah gula dan aduk ulang dijalankan.`, state: `gula_ditambah = true` },
+          { node: 'n5', line: 8, msg: `Kopi susu siap dinikmati. Algoritma berhenti pada terminal SELESAI.`, state: `status = "SELESAI"` }
+        ]
+      },
+      luas: {
+        nodes: [
+          { id: 'n0', type: 'oval', y: 24, label: 'MULAI' },
+          { id: 'n1', type: 'rect', y: 84, label: 'DEKLARASI: int p, l, luas' },
+          { id: 'n2', type: 'io', y: 144, label: 'Baca p = 7 dan l = 4' },
+          { id: 'n3', type: 'rect', y: 204, label: 'Proses: luas = p * l' },
+          { id: 'n4', type: 'io', y: 264, label: 'Tampilkan luas = 28' },
+          { id: 'n5', type: 'oval', y: 314, label: 'SELESAI' }
+        ],
+        pseudo: [
+          `PROGRAM Hitung_Luas_Persegi_Panjang`,
+          `DEKLARASI`,
+          `  int p, l`,
+          `  float luas`,
+          `ALGORITMA`,
+          `  Baca p dan l`,
+          `  Hitung luas = p * l`,
+          `  Tampilkan luas`
+        ],
+        steps: [
+          { node: 'n0', line: 0, msg: `Judul algoritma dikenali: Hitung Luas Persegi Panjang.`, state: `status = "MULAI"` },
+          { node: 'n1', line: 2, msg: `Bagian Deklarasi menyiapkan variabel p, l (int) dan luas (float).`, state: `p = ?, l = ?, luas = ?` },
+          { node: 'n2', line: 5, msg: `Bagian Isi membaca nilai masukan: p = 7 dan l = 4.`, state: `p = 7, l = 4` },
+          { node: 'n3', line: 6, msg: `Proses komputasi dilakukan secara sekuensial: 7 * 4 = 28.`, state: `p = 7, l = 4, luas = 28` },
+          { node: 'n4', line: 7, msg: `Hasil luas (28) dicetak ke layar sebagai luaran program.`, state: `Output: 28` },
+          { node: 'n5', line: 7, msg: `Seluruh langkah sekuensial tuntas. Program berakhir.`, state: `status = "SELESAI"` }
+        ]
+      },
+      loop: {
+        nodes: [
+          { id: 'n0', type: 'oval', y: 20, label: 'MULAI' },
+          { id: 'n1', type: 'rect', y: 74, label: 'nilai_awal = 1, nilai_akhir = 2' },
+          { id: 'n2', type: 'diamond', y: 128, label: 'nilai_awal <= nilai_akhir?' },
+          { id: 'n3', type: 'io', y: 184, label: 'CETAK(nilai_awal)' },
+          { id: 'n4', type: 'rect', y: 238, label: 'nilai_awal++ (tambah 1)' },
+          { id: 'n5', type: 'oval', y: 292, label: 'SELESAI (Kondisi Salah)' }
+        ],
+        pseudo: [
+          `PROGRAM Perulangan_FOR_Positif`,
+          `DEKLARASI`,
+          `  int nilai_awal, nilai_akhir`,
+          `ALGORITMA`,
+          `  nilai_awal = 1; nilai_akhir = 2`,
+          `  FOR nilai_awal <= nilai_akhir DO`,
+          `    CETAK(nilai_awal)`,
+          `    nilai_awal++`,
+          `  END FOR`
+        ],
+        steps: [
+          { node: 'n0', line: 0, msg: `Mulai penelusuran diagram alir perulangan FOR positif.`, state: `status = "MULAI"` },
+          { node: 'n1', line: 4, msg: `Inisialisasi variabel batas: nilai_awal = 1 dan nilai_akhir = 2.`, state: `nilai_awal = 1 | nilai_akhir = 2` },
+          { node: 'n2', line: 5, msg: `Uji syarat: 1 <= 2 bernilai BENAR (Ya), masuk ke badan perulangan.`, state: `1 <= 2 -> true` },
+          { node: 'n3', line: 6, msg: `Cetak nilai_awal ke layar: 1.`, state: `Output: 1` },
+          { node: 'n4', line: 7, msg: `Naikkan nilai_awal dengan inkremen (++): sekarang nilai_awal = 2.`, state: `nilai_awal = 2` },
+          { node: 'n2', line: 5, msg: `Cek ulang kondisi: 2 <= 2 masih BENAR (Ya).`, state: `2 <= 2 -> true` },
+          { node: 'n3', line: 6, msg: `Cetak nilai_awal ke layar: 2.`, state: `Output: 1, 2` },
+          { node: 'n4', line: 7, msg: `Inkremen lagi: nilai_awal menjadi 3.`, state: `nilai_awal = 3` },
+          { node: 'n2', line: 5, msg: `Cek kondisi: 3 <= 2 bernilai SALAH (Tidak). Perulangan dihentikan!`, state: `3 <= 2 -> false` },
+          { node: 'n5', line: 8, msg: `Keluar dari loop menuju SELESAI.`, state: `Output akhir: 1, 2` }
+        ]
+      }
+    };
+
+    let currentFlowKey = 'kopi';
+    let currentFlowStep = 0;
+
+    function selectFlowPreset(key) {
+      currentFlowKey = key;
+      currentFlowStep = 0;
+      ['kopi', 'luas', 'loop'].forEach(function(k) {
+        const tab = document.getElementById('flow-tab-' + k);
+        if (tab) tab.classList.toggle('is-active', k === key);
+      });
+      renderFlowLab();
+    }
+
+    function stepFlowNext() {
+      const preset = FLOW_PRESETS[currentFlowKey];
+      if (!preset) return;
+      if (currentFlowStep < preset.steps.length - 1) {
+        currentFlowStep += 1;
+      } else {
+        currentFlowStep = 0;
+      }
+      renderFlowLab();
+    }
+
+    function resetFlow() {
+      currentFlowStep = 0;
+      renderFlowLab();
+    }
+
+    function renderFlowLab() {
+      const preset = FLOW_PRESETS[currentFlowKey];
+      if (!preset) return;
+      const stepObj = preset.steps[currentFlowStep];
+
+      const badge = document.getElementById('flow-step-badge');
+      if (badge) badge.textContent = `Langkah ${currentFlowStep + 1} / ${preset.steps.length}`;
+
+      const nextBtn = document.getElementById('btn-flow-next');
+      if (nextBtn) {
+        nextBtn.textContent = currentFlowStep === preset.steps.length - 1 ? 'Ulangi dari Awal' : 'Langkah Berikutnya';
+      }
+
+      // Render SVG nodes & edges
+      const svg = document.getElementById('flowchart-svg');
+      if (svg) {
+        let svgHtml = '';
+        for (let i = 0; i < preset.nodes.length - 1; i++) {
+          const y1 = preset.nodes[i].y + 34;
+          const y2 = preset.nodes[i + 1].y;
+          svgHtml += `<line class="flow-edge" x1="160" y1="${y1}" x2="160" y2="${y2}"></line>`;
+        }
+        if (currentFlowKey === 'loop') {
+          svgHtml += `<path class="flow-edge" d="M 62 255 L 30 255 L 30 145 L 62 145"></path>`;
+          svgHtml += `<text class="flow-edge-label" x="14" y="204">Ya</text>`;
+        }
+        preset.nodes.forEach(function(n) {
+          const activeClass = n.id === stepObj.node ? 'flow-node is-active' : 'flow-node';
+          if (n.type === 'oval') {
+            svgHtml += `<g class="${activeClass}"><rect x="75" y="${n.y}" width="170" height="34" rx="17"></rect><text x="160" y="${n.y + 21}" text-anchor="middle">${escapeHtml(n.label)}</text></g>`;
+          } else if (n.type === 'diamond') {
+            svgHtml += `<g class="${activeClass}"><polygon points="160,${n.y} 265,${n.y + 18} 160,${n.y + 36} 55,${n.y + 18}"></polygon><text x="160" y="${n.y + 22}" text-anchor="middle">${escapeHtml(n.label)}</text></g>`;
+          } else if (n.type === 'io') {
+            svgHtml += `<g class="${activeClass}"><polygon points="60,${n.y} 274,${n.y} 260,${n.y + 34} 46,${n.y + 34}"></polygon><text x="160" y="${n.y + 21}" text-anchor="middle">${escapeHtml(n.label)}</text></g>`;
+          } else {
+            svgHtml += `<g class="${activeClass}"><rect x="56" y="${n.y}" width="208" height="34" rx="0"></rect><text x="160" y="${n.y + 21}" text-anchor="middle">${escapeHtml(n.label)}</text></g>`;
+          }
+        });
+        svg.innerHTML = svgHtml;
+      }
+
+      // Render pseudocode
+      const pseudoEl = document.getElementById('flow-pseudocode');
+      if (pseudoEl) {
+        pseudoEl.innerHTML = preset.pseudo.map(function(line, idx) {
+          const cls = idx === stepObj.line ? 'code-line is-highlighted' : 'code-line';
+          return `<div class="${cls}"><span class="line-num">${idx + 1}</span><span class="line-text">${highlightCppLine(line)}</span></div>`;
+        }).join('');
+      }
+
+      const expEl = document.getElementById('flow-explanation');
+      if (expEl) expEl.textContent = stepObj.msg;
+
+      const stateEl = document.getElementById('flow-state-readout');
+      if (stateEl) stateEl.textContent = stepObj.state;
+    }
+
+    // =========================================================================
+    // LAB 7.2: C++ ANATOMY INSPECTOR & LIVE SIMULATOR
+    // =========================================================================
+    const CPP_PROGRAMS = {
+      kamar: {
+        lines: [
+          { code: `#include <iostream>`, title: `Direktif Preprocessor (#include)`, desc: `Memanggil pustaka standar iostream agar program dapat menggunakan perintah cout dan cin.` },
+          { code: `using namespace std;`, title: `Deklarasi Namespace Standar`, desc: `Menghindari penulisan awalan std:: pada setiap perintah cout, cin, dan endl.` },
+          { code: `int main() {`, title: `Fungsi Utama (main)`, desc: `Titik awal eksekusi setiap program C++. Semua instruksi utama diletakkan di dalam kurung kurawal { }.` },
+          { code: `  int p, l, luas, keliling;`, title: `Deklarasi Variabel Sekaligus`, desc: `Memesan empat ruang memori bertipe bilangan bulat (int): p, l, luas, dan keliling.` },
+          { code: `  cout << "Masukkan panjang: "; cin >> p;`, title: `Keluaran & Masukan (cout & cin)`, desc: `Menampilkan teks perintah ke layar lalu membaca nilai angka panjang ke dalam variabel p.` },
+          { code: `  cout << "Masukkan lebar: "; cin >> l;`, title: `Membaca Variabel Lebar`, desc: `Menyimpan angka masukan kedua ke dalam variabel l.` },
+          { code: `  luas = p * l;`, title: `Operator Perkalian (*)`, desc: `Menghitung luas kamar menggunakan operator perkalian dan menugaskannya ke variabel luas.` },
+          { code: `  keliling = 2 * (p + l);`, title: `Ekspresi Aritmetika Keliling`, desc: `Menjumlahkan p dan l terlebih dahulu dalam tanda kurung, lalu dikalikan 2.` },
+          { code: `  cout << "Luas = " << luas << " m2" << endl;`, title: `Cetak Luas & Pindah Baris (endl)`, desc: `Mencetak teks dan isi variabel luas secara berurutan, ditutup dengan endl untuk pindah baris.` },
+          { code: `  cout << "Keliling = " << keliling << " m" << endl;`, title: `Cetak Keliling`, desc: `Menampilkan hasil perhitungan keliling kamar dalam satuan meter.` },
+          { code: `  return 0;`, title: `Pengembalian Nilai Akhir`, desc: `Memberi sinyal ke sistem operasi bahwa program selesai dijalankan tanpa kesalahan.` },
+          { code: `}`, title: `Penutup Blok Fungsi main`, desc: `Menutup lingkup blok perintah milik fungsi int main().` }
+        ],
+        inputs: [
+          { id: 'sim-p', label: 'Panjang kamar (p)', type: 'number', value: '7' },
+          { id: 'sim-l', label: 'Lebar kamar (l)', type: 'number', value: '4' }
+        ],
+        run: function() {
+          const p = parseInt((document.getElementById('sim-p') || {}).value || '0', 10);
+          const l = parseInt((document.getElementById('sim-l') || {}).value || '0', 10);
+          const luas = p * l;
+          const kel = 2 * (p + l);
+          return `Masukkan panjang: ${p}\nMasukkan lebar: ${l}\nLuas kamar tidur adalah ${luas} m2\nKeliling kamar tidur adalah ${kel} m`;
+        }
+      },
+      biodata: {
+        lines: [
+          { code: `#include <iostream>`, title: `Pustaka Input/Output`, desc: `Menyediakan cout, cin, dan getline untuk interaksi teks dan angka.` },
+          { code: `#include <string>`, title: `Pustaka Tipe Data String`, desc: `Menyertakan dukungan khusus untuk tipe data teks panjang (string) dan fungsi getline.` },
+          { code: `using namespace std;`, title: `Namespace Standar`, desc: `Menyingkat penulisan perintah standar C++.` },
+          { code: `int main() {`, title: `Fungsi Utama`, desc: `Program mulai berjalan dari baris pertama di dalam blok main().` },
+          { code: `  string nama, kelas;`, title: `Variabel Teks (string)`, desc: `Mendeklarasikan variabel nama dan kelas untuk menampung banyak karakter sekaligus.` },
+          { code: `  int usia;`, title: `Variabel Angka (int)`, desc: `Mendeklarasikan variabel usia bertipe bilangan bulat.` },
+          { code: `  getline(cin, nama);`, title: `Masukan Banyak Kata (getline)`, desc: `getline membaca seluruh baris termasuk spasi, misalnya "Kusmadi SmileCodes", berbeda dengan cin yang berhenti di spasi.` },
+          { code: `  getline(cin, kelas);`, title: `Membaca Nama Kelas`, desc: `Menangkap input seperti "X SMK" secara utuh beserta spasinya.` },
+          { code: `  cin >> usia;`, title: `Masukan 1 Token (cin)`, desc: `cin membaca input angka tunggal ke variabel usia.` },
+          { code: `  cout << "Selamat Datang " << nama << endl;`, title: `Output Biodata`, desc: `Menggabungkan literal string dengan variabel nama menggunakan operator <<.` },
+          { code: `  cout << "Usia " << usia << " thn, kelas " << kelas << endl;`, title: `Output Ringkasan`, desc: `Menampilkan usia dan kelas siswa secara terformat.` },
+          { code: `  return 0; }`, title: `Akhir Program`, desc: `Mengakhiri eksekusi main() dengan kode status 0.` }
+        ],
+        inputs: [
+          { id: 'sim-nama', label: 'Nama (getline - boleh spasi)', type: 'text', value: 'Kusmadi SmileCodes' },
+          { id: 'sim-kelas', label: 'Kelas (getline)', type: 'text', value: 'X TKJ SMK' },
+          { id: 'sim-usia', label: 'Usia (cin - angka)', type: 'number', value: '15' }
+        ],
+        run: function() {
+          const nama = (document.getElementById('sim-nama') || {}).value || 'Siswa SMK';
+          const kelas = (document.getElementById('sim-kelas') || {}).value || 'X SMK';
+          const usia = parseInt((document.getElementById('sim-usia') || {}).value || '15', 10);
+          const firstWord = nama.trim().split(/\s+/)[0] || '';
+          return `Selamat Datang ${nama}\nUsia ${usia} thn, kelas ${kelas}\n\n[Catatan cin vs getline]:\nJika pakai cin >> nama, yang terbaca hanya kata pertama: "${firstWord}".`;
+        }
+      },
+      diskon: {
+        lines: [
+          { code: `#include <iostream>`, title: `Pustaka Standar`, desc: `Mengimpor fungsi input/output konsol.` },
+          { code: `using namespace std;`, title: `Namespace std`, desc: `Agar cout dan cin dapat dipakai langsung.` },
+          { code: `int main() {`, title: `Fungsi Utama`, desc: `Awal blok utama program kasir.` },
+          { code: `  int total, diskon = 0; char member;`, title: `Deklarasi & Inisialisasi`, desc: `Menyiapkan total (int), diskon = 0 (int), dan status member bertipe 1 karakter (char).` },
+          { code: `  cin >> total; cin >> member;`, title: `Input Belanja & Member`, desc: `Menerima total belanja dan huruf 'y' atau 't' untuk kartu member.` },
+          { code: `  if (total >= 100000) {`, title: `Percabangan Luar (Outer IF)`, desc: `Memeriksa syarat utama: apakah total belanja minimal Rp 100.000.` },
+          { code: `    if (member == 'y') { diskon = 15000; }`, title: `Percabangan Bersarang (Nested IF)`, desc: `Jika belanja >= 100.000 DAN punya kartu member ('y'), diskon menjadi Rp 15.000.` },
+          { code: `    else { diskon = 10000; }`, title: `Cabang Bukan Member`, desc: `Belanja >= 100.000 tanpa kartu member mendapat diskon Rp 10.000.` },
+          { code: `  } else { diskon = 0; }`, title: `Cabang Belanja Kurang`, desc: `Jika total < 100.000, tidak mendapat diskon.` },
+          { code: `  cout << "Diskon: Rp " << diskon << endl;`, title: `Cetak Diskon`, desc: `Menampilkan nominal potongan yang diperoleh pembeli.` },
+          { code: `  cout << "Bayar: Rp " << (total - diskon) << endl;`, title: `Cetak Total Bayar`, desc: `Menghitung selisih total belanja dikurangi diskon dan menampilkannya.` },
+          { code: `  return 0; }`, title: `Akhir Program`, desc: `Menutup program kasir dengan status sukses.` }
+        ],
+        inputs: [
+          { id: 'sim-total', label: 'Total Belanja (Rp)', type: 'number', value: '100000' },
+          { id: 'sim-member', label: 'Kartu Member', type: 'select', options: [{ v: 'y', t: 'y (Punya Kartu Member)' }, { v: 't', t: 't (Bukan Member)' }] }
+        ],
+        run: function() {
+          const total = parseInt((document.getElementById('sim-total') || {}).value || '0', 10);
+          const member = (document.getElementById('sim-member') || {}).value || 't';
+          let diskon = 0;
+          if (total >= 100000) {
+            diskon = member === 'y' ? 15000 : 10000;
+          }
+          const bayar = Math.max(0, total - diskon);
+          return `Total Belanja : ${total}\nPunya Kartu Member (y/t) : ${member}\nKamu Mendapatkan diskon : Rp ${diskon}\nTotal belanja yang harus kamu bayar : Rp ${bayar}`;
+        }
+      }
+    };
+
+    let currentProgKey = 'kamar';
+    let currentLineIdx = 0;
+
+    function selectCppProgram(key) {
+      currentProgKey = key;
+      currentLineIdx = 0;
+      ['kamar', 'biodata', 'diskon'].forEach(function(k) {
+        const tab = document.getElementById('prog-tab-' + k);
+        if (tab) tab.classList.toggle('is-active', k === key);
+      });
+      renderCppProgram();
+      runCppSimulator();
+    }
+
+    function inspectCppLine(idx) {
+      currentLineIdx = idx;
+      renderCppLineInspector();
+      const prog = CPP_PROGRAMS[currentProgKey];
+      if (!prog) return;
+      prog.lines.forEach(function(_, i) {
+        const btn = document.getElementById('cpp-line-btn-' + i);
+        if (btn) btn.classList.toggle('is-highlighted', i === idx);
+      });
+    }
+
+    function renderCppLineInspector() {
+      const prog = CPP_PROGRAMS[currentProgKey];
+      if (!prog) return;
+      const lineObj = prog.lines[currentLineIdx] || prog.lines[0];
+      const lbl = document.getElementById('anatomy-line-label');
+      const ttl = document.getElementById('anatomy-line-title');
+      const dsc = document.getElementById('anatomy-line-desc');
+      if (lbl) lbl.textContent = `PENJELASAN BARIS ${currentLineIdx + 1}`;
+      if (ttl) ttl.textContent = lineObj.title;
+      if (dsc) dsc.textContent = lineObj.desc;
+    }
+
+    function renderCppProgram() {
+      const prog = CPP_PROGRAMS[currentProgKey];
+      if (!prog) return;
+      const codeEl = document.getElementById('cpp-anatomy-code');
+      if (codeEl) {
+        codeEl.innerHTML = prog.lines.map(function(item, idx) {
+          const cls = idx === currentLineIdx ? 'code-line is-highlighted' : 'code-line';
+          return `<button type="button" class="${cls}" id="cpp-line-btn-${idx}" onclick="inspectCppLine(${idx})"><span class="line-num">${idx + 1}</span><span class="line-text">${highlightCppLine(item.code)}</span></button>`;
+        }).join('');
+      }
+
+      ['kamar', 'biodata', 'diskon'].forEach(function(k) {
+        const grp = document.getElementById('inputs-' + k);
+        if (grp) grp.style.display = (k === currentProgKey) ? 'flex' : 'none';
+      });
+      renderCppLineInspector();
+    }
+
+    function runCppSimulator() {
+      const prog = CPP_PROGRAMS[currentProgKey];
+      const outEl = document.getElementById('cpp-sim-console');
+      if (!prog || !outEl) return;
+      outEl.textContent = prog.run();
+    }
+
+    // =========================================================================
+    // LAB 7.3: VARIABLE NAME VALIDATOR & DEBUG WORKSHOP
+    // =========================================================================
+    const CPP_KEYWORDS = [
+      'int', 'double', 'float', 'char', 'string', 'bool', 'void', 'return',
+      'if', 'else', 'for', 'while', 'do', 'switch', 'case', 'break', 'continue',
+      'using', 'namespace', 'std', 'cout', 'cin', 'true', 'false', 'class', 'struct'
+    ];
+
+    function setVarSample(name) {
+      const inp = document.getElementById('var-tester-input');
+      if (inp) {
+        inp.value = name;
+        validateVarName(name);
+      }
+    }
+
+    function validateVarName(val) {
+      const name = String(val || '');
+      const verdictEl = document.getElementById('var-tester-verdict');
+      const listEl = document.getElementById('var-rule-checklist');
+      const inpEl = document.getElementById('var-tester-input');
+
+      const notEmpty = name.length > 0;
+      const validStart = notEmpty && /^[A-Za-z_]/.test(name);
+      const validChars = notEmpty && /^[A-Za-z0-9_]+$/.test(name);
+      const notKeyword = notEmpty && !CPP_KEYWORDS.includes(name);
+      const safeLength = notEmpty && name.length <= 31;
+      const leadingUnderscoreWarn = notEmpty && name.startsWith('_');
+
+      const allOk = notEmpty && validStart && validChars && notKeyword && safeLength;
+
+      if (inpEl) {
+        inpEl.classList.toggle('is-error', !allOk);
+      }
+
+      if (verdictEl) {
+        if (!notEmpty) {
+          verdictEl.className = 'console-error';
+          verdictEl.textContent = `Nama variabel masih kosong. Ketik minimal 1 huruf.`;
+        } else if (allOk && leadingUnderscoreWarn) {
+          verdictEl.className = 'console-success';
+          verdictEl.textContent = `Sah secara sintaks, tetapi hindari awalan "_" agar tidak bentrok dengan variabel konfigurasi program.`;
+        } else if (allOk) {
+          verdictEl.className = 'console-success';
+          verdictEl.textContent = `VALID: "${name}" aman digunakan sebagai nama variabel C++.`;
+        } else {
+          verdictEl.className = 'console-error';
+          verdictEl.textContent = `TIDAK VALID: "${name}" ditolak oleh compiler C++. Periksa aturan yang gagal di bawah.`;
+        }
+      }
+
+      if (listEl) {
+        const checks = [
+          { label: `Karakter pertama huruf atau garis bawah (tidak diawali angka)`, ok: validStart },
+          { label: `Hanya berisi huruf, angka, dan garis bawah (_)`, ok: validChars },
+          { label: `Bukan kata kunci (keyword) bahasa C++`, ok: notKeyword },
+          { label: `Panjang nama aman maksimal 31 karakter (${name.length}/31)`, ok: safeLength }
+        ];
+        listEl.innerHTML = checks.map(function(c) {
+          const badge = c.ok
+            ? `<span class="tag tag-positive">Memenuhi</span>`
+            : `<span class="tag tag-error">Melanggar</span>`;
+          return `<li class="rule-check-item"><span>${escapeHtml(c.label)}</span>${badge}</li>`;
+        }).join('');
+      }
+    }
+
+    const DEBUG_CASES = [
+      {
+        code: [`int main() {`, `  int nilai = 85`, `  cout << nilai;`, `  return 0;`, `}`],
+        errorLine: 1,
+        options: [
+          { text: `Tambahkan titik koma (;) di akhir baris 2: int nilai = 85;`, ok: true, msg: `BUILD SUCCEEDED: Setiap statement di C++ wajib diakhiri titik koma (;).` },
+          { text: `Ubah int menjadi String pada baris 2`, ok: false, msg: `Masih error: masalahnya bukan tipe data, melainkan kurang tanda semikolon (;).` },
+          { text: `Hapus kata return 0; pada baris 4`, ok: false, msg: `Masih error: baris 2 tetap gagal dikompilasi karena belum ditutup titik koma.` }
+        ]
+      },
+      {
+        code: [`int main() {`, `  Cout << "Belajar C++";`, `  return 0;`, `}`],
+        errorLine: 1,
+        options: [
+          { text: `Ubah Cout menjadi huruf kecil cout karena C++ bersifat case sensitive`, ok: true, msg: `BUILD SUCCEEDED: cout dan Cout dianggap berbeda oleh compiler C++.` },
+          { text: `Ganti tanda kutip ganda "..." menjadi kutip tunggal '...'`, ok: false, msg: `Masih error: string teks harus memakai "...", bukan '...'.` },
+          { text: `Pindahkan return 0; ke baris pertama`, ok: false, msg: `Masih error: perintah Cout tetap tidak dikenali.` }
+        ]
+      },
+      {
+        code: [`int main() {`, `  int 1kelas = 10;`, `  cout << 1kelas;`, `  return 0;`, `}`],
+        errorLine: 1,
+        options: [
+          { text: `Ubah nama variabel agar diawali huruf, misalnya kelas_1`, ok: true, msg: `BUILD SUCCEEDED: Karakter pertama variabel tidak boleh berupa angka.` },
+          { text: `Ganti angka 10 menjadi "10"`, ok: false, msg: `Masih error: nama variabel 1kelas tetap ilegal karena diawali angka.` },
+          { text: `Hapus spasi antara int dan 1kelas`, ok: false, msg: `Masih error: int1kelas akan dianggap satu identifier tanpa tipe data.` }
+        ]
+      },
+      {
+        code: [`int main() {`, `  char grade = "A";`, `  cout << grade;`, `  return 0;`, `}`],
+        errorLine: 1,
+        options: [
+          { text: `Ganti tanda kutip ganda "A" menjadi kutip tunggal 'A' untuk tipe char`, ok: true, msg: `BUILD SUCCEEDED: Tipe data char menyimpan 1 karakter yang diapit kutip tunggal '...'.` },
+          { text: `Ubah nama variabel grade menjadi int`, ok: false, msg: `Masih error: int adalah kata kunci sehingga dilarang dipakai sebagai nama variabel.` },
+          { text: `Hapus tanda sama dengan (=) pada baris 2`, ok: false, msg: `Masih error: tanpa =, inisialisasi tidak valid.` }
+        ]
+      }
+    ];
+
+    let currentDebugIdx = 0;
+
+    function selectDebugOption(optIdx) {
+      const c = DEBUG_CASES[currentDebugIdx];
+      const box = document.getElementById('debug-result-box');
+      if (!c || !box) return;
+      const chosen = c.options[optIdx];
+      if (!chosen) return;
+      box.style.display = 'block';
+      box.className = chosen.ok ? 'console-success' : 'console-error';
+      box.textContent = chosen.msg;
+    }
+
+    function prevDebugCase() {
+      currentDebugIdx = (currentDebugIdx - 1 + DEBUG_CASES.length) % DEBUG_CASES.length;
+      renderDebugCase();
+    }
+
+    function nextDebugCase() {
+      currentDebugIdx = (currentDebugIdx + 1) % DEBUG_CASES.length;
+      renderDebugCase();
+    }
+
+    function renderDebugCase() {
+      const c = DEBUG_CASES[currentDebugIdx];
+      const counter = document.getElementById('debug-case-counter');
+      const codeEl = document.getElementById('debug-code-view');
+      const optsEl = document.getElementById('debug-options');
+      const box = document.getElementById('debug-result-box');
+      if (!c) return;
+
+      if (counter) counter.textContent = `Kasus ${currentDebugIdx + 1} / ${DEBUG_CASES.length}`;
+      if (box) box.style.display = 'none';
+
+      if (codeEl) {
+        codeEl.innerHTML = c.code.map(function(line, idx) {
+          const cls = idx === c.errorLine ? 'code-line is-highlighted' : 'code-line';
+          return `<div class="${cls}"><span class="line-num">${idx + 1}</span><span class="line-text">${highlightCppLine(line)}</span></div>`;
+        }).join('');
+      }
+
+      if (optsEl) {
+        optsEl.innerHTML = c.options.map(function(opt, idx) {
+          return `<button type="button" class="quiz-opt" onclick="selectDebugOption(${idx})">${escapeHtml(opt.text)}</button>`;
+        }).join('');
+      }
+    }
+
+    // =========================================================================
+    // LAB 7.4: DATA TYPE MEMORY TESTER & FOR LOOP SIMULATOR
+    // =========================================================================
+    function evaluateDataType() {
+      const typeEl = document.getElementById('dtype-select');
+      const valEl = document.getElementById('dtype-val');
+      const codeEl = document.getElementById('dtype-code-preview');
+      const msgEl = document.getElementById('dtype-status-msg');
+      const memEl = document.getElementById('dtype-memory-box');
+      if (!typeEl || !valEl || !codeEl || !msgEl || !memEl) return;
+
+      const t = typeEl.value;
+      const raw = valEl.value.trim();
+      let literal = raw;
+      let stored = raw;
+      let statusOk = true;
+      let statusMsg = '';
+
+      if (t === 'int') {
+        if (/^-?\d+$/.test(raw)) {
+          stored = raw;
+          statusMsg = `Valid: Bilangan bulat ${raw} disimpan utuh ke memori int.`;
+        } else if (/^-?\d+\.\d+$/.test(raw)) {
+          stored = String(parseInt(raw, 10));
+          statusOk = false;
+          statusMsg = `Peringatan presisi: Tipe int membuang angka di belakang koma! Nilai ${raw} terpotong menjadi ${stored}.`;
+        } else {
+          stored = `ERROR`;
+          statusOk = false;
+          statusMsg = `Compile Error: "${raw}" bukan bilangan bulat sehingga ditolak variabel bertipe int.`;
+        }
+      } else if (t === 'double') {
+        const normalized = raw.replace(',', '.');
+        if (/^-?\d+(\.\d+)?$/.test(normalized)) {
+          literal = normalized;
+          stored = normalized;
+          statusMsg = raw.includes(',')
+            ? `Catatan: Di C++, pemisah desimal wajib memakai titik (.), ditulis ${normalized}.`
+            : `Valid: Bilangan pecahan ${normalized} tersimpan presisi dalam double.`;
+          if (raw.includes(',')) statusOk = false;
+        } else {
+          stored = `ERROR`;
+          statusOk = false;
+          statusMsg = `Compile Error: Tipe double hanya menerima angka numerik atau desimal.`;
+        }
+      } else if (t === 'char') {
+        const clean = raw.replace(/^['"]|['"]$/g, '');
+        literal = `'${clean}'`;
+        if (clean.length === 1) {
+          stored = `'${clean}'`;
+          statusMsg = `Valid: 1 karakter '${clean}' disimpan ke variabel char (menggunakan tanda kutip tunggal).`;
+        } else {
+          stored = `OVERFLOW`;
+          statusOk = false;
+          statusMsg = `Tidak Valid: Tipe char hanya menampung tepat 1 karakter, bukan ${clean.length} karakter.`;
+        }
+      } else if (t === 'string') {
+        const clean = raw.replace(/^["']|["']$/g, '');
+        literal = `"${clean}"`;
+        stored = `"${clean}"`;
+        statusMsg = `Valid: Urutan teks sepanjang ${clean.length} karakter disimpan dalam tipe string.`;
+      } else if (t === 'bool') {
+        const low = raw.toLowerCase();
+        if (low === 'true' || low === 'false' || low === '1' || low === '0') {
+          stored = (low === 'true' || low === '1') ? `true (1)` : `false (0)`;
+          statusMsg = `Valid: Nilai logika boolean tersimpan sebagai ${stored}.`;
+        } else {
+          stored = `ERROR`;
+          statusOk = false;
+          statusMsg = `Compile Error: Boolean hanya menerima nilai true/false atau 1/0.`;
+        }
+      }
+
+      codeEl.innerHTML = `<div class="code-line"><span class="line-num">1</span><span class="line-text">${highlightCppLine(`${t} data_siswa = ${literal};`)}</span></div>`;
+      msgEl.className = statusOk ? 'console-success' : 'console-error';
+      msgEl.textContent = statusMsg;
+      memEl.innerHTML = `
+        <div class="memory-cell is-updated">
+          <span class="label">VARIABEL: data_siswa</span>
+          <span class="memory-val">${escapeHtml(stored)}</span>
+          <span class="label">TIPE: ${escapeHtml(t)}</span>
+        </div>
+      `;
+    }
+
+    function updateLoopPreview() {
+      const startEl = document.getElementById('loop-start');
+      const endEl = document.getElementById('loop-end');
+      const codeEl = document.getElementById('loop-code-preview');
+      if (!startEl || !endEl || !codeEl) return;
+
+      const s = Math.max(1, Math.min(8, parseInt(startEl.value || '1', 10)));
+      const e = Math.max(1, Math.min(10, parseInt(endEl.value || '5', 10)));
+
+      const lines = [
+        `for (int i = ${s}; i <= ${e}; i++) {`,
+        `  cout << "Adukan ke-" << i << ": Diaduk-aduk" << endl;`,
+        `}`
+      ];
+      codeEl.innerHTML = lines.map(function(l, idx) {
+        return `<div class="code-line"><span class="line-num">${idx + 1}</span><span class="line-text">${highlightCppLine(l)}</span></div>`;
+      }).join('');
+    }
+
+    function runForLoopSimulation() {
+      updateLoopPreview();
+      const startEl = document.getElementById('loop-start');
+      const endEl = document.getElementById('loop-end');
+      const outEl = document.getElementById('loop-console-output');
+      if (!startEl || !endEl || !outEl) return;
+
+      const s = Math.max(1, Math.min(8, parseInt(startEl.value || '1', 10)));
+      const e = Math.max(1, Math.min(10, parseInt(endEl.value || '5', 10)));
+
+      if (s > e) {
+        outEl.textContent = `Kondisi awal (${s} <= ${e}) langsung bernilai FALSE.\nPerulangan dijalankan 0 kali dan langsung selesai.`;
+        return;
+      }
+
+      const outLines = [];
+      for (let i = s; i <= e; i++) {
+        outLines.push(`[i=${i}, ${i}<=${e} true]  Adukan ke-${i}: Diaduk-aduk`);
+      }
+      outLines.push(`[i=${e + 1}, ${e + 1}<=${e} false] -> Loop berhenti. Teh manis siap!`);
+      outEl.textContent = outLines.join('\n');
+    }
+
+    // =========================================================================
+    // LAB 7.5: 1D ARRAY VISUALIZER
+    // =========================================================================
+    const ARRAY_INITIAL = {
+      smk: {
+        name: 'prod',
+        type: 'string',
+        items: ['', 'Service Laptop', 'Service Printer', 'Installasi Jaringan', 'Service Komputer', 'Mouse Wireless', 'Keyboard'],
+        prices: [0, 40000, 30000, 25000, 35000, 60000, 50000],
+        startIdx: 1
+      },
+      genre: {
+        name: 'genre',
+        type: 'string',
+        items: ['rock', 'jazz', 'blues', 'pop'],
+        prices: null,
+        startIdx: 0
+      }
+    };
+
+    let currentArrayKey = 'smk';
+    let workingArrayItems = ARRAY_INITIAL.smk.items.slice();
+    let selectedArrayIdx = 1;
+
+    function selectArrayPreset(key) {
+      currentArrayKey = key;
+      const base = ARRAY_INITIAL[key];
+      workingArrayItems = base.items.slice();
+      selectedArrayIdx = base.startIdx;
+      ['smk', 'genre'].forEach(function(k) {
+        const tab = document.getElementById('arr-tab-' + k);
+        if (tab) tab.classList.toggle('is-active', k === key);
+      });
+      renderArrayLab();
+    }
+
+    function resetArrayPreset() {
+      selectArrayPreset(currentArrayKey);
+      const outEl = document.getElementById('arr-console-output');
+      if (outEl) outEl.textContent = `Data array dipulihkan ke nilai awal.`;
+    }
+
+    function pickArrayIndex(idx) {
+      selectedArrayIdx = idx;
+      renderArrayLab();
+    }
+
+    function updateArrayElement() {
+      const inp = document.getElementById('arr-edit-val');
+      if (!inp) return;
+      const newVal = inp.value;
+      workingArrayItems[selectedArrayIdx] = newVal;
+      renderArrayLab();
+      const outEl = document.getElementById('arr-console-output');
+      const base = ARRAY_INITIAL[currentArrayKey];
+      if (outEl && base) {
+        outEl.textContent = `Instruksi dijalankan:\n${base.name}[${selectedArrayIdx}] = "${newVal}";\nNilai indeks [${selectedArrayIdx}] kini berubah menjadi "${newVal}".`;
+      }
+    }
+
+    function animateArrayLoop() {
+      const base = ARRAY_INITIAL[currentArrayKey];
+      const outEl = document.getElementById('arr-console-output');
+      if (!base || !outEl) return;
+
+      const lines = [`for (int i = ${base.startIdx}; i < ${workingArrayItems.length}; i++) { ... }\n`];
+      for (let i = base.startIdx; i < workingArrayItems.length; i++) {
+        const val = workingArrayItems[i];
+        const priceSuffix = base.prices ? `  —  Rp ${base.prices[i]}` : '';
+        lines.push(`Indeks [${i}]: ${val}${priceSuffix}`);
+      }
+      outEl.textContent = lines.join('\n');
+    }
+
+    function renderArrayLab() {
+      const base = ARRAY_INITIAL[currentArrayKey];
+      if (!base) return;
+
+      const badge = document.getElementById('array-selected-badge');
+      if (badge) badge.textContent = `Indeks aktif: [${selectedArrayIdx}]`;
+
+      const idxLabel = document.getElementById('arr-edit-idx-label');
+      if (idxLabel) idxLabel.textContent = `[${selectedArrayIdx}]`;
+
+      const editInput = document.getElementById('arr-edit-val');
+      if (editInput) editInput.value = workingArrayItems[selectedArrayIdx];
+
+      const snippetEl = document.getElementById('arr-access-snippet');
+      if (snippetEl) {
+        const priceInfo = base.prices ? ` | harga[${selectedArrayIdx}] = ${base.prices[selectedArrayIdx]}` : '';
+        snippetEl.textContent = `Akses C++: ${base.name}[${selectedArrayIdx}] bernilai "${workingArrayItems[selectedArrayIdx]}"${priceInfo}`;
+      }
+
+      const stripEl = document.getElementById('array-memory-strip');
+      if (stripEl) {
+        stripEl.innerHTML = workingArrayItems.map(function(val, idx) {
+          const active = idx === selectedArrayIdx ? 'array-slot is-selected' : 'array-slot';
+          const displayVal = val === '' ? '(kosong)' : `"${val}"`;
+          const sub = base.prices ? `harga[${idx}] = ${base.prices[idx]}` : `elemen ke-${idx + 1}`;
+          return `<button type="button" class="${active}" onclick="pickArrayIndex(${idx})"><span class="array-idx">${base.name}[${idx}]</span><span class="array-val">${escapeHtml(displayVal)}</span><span class="array-sub">${escapeHtml(sub)}</span></button>`;
+        }).join('');
+      }
+
+      const codeEl = document.getElementById('arr-code-view');
+      if (codeEl) {
+        const arrLiteral = workingArrayItems.map(function(v) { return `"${v}"`; }).join(', ');
+        const lines = [
+          `${base.type} ${base.name}[${workingArrayItems.length}] = {${arrLiteral}};`,
+          `cout << ${base.name}[${selectedArrayIdx}] << endl;`
+        ];
+        codeEl.innerHTML = lines.map(function(l, idx) {
+          return `<div class="code-line"><span class="line-num">${idx + 1}</span><span class="line-text">${highlightCppLine(l)}</span></div>`;
+        }).join('');
+      }
+    }
+
+    // =========================================================================
+    // SUB-BAB 7.6: QUIZ & PROGRESS TRACKING
+    // =========================================================================
+    const QUIZ_QUESTIONS = [
+      {
+        id: 'q1',
+        sub: '7.1 Algoritma & Pseudocode',
+        question: `Dalam penulisan pseudocode algoritma, bagian yang berisi daftar seluruh variabel beserta tipe datanya disebut…`,
+        options: [
+          `Bagian Judul (PROGRAM)`,
+          `Bagian Deklarasi (DEKLARASI)`,
+          `Bagian Isi (ALGORITMA)`,
+          `Bagian Preprocessor (#include)`
+        ],
+        answer: 1,
+        explanation: `Struktur pseudocode terdiri atas tiga bagian: Judul (PROGRAM), Deklarasi (DEKLARASI) untuk mendaftarkan variabel yang dipakai, dan Isi (ALGORITMA) untuk langkah eksekusi.`
+      },
+      {
+        id: 'q2',
+        sub: '7.2 Struktur Program C++',
+        question: `Mengapa seorang programmer perlu menuliskan #include <iostream> di bagian paling atas kode C++?`,
+        options: [
+          `Agar variabel tidak perlu diberi tipe data`,
+          `Untuk menyertakan pustaka standar input dan output seperti cout dan cin`,
+          `Untuk membuat perulangan berjalan otomatis sebanyak 10 kali`,
+          `Sebagai penanda bahwa program telah selesai dijalankan`
+        ],
+        answer: 1,
+        explanation: `Pustaka <iostream> berisi definisi objek aliran input/output standar C++, termasuk cout, cin, dan endl.`
+      },
+      {
+        id: 'q3',
+        sub: '7.2 Struktur Input C++',
+        question: `Jika pengguna mengetikkan nama lengkap "Kusmadi SmileCodes" ke program, mengapa kita sebaiknya memakai getline(cin, nama) dibanding cin >> nama?`,
+        options: [
+          `Karena cin >> nama hanya bisa membaca satu kata sebelum spasi`,
+          `Karena getline hanya menerima angka bulat`,
+          `Karena cin tidak membutuhkan titik koma di akhir baris`,
+          `Karena getline otomatis mengubah huruf kecil menjadi kapital`
+        ],
+        answer: 0,
+        explanation: `cin berhenti membaca saat bertemu spasi sehingga hanya kata pertama ("Kusmadi") yang tersimpan, sedangkan getline membaca satu baris utuh.`
+      },
+      {
+        id: 'q4',
+        sub: '7.3 Aturan Penulisan C++',
+        question: `Manakah nama variabel C++ berikut ini yang SAH (valid) sesuai aturan penamaan variabel?`,
+        options: [
+          `1nilai_uts`,
+          `int`,
+          `nilai_rata2`,
+          `total-bayar`
+        ],
+        answer: 2,
+        explanation: `nilai_rata2 diawali huruf serta hanya memakai huruf, angka, dan garis bawah (_). 1nilai_uts diawali angka (ilegal), int adalah keyword (ilegal), dan total-bayar memakai tanda hubung (-).`
+      },
+      {
+        id: 'q5',
+        sub: '7.4 Tipe Data C++',
+        question: `Seorang siswa SMK ingin menyimpan nilai konstanta phi = 3.14 dan nilai huruf jenis kelamin 'p' secara tepat. Pasangan tipe data C++ yang paling sesuai adalah…`,
+        options: [
+          `int dan string`,
+          `double dan char`,
+          `bool dan int`,
+          `char dan bool`
+        ],
+        answer: 1,
+        explanation: `Bilangan desimal seperti 3.14 disimpan dengan double (atau float), sedangkan 1 buah karakter tunggal 'p' disimpan menggunakan char.`
+      },
+      {
+        id: 'q6',
+        sub: '7.4 Percabangan Bersarang',
+        question: `Pada kode diskon: jika (total >= 100000) dan di dalamnya jika (member == 'y') diskon 15000, selain itu diskon 10000. Jika pembeli berbelanja Rp 120.000 dan tidak punya member ('t'), berapa yang harus dibayar?`,
+        options: [
+          `Rp 120.000`,
+          `Rp 105.000`,
+          `Rp 110.000`,
+          `Rp 100.000`
+        ],
+        answer: 2,
+        explanation: `Syarat luar (120000 >= 100000) terpenuhi, lalu cabang dalam memeriksa member == 'y' bernilai salah sehingga masuk ke else (diskon Rp 10.000). Total bayar = 120.000 - 10.000 = Rp 110.000.`
+      },
+      {
+        id: 'q7',
+        sub: '7.4 Perulangan FOR',
+        question: `Berapa kali perintah cetak di dalam perulangan for (int i = 1; i <= 5; i++) akan dijalankan?`,
+        options: [
+          `4 kali`,
+          `5 kali`,
+          `6 kali`,
+          `Tidak pernah berhenti`
+        ],
+        answer: 1,
+        explanation: `Variabel i bergerak dari 1, 2, 3, 4, hingga 5 (5 kali). Saat i bertambah menjadi 6, syarat 6 <= 5 bernilai salah dan loop berhenti.`
+      },
+      {
+        id: 'q8',
+        sub: '7.5 Struktur Data Array',
+        question: `Diketahui deklarasi string prod[4] = {"Mouse", "Keyboard", "Printer", "Monitor"}; Nilai yang ditampilkan oleh perintah cout << prod[2]; adalah…`,
+        options: [
+          `Keyboard`,
+          `Printer`,
+          `Monitor`,
+          `Mouse`
+        ],
+        answer: 1,
+        explanation: `Indeks array C++ dimulai dari 0: prod[0] = "Mouse", prod[1] = "Keyboard", prod[2] = "Printer", prod[3] = "Monitor".`
+      }
+    ];
+
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      updateDashboardKPIs();
+      persistAppState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      container.innerHTML = QUIZ_QUESTIONS.map(function(q, qIndex) {
+        const picked = appState.quizAnswers[q.id];
+        const hasAnswered = typeof picked === 'number';
+        const isCorrect = hasAnswered && picked === q.answer;
+        let cardCls = 'quiz-card';
+        if (hasAnswered) {
+          cardCls += isCorrect ? ' is-correct' : ' is-wrong';
+        }
+
+        const optsHtml = q.options.map(function(optText, oIdx) {
+          let optCls = 'quiz-opt';
+          if (hasAnswered) {
+            if (oIdx === q.answer) optCls += ' is-picked-correct';
+            else if (oIdx === picked) optCls += ' is-picked-wrong';
+          }
+          return `<button type="button" class="${optCls}" onclick="answerQuiz('${q.id}', ${oIdx})"><span class="label" style="margin-top: 2px;">${letters[oIdx]}</span><span>${escapeHtml(optText)}</span></button>`;
+        }).join('');
+
+        let feedbackHtml = '';
+        if (hasAnswered) {
+          const fbCls = isCorrect ? 'quiz-feedback is-positive' : 'quiz-feedback is-error';
+          const prefix = isCorrect ? 'Benar — ' : 'Belum tepat — ';
+          feedbackHtml = `<div class="${fbCls}"><strong>${prefix}</strong>${escapeHtml(q.explanation)}</div>`;
+        }
+
+        return `
+          <article class="${cardCls}">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <span class="label">SOAL ${qIndex + 1} · ${escapeHtml(q.sub)}</span>
+              ${hasAnswered ? (isCorrect ? `<span class="tag tag-positive">Benar</span>` : `<span class="tag tag-error">Salah</span>`) : `<span class="tag tag-neutral">Belum dijawab</span>`}
+            </div>
+            <p class="quiz-q">${escapeHtml(q.question)}</p>
+            <div class="quiz-options">${optsHtml}</div>
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleSubMastery(subNum, checked) {
+      appState.mastered[subNum] = Boolean(checked);
+      updateDashboardKPIs();
+      persistAppState();
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Klik sekali lagi untuk konfirmasi reset';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Reset Progres & Jawaban';
+
+      Object.keys(appState.mastered).forEach(function(k) {
+        appState.mastered[k] = false;
+        const chk = document.getElementById('chk-sub-' + k);
+        if (chk) chk.checked = false;
+      });
+      appState.quizAnswers = {};
+      renderQuiz();
+      updateDashboardKPIs();
+      persistAppState();
+    }
+
+    function updateDashboardKPIs() {
+      let masteredCount = 0;
+      for (let i = 1; i <= 5; i++) {
+        const done = Boolean(appState.mastered[i]);
+        if (done) masteredCount += 1;
+        const chk = document.getElementById('chk-sub-' + i);
+        if (chk) chk.checked = done;
+        const dot = document.getElementById('rail-status-' + i);
+        if (dot) {
+          dot.textContent = done ? 'OK' : `0${i}`;
+          dot.classList.toggle('done', done);
+        }
+      }
+
+      let answered = 0;
+      let correct = 0;
+      QUIZ_QUESTIONS.forEach(function(q) {
+        const p = appState.quizAnswers[q.id];
+        if (typeof p === 'number') {
+          answered += 1;
+          if (p === q.answer) correct += 1;
+        }
+      });
+
+      const pct = Math.round((masteredCount / 5) * 100);
+      const headerTag = document.getElementById('header-progress-tag');
+      if (headerTag) headerTag.textContent = `Progres: ${masteredCount}/5 Sub-Bab`;
+
+      const kpiScore = document.getElementById('kpi-quiz-score');
+      if (kpiScore) kpiScore.textContent = `${correct} / ${QUIZ_QUESTIONS.length}`;
+
+      const kpiPct = document.getElementById('kpi-mastery-pct');
+      if (kpiPct) kpiPct.textContent = `${pct}%`;
+
+      const railTxt = document.getElementById('rail-progress-text');
+      if (railTxt) railTxt.textContent = `${masteredCount} dari 5 sub-bab ditandai selesai`;
+
+      const railBar = document.getElementById('rail-progress-bar');
+      if (railBar) railBar.style.width = `${pct}%`;
+
+      const railQuiz = document.getElementById('rail-status-quiz');
+      if (railQuiz) {
+        railQuiz.textContent = `${correct}/${QUIZ_QUESTIONS.length}`;
+        railQuiz.classList.toggle('done', correct === QUIZ_QUESTIONS.length);
+      }
+
+      const banner = document.getElementById('quiz-score-banner');
+      if (banner) {
+        banner.textContent = `${correct} dari ${QUIZ_QUESTIONS.length} benar (${answered} dijawab)`;
+      }
+    }
+
+    // =========================================================================
+    // SCROLLSPY FOR SIDEBAR NAVIGATION
+    // =========================================================================
+    function initScrollSpy() {
+      const links = document.querySelectorAll('.side-nav-link');
+      const sections = ['sub-1', 'sub-2', 'sub-3', 'sub-4', 'sub-5', 'latihan']
+        .map(function(id) { return document.getElementById(id); })
+        .filter(Boolean);
+
+      if (!('IntersectionObserver' in window) || sections.length === 0) return;
+
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            const targetId = entry.target.id;
+            links.forEach(function(lnk) {
+              lnk.classList.toggle('is-active', lnk.dataset.section === targetId);
+            });
+          }
+        });
+      }, { threshold: 0.25 });
+
+      sections.forEach(function(sec) { observer.observe(sec); });
+    }
+
+    // =========================================================================
+    // BOOTSTRAP
+    // =========================================================================
+    async function initApp() {
+      await loadAppState();
+      renderFlowLab();
+      renderCppProgram();
+      runCppSimulator();
+      validateVarName('luas_kamar');
+      renderDebugCase();
+      evaluateDataType();
+      runForLoopSimulation();
+      renderArrayLab();
+      renderQuiz();
+      updateDashboardKPIs();
+      initScrollSpy();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,2757 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="carbon">
+<title>Teknik Informatika Fase E Kelas 10 SMK — Modul Pembelajaran Interaktif</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Carbon tokens */
+  --background: #ffffff;
+  --surface-container-low: #f4f4f4;
+  --surface-container: #f4f4f4;
+  --surface-container-high: #e0e0e0;
+
+  --on-surface: #161616;
+  --on-surface-variant: #525252;
+
+  --outline: #8d8d8d;
+  --outline-variant: #e0e0e0;
+
+  --primary: #0f62fe;
+  --primary-hover: #0043ce;
+  --on-primary: #ffffff;
+  --primary-container: #d0e2ff;
+  --on-primary-container: #161616;
+  --secondary: #6f6f6f;
+  --tertiary: #198038;
+  --tertiary-container: #defbe6;
+  --error: #da1e28;
+  --error-container: #fff1f1;
+  --on-error: #ffffff;
+
+  --data-1: #0f62fe;
+  --data-2: #6929c4;
+  --data-3: #005d5d;
+  --data-4: #9f1853;
+  --data-context: #8d8d8d;
+
+  --terminal-bg: #161616;
+  --terminal-fg: #f4f4f4;
+  --terminal-accent: #78a9ff;
+  --terminal-ok: #42be65;
+
+  --font-headline: 'IBM Plex Sans', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-label: 'IBM Plex Mono', monospace;
+
+  --rounded: 0.125rem;
+  --rounded-lg: 0.25rem;
+  --rounded-full: 0.75rem;
+
+  --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+  --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+  --rule: 1px solid var(--outline-variant);
+  --field-rule: 1px solid var(--outline);
+  --indicator: 2px solid var(--primary);
+
+  /* 3. Shared tokens */
+  --positive: #198038;
+  --warning: #b28600;
+  --warning-container: #fdf6dd;
+  --focus: #0f62fe;
+
+  --display-size: clamp(2.125rem, 1.4rem + 2.4vw, 3.25rem);
+  --headline-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  --subhead-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+  --body-size: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem);
+  --label-size: 0.75rem;
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.55;
+  scroll-behavior: smooth;
+}
+header { position: static !important; }
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Page layout */
+.page-shell {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: var(--space-lg);
+}
+
+.site-header {
+  border-bottom: var(--rule);
+  padding-bottom: var(--space-xl);
+  margin-bottom: var(--space-xl);
+}
+
+.mono-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--on-surface-variant);
+}
+
+.hero-title {
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  margin: var(--space-sm) 0 var(--space-md);
+  max-width: 24ch;
+}
+.hero-title strong { font-weight: 600; }
+
+.hero-lede {
+  max-width: 65ch;
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-lg);
+}
+
+/* Metric strip */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.kpi-tile {
+  background: var(--surface-container);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.kpi-tile.is-primary-tile {
+  border-bottom: var(--indicator);
+}
+.kpi-value {
+  font-family: var(--font-label);
+  font-weight: 300;
+  font-size: 1.875rem;
+  line-height: 1.1;
+  color: var(--on-surface);
+  font-variant-numeric: tabular-nums;
+}
+.kpi-sub {
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-lg);
+  border: 1px solid transparent;
+  border-radius: 0;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+  text-decoration: none;
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.btn-ghost {
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--surface-container-high);
+}
+.btn-danger {
+  background: transparent;
+  color: var(--error);
+  border-color: var(--error);
+}
+.btn-danger:hover:not(:disabled) {
+  background: var(--error-container);
+}
+.btn-sm {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  font-size: 0.875rem;
+}
+
+/* Two-column main grid */
+.page-grid {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+.page-grid * { min-width: 0; }
+
+/* Sidebar TOC */
+.toc-aside {
+  position: sticky;
+  top: var(--space-lg);
+  background: var(--surface-container);
+  padding: var(--space-md);
+}
+.toc-title {
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--rule);
+  margin-bottom: var(--space-sm);
+}
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.toc-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-sm);
+  min-height: 44px;
+  text-decoration: none;
+  color: var(--on-surface);
+  font-size: 0.875rem;
+  border-left: 2px solid transparent;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.toc-link:hover {
+  background: var(--surface-container-high);
+}
+.toc-link.is-active {
+  border-left: var(--indicator);
+  background: var(--background);
+  font-weight: 600;
+}
+.toc-code {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  flex-shrink: 0;
+}
+.toc-status {
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded-full);
+  background: var(--surface-container-high);
+  color: var(--on-surface-variant);
+  flex-shrink: 0;
+}
+.toc-status.is-done {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+/* Mobile jump bar */
+.mobile-jump {
+  display: none;
+  background: var(--surface-container);
+  padding: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+.mobile-jump-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+}
+.mobile-jump a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--background);
+  color: var(--on-surface);
+  text-decoration: none;
+  font-size: 0.8125rem;
+  border: var(--rule);
+}
+.mobile-jump a:hover {
+  background: var(--primary-container);
+}
+
+/* Chapter sections */
+.chapter-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xl);
+}
+
+.chapter-section {
+  border-top: 2px solid var(--on-surface);
+  padding-top: var(--space-lg);
+}
+
+.chapter-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: var(--rule);
+  margin-bottom: var(--space-lg);
+}
+
+.chapter-title {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 300;
+  line-height: 1.2;
+  margin: var(--space-xs) 0 var(--space-xs);
+}
+.chapter-title strong { font-weight: 600; }
+
+.chapter-summary {
+  max-width: 65ch;
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 var(--space-sm);
+  border-radius: var(--rounded-full);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-body);
+  font-size: var(--label-size);
+  font-weight: 500;
+}
+.tag-done {
+  background: var(--tertiary-container);
+  color: var(--on-surface);
+}
+
+/* Content blocks */
+.prose-block {
+  max-width: 68ch;
+  margin-bottom: var(--space-lg);
+}
+.sub-heading {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 600;
+  margin: var(--space-xl) 0 var(--space-sm);
+  padding-bottom: var(--space-xs);
+  border-bottom: var(--rule);
+}
+.prose-block p {
+  margin: 0 0 var(--space-md);
+}
+.prose-block ul, .prose-block ol {
+  margin: 0 0 var(--space-md);
+  padding-left: var(--space-lg);
+}
+.prose-block li {
+  margin-bottom: var(--space-xs);
+}
+
+/* Carbon flat gray layers & callouts */
+.layer {
+  background: var(--surface-container);
+  padding: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+.layer .layer {
+  background: var(--surface-container-high);
+  margin-bottom: var(--space-sm);
+}
+
+.callout {
+  background: var(--surface-container);
+  border-left: 3px solid var(--primary);
+  padding: var(--space-md);
+  margin: var(--space-md) 0 var(--space-lg);
+}
+.callout.is-success {
+  border-left-color: var(--tertiary);
+  background: var(--tertiary-container);
+}
+.callout.is-error {
+  border-left-color: var(--error);
+  background: var(--error-container);
+}
+.callout-title {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  margin-bottom: var(--space-xs);
+}
+
+/* Card grids */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+.info-card {
+  background: var(--surface-container);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.info-card h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.info-card p {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--on-surface-variant);
+}
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: var(--space-md) 0 var(--space-lg);
+}
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  text-align: left;
+}
+table.data-table thead th {
+  background: var(--surface-container-high);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--outline);
+}
+table.data-table tbody td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--rule);
+  vertical-align: top;
+}
+table.data-table tbody tr:nth-child(even) {
+  background: var(--surface-container-low);
+}
+.num-cell {
+  font-family: var(--font-label);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Interactive Lab Container */
+.lab-panel {
+  background: var(--surface-container);
+  border-top: 2px solid var(--primary);
+  padding: var(--space-lg);
+  margin: var(--space-lg) 0;
+  container-type: inline-size;
+}
+.lab-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--rule);
+}
+.lab-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: end;
+  margin-bottom: var(--space-md);
+}
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 150px;
+}
+.field-label {
+  font-family: var(--font-body);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface-variant);
+}
+.field-input, .field-select {
+  height: 44px;
+  background: var(--background);
+  border: none;
+  border-bottom: var(--field-rule);
+  padding: 0 var(--space-md);
+  color: var(--on-surface);
+  border-radius: var(--rounded);
+}
+.field-select {
+  padding-right: var(--space-xl);
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* Interactive Element Specifics */
+.element-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(135px, 100%), 1fr));
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.elem-btn {
+  min-height: 54px;
+  padding: var(--space-sm);
+  background: var(--background);
+  border: var(--rule);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.elem-btn:hover { background: var(--surface-container-high); }
+.elem-btn.is-selected {
+  background: var(--primary-container);
+  border-bottom: var(--indicator);
+}
+
+/* Algo visual array */
+.array-bar-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: flex-end;
+  min-height: 150px;
+  padding: var(--space-md);
+  background: var(--background);
+  border: var(--rule);
+  margin-bottom: var(--space-md);
+}
+.array-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  min-width: 44px;
+}
+.array-bar {
+  width: 40px;
+  background: var(--data-context);
+  color: var(--on-primary);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: var(--space-xs);
+  font-family: var(--font-label);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.array-bar.is-active { background: var(--data-1); }
+.array-bar.is-compare { background: var(--data-2); }
+.array-bar.is-found { background: var(--tertiary); }
+.array-idx {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+}
+
+/* Stack & Queue visual */
+.sq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.sq-box {
+  background: var(--background);
+  border: var(--rule);
+  padding: var(--space-md);
+}
+.sq-items {
+  display: flex;
+  gap: var(--space-xs);
+  min-height: 54px;
+  padding: var(--space-sm);
+  background: var(--surface-container-low);
+  border: 1px dashed var(--outline);
+  margin: var(--space-sm) 0;
+  flex-wrap: wrap;
+}
+.sq-items.is-stack {
+  flex-direction: column-reverse;
+}
+.sq-chip {
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--primary);
+  color: var(--on-primary);
+  text-align: center;
+}
+.sq-chip.is-queue-chip {
+  background: var(--data-3);
+}
+
+/* Code & Terminal boxes */
+.code-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+@container (max-width: 680px) {
+  .code-grid { grid-template-columns: 1fr; }
+}
+.code-block, .terminal-block {
+  font-family: var(--font-label);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  padding: var(--space-md);
+  overflow-x: auto;
+  margin: 0;
+  white-space: pre-wrap;
+}
+.code-block {
+  background: var(--background);
+  border: var(--rule);
+  color: var(--on-surface);
+}
+.terminal-block {
+  background: var(--terminal-bg);
+  color: var(--terminal-fg);
+  min-height: 180px;
+}
+.term-prompt { color: var(--terminal-accent); }
+.term-ok { color: var(--terminal-ok); }
+
+/* Flow schematic SVG wrapper */
+.diagram-box {
+  background: var(--background);
+  border: var(--rule);
+  padding: var(--space-md);
+  margin: var(--space-md) 0 var(--space-lg);
+  overflow-x: auto;
+}
+
+/* Chart container */
+.chart-container {
+  position: relative;
+  min-height: 320px;
+  height: 340px;
+  width: 100%;
+  background: var(--background);
+  border: var(--rule);
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+/* Mail merge preview */
+.letter-preview {
+  background: var(--background);
+  border: var(--rule);
+  padding: var(--space-lg);
+  font-size: 0.9375rem;
+}
+.merge-field {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  padding: 1px 6px;
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+}
+
+/* Quiz Section */
+.quiz-box {
+  border: var(--rule);
+  background: var(--background);
+  padding: var(--space-lg);
+  margin-top: var(--space-xl);
+}
+.quiz-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--rule);
+}
+.quiz-item {
+  padding: var(--space-md) 0;
+  border-bottom: var(--rule);
+}
+.quiz-item:last-child { border-bottom: none; }
+.quiz-q {
+  font-weight: 600;
+  margin: 0 0 var(--space-sm);
+}
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.quiz-opt {
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container-low);
+  border: 1px solid transparent;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--on-surface);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.quiz-opt:hover:not(:disabled) {
+  background: var(--surface-container-high);
+}
+.quiz-opt.is-correct {
+  background: var(--tertiary-container);
+  border-left: 3px solid var(--tertiary);
+  font-weight: 600;
+}
+.quiz-opt.is-wrong {
+  background: var(--error-container);
+  border-left: 3px solid var(--error);
+}
+.quiz-feedback {
+  margin-top: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.9rem;
+  background: var(--surface-container);
+  border-left: 3px solid var(--on-surface-variant);
+}
+.quiz-feedback.is-ok { border-left-color: var(--tertiary); }
+.quiz-feedback.is-err { border-left-color: var(--error); }
+
+/* Footer */
+.site-footer {
+  border-top: 2px solid var(--on-surface);
+  margin-top: var(--space-3xl);
+  padding: var(--space-xl) 0 var(--space-2xl);
+  color: var(--on-surface-variant);
+  font-size: 0.875rem;
+}
+
+/* Responsive */
+@media (max-width: 920px) {
+  .page-grid { grid-template-columns: 1fr; }
+  .toc-aside { display: none; }
+  .mobile-jump { display: block; }
+}
+@media (max-width: 640px) {
+  .page-shell { padding: var(--space-sm); }
+  .lab-panel { padding: var(--space-md); }
+  .quiz-box { padding: var(--space-md); }
+  .controls-row { flex-direction: column; align-items: stretch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="page-shell">
+  <header class="site-header">
+    <div class="mono-label">Kurikulum Merdeka · Fase E · Kelas X SMK</div>
+    <h1 class="hero-title">Modul Belajar Interaktif <strong>Teknik Informatika</strong></h1>
+    <p class="hero-lede">
+      Panduan komprehensif 9 bab untuk peserta didik SMK/MAK Kelas X Fase E. Pelajari konsep inti mulai dari keterampilan generik dan berpikir komputasional hingga pemrograman C++, analisis data, dan praktik lintas bidang melalui simulasi langsung dan latihan pemahaman mandiri.
+    </p>
+
+    <div class="kpi-grid">
+      <div class="kpi-tile is-primary-tile">
+        <span class="mono-label">Bab Diselesaikan</span>
+        <span class="kpi-value" id="kpi-chapters">0 / 9</span>
+        <span class="kpi-sub">Tandai setiap bab setelah dipahami</span>
+      </div>
+      <div class="kpi-tile">
+        <span class="mono-label">Skor Kuis Total</span>
+        <span class="kpi-value" id="kpi-score">0 / 27</span>
+        <span class="kpi-sub">3 soal pemahaman pada setiap bab</span>
+      </div>
+      <div class="kpi-tile">
+        <span class="mono-label">Simulasi Dieksplorasi</span>
+        <span class="kpi-value" id="kpi-labs">0 / 9</span>
+        <span class="kpi-sub">Laboratorium interaktif lintas bab</span>
+      </div>
+      <div class="kpi-tile">
+        <span class="mono-label">Status Capaian</span>
+        <span class="kpi-value" id="kpi-status">Mulai</span>
+        <span class="kpi-sub" id="kpi-status-detail">Progres tersimpan otomatis</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <a href="#bab-1" class="btn btn-primary">Mulai dari Bab 1</a>
+      <button type="button" class="btn btn-secondary" onclick="exportProgressReport()">Unduh Ringkasan Belajar (.txt)</button>
+      <button type="button" class="btn btn-danger" id="btn-reset-all" onclick="handleResetProgress(this)">Reset Progres</button>
+      <span class="mono-label" id="action-status-msg" aria-live="polite"></span>
+    </div>
+  </header>
+
+  <nav class="mobile-jump" aria-label="Navigasi cepat sembilan bab">
+    <div class="mono-label">Daftar 9 Bab Materi</div>
+    <div class="mobile-jump-grid">
+      <a href="#bab-1">Bab 1 · Keterampilan Generik</a>
+      <a href="#bab-2">Bab 2 · Berpikir Komputasional</a>
+      <a href="#bab-3">Bab 3 · Aplikasi TIK &amp; Office</a>
+      <a href="#bab-4">Bab 4 · Sistem Komputer</a>
+      <a href="#bab-5">Bab 5 · Jaringan &amp; Internet</a>
+      <a href="#bab-6">Bab 6 · Analisis Data</a>
+      <a href="#bab-7">Bab 7 · Pemrograman C++</a>
+      <a href="#bab-8">Bab 8 · Dampak Sosial</a>
+      <a href="#bab-9">Bab 9 · Praktik Lintas Bidang</a>
+    </div>
+  </nav>
+
+  <div class="page-grid">
+    <aside class="toc-aside" aria-label="Navigasi bab pembelajaran">
+      <div class="toc-title mono-label">Peta 9 Bab Fase E</div>
+      <ul class="toc-list" id="toc-list">
+        <li><a class="toc-link is-active" href="#bab-1" data-toc="1"><span><span class="toc-code">01</span> Informatika &amp; Generik</span><span class="toc-status" id="toc-st-1">Belum</span></a></li>
+        <li><a class="toc-link" href="#bab-2" data-toc="2"><span><span class="toc-code">02</span> Berpikir Komputasional</span><span class="toc-status" id="toc-st-2">Belum</span></a></li>
+        <li><a class="toc-link" href="#bab-3" data-toc="3"><span><span class="toc-code">03</span> Teknologi Info &amp; Office</span><span class="toc-status" id="toc-st-3">Belum</span></a></li>
+        <li><a class="toc-link" href="#bab-4" data-toc="4"><span><span class="toc-code">04</span> Sistem Komputer</span><span class="toc-status" id="toc-st-4">Belum</span></a></li>
+        <li><a class="toc-link" href="#bab-5" data-toc="5"><span><span class="toc-code">05</span> Jaringan &amp; Internet</span><span class="toc-status" id="toc-st-5">Belum</span></a></li>
+        <li><a class="toc-link" href="#bab-6" data-toc="6"><span><span class="toc-code">06</span> Analisis Data</span><span class="toc-status" id="toc-st-6">Belum</span></a></li>
+        <li><a class="toc-link" href="#bab-7" data-toc="7"><span><span class="toc-code">07</span> Pemrograman C++</span><span class="toc-status" id="toc-st-7">Belum</span></a></li>
+        <li><a class="toc-link" href="#bab-8" data-toc="8"><span><span class="toc-code">08</span> Dampak Sosial</span><span class="toc-status" id="toc-st-8">Belum</span></a></li>
+        <li><a class="toc-link" href="#bab-9" data-toc="9"><span><span class="toc-code">09</span> Praktik Lintas Bidang</span><span class="toc-status" id="toc-st-9">Belum</span></a></li>
+      </ul>
+    </aside>
+
+    <main class="chapter-stack">
+
+      <!-- ==================== BAB 1 ==================== -->
+      <section class="chapter-section" id="bab-1" data-chapter="1">
+        <div class="chapter-head">
+          <div>
+            <div class="mono-label">Bab 01 · Fondasi Kurikulum Merdeka</div>
+            <h2 class="chapter-title">Informatika dan <strong>Keterampilan Generik</strong></h2>
+            <p class="chapter-summary">Memahami kedudukan Informatika bagi lulusan SMK di era Revolusi Industri 4.0 serta membiasakan kolaborasi tim dan komunikasi karya komputasional.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="done-btn-1" onclick="toggleChapterDone(1)">Tandai Bab 1 Selesai</button>
+        </div>
+
+        <h3 class="sub-heading">1.1 Informatika untuk Siswa SMK</h3>
+        <div class="prose-block">
+          <p>Informatika adalah disiplin ilmu yang mempelajari prinsip perancangan, pengembangan sistem, serta sistem komputasi guna mengolah data dan informasi secara efektif, efisien, dan optimal. Pada Kurikulum Merdeka Fase E (Kelas X SMK), pembelajaran Informatika bertujuan mengantarkan siswa menjadi <em>computationally literate creators</em>—bukan sekadar pengguna pasif aplikasi, melainkan pencipta solusi berbasis teknologi yang selaras dengan kompetensi keahlian masing-masing.</p>
+          <p>Ilmu Informatika dibangun oleh delapan elemen yang saling terhubung: <strong>Berpikir Komputasional (BK)</strong> sebagai landasan nalar; enam pilar pengetahuan inti yaitu <strong>Teknologi Informasi dan Komunikasi (TIK)</strong>, <strong>Sistem Komputer (SK)</strong>, <strong>Jaringan Komputer dan Internet (JKI)</strong>, <strong>Analisis Data (AD)</strong>, <strong>Algoritma dan Pemrograman (AP)</strong>, serta <strong>Dampak Sosial Informatika (DSI)</strong>; lalu berpuncak pada <strong>Praktik Lintas Bidang (PLB)</strong> untuk menyelesaikan masalah nyata.</p>
+        </div>
+
+        <h3 class="sub-heading">1.2 Keterampilan Generik: Kolaborasi dan Komunikasi</h3>
+        <div class="prose-block">
+          <p>Proyek rekayasa di dunia kerja maupun bengkel SMK menuntut kemampuan bekerja dalam tim inklusif dan menyampaikan gagasan secara jelas. Dua keterampilan generik utama dalam Informatika meliputi:</p>
+          <ul>
+            <li><strong>Kolaborasi Tim &amp; Pembagian Peran:</strong> Menetapkan pembagian tugas yang adil (misalnya <em>Project Manager</em>, <em>System Analyst</em>, <em>System Designer</em>, <em>Programmer</em>, dan <em>Tester</em>) agar pekerjaan selesai sesuai rencana.</li>
+            <li><strong>Komunikasi Karya Lisan dan Tertulis:</strong> Menyajikan rancangan dan produk melalui infografis yang padat makna, bahan tayangan (<em>salindia</em>) yang tidak monoton menggunakan alat bantu seperti <em>handle remote</em>, serta menjaga kontak mata dengan audiens saat presentasi.</li>
+          </ul>
+        </div>
+
+        <div class="lab-panel" id="lab-1">
+          <div class="lab-header">
+            <h3 class="lab-title">Eksplorasi Interaktif: Peta 8 Elemen Informatika &amp; Simulasi Peran Tim</h3>
+            <span class="mono-label">Lab 01</span>
+          </div>
+          <p class="prose-block">Pilih salah satu dari 8 elemen bangunan Informatika di bawah ini untuk melihat deskripsi capaian Fase E serta contoh penerapannya di lingkungan kejuruan SMK.</p>
+          <div class="element-grid" id="elem-grid-1">
+            <button type="button" class="elem-btn is-selected" onclick="selectElem(1, 'BK', this)"><span class="mono-label">Elemen BK</span><strong>Berpikir Komputasional</strong></button>
+            <button type="button" class="elem-btn" onclick="selectElem(1, 'TIK', this)"><span class="mono-label">Elemen TIK</span><strong>Teknologi Info &amp; Komunikasi</strong></button>
+            <button type="button" class="elem-btn" onclick="selectElem(1, 'SK', this)"><span class="mono-label">Elemen SK</span><strong>Sistem Komputer</strong></button>
+            <button type="button" class="elem-btn" onclick="selectElem(1, 'JKI', this)"><span class="mono-label">Elemen JKI</span><strong>Jaringan &amp; Internet</strong></button>
+            <button type="button" class="elem-btn" onclick="selectElem(1, 'AD', this)"><span class="mono-label">Elemen AD</span><strong>Analisis Data</strong></button>
+            <button type="button" class="elem-btn" onclick="selectElem(1, 'AP', this)"><span class="mono-label">Elemen AP</span><strong>Algoritma &amp; Pemrograman</strong></button>
+            <button type="button" class="elem-btn" onclick="selectElem(1, 'DSI', this)"><span class="mono-label">Elemen DSI</span><strong>Dampak Sosial</strong></button>
+            <button type="button" class="elem-btn" onclick="selectElem(1, 'PLB', this)"><span class="mono-label">Elemen PLB</span><strong>Praktik Lintas Bidang</strong></button>
+          </div>
+          <div class="callout" id="elem-detail-1">
+            <div class="callout-title">BK — Berpikir Komputasional</div>
+            <p style="margin:0;">Menerapkan strategi algoritmik standar (<em>searching</em>, <em>sorting</em>, <em>stack</em>, <em>queue</em>) untuk menghasilkan solusi persoalan dengan data diskrit bervolume tidak kecil pada kehidupan sehari-hari maupun program komputer.</p>
+          </div>
+        </div>
+
+        <div class="quiz-box" id="quiz-1"></div>
+      </section>
+
+      <!-- ==================== BAB 2 ==================== -->
+      <section class="chapter-section" id="bab-2" data-chapter="2">
+        <div class="chapter-head">
+          <div>
+            <div class="mono-label">Bab 02 · Elemen Berpikir Komputasional (BK)</div>
+            <h2 class="chapter-title">Berpikir <strong>Komputasional</strong></h2>
+            <p class="chapter-summary">Menguasai 4 fondasi pemecahan masalah, konversi sistem bilangan, strategi pencarian (searching), pengurutan (sorting), serta struktur data tumpukan dan antrean.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="done-btn-2" onclick="toggleChapterDone(2)">Tandai Bab 2 Selesai</button>
+        </div>
+
+        <h3 class="sub-heading">2.1 Pengertian Berpikir Komputasional &amp; Sistem Bilangan</h3>
+        <div class="prose-block">
+          <p><strong>Berpikir Komputasional</strong> adalah metode menyelesaikan persoalan secara sistematis melalui empat fondasi utama: <strong>Dekomposisi</strong> (memecah masalah besar menjadi sub-masalah kecil), <strong>Pengenalan Pola</strong> (mencari kesamaan karakteristik), <strong>Abstraksi</strong> (menyaring detail yang tidak relevan), dan <strong>Perancangan Algoritma</strong> (menulis langkah solusi yang terurut). Kemampuan ini juga ditopang logika proposisi dan konversi bilangan komputer—yakni desimal (basis 10), biner (basis 2), dan heksadesimal (basis 16).</p>
+        </div>
+
+        <h3 class="sub-heading">2.2 Algoritma Pencarian (Searching) &amp; Pengurutan (Sorting)</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Kategori</th><th>Algoritma</th><th>Cara Kerja Utama</th><th>Syarat / Karakteristik</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Searching</td><td><strong>Linear Search</strong></td><td>Memeriksa elemen satu per satu dari indeks awal hingga target ditemukan.</td><td>Dapat digunakan pada data acak maupun terurut.</td></tr>
+              <tr><td>Searching</td><td><strong>Binary Search</strong></td><td>Membagi rentang data menjadi dua bagian lalu membandingkan nilai tengah.</td><td><strong>Wajib terurut</strong>; jauh lebih cepat untuk data besar.</td></tr>
+              <tr><td>Sorting</td><td><strong>Bubble Sort</strong></td><td>Membandingkan dua elemen bersebelahan dan menukarnya jika urutannya salah.</td><td>Sederhana; nilai terbesar "mengapung" ke ujung tiap putaran.</td></tr>
+              <tr><td>Sorting</td><td><strong>Selection Sort</strong></td><td>Mencari nilai terkecil pada sisa array lalu menukarnya ke posisi paling depan.</td><td>Jumlah pertukaran lebih sedikit dibanding Bubble Sort.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-heading">2.3 Tumpukan (Stack) dan Antrean (Queue)</h3>
+        <div class="card-grid">
+          <div class="info-card">
+            <span class="mono-label">LIFO — Last In, First Out</span>
+            <h4>Tumpukan (Stack)</h4>
+            <p>Elemen yang terakhir masuk adalah yang pertama kali keluar. Operasi utama: <strong>Push</strong> (menambah data di puncak) dan <strong>Pop</strong> (mengambil data teratas). Contoh nyata: fitur <em>Undo</em> editor teks dan riwayat tombol <em>Back</em> peramban.</p>
+          </div>
+          <div class="info-card">
+            <span class="mono-label">FIFO — First In, First Out</span>
+            <h4>Antrean (Queue)</h4>
+            <p>Elemen yang pertama masuk akan keluar lebih dahulu. Operasi utama: <strong>Enqueue</strong> (masuk dari belakang) dan <strong>Dequeue</strong> (keluar dari depan). Contoh nyata: antrean dokumen <em>printer</em> dan antrean layanan loket.</p>
+          </div>
+        </div>
+
+        <div class="lab-panel" id="lab-2">
+          <div class="lab-header">
+            <h3 class="lab-title">Laboratorium Visual: Sorting, Searching, Stack/Queue &amp; Konversi Biner</h3>
+            <span class="mono-label">Lab 02</span>
+          </div>
+
+          <div class="controls-row">
+            <div class="field-group">
+              <label class="field-label" for="algo-mode">Pilih Operasi Algoritma</label>
+              <select class="field-select" id="algo-mode" onchange="initAlgoLab()">
+                <option value="bubble">Bubble Sort (Pengurutan Naik)</option>
+                <option value="selection">Selection Sort (Pengurutan Naik)</option>
+                <option value="linear">Linear Search (Pencarian Beruntun)</option>
+                <option value="binary">Binary Search (Pencarian Bagi Dua)</option>
+              </select>
+            </div>
+            <div class="field-group" id="search-target-wrap" style="display:none;">
+              <label class="field-label" for="algo-target">Angka Target Dicari</label>
+              <input class="field-input" type="number" id="algo-target" value="42" min="1" max="99">
+            </div>
+            <div class="btn-group">
+              <button type="button" class="btn btn-primary btn-sm" onclick="stepAlgoLab()">Langkah Berikutnya</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="randomizeAlgoLab()">Acak Data Baru</button>
+            </div>
+          </div>
+
+          <div class="array-bar-wrap" id="algo-bars"></div>
+          <div class="callout" id="algo-log">
+            <div class="callout-title">Log Eksekusi Algoritma</div>
+            <p id="algo-log-text" style="margin:0;">Tekan "Langkah Berikutnya" untuk menelusuri perbandingan elemen langkah demi langkah.</p>
+          </div>
+
+          <div class="sq-grid" style="margin-top:var(--space-lg);">
+            <div class="sq-box">
+              <div class="mono-label">Simulasi Stack (LIFO)</div>
+              <div class="controls-row" style="margin-top:var(--space-sm); margin-bottom:var(--space-sm);">
+                <div class="field-group" style="min-width:120px;">
+                  <label class="field-label" for="stack-input">Item Tugas</label>
+                  <input class="field-input" type="text" id="stack-input" value="Dokumen C">
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" onclick="pushStackItem()">Push</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="popStackItem()">Pop</button>
+              </div>
+              <div class="sq-items is-stack" id="stack-view"></div>
+              <div class="mono-label" id="stack-msg">Puncak tumpukan siap.</div>
+            </div>
+
+            <div class="sq-box">
+              <div class="mono-label">Simulasi Queue (FIFO)</div>
+              <div class="controls-row" style="margin-top:var(--space-sm); margin-bottom:var(--space-sm);">
+                <div class="field-group" style="min-width:120px;">
+                  <label class="field-label" for="queue-input">Antrean Cetak</label>
+                  <input class="field-input" type="text" id="queue-input" value="Berkas 3">
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" onclick="enqueueItem()">Enqueue</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="dequeueItem()">Dequeue</button>
+              </div>
+              <div class="sq-items" id="queue-view"></div>
+              <div class="mono-label" id="queue-msg">Antrean depan siap dilayani.</div>
+            </div>
+          </div>
+
+          <div class="layer" style="margin-top:var(--space-md); margin-bottom:0;">
+            <div class="controls-row" style="margin-bottom:var(--space-sm);">
+              <div class="field-group">
+                <label class="field-label" for="dec-input">Konverter Bilangan Desimal (0–255)</label>
+                <input class="field-input" type="number" id="dec-input" value="42" min="0" max="255" oninput="convertNumberSys(this.value)">
+              </div>
+              <div class="field-group">
+                <span class="field-label">Biner (Basis 2)</span>
+                <div class="kpi-value" style="font-size:1.25rem;" id="out-bin">00101010</div>
+              </div>
+              <div class="field-group">
+                <span class="field-label">Heksadesimal (Basis 16)</span>
+                <div class="kpi-value" style="font-size:1.25rem;" id="out-hex">2A</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-box" id="quiz-2"></div>
+      </section>
+
+      <!-- ==================== BAB 3 ==================== -->
+      <section class="chapter-section" id="bab-3" data-chapter="3">
+        <div class="chapter-head">
+          <div>
+            <div class="mono-label">Bab 03 · Elemen Teknologi Informasi &amp; Komunikasi (TIK)</div>
+            <h2 class="chapter-title">Teknologi Informasi <strong>dan Komunikasi</strong></h2>
+            <p class="chapter-summary">Mengintegrasikan aplikasi pengolah kata, angka, dan presentasi secara optimal, menguasai fitur lanjut office, serta menelusuri informasi internet secara akurat.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="done-btn-3" onclick="toggleChapterDone(3)">Tandai Bab 3 Selesai</button>
+        </div>
+
+        <h3 class="sub-heading">3.1 Integrasi Antaraplikasi Office</h3>
+        <div class="prose-block">
+          <p>Dalam administrasi perkantoran dan penyusunan laporan kejuruan, aplikasi pengolah kata (<em>Word Processor</em>), pengolah angka (<em>Spreadsheet</em>), dan presentasi tidak bekerja terpisah. Terdapat tiga metode integrasi utama:</p>
+          <ul>
+            <li><strong>Copy–Paste Biasa:</strong> Menyalin objek sebagai salinan statis. Jika data di tabel angka berubah, grafik di dokumen kata tidak ikut berubah.</li>
+            <li><strong>Object Linking (Tautan):</strong> Menyematkan referensi ke file sumber (<em>Paste Link</em>). Perubahan pada tabel spreadsheet otomatis memperbarui grafik di dokumen laporan dan salindia presentasi.</li>
+            <li><strong>Object Embedding:</strong> Menanamkan seluruh objek beserta pengeditnya di dalam dokumen induk sehingga dapat disunting langsung dari dokumen tujuan tanpa memengaruhi file asli.</li>
+          </ul>
+        </div>
+
+        <h3 class="sub-heading">3.2 Fitur Tingkat Lanjut pada Aplikasi Office</h3>
+        <div class="prose-block">
+          <p>Penguasaan fitur lanjut meningkatkan produktivitas kerja secara signifikan:</p>
+          <ul>
+            <li><strong>Mail Merge:</strong> Menggabungkan templat surat resmi pada pengolah kata dengan basis data penerima pada pengolah angka untuk menghasilkan puluhan hingga ratusan surat unik secara otomatis (misalnya surat pemberitahuan orang tua siswa atau sertifikat PKL).</li>
+            <li><strong>Table of Contents (Daftar Isi Otomatis):</strong> Memanfaatkan <em>Heading Styles</em> (Heading 1, Heading 2) agar nomor halaman daftar isi terbarui otomatis saat dokumen direvisi.</li>
+            <li><strong>Integrasi Cloud &amp; Hak Akses:</strong> Menyimpan folder kerja di layanan awan dan mengatur izin berbagi (<em>Viewer</em>, <em>Commenter</em>, atau <em>Editor</em>) untuk menjaga integritas berkas tim.</li>
+          </ul>
+        </div>
+
+        <h3 class="sub-heading">3.3 Pencarian Informasi di Internet</h3>
+        <div class="prose-block">
+          <p>Agar pencarian di mesin pencari lebih presisi dan terhindar dari hoaks, gunakan operator pencarian serta teknik <strong>membaca lateral</strong> (memeriksa kredibilitas sumber pada tab lain):</p>
+          <ul>
+            <li><code>"kata kunci tepat"</code> — mencari frasa persis berurutan.</li>
+            <li><code>site:kemdikbud.go.id</code> — membatasi hasil hanya pada domain tertentu.</li>
+            <li><code>filetype:pdf</code> — menyaring dokumen berformat PDF.</li>
+            <li><code>-kata</code> — mengecualikan istilah yang tidak diinginkan.</li>
+          </ul>
+        </div>
+
+        <div class="lab-panel" id="lab-3">
+          <div class="lab-header">
+            <h3 class="lab-title">Simulasi Interaktif: Mail Merge Otomatis &amp; Pembangun Kueri Pencarian</h3>
+            <span class="mono-label">Lab 03</span>
+          </div>
+
+          <div class="controls-row">
+            <div class="field-group">
+              <label class="field-label" for="merge-row">Pilih Baris Data Siswa (Spreadsheet Sumber)</label>
+              <select class="field-select" id="merge-row" onchange="updateMailMerge(this.value)">
+                <option value="0">Baris 1 — Siti Aminah (X TKJ 1)</option>
+                <option value="1">Baris 2 — Budi Santoso (X RPL 2)</option>
+                <option value="2">Baris 3 — Dewi Lestari (X DKV 1)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="letter-preview" id="mail-merge-out"></div>
+
+          <div class="layer" style="margin-top:var(--space-lg); margin-bottom:0;">
+            <div class="mono-label" style="margin-bottom:var(--space-sm);">Pembangun Kueri Mesin Pencari Efektif</div>
+            <div class="controls-row">
+              <div class="field-group">
+                <label class="field-label" for="q-topic">Frasa Persis ("...")</label>
+                <input class="field-input" type="text" id="q-topic" value="Capaian Pembelajaran Informatika" oninput="buildSearchQuery()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="q-site">Situs (site:)</label>
+                <input class="field-input" type="text" id="q-site" value="kemdikbud.go.id" oninput="buildSearchQuery()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="q-type">Jenis Berkas (filetype:)</label>
+                <select class="field-select" id="q-type" onchange="buildSearchQuery()">
+                  <option value="pdf">PDF (.pdf)</option>
+                  <option value="docx">Dokumen (.docx)</option>
+                  <option value="">Semua Tipe</option>
+                </select>
+              </div>
+            </div>
+            <div class="callout" style="margin:0;">
+              <div class="callout-title">Hasil Kueri Mesin Pencari</div>
+              <code id="query-result" style="font-family:var(--font-label); font-size:0.95rem;">"Capaian Pembelajaran Informatika" site:kemdikbud.go.id filetype:pdf</code>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-box" id="quiz-3"></div>
+      </section>
+
+      <!-- ==================== BAB 4 ==================== -->
+      <section class="chapter-section" id="bab-4" data-chapter="4">
+        <div class="chapter-head">
+          <div>
+            <div class="mono-label">Bab 04 · Elemen Sistem Komputer (SK)</div>
+            <h2 class="chapter-title">Sistem <strong>Komputer</strong></h2>
+            <p class="chapter-summary">Memahami arsitektur perangkat keras Input-Process-Output, mekanisme interaksi manusia-komputer (HCI), serta peran vital sistem operasi dan driver.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="done-btn-4" onclick="toggleChapterDone(4)">Tandai Bab 4 Selesai</button>
+        </div>
+
+        <h3 class="sub-heading">4.1 Sistem Komputer dan Komponen Penyusunnya</h3>
+        <div class="prose-block">
+          <p>Sistem komputer adalah kolaborasi antara <strong>Perangkat Keras (Hardware)</strong>, <strong>Perangkat Lunak (Software)</strong>, dan <strong>Pengguna (Brainware)</strong>. Berdasarkan model arsitektur Von Neumann, aliran kerja komputer mengikuti siklus <em>Input – Process – Output (IPO)</em>:</p>
+          <ul>
+            <li><strong>Perangkat Masukan (Input):</strong> Papan ketik (<em>keyboard</em>), tetikus (<em>mouse</em>), pemindai (<em>scanner</em>), mikrofon, atau sensor.</li>
+            <li><strong>Unit Pemroses Pusat (CPU) &amp; Memori:</strong> CPU terdiri atas <em>Control Unit (CU)</em> yang mengatur lalu lintas instruksi, <em>Arithmetic Logic Unit (ALU)</em> yang menghitung operasi matematika dan logika, serta <em>Register</em> berkecepatan tinggi. Instruksi dan data aktif disimpan sementara di <strong>RAM</strong> (<em>volatile</em>), sedangkan program jangka panjang tersimpan di SSD/HDD (<em>non-volatile</em>).</li>
+            <li><strong>Perangkat Keluaran (Output):</strong> Monitor, pencetak (<em>printer</em>), pengeras suara (<em>speaker</em>), dan proyektor.</li>
+          </ul>
+        </div>
+
+        <div class="diagram-box" aria-label="Diagram alur arsitektur Von Neumann Input Process Output">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 170" width="100%" height="170" role="img" aria-label="Skema Input CPU Memori Output">
+            <rect x="12" y="45" width="150" height="76" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <text x="87" y="78" text-anchor="middle" font-family="IBM Plex Sans" font-weight="600" font-size="14" fill="var(--on-surface)">INPUT</text>
+            <text x="87" y="98" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="var(--on-surface-variant)">Keyboard / Sensor</text>
+
+            <line x1="162" y1="83" x2="232" y2="83" stroke="var(--primary)" stroke-width="2.5"/>
+            <polygon points="232,77 244,83 232,89" fill="var(--primary)"/>
+
+            <rect x="246" y="18" width="268" height="130" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="380" y="44" text-anchor="middle" font-family="IBM Plex Sans" font-weight="600" font-size="14" fill="var(--on-surface)">CPU (PROSES)</text>
+            <rect x="264" y="56" width="106" height="36" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1"/>
+            <text x="317" y="79" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="var(--on-surface)">Control Unit</text>
+            <rect x="390" y="56" width="106" height="36" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1"/>
+            <text x="443" y="79" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="var(--on-surface)">ALU</text>
+            <rect x="264" y="102" width="232" height="32" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="1"/>
+            <text x="380" y="122" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="var(--on-surface)">Memori Utama (RAM) &amp; Penyimpanan</text>
+
+            <line x1="514" y1="83" x2="584" y2="83" stroke="var(--primary)" stroke-width="2.5"/>
+            <polygon points="584,77 596,83 584,89" fill="var(--primary)"/>
+
+            <rect x="598" y="45" width="150" height="76" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <text x="673" y="78" text-anchor="middle" font-family="IBM Plex Sans" font-weight="600" font-size="14" fill="var(--on-surface)">OUTPUT</text>
+            <text x="673" y="98" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="var(--on-surface-variant)">Monitor / Printer</text>
+          </svg>
+        </div>
+
+        <h3 class="sub-heading">4.2 Interaksi Manusia dan Komputer (HCI)</h3>
+        <div class="prose-block">
+          <p><strong>Human-Computer Interaction (HCI)</strong> menjembatani perintah pengguna ke sistem komputer melalui antarmuka: <strong>GUI</strong> (<em>Graphical User Interface</em> berbasis ikon/jendela), <strong>CLI</strong> (<em>Command Line Interface</em> berbasis perintah teks seperti terminal), serta antarmuka berbasis sentuhan dan suara.</p>
+        </div>
+
+        <h3 class="sub-heading">4.3 Peran Sistem Operasi dan Driver</h3>
+        <div class="prose-block">
+          <p><strong>Sistem Operasi (OS)</strong> seperti Windows, Linux, atau macOS mengelola sumber daya perangkat keras—termasuk menjadwalkan proses secara <em>multitasking</em> sehingga beberapa aplikasi tampak berjalan bersamaan, mengatur alokasi memori RAM, serta mengelola sistem berkas. Agar OS dapat berkomunikasi dengan perangkat tambahan seperti printer, kartu grafis, atau penyimpanan eksternal, dibutuhkan <strong>Driver</strong> sebagai perangkat lunak penerjemah. Pembaruan (<em>update</em>) OS dan perangkat lunak secara rutin penting untuk menutup celah keamanan serta menjaga kompatibilitas driver.</p>
+        </div>
+
+        <div class="lab-panel" id="lab-4">
+          <div class="lab-header">
+            <h3 class="lab-title">Simulator Interaktif: Alur Kerja OS, Driver &amp; Multitasking CPU</h3>
+            <span class="mono-label">Lab 04</span>
+          </div>
+          <div class="controls-row">
+            <div class="field-group">
+              <label class="field-label" for="os-task">Pilih Skenario Tugas Komputer</label>
+              <select class="field-select" id="os-task" onchange="resetOsSim()">
+                <option value="print">Mencetak Laporan Praktik ke Printer USB</option>
+                <option value="compile">Menjalankan Kompilasi &amp; Eksekusi Program C++</option>
+                <option value="multi">Multitasking: Mengetik sambil Memutar Musik</option>
+              </select>
+            </div>
+            <div class="btn-group">
+              <button type="button" class="btn btn-primary btn-sm" onclick="nextOsStep()">Jalankan Tahap Berikutnya</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="resetOsSim()">Ulang Simulasi</button>
+            </div>
+          </div>
+          <div class="card-grid" id="os-stages"></div>
+          <div class="callout" id="os-status">
+            <div class="callout-title">Status Eksekusi Sistem</div>
+            <p id="os-status-text" style="margin:0;">Klik "Jalankan Tahap Berikutnya" untuk mengamati peran pengguna, Sistem Operasi, Driver, RAM, dan CPU.</p>
+          </div>
+        </div>
+
+        <div class="quiz-box" id="quiz-4"></div>
+      </section>
+
+      <!-- ==================== BAB 5 ==================== -->
+      <section class="chapter-section" id="bab-5" data-chapter="5">
+        <div class="chapter-head">
+          <div>
+            <div class="mono-label">Bab 05 · Elemen Jaringan Komputer &amp; Internet (JKI)</div>
+            <h2 class="chapter-title">Jaringan Komputer <strong>dan Internet</strong></h2>
+            <p class="chapter-summary">Membedakan jaringan lokal dan internet, memahami konektivitas kabel/nirkabel dan komunikasi seluler, serta melindungi data pribadi dengan enkripsi.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="done-btn-5" onclick="toggleChapterDone(5)">Tandai Bab 5 Selesai</button>
+        </div>
+
+        <h3 class="sub-heading">5.1 Jaringan Komputer &amp; 5.2 Konektivitas Internet</h3>
+        <div class="prose-block">
+          <p><strong>Jaringan Lokal (LAN / Intranet)</strong> menghubungkan komputer dalam area terbatas seperti laboratorium sekolah atau gedung kantor menggunakan <em>Switch</em> dan <em>Access Point</em>. Sebaliknya, <strong>Internet</strong> adalah jaringan global yang saling terhubung melalui <em>Router</em> dan protokol TCP/IP. Konektivitas internet terbagi menjadi jalur <strong>kabel</strong> (Ethernet/UTP, Fiber Optik yang super cepat tahan gangguan elektromagnetik) dan <strong>nirkabel</strong> (Wi-Fi berbasis gelombang radio WLAN, Bluetooth jarak dekat, serta satelit/VSAT).</p>
+        </div>
+
+        <h3 class="sub-heading">5.3 Komunikasi Data pada Ponsel</h3>
+        <div class="prose-block">
+          <p>Ponsel berkomunikasi data melalui menara pemancar seluler (<em>Base Transceiver Station</em> / BTS) pada jaringan 3G, 4G LTE, hingga 5G, serta mendukung fitur berbagi koneksi (<em>tethering/hotspot</em>). Kualitas komunikasi dipengaruhi jarak ke BTS, halangan bangunan, dan kepadatan pengguna dalam satu sel jaringan.</p>
+        </div>
+
+        <h3 class="sub-heading">5.4 Proteksi Data Pribadi Saat Terkoneksi ke Internet</h3>
+        <div class="prose-block">
+          <p>Saat terhubung ke internet—terutama melalui Wi-Fi publik—data berisiko disadap. Langkah proteksi wajib bagi siswa SMK meliputi:</p>
+          <ul>
+            <li><strong>Memastikan Protokol HTTPS:</strong> Situs <code>HTTP</code> mengirim data dalam teks terbuka (<em>plaintext</em>), sedangkan <code>HTTPS</code> mengenkripsi komunikasi menggunakan protokol SSL/TLS.</li>
+            <li><strong>Enkripsi Dokumen &amp; Pesan:</strong> Mengubah teks asli (<em>plaintext</em>) menjadi teks tersandi (<em>ciphertext</em>) menggunakan algoritma dan kunci tertentu agar tidak terbaca pihak luar.</li>
+            <li><strong>Keamanan Akun:</strong> Menggunakan kata sandi unik dengan manajer kata sandi dan mengaktifkan autentikasi dua langkah (<em>2FA</em>).</li>
+          </ul>
+        </div>
+
+        <div class="lab-panel" id="lab-5">
+          <div class="lab-header">
+            <h3 class="lab-title">Lab Enkripsi Interaktif: Caesar Cipher &amp; Inspeksi Paket HTTP vs HTTPS</h3>
+            <span class="mono-label">Lab 05</span>
+          </div>
+          <div class="controls-row">
+            <div class="field-group" style="flex:1; min-width:220px;">
+              <label class="field-label" for="enc-plain">Pesan Rahasia (Plaintext)</label>
+              <input class="field-input" type="text" id="enc-plain" value="SMK HEBAT 2026" oninput="updateCipherLab()">
+            </div>
+            <div class="field-group" style="width:140px;">
+              <label class="field-label" for="enc-shift">Kunci Geser (1–25)</label>
+              <input class="field-input" type="number" id="enc-shift" value="3" min="1" max="25" oninput="updateCipherLab()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="enc-proto">Simulasi Protokol Jaringan</label>
+              <select class="field-select" id="enc-proto" onchange="updateCipherLab()">
+                <option value="https">HTTPS (Terenkripsi SSL/TLS)</option>
+                <option value="http">HTTP (Tanpa Enkripsi)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="sq-grid">
+            <div class="sq-box">
+              <div class="mono-label">Hasil Enkripsi (Ciphertext)</div>
+              <p class="kpi-value" style="font-size:1.35rem; margin:var(--space-sm) 0;" id="enc-cipher-out">VPN KHEDW 2026</p>
+              <span class="mono-label">Setiap huruf digeser sesuai kunci rahasia</span>
+            </div>
+            <div class="sq-box">
+              <div class="mono-label">Tangkapan Paket di Jaringan Publik</div>
+              <p class="kpi-value" style="font-size:1.1rem; margin:var(--space-sm) 0; word-break:break-all;" id="enc-packet-out">[TLSv1.3] 7f9a#c2b!84e1...</p>
+              <span class="mono-label" id="enc-packet-note">Aman: penyadap hanya melihat kode acak.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-box" id="quiz-5"></div>
+      </section>
+
+      <!-- ==================== BAB 6 ==================== -->
+      <section class="chapter-section" id="bab-6" data-chapter="6">
+        <div class="chapter-head">
+          <div>
+            <div class="mono-label">Bab 06 · Elemen Analisis Data (AD)</div>
+            <h2 class="chapter-title">Analisis <strong>Data</strong></h2>
+            <p class="chapter-summary">Membedakan tipe data dan teknik pengumpulan, mengolah dan menafsirkan data secara statistik, serta memvisualisasikan temuan secara etis.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="done-btn-6" onclick="toggleChapterDone(6)">Tandai Bab 6 Selesai</button>
+        </div>
+
+        <h3 class="sub-heading">6.1 Pengertian Data &amp; 6.2 Teknik Analisis Data</h3>
+        <div class="prose-block">
+          <p><strong>Data</strong> adalah fakta mentah hasil pengamatan atau pengukuran yang belum memiliki makna utuh sebelum diolah menjadi informasi. Tipe data dasar meliputi <strong>Numerik</strong> (angka untuk perhitungan), <strong>Teks/String</strong>, <strong>Tanggal (Date)</strong>, dan <strong>Boolean</strong>. Pengumpulan data dapat dilakukan secara manual (observasi, kuesioner) maupun otomatis (formulir digital, sensor IoT, atau <em>web scraping</em> dengan memperhatikan privasi dan legalitas sumber).</p>
+          <p>Dalam siklus analisis data, data yang terkumpul dibersihkan dan divalidasi (<em>data validation</em>), lalu diolah menggunakan teknik pengurutan (<strong>Sort</strong>), penyaringan (<strong>Filter</strong>), pencarian (<strong>Search</strong>), serta peringkasan dalam aplikasi pengolah angka maupun lingkungan pemrograman seperti Python di Google Colab.</p>
+        </div>
+
+        <h3 class="sub-heading">6.3 Interpretasi &amp; 6.4 Visualisasi Data dan Publikasi</h3>
+        <div class="prose-block">
+          <p>Statistik ringkasan seperti rata-rata (<em>Mean</em>), nilai tengah (<em>Median</em>), nilai terendah/tertinggi, dan total membantu pengambilan keputusan. Pemilihan grafik harus sesuai karakter pesan: <strong>Diagram Batang</strong> untuk membandingkan antarkategori, <strong>Diagram Garis</strong> untuk melihat tren waktu, dan <strong>Diagram Lingkaran (Pie)</strong> untuk proporsi persentase. Sebelum mempublikasikan grafik, pastikan data sensitif (seperti NIK atau nomor telepon responden) telah dianonimkan.</p>
+        </div>
+
+        <div class="lab-panel" id="lab-6">
+          <div class="lab-header">
+            <h3 class="lab-title">Mini-Studio Analisis &amp; Visualisasi Data SMK</h3>
+            <span class="mono-label">Lab 06</span>
+          </div>
+          <div class="controls-row">
+            <div class="field-group">
+              <label class="field-label" for="ds-select">Pilih Dataset Studi Kasus</label>
+              <select class="field-select" id="ds-select" onchange="updateDataChart()">
+                <option value="wisata">Minat Kunjungan Wisatawan (Studi Kasus PLB)</option>
+                <option value="produk">Penjualan Unit Produksi SMK (Pcs)</option>
+                <option value="nilai">Rata-rata Nilai Praktik per Konsentrasi</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="chart-type">Jenis Diagram</label>
+              <select class="field-select" id="chart-type" onchange="updateDataChart()">
+                <option value="bar">Diagram Batang (Perbandingan)</option>
+                <option value="line">Diagram Garis (Tren)</option>
+                <option value="doughnut">Diagram Donat/Pie (Proporsi)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ds-sort">Urutkan Data</label>
+              <select class="field-select" id="ds-sort" onchange="updateDataChart()">
+                <option value="orig">Urutan Asli</option>
+                <option value="desc">Tertinggi ke Terendah</option>
+                <option value="asc">Terendah ke Tertinggi</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="kpi-grid" style="margin-bottom:var(--space-md);">
+            <div class="kpi-tile" style="background:var(--background);"><span class="mono-label">Total</span><span class="kpi-value" style="font-size:1.35rem;" id="stat-total">0</span></div>
+            <div class="kpi-tile" style="background:var(--background);"><span class="mono-label">Rata-rata (Mean)</span><span class="kpi-value" style="font-size:1.35rem;" id="stat-mean">0</span></div>
+            <div class="kpi-tile" style="background:var(--background);"><span class="mono-label">Nilai Tertinggi</span><span class="kpi-value" style="font-size:1.35rem;" id="stat-max">0</span></div>
+            <div class="kpi-tile" style="background:var(--background);"><span class="mono-label">Nilai Terendah</span><span class="kpi-value" style="font-size:1.35rem;" id="stat-min">0</span></div>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="data-viz-canvas" aria-label="Grafik visualisasi data interaktif"></canvas>
+          </div>
+          <div class="callout" style="margin-bottom:0;">
+            <div class="callout-title">Interpretasi Otomatis</div>
+            <p id="ds-insight" style="margin:0;"></p>
+          </div>
+        </div>
+
+        <div class="quiz-box" id="quiz-6"></div>
+      </section>
+
+      <!-- ==================== BAB 7 ==================== -->
+      <section class="chapter-section" id="bab-7" data-chapter="7">
+        <div class="chapter-head">
+          <div>
+            <div class="mono-label">Bab 07 · Elemen Algoritma &amp; Pemrograman (AP)</div>
+            <h2 class="chapter-title">Algoritma &amp; Pemrograman <strong>Bahasa C++</strong></h2>
+            <p class="chapter-summary">Merancang notasi algoritma, memahami struktur dan aturan penulisan C++, menerapkan sekuensial, percabangan, perulangan, hingga struktur data array.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="done-btn-7" onclick="toggleChapterDone(7)">Tandai Bab 7 Selesai</button>
+        </div>
+
+        <h3 class="sub-heading">7.1 Algoritma &amp; Notasi Penulisannya</h3>
+        <div class="prose-block">
+          <p><strong>Algoritma</strong> adalah urutan langkah logis dan terbatas untuk memecahkan suatu masalah. Sebelum menulis kode program, algoritma dituangkan ke dalam tiga notasi: <strong>Deskriptif/Naratif</strong> (kalimat bahasa sehari-hari), <strong>Pseudocode</strong> (kode semu mirip bahasa pemrograman), dan <strong>Flowchart</strong> (diagram alir dengan simbol standar: Oval untuk Mulai/Selesai, Jajar Genjang untuk Input/Output, Persegi Panjang untuk Proses, dan Belah Ketupat untuk Percabangan/Keputusan).</p>
+        </div>
+
+        <h3 class="sub-heading">7.2 Struktur Program &amp; 7.3 Aturan Penulisan Bahasa C++</h3>
+        <div class="prose-block">
+          <p>Program C++ standar diawali deklarasi pustaka masukan/keluaran <code>#include &lt;iostream&gt;</code>, pernyataan <code>using namespace std;</code>, lalu blok fungsi utama <code>int main() { ... return 0; }</code>. Aturan penting C++ meliputi:</p>
+          <ul>
+            <li><strong>Case-Sensitive:</strong> Huruf besar dan kecil dibedakan (<code>nilai</code> tidak sama dengan <code>Nilai</code>).</li>
+            <li><strong>Titik Koma (<code>;</code>):</strong> Wajib mengakhiri setiap pernyataan perintah.</li>
+            <li><strong>Komentar:</strong> Gunakan <code>//</code> untuk satu baris atau <code>/* ... */</code> untuk beberapa baris.</li>
+            <li><strong>Tipe Data &amp; Variabel:</strong> <code>int</code> (bilangan bulat), <code>float</code>/<code>double</code> (desimal), <code>char</code> (karakter tunggal), <code>string</code> (teks), dan <code>bool</code> (benar/salah). Nama variabel tidak boleh diawali angka atau mengandung spasi.</li>
+          </ul>
+        </div>
+
+        <h3 class="sub-heading">7.4 Struktur Kontrol Algoritma &amp; 7.5 Array</h3>
+        <div class="prose-block">
+          <p>Alur eksekusi C++ terbagi atas: (1) <strong>Sekuensial</strong>—perintah berjalan berurutan dari atas ke bawah (contoh: menghitung luas dan keliling kamar tidur panjang 7 m dan lebar 4 m); (2) <strong>Percabangan</strong> (<code>if</code>, <code>if-else</code>, <code>switch</code>)—memilih tindakan sesuai kondisi (contoh: penentuan pelanggaran aturan lalu lintas atau kategori nilai); dan (3) <strong>Perulangan</strong> (<code>for</code>, <code>while</code>, <code>do-while</code>)—mengulang blok kode secara efisien (contoh: proses mengaduk teh manis 10 kali).</p>
+          <p>Untuk menyimpan banyak data bertipe sama dalam satu nama variabel, digunakan <strong>Array</strong> (larik), misalnya <code>int nilai[5] = {80, 85, 90, 78, 92};</code>. Indeks elemen array di C++ selalu dimulai dari <strong>0</strong> (<code>nilai[0]</code> bernilai 80).</p>
+        </div>
+
+        <div class="lab-panel" id="lab-7">
+          <div class="lab-header">
+            <h3 class="lab-title">Sandbox Simulasi Eksekusi Kode C++ (Buku Siswa Kelas X)</h3>
+            <span class="mono-label">Lab 07</span>
+          </div>
+          <div class="controls-row">
+            <div class="field-group" style="flex:1; min-width:240px;">
+              <label class="field-label" for="cpp-preset">Pilih Program Contoh C++</label>
+              <select class="field-select" id="cpp-preset" onchange="loadCppPreset()">
+                <option value="seq">1. Sekuensial — Luas &amp; Keliling Kamar (7m x 4m)</option>
+                <option value="branch">2. Percabangan (if-else) — Cek Kelengkapan SIM/Helm</option>
+                <option value="loop">3. Perulangan (for) — Membuat Teh Manis (Aduk N Kali)</option>
+                <option value="array">4. Array 1 Dimensi — Hitung Rata-rata Nilai Praktik</option>
+              </select>
+            </div>
+            <div class="field-group" id="cpp-param-a-wrap">
+              <label class="field-label" id="cpp-param-a-label" for="cpp-param-a">Panjang Kamar (m)</label>
+              <input class="field-input" type="number" id="cpp-param-a" value="7">
+            </div>
+            <div class="field-group" id="cpp-param-b-wrap">
+              <label class="field-label" id="cpp-param-b-label" for="cpp-param-b">Lebar Kamar (m)</label>
+              <input class="field-input" type="number" id="cpp-param-b" value="4">
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="runCppSimulation()">Kompilasi &amp; Jalankan</button>
+          </div>
+
+          <div class="code-grid">
+            <div>
+              <div class="mono-label" style="margin-bottom:var(--space-xs);">Kode Sumber C++</div>
+              <pre class="code-block" id="cpp-code-view"></pre>
+            </div>
+            <div>
+              <div class="mono-label" style="margin-bottom:var(--space-xs);">Output Terminal Simulasi</div>
+              <pre class="terminal-block" id="cpp-terminal-view"></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-box" id="quiz-7"></div>
+      </section>
+
+      <!-- ==================== BAB 8 ==================== -->
+      <section class="chapter-section" id="bab-8" data-chapter="8">
+        <div class="chapter-head">
+          <div>
+            <div class="mono-label">Bab 08 · Elemen Dampak Sosial Informatika (DSI)</div>
+            <h2 class="chapter-title">Dampak Sosial <strong>Informatika</strong></h2>
+            <p class="chapter-summary">Menelusuri 5 generasi komputer dan tokoh perintisnya, memahami Hak Kekayaan Intelektual (HKI) dan kewargaan digital, serta memetakan studi lanjut dan karier.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="done-btn-8" onclick="toggleChapterDone(8)">Tandai Bab 8 Selesai</button>
+        </div>
+
+        <h3 class="sub-heading">8.1 Sejarah Perkembangan Komputer</h3>
+        <div class="prose-block">
+          <p>Evolusi komputer berawal dari gagasan mesin mekanis oleh <strong>Charles Babbage</strong> dan pemrogram pertama <strong>Ada Lovelace</strong>, konsep komputasi teoretis <strong>Alan Turing</strong>, arsitektur memori tersimpan <strong>John von Neumann</strong>, hingga kompilator modern oleh <strong>Grace Hopper</strong>. Secara fisik, perangkat keras berkembang melalui lima generasi utama: Tabung Vakum (Gen-1), Transistor (Gen-2), <em>Integrated Circuit</em>/IC &amp; disket (Gen-3), Mikroprosesor/PC (Gen-4), hingga Kecerdasan Artifisial dan komputasi paralel (Gen-5).</p>
+        </div>
+
+        <h3 class="sub-heading">8.2 Aspek Ekonomi, Hukum, dan Sosial &amp; 8.3 Peran Informatika</h3>
+        <div class="prose-block">
+          <p>Di era Revolusi Industri 4.0, otomatisasi komputer meningkatkan efektivitas produksi barang maupun jasa promosi daring (<em>online</em>). Namun pemanfaatan karya digital wajib menghormati <strong>Hak Kekayaan Intelektual (HKI)</strong>: Hak Cipta (buku, lagu, film, program komputer), Paten (invensi teknologi), Merek, Desain Industri, Rahasia Dagang, Desain Tata Letak Sirkuit Terpadu (DTLST), dan Indikasi Geografis. Sebaliknya, kekayaan alam, air, dan udara tidak termasuk objek HKI. Pengguna internet juga wajib menerapkan <strong>Kewargaan Digital</strong> yang beretika dan patuh hukum (UU ITE).</p>
+        </div>
+
+        <h3 class="sub-heading">8.4 Karier dan Studi Lanjut di Bidang Informatika</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Bidang Studi</th><th>Fokus Keilmuan</th><th>Contoh Penerapan / Profesi</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Teknik Informatika</strong></td><td>Perancangan teknis dan pengembangan sistem komputasi &amp; perangkat lunak.</td><td>Pengembangan sistem e-KTP sinkron Disdukcapil, <em>Software Engineer</em>.</td></tr>
+              <tr><td><strong>Sistem Informasi</strong></td><td>Perpaduan ilmu komputer dengan proses bisnis, ekonomi, dan administrasi.</td><td>Pembuatan sistem LMS (<em>e-learning</em>), <em>Business / System Analyst</em>.</td></tr>
+              <tr><td><strong>Teknik Komputer</strong></td><td>Perangkat keras, instalasi jaringan, keamanan infrastruktur, dan <em>troubleshooting</em>.</td><td>Pengelolaan jaringan server ujian AKM, <em>Network Engineer</em>.</td></tr>
+              <tr><td><strong>Ilmu Komputer</strong></td><td>Pengetahuan fundamental komputasi, logika informatika, dan riset algoritma.</td><td>Riset kecerdasan artifisial, logika pemodelan kompleks.</td></tr>
+              <tr><td><strong>Manajemen Informatika</strong></td><td>Rancang bangun sistem manajemen, pemasaran daring, dan <em>e-commerce</em>.</td><td>Pengelolaan aplikasi transaksi dan loka pasar (<em>marketplace</em>).</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="lab-panel" id="lab-8">
+          <div class="lab-header">
+            <h3 class="lab-title">Linimasa 5 Generasi Komputer &amp; Uji Klasifikasi HKI</h3>
+            <span class="mono-label">Lab 08</span>
+          </div>
+          <div class="btn-group" style="margin-bottom:var(--space-md);">
+            <button type="button" class="btn btn-primary btn-sm" onclick="selectGen(1, this)">Gen 1 (1940–1956)</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="selectGen(2, this)">Gen 2 (1956–1963)</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="selectGen(3, this)">Gen 3 (1964–1971)</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="selectGen(4, this)">Gen 4 (1971–Kini)</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="selectGen(5, this)">Gen 5 (Masa Kini–Depan)</button>
+          </div>
+          <div class="callout" id="gen-detail"></div>
+
+          <div class="layer" style="margin-top:var(--space-md); margin-bottom:0;">
+            <div class="mono-label" style="margin-bottom:var(--space-sm);">Klasifikasi Produk HKI (Tabel 2.6 Buku Siswa)</div>
+            <p style="margin:0 0 var(--space-sm); font-size:0.9375rem;">Klik setiap produk untuk memeriksa apakah produk tersebut dilindungi Hak Kekayaan Intelektual:</p>
+            <div class="btn-group" id="hki-btns">
+              <button type="button" class="btn btn-ghost btn-sm" onclick="checkHki('Merek produk dan logo', true)">Merek Produk &amp; Logo</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="checkHki('Teknologi dan mesin produksi', true)">Teknologi &amp; Mesin Produksi</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="checkHki('Air, udara, dan kekayaan alam', false)">Air, Udara &amp; Kekayaan Alam</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="checkHki('Buku, novel, dan perangkat lunak', true)">Buku, Novel &amp; Software</button>
+            </div>
+            <p id="hki-feedback" style="margin:var(--space-sm) 0 0; font-weight:600;"></p>
+          </div>
+        </div>
+
+        <div class="quiz-box" id="quiz-8"></div>
+      </section>
+
+      <!-- ==================== BAB 9 ==================== -->
+      <section class="chapter-section" id="bab-9" data-chapter="9">
+        <div class="chapter-head">
+          <div>
+            <div class="mono-label">Bab 09 · Elemen Praktik Lintas Bidang (PLB)</div>
+            <h2 class="chapter-title">Praktik <strong>Lintas Bidang</strong></h2>
+            <p class="chapter-summary">Mengintegrasikan seluruh pengetahuan Informatika dalam tim proyek nyata: observasi lapangan, perancangan artefak komputasional, pengujian, dan presentasi.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="done-btn-9" onclick="toggleChapterDone(9)">Tandai Bab 9 Selesai</button>
+        </div>
+
+        <h3 class="sub-heading">9.1 Pengarahan Guru dan Observasi Lapangan</h3>
+        <div class="prose-block">
+          <p>Dalam Praktik Lintas Bidang (PLB), siswa membentuk tim 5–6 orang untuk memecahkan masalah di lingkungan sekolah atau masyarakat. Contoh studi kasus pada Buku Siswa SMK adalah <strong>Unit Produksi/Jasa SMK</strong> yang pemasarannya masih menyebarkan brosur manual dan pencatatan pesanannya masih ditulis di buku. Melalui lembar observasi lapangan (mencatat identitas responden, alur pemasaran, alur pemesanan, permasalahan, serta rencana tindak lanjut), tim merumuskan solusi digitalisasi.</p>
+        </div>
+
+        <h3 class="sub-heading">9.2 Pelaksanaan Proyek PLB</h3>
+        <div class="prose-block">
+          <p>Tim menjalankan siklus rekayasa perangkat lunak sesuai peran masing-masing: <em>System Analyst</em> menyusun kebutuhan solusi, <em>System Designer</em> membuat prototipe alur antarmuka (seperti Menu Profil Unit Produksi, Menu Produk &amp; detail barang, serta Menu Pemesanan dengan konfirmasi <code>Y/N</code>), <em>Programmer</em> mengimplementasikan aplikasi (misalnya berbasis C++ atau web), dan seluruh proses didokumentasikan.</p>
+        </div>
+
+        <h3 class="sub-heading">9.3 Pengawasan, Pengontrolan, dan Evaluasi Proyek</h3>
+        <div class="prose-block">
+          <p><em>Project Manager</em> mengawasi jadwal agar setiap tugas berjalan sesuai rencana, sementara <em>Tester</em> menguji fungsionalitas aplikasi untuk memastikan tidak ada kesalahan logika (<em>bug</em>). Proyek ditutup dengan penyusunan laporan dan presentasi hasil karya secara komunikatif di hadapan guru dan audiens.</p>
+        </div>
+
+        <div class="lab-panel" id="lab-9">
+          <div class="lab-header">
+            <h3 class="lab-title">Simulator Manajemen Proyek PLB: Studi Kasus Unit Produksi SMK</h3>
+            <span class="mono-label">Lab 09</span>
+          </div>
+
+          <div class="sq-grid">
+            <div class="sq-box">
+              <div class="mono-label" style="margin-bottom:var(--space-sm);">Checklist Tahapan Manajemen Proyek</div>
+              <div style="display:flex; flex-direction:column; gap:var(--space-xs);" id="plb-checklist">
+                <label style="display:flex; align-items:center; gap:var(--space-sm); min-height:36px; cursor:pointer;"><input type="checkbox" data-plb="0" onchange="togglePlbCheck(0, this.checked)"> 1. Pembentukan Tim &amp; Peran (PM, Analyst, Designer, Coder, Tester)</label>
+                <label style="display:flex; align-items:center; gap:var(--space-sm); min-height:36px; cursor:pointer;"><input type="checkbox" data-plb="1" onchange="togglePlbCheck(1, this.checked)"> 2. Observasi Lapangan &amp; Pengisian Form Masalah</label>
+                <label style="display:flex; align-items:center; gap:var(--space-sm); min-height:36px; cursor:pointer;"><input type="checkbox" data-plb="2" onchange="togglePlbCheck(2, this.checked)"> 3. Desain Prototipe Menu (Profil, Produk, Pemesanan)</label>
+                <label style="display:flex; align-items:center; gap:var(--space-sm); min-height:36px; cursor:pointer;"><input type="checkbox" data-plb="3" onchange="togglePlbCheck(3, this.checked)"> 4. Implementasi Kode &amp; Uji Fungsi (Testing)</label>
+                <label style="display:flex; align-items:center; gap:var(--space-sm); min-height:36px; cursor:pointer;"><input type="checkbox" data-plb="4" onchange="togglePlbCheck(4, this.checked)"> 5. Dokumentasi Laporan &amp; Presentasi Karya</label>
+              </div>
+              <div class="mono-label" style="margin-top:var(--space-sm);" id="plb-progress-label">Progres proyek: 0 / 5 tahap selesai</div>
+            </div>
+
+            <div class="sq-box">
+              <div class="mono-label" style="margin-bottom:var(--space-sm);">Pratinjau Prototipe Aplikasi Unit Produksi (Gambar 3.19–3.21)</div>
+              <div class="btn-group" style="margin-bottom:var(--space-sm);">
+                <button type="button" class="btn btn-primary btn-sm" onclick="showPlbScreen('profil')">Menu Profil</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="showPlbScreen('produk')">Menu Produk</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="showPlbScreen('pesan')">Menu Pemesanan</button>
+              </div>
+              <pre class="terminal-block" style="min-height:130px;" id="plb-screen-out"></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-box" id="quiz-9"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="mono-label" style="margin-bottom:var(--space-xs);">Sumber Rujukan Kurikulum</div>
+    <p style="margin:0; max-width:75ch;">
+      Disusun berdasarkan materi resmi Buku Siswa Informatika untuk SMK/MAK Kelas X Semester 1 dan Semester 2 (Kemendikbudristek SIBI), Keputusan Kepala BSKAP Nomor 046/H/KR/2025 tentang Capaian Pembelajaran Fase E, serta Alur Tujuan Pembelajaran (ATP) Informatika Fase E Kurikulum Merdeka.
+    </p>
+  </footer>
+</div>
+
+<api-shim></api-shim>
+<script>
+// ================= STATE MANAGEMENT =================
+const appState = {
+  doneChapters: [],
+  quizAnswers: {}, // key: "ch-qIdx" -> selectedOptionIdx
+  labsExplored: [],
+  plbChecks: [false, false, false, false, false]
+};
+
+const QUIZZES = {
+  1: [
+    {
+      q: `Apa peran elemen Praktik Lintas Bidang (PLB) dalam bangunan 8 elemen Informatika Fase E?`,
+      opts: [
+        `Menghafal nama tokoh penemu komputer generasi pertama`,
+        `Mengintegrasikan seluruh pengetahuan Informatika dalam kerja tim untuk solusi nyata`,
+        `Mengganti sistem operasi komputer dengan aplikasi perkantoran`
+      ],
+      ans: 1,
+      exp: `PLB melatih peserta didik bergotong royong merancang, mengimplementasi, menguji, dan mengomunikasikan artefak komputasional lintas bidang.`
+    },
+    {
+      q: `Dalam pembagian peran proyek tim, siapa yang bertugas memastikan semua anggota menjalankan tugas sesuai rencana dan jadwal?`,
+      opts: [`Tester`, `Project Manager`, `System Designer`],
+      ans: 1,
+      exp: `Project Manager mengawasi dan memastikan seluruh tahapan pekerjaan tim berjalan sesuai jadwal dan rencana.`
+    },
+    {
+      q: `Saat mempresentasikan karya di depan audiens yang cukup banyak, sikap komunikasi apa yang dianjurkan agar presentasi menarik dan terhubung dengan pendengar?`,
+      opts: [
+        `Membaca seluruh teks pada salindia tanpa menoleh`,
+        `Melakukan kontak mata dengan audiens dan memanfaatkan teknologi pendukung`,
+        `Menghindari penggunaan alat bantu tayang`
+      ],
+      ans: 1,
+      exp: `Kontak mata menjalin hubungan intens dengan audiens, sementara teknologi seperti handle remote membantu penyaji bergerak bebas.`
+    }
+  ],
+  2: [
+    {
+      q: `Fondasi Berpikir Komputasional yang bertujuan menyaring informasi penting dan mengabaikan detail yang tidak relevan disebut…`,
+      opts: [`Dekomposisi`, `Abstraksi`, `Pengenalan Pola`],
+      ans: 1,
+      exp: `Abstraksi memfokuskan perhatian pada inti masalah dengan membuang detail yang tidak diperlukan.`
+    },
+    {
+      q: `Apa syarat mutlak sebelum menjalankan algoritma Binary Search pada sekumpulan data?`,
+      opts: [
+        `Data harus berjumlah ganjil`,
+        `Data harus sudah dalam keadaan terurut`,
+        `Data harus disimpan menggunakan struktur Stack`
+      ],
+      ans: 1,
+      exp: `Binary Search membandingkan nilai tengah dan membuang separuh rentang, sehingga data wajib sudah terurut.`
+    },
+    {
+      q: `Struktur data yang menerapkan prinsip FIFO (First In, First Out) seperti antrean dokumen pada mesin printer adalah…`,
+      opts: [`Stack`, `Queue`, `Binary Tree`],
+      ans: 1,
+      exp: `Queue (Antrean) memproses elemen yang paling awal masuk (Enqueue) untuk keluar paling awal (Dequeue).`
+    }
+  ],
+  3: [
+    {
+      q: `Jika sebuah grafik dari pengolah angka ditempelkan ke pengolah kata dengan metode Object Linking, apa yang terjadi saat angka sumber diedit?`,
+      opts: [
+        `Grafik di pengolah kata tidak berubah`,
+        `Grafik di pengolah kata ikut diperbarui secara otomatis`,
+        `Dokumen pengolah kata akan terhapus`
+      ],
+      ans: 1,
+      exp: `Object Linking menjaga tautan langsung ke data sumber sehingga perubahan pada spreadsheet ikut memperbarui dokumen terkait.`
+    },
+    {
+      q: `Fitur lanjut pengolah kata yang paling tepat digunakan untuk mencetak 150 surat panggilan orang tua siswa dengan nama dan alamat berbeda secara otomatis adalah…`,
+      opts: [`Table of Contents`, `Mail Merge`, `Track Changes`],
+      ans: 1,
+      exp: `Mail Merge menggabungkan satu templat dokumen surat dengan basis data penerima pada spreadsheet.`
+    },
+    {
+      q: `Kueri mesin pencari mana yang paling tepat untuk mencari file PDF tentang jadwal PKL hanya dari situs resmi kemdikbud.go.id?`,
+      opts: [
+        `jadwal pkl pdf kemdikbud`,
+        `"jadwal PKL" site:kemdikbud.go.id filetype:pdf`,
+        `-jadwal +pkl kemdikbud`
+      ],
+      ans: 1,
+      exp: `Tanda kutip mencari frasa persis, site: membatasi domain, dan filetype: menyaring jenis berkas PDF.`
+    }
+  ],
+  4: [
+    {
+      q: `Bagian di dalam CPU yang bertugas melakukan perhitungan aritmatika dan perbandingan logika adalah…`,
+      opts: [`Control Unit (CU)`, `Arithmetic Logic Unit (ALU)`, `Read Only Memory (ROM)`],
+      ans: 1,
+      exp: `ALU (Arithmetic Logic Unit) mengeksekusi operasi aritmatika dan logika, sementara CU mengatur kendali instruksi.`
+    },
+    {
+      q: `Perangkat lunak khusus yang berfungsi menjembatani komunikasi antara Sistem Operasi dengan perangkat keras tambahan seperti printer disebut…`,
+      opts: [`Compiler`, `Driver`, `Spreadsheet`],
+      ans: 1,
+      exp: `Driver menerjemahkan instruksi sistem operasi agar dipahami perangkat keras spesifik seperti printer atau kartu jaringan.`
+    },
+    {
+      q: `Kemampuan sistem operasi mengelola pembagian waktu CPU sehingga pengguna dapat mengetik sambil mendengarkan musik disebut…`,
+      opts: [`Enkripsi`, `Multitasking`, `Defragmentasi`],
+      ans: 1,
+      exp: `Multitasking memungkinkan sistem operasi menjalankan dan beralih antar beberapa proses aplikasi secara bersamaan.`
+    }
+  ],
+  5: [
+    {
+      q: `Perangkat jaringan yang berfungsi menghubungkan jaringan lokal (LAN) dengan jaringan luar seperti Internet dan menentukan rute paket data adalah…`,
+      opts: [`Router`, `Scanner`, `Bluetooth Dongle`],
+      ans: 0,
+      exp: `Router menghubungkan jaringan berbeda (LAN ke WAN/Internet) dan mengarahkan lalu lintas paket data.`
+    },
+    {
+      q: `Mengapa mengakses situs perbankan atau memasukkan kata sandi sebaiknya hanya dilakukan pada halaman berawalan HTTPS?`,
+      opts: [
+        `Karena HTTPS membuat koneksi Bluetooth otomatis aktif`,
+        `Karena HTTPS mengenkripsi pertukaran data antara peramban dan server`,
+        `Karena HTTP tidak bisa menampilkan gambar`
+      ],
+      ans: 1,
+      exp: `HTTPS menggunakan enkripsi SSL/TLS sehingga data sensitif yang dikirim tidak dapat dibaca penyadap jaringan.`
+    },
+    {
+      q: `Langkah keamanan tambahan selain kata sandi—misalnya meminta kode OTP di ponsel saat masuk akun—disebut…`,
+      opts: [`Autentikasi Dua Langkah (2FA)`, `Mail Merge`, `Tethering Hotspot`],
+      ans: 0,
+      exp: `Autentikasi dua langkah (2FA) menambah lapisan verifikasi kedua selain kata sandi utama.`
+    }
+  ],
+  6: [
+    {
+      q: `Jenis diagram yang paling tepat untuk menampilkan proporsi persentase pilihan jurusan siswa dalam satu angkatan adalah…`,
+      opts: [`Diagram Lingkaran (Pie/Donut)`, `Diagram Garis`, `Scatter Plot`],
+      ans: 0,
+      exp: `Diagram lingkaran paling jelas menunjukkan kontribusi persentase masing-masing kategori terhadap keseluruhan 100%.`
+    },
+    {
+      q: `Dalam siklus pengolahan data, proses membatasi jenis masukan agar pengguna tidak salah mengetik huruf pada kolom angka disebut…`,
+      opts: [`Publikasi data`, `Validasi atau pembatasan input data`, `Web scraping`],
+      ans: 1,
+      exp: `Pembatasan input (data validation) memastikan integritas data sejak tahap pengisian di pengolah angka.`
+    },
+    {
+      q: `Manakah praktik yang wajib dilakukan sebelum mempublikasikan hasil survei sekolah kepada publik?`,
+      opts: [
+        `Mencantumkan nomor telepon dan alamat rumah seluruh responden`,
+        `Menghapus atau menganonimkan identitas pribadi responden`,
+        `Mengubah nilai responden agar grafik terlihat naik`
+      ],
+      ans: 1,
+      exp: `Menjaga privasi data pribadi (anonimisasi) merupakan etika dan regulasi wajib dalam publikasi data.`
+    }
+  ],
+  7: [
+    {
+      q: `Simbol flowchart berbentuk belah ketupat digunakan untuk menyatakan proses…`,
+      opts: [`Mulai atau Selesai (Terminator)`, `Pengambilan Keputusan / Percabangan`, `Masukan atau Keluaran`],
+      ans: 1,
+      exp: `Simbol belah ketupat (Decision) merepresentasikan kondisi percabangan Ya/Tidak pada diagram alir.`
+    },
+    {
+      q: `Pada bahasa C++, jika dideklarasikan array int skor[4] = {75, 80, 95, 88}; berapakah nilai dari skor[2]?`,
+      opts: [`80`, `95`, `88`],
+      ans: 1,
+      exp: `Indeks array C++ dimulai dari 0: skor[0]=75, skor[1]=80, dan skor[2]=95.`
+    },
+    {
+      q: `Struktur kontrol perulangan yang digunakan untuk mengaduk teh manis tepat sebanyak 10 kali secara terhitung adalah…`,
+      opts: [`if - else`, `for loop`, `switch - case`],
+      ans: 1,
+      exp: `Perulangan for sangat cocok ketika jumlah iterasi (misalnya 10 kali adukan) sudah diketahui pasti.`
+    }
+  ],
+  8: [
+    {
+      q: `Komponen elektronika utama yang menjadi ciri khas komputer Generasi ke-3 dan memungkinkan ukuran komputer mengecil drastis adalah…`,
+      opts: [`Tabung Vakum (Vacuum Tube)`, `Integrated Circuit (IC)`, `Kabel Serat Optik`],
+      ans: 1,
+      exp: `Komputer generasi ke-3 menggunakan Integrated Circuit (IC), gabungan transistor, resistor, dan kapasitor dalam satu keping.`
+    },
+    {
+      q: `Berdasarkan Tabel Produk HKI, manakah di antara hal berikut yang TIDAK termasuk objek Hak Kekayaan Intelektual?`,
+      opts: [`Merek produk dan desain logo`, `Air, udara, dan kekayaan alam`, `Buku, novel, dan perangkat lunak`],
+      ans: 1,
+      exp: `Sumber daya alami seperti air, udara, dan kekayaan alam bukanlah ciptaan intelektual manusia sehingga tidak termasuk HKI.`
+    },
+    {
+      q: `Bidang studi Informatika yang memadukan ilmu komputer dengan ekonomi dan administrasi bisnis untuk efisiensi sistem seperti LMS adalah…`,
+      opts: [`Teknik Komputer`, `Sistem Informasi`, `Ilmu Komputer`],
+      ans: 1,
+      exp: `Sistem Informasi menggabungkan komputasi dengan administrasi bisnis untuk efektivitas proses seperti Learning Management System (LMS).`
+    }
+  ],
+  9: [
+    {
+      q: `Pada studi kasus Unit Produksi SMK yang masih memakai brosur dan buku tulis manual, kegiatan memahami alur pemasaran dan wawancara ketua keahlian termasuk tahap…`,
+      opts: [`Pengujian akhir`, `Analisis dan Observasi Lapangan`, `Publikasi video`],
+      ans: 1,
+      exp: `Observasi lapangan dan pengisian form wawancara dilakukan pada tahap analisis untuk mengidentifikasi masalah nyata.`
+    },
+    {
+      q: `Pada rancangan aplikasi Unit Produksi SMK (Gambar 3.19–3.21), tombol konfirmasi dengan huruf Y pada Menu Produk berfungsi untuk…`,
+      opts: [
+        `Menghapus seluruh produk dari basis data`,
+        `Melanjutkan ke proses pemesanan/pembelian produk`,
+        `Menutup komputer secara paksa`
+      ],
+      ans: 1,
+      exp: `Setelah melihat detail produk, pelanggan memasukkan huruf Y jika ingin melanjutkan ke proses pemesanan.`
+    },
+    {
+      q: `Siapakah anggota tim PLB yang bertugas menguji prototipe dan aplikasi jadi guna menemukan kesalahan sebelum diserahkan ke pengguna?`,
+      opts: [`Tester`, `System Designer`, `Responder`],
+      ans: 0,
+      exp: `Tester bertanggung jawab melakukan pengujian produk untuk memverifikasi kelayakan dan mencari bug.`
+    }
+  ]
+};
+
+const ELEM_INFO = {
+  BK: { title: `BK — Berpikir Komputasional`, desc: `Menerapkan strategi algoritmik standar (searching, sorting, stack, queue) untuk menghasilkan solusi persoalan dengan data diskrit bervolume tidak kecil pada kehidupan sehari-hari maupun program komputer.` },
+  TIK: { title: `TIK — Teknologi Informasi dan Komunikasi`, desc: `Memanfaatkan aplikasi pengolah kata, angka, dan presentasi secara bersamaan beserta fitur lanjut (mail merge, tautan grafik, penyimpanan awan) untuk mengolah serta menyajikan informasi.` },
+  SK: { title: `SK — Sistem Komputer`, desc: `Memahami peran sistem operasi, fungsi driver, dan mekanisme internal interaksi antara perangkat keras (CPU, memori, I/O), perangkat lunak, serta pengguna.` },
+  JKI: { title: `JKI — Jaringan Komputer dan Internet`, desc: `Menerapkan konektivitas jaringan lokal dan internet melalui kabel maupun nirkabel, memahami komunikasi data seluler, serta menerapkan enkripsi untuk proteksi data.` },
+  AD: { title: `AD — Analisis Data`, desc: `Memahami privasi dan keamanan data, mengumpulkan data manual/otomatis, melakukan pembersihan, meringkas statistik, memvisualisasikan grafik, dan mempublikasikan informasi secara bijak.` },
+  AP: { title: `AP — Algoritma dan Pemrograman`, desc: `Menerapkan konsep pemrograman prosedural tekstual (bahasa C++), struktur kontrol sekuensial, percabangan, perulangan, serta struktur data array berdasarkan notasi algoritma.` },
+  DSI: { title: `DSI — Dampak Sosial Informatika`, desc: `Memahami sejarah perkembangan komputer dan tokohnya, menghargai Hak Kekayaan Intelektual (HKI), menerapkan etika kewargaan digital, serta merencanakan karier dan studi lanjut.` },
+  PLB: { title: `PLB — Praktik Lintas Bidang`, desc: `Bergotong royong dalam tim inklusif mengerjakan proyek nyata: observasi lapangan, merancang, mengimplementasi, menguji, mendokumentasikan, dan mempresentasikan solusi.` }
+};
+
+const MERGE_DATA = [
+  { nama: `Siti Aminah`, kelas: `X TKJ 1`, wali: `Bpk. Hendra Kusuma`, nilai: `91`, jadwal: `Senin, 12 Oktober 2026 pukul 09.00 WIB` },
+  { nama: `Budi Santoso`, kelas: `X RPL 2`, wali: `Ibu Ratna Sari`, nilai: `88`, jadwal: `Selasa, 13 Oktober 2026 pukul 10.30 WIB` },
+  { nama: `Dewi Lestari`, kelas: `X DKV 1`, wali: `Bpk. Agus Pratama`, nilai: `94`, jadwal: `Rabu, 14 Oktober 2026 pukul 08.30 WIB` }
+];
+
+const OS_SCENARIOS = {
+  print: [
+    { role: `1. Pengguna & Aplikasi`, text: `Pengguna menekan Ctrl+P pada aplikasi Pengolah Kata untuk mencetak laporan.` },
+    { role: `2. Sistem Operasi (Spooler)`, text: `OS menerima permintaan, membuat antrean cetak (Queue) di memori RAM, dan mengalokasikan port USB.` },
+    { role: `3. Driver Printer`, text: `Driver menerjemahkan dokumen halaman menjadi perintah bahasa mesin printer (PCL/PostScript).` },
+    { role: `4. Hardware Output`, text: `Printer menerima aliran bit dan mencetak laporan fisik ke kertas.` }
+  ],
+  compile: [
+    { role: `1. Masukan Kode (Input)`, text: `Pengguna menulis kode C++ dan menekan tombol Run pada IDE.` },
+    { role: `2. Manajemen Memori OS`, text: `OS memuat kompiler ke RAM dan menyediakan ruang alamat proses baru.` },
+    { role: `3. Eksekusi CPU (CU & ALU)`, text: `Control Unit mengambil instruksi biner, ALU menghitung variabel, hasil disimpan sementara di register.` },
+    { role: `4. Keluaran Terminal`, text: `OS mengarahkan aliran output standar (cout) menuju tampilan monitor.` }
+  ],
+  multi: [
+    { role: `1. Dua Proses Aktif`, text: `Pengolah Kata dan Pemutar Musik sama-sama berada di memori RAM.` },
+    { role: `2. Penjadwalan CPU oleh OS`, text: `OS membagi waktu CPU dalam irisan milidetik (time slicing) secara bergantian sangat cepat.` },
+    { role: `3. Driver Audio & Keyboard`, text: `Driver audio mengalirkan suara ke speaker sementara driver keyboard membaca ketikan huruf.` },
+    { role: `4. Pengalaman Pengguna`, text: `Pengguna merasakan kedua program berjalan mulus secara bersamaan.` }
+  ]
+};
+
+const DATASETS = {
+  wisata: {
+    labels: [`Pantai Ngurbloat`, `Desa Wisata`, `Bukit Panorama`, `Museum Daerah`, `Taman Kota`],
+    values: [420, 310, 275, 165, 380],
+    unit: `Pengunjung / Minggu`,
+    insight: `Setelah promosi media sosial dilakukan dalam proyek PLB, destinasi wisata pantai dan taman kota mencatat jumlah kunjungan tertinggi.`
+  },
+  produk: {
+    labels: [`Kaos Sablon DKV`, `Servis PC TKJ`, `Website UMKM`, `Kue Pastri Boga`, `Rak Besi Las`],
+    values: [85, 64, 18, 140, 29],
+    unit: `Pesanan / Bulan`,
+    insight: `Produk dengan perputaran cepat seperti Pastri dan Sablon mendominasi volume pesanan, sedangkan jasa Website dan Las bernilai satuan tinggi.`
+  },
+  nilai: {
+    labels: [`X TKJ 1`, `X TKJ 2`, `X RPL 1`, `X RPL 2`, `X DKV 1`],
+    values: [84, 81, 89, 86, 88],
+    unit: `Rata-rata Nilai (0-100)`,
+    insight: `Seluruh kelas berada di atas kriteria ketuntasan minimal (75), dengan pencapaian tertinggi pada kelas X RPL 1 (89).`
+  }
+};
+
+const CPP_PRESETS = {
+  seq: {
+    labelA: `Panjang Kamar (m)`,
+    labelB: `Lebar Kamar (m)`,
+    defA: 7,
+    defB: 4,
+    showB: true
+  },
+  branch: {
+    labelA: `Bawa SIM & Helm? (1=Ya, 0=Tidak)`,
+    labelB: `Kecepatan (km/jam)`,
+    defA: 1,
+    defB: 50,
+    showB: true
+  },
+  loop: {
+    labelA: `Jumlah Adukan Teh (1-15)`,
+    labelB: ``,
+    defA: 10,
+    defB: 0,
+    showB: false
+  },
+  array: {
+    labelA: `Nilai Praktik Tambahan (0-100)`,
+    labelB: ``,
+    defA: 92,
+    defB: 0,
+    showB: false
+  }
+};
+
+const GEN_DATA = {
+  1: { title: `Generasi ke-1 (1940–1956) — Tabung Vakum`, body: `Menggunakan ribuan tabung hampa udara (vacuum tube) sebagai komponen utama dan pita magnetik untuk memori. Berukuran sebesar ruangan besar, sangat panas, dan boros listrik. Contoh terkenal: ENIAC dan UNIVAC I.` },
+  2: { title: `Generasi ke-2 (1956–1963) — Transistor`, body: `Tabung vakum digantikan oleh transistor sehingga ukuran komputer menyusut, lebih cepat, hemat daya, dan lebih andal. Mulai muncul bahasa pemrograman tingkat tinggi awal seperti FORTRAN dan COBOL.` },
+  3: { title: `Generasi ke-3 (1964–1971) — Integrated Circuit (IC)`, body: `Menggunakan keping IC (gabungan transistor, resistor, dan kapasitor) serta media penyimpanan floppy disk (disket). Mendukung sistem operasi dengan multitasking dan penggunaan keyboard serta monitor.` },
+  4: { title: `Generasi ke-4 (1971–Sekarang) — Mikroprosesor`, body: `Ribuan hingga miliaran transistor dipadatkan dalam satu chip mikroprosesor (VLSI). Melahirkan komputer pribadi (PC), laptop, ponsel pintar, dan jaringan internet global.` },
+  5: { title: `Generasi ke-5 (Masa Kini–Masa Depan) — Kecerdasan Artifisial`, body: `Mengandalkan pemrosesan paralel masif, komputasi awan, perangkat kuantum, serta Kecerdasan Artifisial (AI) yang mampu memproses bahasa alami dan pembelajaran mesin.` }
+};
+
+// ================= HELPER & STATE PERSISTENCE =================
+async function saveState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+      await window.notebookAppApi.setAppState(appState);
+    }
+  } catch (err) {
+    // Silent fallback in preview
+  }
+}
+
+function markLabExplored(ch) {
+  if (!appState.labsExplored.includes(ch)) {
+    appState.labsExplored.push(ch);
+    updateDashboardKPIs();
+    saveState();
+  }
+}
+
+function updateDashboardKPIs() {
+  const doneCount = appState.doneChapters.length;
+  let score = 0;
+  for (let ch = 1; ch <= 9; ch++) {
+    const qs = QUIZZES[ch] || [];
+    qs.forEach((item, idx) => {
+      const key = `${ch}-${idx}`;
+      if (appState.quizAnswers[key] === item.ans) score++;
+    });
+
+    const tocSt = document.getElementById(`toc-st-${ch}`);
+    const doneBtn = document.getElementById(`done-btn-${ch}`);
+    const isDone = appState.doneChapters.includes(ch);
+    if (tocSt) {
+      tocSt.textContent = isDone ? `Selesai` : `Belum`;
+      tocSt.classList.toggle(`is-done`, isDone);
+    }
+    if (doneBtn) {
+      doneBtn.textContent = isDone ? `Selesai Dipelajari` : `Tandai Bab ${ch} Selesai`;
+      doneBtn.className = isDone ? `btn btn-primary btn-sm` : `btn btn-secondary btn-sm`;
+    }
+  }
+
+  const elCh = document.getElementById(`kpi-chapters`);
+  const elSc = document.getElementById(`kpi-score`);
+  const elLb = document.getElementById(`kpi-labs`);
+  const elSt = document.getElementById(`kpi-status`);
+  if (elCh) elCh.textContent = `${doneCount} / 9`;
+  if (elSc) elSc.textContent = `${score} / 27`;
+  if (elLb) elLb.textContent = `${appState.labsExplored.length} / 9`;
+  if (elSt) {
+    if (doneCount === 9 && score >= 20) elSt.textContent = `Tuntas`;
+    else if (doneCount > 0 || Object.keys(appState.quizAnswers).length > 0) elSt.textContent = `Aktif`;
+    else elSt.textContent = `Mulai`;
+  }
+}
+
+function toggleChapterDone(ch) {
+  const idx = appState.doneChapters.indexOf(ch);
+  if (idx >= 0) appState.doneChapters.splice(idx, 1);
+  else appState.doneChapters.push(ch);
+  updateDashboardKPIs();
+  saveState();
+}
+
+function handleResetProgress(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Klik Sekali Lagi untuk Reset`;
+    setTimeout(() => {
+      if (btn.dataset.armed === `true`) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset Progres`;
+      }
+    }, 4000);
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `Reset Progres`;
+  appState.doneChapters = [];
+  appState.quizAnswers = {};
+  appState.labsExplored = [];
+  appState.plbChecks = [false, false, false, false, false];
+  renderAllQuizzes();
+  restorePlbChecks();
+  updateDashboardKPIs();
+  saveState();
+  const msg = document.getElementById(`action-status-msg`);
+  if (msg) msg.textContent = `Seluruh progres berhasil diatur ulang.`;
+}
+
+function exportProgressReport() {
+  let score = 0;
+  for (let ch = 1; ch <= 9; ch++) {
+    (QUIZZES[ch] || []).forEach((q, i) => {
+      if (appState.quizAnswers[`${ch}-${i}`] === q.ans) score++;
+    });
+  }
+  const lines = [
+    `RINGKASAN PROGRES BELAJAR - TEKNIK INFORMATIKA FASE E KELAS 10 SMK`,
+    `==================================================================`,
+    `Bab Selesai Dipelajari : ${appState.doneChapters.length} / 9 (${appState.doneChapters.join(', ') || 'Belum ada'})`,
+    `Skor Kuis Pemahaman    : ${score} / 27`,
+    `Simulasi Dieksplorasi  : ${appState.labsExplored.length} / 9`,
+    `Tahap Proyek PLB (Bab 9): ${appState.plbChecks.filter(Boolean).length} / 5`,
+    ``,
+    `Rincian Bab:`,
+    `1. Informatika & Keterampilan Generik`,
+    `2. Berpikir Komputasional`,
+    `3. Teknologi Informasi & Komunikasi`,
+    `4. Sistem Komputer`,
+    `5. Jaringan Komputer & Internet`,
+    `6. Analisis Data`,
+    `7. Algoritma & Pemrograman C++`,
+    `8. Dampak Sosial Informatika`,
+    `9. Praktik Lintas Bidang`
+  ];
+  const content = lines.join(`\n`);
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+    window.notebookAppApi.triggerFileDownload({
+      content,
+      contentType: `text/plain`,
+      encoding: `UTF-8`,
+      filename: `ringkasan-belajar-informatika-x.txt`
+    });
+  }
+  const msg = document.getElementById(`action-status-msg`);
+  if (msg) msg.textContent = `Ringkasan belajar disiapkan untuk diunduh.`;
+}
+
+// ================= QUIZZES =================
+function renderAllQuizzes() {
+  for (let ch = 1; ch <= 9; ch++) {
+    const container = document.getElementById(`quiz-${ch}`);
+    if (!container) continue;
+    const questions = QUIZZES[ch] || [];
+    let html = `<div class="quiz-head"><div><div class="mono-label">Uji Pemahaman Bab ${ch}</div><strong>Latihan Soal Mandiri</strong></div><span class="mono-label" id="qscore-${ch}">0 / ${questions.length} Benar</span></div>`;
+    questions.forEach((item, qIdx) => {
+      const key = `${ch}-${qIdx}`;
+      const chosen = appState.quizAnswers[key];
+      html += `<div class="quiz-item"><p class="quiz-q">${qIdx + 1}. ${item.q}</p><div class="quiz-options">`;
+      item.opts.forEach((optText, oIdx) => {
+        let cls = `quiz-opt`;
+        if (chosen !== undefined) {
+          if (oIdx === item.ans) cls += ` is-correct`;
+          else if (oIdx === chosen) cls += ` is-wrong`;
+        }
+        html += `<button type="button" class="${cls}" onclick="answerQuiz(${ch}, ${qIdx}, ${oIdx})"><span class="mono-label">${String.fromCharCode(65 + oIdx)}.</span><span>${optText}</span></button>`;
+      });
+      html += `</div>`;
+      if (chosen !== undefined) {
+        const ok = chosen === item.ans;
+        html += `<div class="quiz-feedback ${ok ? 'is-ok' : 'is-err'}"><strong>${ok ? 'Benar.' : 'Kurang tepat.'}</strong> ${item.exp}</div>`;
+      }
+      html += `</div>`;
+    });
+    container.innerHTML = html;
+    updateChapterQuizScore(ch);
+  }
+}
+
+function updateChapterQuizScore(ch) {
+  const qs = QUIZZES[ch] || [];
+  let correct = 0;
+  qs.forEach((q, idx) => {
+    if (appState.quizAnswers[`${ch}-${idx}`] === q.ans) correct++;
+  });
+  const el = document.getElementById(`qscore-${ch}`);
+  if (el) el.textContent = `${correct} / ${qs.length} Benar`;
+}
+
+function answerQuiz(ch, qIdx, optIdx) {
+  appState.quizAnswers[`${ch}-${qIdx}`] = optIdx;
+  renderAllQuizzes();
+  updateDashboardKPIs();
+  saveState();
+}
+
+// ================= LAB 1: ELEMEN INFORMATIKA =================
+function selectElem(ch, code, btn) {
+  const grid = document.getElementById(`elem-grid-1`);
+  if (grid) {
+    grid.querySelectorAll(`.elem-btn`).forEach(b => b.classList.remove(`is-selected`));
+  }
+  if (btn) btn.classList.add(`is-selected`);
+  const info = ELEM_INFO[code];
+  const detail = document.getElementById(`elem-detail-1`);
+  if (detail && info) {
+    detail.innerHTML = `<div class="callout-title">${info.title}</div><p style="margin:0;">${info.desc}</p>`;
+  }
+  markLabExplored(ch);
+}
+
+// ================= LAB 2: SEARCH, SORT, STACK, QUEUE, BINARY =================
+let algoArr = [34, 12, 65, 42, 19, 53, 27];
+let algoState = { mode: `bubble`, i: 0, j: 0, minIdx: 0, low: 0, high: 6, done: false, active: [], compare: [], found: -1 };
+let stackData = [`Dokumen A`, `Dokumen B`];
+let queueData = [`Berkas 1`, `Berkas 2`];
+
+function initAlgoLab() {
+  const modeEl = document.getElementById(`algo-mode`);
+  const targetWrap = document.getElementById(`search-target-wrap`);
+  const mode = modeEl ? modeEl.value : `bubble`;
+  if (targetWrap) targetWrap.style.display = (mode === `linear` || mode === `binary`) ? `flex` : `none`;
+
+  if (mode === `binary`) {
+    algoArr.sort((a, b) => a - b);
+  }
+  algoState = {
+    mode,
+    i: 0,
+    j: 0,
+    minIdx: 0,
+    low: 0,
+    high: algoArr.length - 1,
+    done: false,
+    active: [],
+    compare: [],
+    found: -1
+  };
+  renderAlgoBars();
+  const logEl = document.getElementById(`algo-log-text`);
+  if (logEl) {
+    logEl.textContent = mode === `binary`
+      ? `Data diurutkan otomatis sebagai syarat Binary Search. Tekan "Langkah Berikutnya".`
+      : `Mode ${mode.toUpperCase()} siap. Tekan "Langkah Berikutnya".`;
+  }
+}
+
+function randomizeAlgoLab() {
+  const pool = new Set();
+  while (pool.size < 7) {
+    pool.add(Math.floor(Math.random() * 80) + 12);
+  }
+  algoArr = Array.from(pool);
+  const targetInput = document.getElementById(`algo-target`);
+  if (targetInput) targetInput.value = algoArr[Math.floor(Math.random() * algoArr.length)];
+  initAlgoLab();
+  markLabExplored(2);
+}
+
+function stepAlgoLab() {
+  markLabExplored(2);
+  const logEl = document.getElementById(`algo-log-text`);
+  if (algoState.done) {
+    if (logEl) logEl.textContent = `Proses algoritma sudah selesai. Klik "Acak Data Baru" atau ganti mode untuk mengulang.`;
+    return;
+  }
+  const n = algoArr.length;
+  const mode = algoState.mode;
+
+  if (mode === `bubble`) {
+    if (algoState.i < n - 1) {
+      const j = algoState.j;
+      algoState.active = [j];
+      algoState.compare = [j + 1];
+      let msg = `Bandingkan indeks ${j} (${algoArr[j]}) dan indeks ${j + 1} (${algoArr[j + 1]}).`;
+      if (algoArr[j] > algoArr[j + 1]) {
+        const tmp = algoArr[j];
+        algoArr[j] = algoArr[j + 1];
+        algoArr[j + 1] = tmp;
+        msg += ` Ditukar karena ${algoArr[j + 1]} > ${algoArr[j]}.`;
+      }
+      algoState.j++;
+      if (algoState.j >= n - 1 - algoState.i) {
+        algoState.i++;
+        algoState.j = 0;
+      }
+      if (algoState.i >= n - 1) {
+        algoState.done = true;
+        algoState.active = [];
+        algoState.compare = [];
+        msg = `Bubble Sort selesai! Seluruh data terurut menaik.`;
+      }
+      if (logEl) logEl.textContent = msg;
+    }
+  } else if (mode === `selection`) {
+    if (algoState.i < n - 1) {
+      let minIdx = algoState.i;
+      for (let k = algoState.i + 1; k < n; k++) {
+        if (algoArr[k] < algoArr[minIdx]) minIdx = k;
+      }
+      algoState.active = [algoState.i];
+      algoState.compare = [minIdx];
+      const valMin = algoArr[minIdx];
+      if (minIdx !== algoState.i) {
+        const tmp = algoArr[algoState.i];
+        algoArr[algoState.i] = algoArr[minIdx];
+        algoArr[minIdx] = tmp;
+      }
+      if (logEl) logEl.textContent = `Putaran ${algoState.i + 1}: nilai terkecil (${valMin}) ditempatkan pada indeks ${algoState.i}.`;
+      algoState.i++;
+      if (algoState.i >= n - 1) {
+        algoState.done = true;
+        if (logEl) logEl.textContent = `Selection Sort selesai! Data terurut sempurna.`;
+      }
+    }
+  } else if (mode === `linear`) {
+    const target = Number((document.getElementById(`algo-target`) || { value: 0 }).value);
+    const idx = algoState.i;
+    algoState.active = [idx];
+    algoState.compare = [];
+    if (algoArr[idx] === target) {
+      algoState.found = idx;
+      algoState.done = true;
+      if (logEl) logEl.textContent = `Target ${target} DITEMUKAN pada indeks ke-${idx} setelah ${idx + 1} pemeriksaan.`;
+    } else if (idx >= n - 1) {
+      algoState.done = true;
+      if (logEl) logEl.textContent = `Target ${target} tidak ditemukan dalam array setelah memeriksa seluruh ${n} elemen.`;
+    } else {
+      if (logEl) logEl.textContent = `Periksa indeks ${idx} (${algoArr[idx]}) ≠ ${target}. Lanjut ke indeks ${idx + 1}.`;
+      algoState.i++;
+    }
+  } else if (mode === `binary`) {
+    const target = Number((document.getElementById(`algo-target`) || { value: 0 }).value);
+    if (algoState.low <= algoState.high) {
+      const mid = Math.floor((algoState.low + algoState.high) / 2);
+      algoState.active = [mid];
+      algoState.compare = [algoState.low, algoState.high];
+      if (algoArr[mid] === target) {
+        algoState.found = mid;
+        algoState.done = true;
+        if (logEl) logEl.textContent = `Mid = ${mid} (${algoArr[mid]}) cocok dengan target ${target}! Ditemukan.`;
+      } else if (algoArr[mid] < target) {
+        if (logEl) logEl.textContent = `Mid = ${mid} (${algoArr[mid]}) < ${target}. Geser batas bawah ke indeks ${mid + 1}.`;
+        algoState.low = mid + 1;
+      } else {
+        if (logEl) logEl.textContent = `Mid = ${mid} (${algoArr[mid]}) > ${target}. Geser batas atas ke indeks ${mid - 1}.`;
+        algoState.high = mid - 1;
+      }
+    } else {
+      algoState.done = true;
+      if (logEl) logEl.textContent = `Rentang habis: target ${target} tidak ditemukan.`;
+    }
+  }
+  renderAlgoBars();
+}
+
+function renderAlgoBars() {
+  const wrap = document.getElementById(`algo-bars`);
+  if (!wrap) return;
+  const maxVal = Math.max(...algoArr, 1);
+  wrap.innerHTML = algoArr.map((val, idx) => {
+    let cls = `array-bar`;
+    if (idx === algoState.found) cls += ` is-found`;
+    else if (algoState.active.includes(idx)) cls += ` is-active`;
+    else if (algoState.compare.includes(idx)) cls += ` is-compare`;
+    const h = Math.round((val / maxVal) * 95) + 26;
+    return `<div class="array-node"><div class="${cls}" style="height:${h}px;">${val}</div><span class="array-idx">[${idx}]</span></div>`;
+  }).join(``);
+}
+
+function renderStackQueue() {
+  const sv = document.getElementById(`stack-view`);
+  const qv = document.getElementById(`queue-view`);
+  if (sv) {
+    sv.innerHTML = stackData.length
+      ? stackData.map(x => `<div class="sq-chip">${x}</div>`).join(``)
+      : `<span class="mono-label">Tumpukan kosong</span>`;
+  }
+  if (qv) {
+    qv.innerHTML = queueData.length
+      ? queueData.map(x => `<div class="sq-chip is-queue-chip">${x}</div>`).join(``)
+      : `<span class="mono-label">Antrean kosong</span>`;
+  }
+}
+
+function pushStackItem() {
+  markLabExplored(2);
+  const inp = document.getElementById(`stack-input`);
+  const msg = document.getElementById(`stack-msg`);
+  const val = inp && inp.value.trim() ? inp.value.trim() : `Item ${stackData.length + 1}`;
+  if (stackData.length >= 5) {
+    if (msg) msg.textContent = `Tumpukan penuh (maksimal 5 item untuk demo).`;
+    return;
+  }
+  stackData.push(val);
+  if (msg) msg.textContent = `PUSH "${val}" masuk ke puncak tumpukan (LIFO).`;
+  renderStackQueue();
+}
+
+function popStackItem() {
+  markLabExplored(2);
+  const msg = document.getElementById(`stack-msg`);
+  if (!stackData.length) {
+    if (msg) msg.textContent = `Stack kosong, tidak ada item untuk di-Pop.`;
+    return;
+  }
+  const popped = stackData.pop();
+  if (msg) msg.textContent = `POP mengeluarkan "${popped}" (elemen terakhir masuk).`;
+  renderStackQueue();
+}
+
+function enqueueItem() {
+  markLabExplored(2);
+  const inp = document.getElementById(`queue-input`);
+  const msg = document.getElementById(`queue-msg`);
+  const val = inp && inp.value.trim() ? inp.value.trim() : `Berkas ${queueData.length + 1}`;
+  if (queueData.length >= 5) {
+    if (msg) msg.textContent = `Antrean penuh (maksimal 5 item untuk demo).`;
+    return;
+  }
+  queueData.push(val);
+  if (msg) msg.textContent = `ENQUEUE "${val}" masuk di ekor antrean (FIFO).`;
+  renderStackQueue();
+}
+
+function dequeueItem() {
+  markLabExplored(2);
+  const msg = document.getElementById(`queue-msg`);
+  if (!queueData.length) {
+    if (msg) msg.textContent = `Queue kosong, tidak ada antrean tersisa.`;
+    return;
+  }
+  const served = queueData.shift();
+  if (msg) msg.textContent = `DEQUEUE melayani "${served}" (elemen terdepan).`;
+  renderStackQueue();
+}
+
+function convertNumberSys(val) {
+  markLabExplored(2);
+  let num = parseInt(val, 10);
+  if (isNaN(num) || num < 0) num = 0;
+  if (num > 255) num = 255;
+  const binEl = document.getElementById(`out-bin`);
+  const hexEl = document.getElementById(`out-hex`);
+  if (binEl) binEl.textContent = num.toString(2).padStart(8, `0`);
+  if (hexEl) hexEl.textContent = num.toString(16).toUpperCase();
+}
+
+// ================= LAB 3: MAIL MERGE & SEARCH QUERY =================
+function updateMailMerge(idx, mark = true) {
+  const row = MERGE_DATA[Number(idx)] || MERGE_DATA[0];
+  const box = document.getElementById(`mail-merge-out`);
+  if (box) {
+    box.innerHTML = `
+      <div class="mono-label" style="margin-bottom:var(--space-sm);">Pratinjau Surat Pemberitahuan Orang Tua</div>
+      <p>Kepada Yth. Orang Tua / Wali dari <span class="merge-field">&laquo;${row.nama}&raquo;</span><br>
+      Kelas: <span class="merge-field">&laquo;${row.kelas}&raquo;</span></p>
+      <p>Dengan hormat, kami mengundang Bapak/Ibu untuk menghadiri konsultasi hasil belajar (nilai rata-rata sementara: <span class="merge-field">&laquo;${row.nilai}&raquo;</span>) bersama Wali Kelas <span class="merge-field">&laquo;${row.wali}&raquo;</span> pada:</p>
+      <p><strong>Jadwal:</strong> <span class="merge-field">&laquo;${row.jadwal}&raquo;</span></p>
+    `;
+  }
+  if (mark) markLabExplored(3);
+}
+
+function buildSearchQuery(mark = true) {
+  const topic = (document.getElementById(`q-topic`) || { value: `` }).value.trim();
+  const site = (document.getElementById(`q-site`) || { value: `` }).value.trim();
+  const type = (document.getElementById(`q-type`) || { value: `` }).value.trim();
+  const parts = [];
+  if (topic) parts.push(`"${topic}"`);
+  if (site) parts.push(`site:${site}`);
+  if (type) parts.push(`filetype:${type}`);
+  const out = document.getElementById(`query-result`);
+  if (out) out.textContent = parts.join(` `) || `Masukkan topik pencarian…`;
+  if (mark) markLabExplored(3);
+}
+
+// ================= LAB 4: OS & DRIVER SIMULATOR =================
+let osStepIndex = 0;
+
+function resetOsSim() {
+  osStepIndex = 0;
+  renderOsSim();
+}
+
+function nextOsStep() {
+  markLabExplored(4);
+  if (osStepIndex < 4) osStepIndex++;
+  renderOsSim();
+}
+
+function renderOsSim() {
+  const taskEl = document.getElementById(`os-task`);
+  const taskKey = taskEl ? taskEl.value : `print`;
+  const steps = OS_SCENARIOS[taskKey] || OS_SCENARIOS.print;
+  const wrap = document.getElementById(`os-stages`);
+  const statusEl = document.getElementById(`os-status-text`);
+
+  if (wrap) {
+    wrap.innerHTML = steps.map((st, idx) => {
+      const active = idx < osStepIndex;
+      const bg = active ? `background:var(--primary-container); border-bottom:var(--indicator);` : `background:var(--background); opacity:0.6;`;
+      return `<div class="info-card" style="${bg}"><span class="mono-label">${st.role}</span><p style="color:var(--on-surface);">${st.text}</p></div>`;
+    }).join(``);
+  }
+  if (statusEl) {
+    if (osStepIndex === 0) statusEl.textContent = `Menunggu pemicu: tekan "Jalankan Tahap Berikutnya".`;
+    else if (osStepIndex < 4) statusEl.textContent = `Tahap ${osStepIndex}/4 aktif — ${steps[osStepIndex - 1].role}.`;
+    else statusEl.textContent = `Siklus kolaborasi Hardware, Driver, OS, dan Pengguna selesai.`;
+  }
+}
+
+// ================= LAB 5: CAESAR CIPHER & HTTP/HTTPS =================
+function updateCipherLab(mark = true) {
+  if (mark) markLabExplored(5);
+  const plain = (document.getElementById(`enc-plain`) || { value: `` }).value;
+  let shift = parseInt((document.getElementById(`enc-shift`) || { value: `3` }).value, 10);
+  if (isNaN(shift) || shift < 1) shift = 1;
+  if (shift > 25) shift = 25;
+  const proto = (document.getElementById(`enc-proto`) || { value: `https` }).value;
+
+  let cipher = ``;
+  for (let i = 0; i < plain.length; i++) {
+    const code = plain.charCodeAt(i);
+    if (code >= 65 && code <= 90) {
+      cipher += String.fromCharCode(((code - 65 + shift) % 26) + 65);
+    } else if (code >= 97 && code <= 122) {
+      cipher += String.fromCharCode(((code - 97 + shift) % 26) + 97);
+    } else {
+      cipher += plain[i];
+    }
+  }
+
+  const outCipher = document.getElementById(`enc-cipher-out`);
+  const outPacket = document.getElementById(`enc-packet-out`);
+  const outNote = document.getElementById(`enc-packet-note`);
+
+  if (outCipher) outCipher.textContent = cipher || `(kosong)`;
+  if (outPacket && outNote) {
+    if (proto === `http`) {
+      outPacket.textContent = `GET /kirim?pesan="${plain}" HTTP/1.1`;
+      outNote.textContent = `Rentan: data dikirim terbuka tanpa enkripsi TLS!`;
+    } else {
+      const pseudoHex = cipher.split(``).map(c => c.charCodeAt(0).toString(16)).join(``).slice(0, 22);
+      outPacket.textContent = `[TLSv1.3] 0x${pseudoHex}a9f2…`;
+      outNote.textContent = `Aman: penyadap di Wi-Fi publik hanya melihat paket terenkripsi.`;
+    }
+  }
+}
+
+// ================= LAB 6: CHART.JS DATA ANALYSIS =================
+let dataChartInstance = null;
+
+function updateDataChart(mark = true) {
+  if (mark) markLabExplored(6);
+  const dsKey = (document.getElementById(`ds-select`) || { value: `wisata` }).value;
+  const chartType = (document.getElementById(`chart-type`) || { value: `bar` }).value;
+  const sortMode = (document.getElementById(`ds-sort`) || { value: `orig` }).value;
+
+  const ds = DATASETS[dsKey] || DATASETS.wisata;
+  let pairs = ds.labels.map((lbl, i) => ({ lbl, val: ds.values[i] }));
+  if (sortMode === `desc`) pairs.sort((a, b) => b.val - a.val);
+  else if (sortMode === `asc`) pairs.sort((a, b) => a.val - b.val);
+
+  const labels = pairs.map(p => p.lbl);
+  const values = pairs.map(p => p.val);
+  const total = values.reduce((acc, v) => acc + v, 0);
+  const mean = (total / values.length).toFixed(1);
+  const maxVal = Math.max(...values);
+  const minVal = Math.min(...values);
+
+  const elT = document.getElementById(`stat-total`);
+  const elM = document.getElementById(`stat-mean`);
+  const elMax = document.getElementById(`stat-max`);
+  const elMin = document.getElementById(`stat-min`);
+  const elIns = document.getElementById(`ds-insight`);
+  if (elT) elT.textContent = total;
+  if (elM) elM.textContent = mean;
+  if (elMax) elMax.textContent = maxVal;
+  if (elMin) elMin.textContent = minVal;
+  if (elIns) elIns.textContent = ds.insight;
+
+  const canvas = document.getElementById(`data-viz-canvas`);
+  if (!canvas || typeof Chart === `undefined`) return;
+
+  const styles = getComputedStyle(document.documentElement);
+  const c1 = styles.getPropertyValue(`--data-1`).trim();
+  const c2 = styles.getPropertyValue(`--data-2`).trim();
+  const c3 = styles.getPropertyValue(`--data-3`).trim();
+  const c4 = styles.getPropertyValue(`--data-4`).trim();
+  const c5 = styles.getPropertyValue(`--data-context`).trim();
+
+  if (dataChartInstance) dataChartInstance.destroy();
+  dataChartInstance = new Chart(canvas, {
+    type: chartType,
+    data: {
+      labels,
+      datasets: [{
+        label: ds.unit,
+        data: values,
+        backgroundColor: chartType === `doughnut` ? [c1, c2, c3, c4, c5] : c1,
+        borderColor: c1,
+        borderWidth: chartType === `line` ? 2 : 0,
+        tension: 0.15
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: chartType === `doughnut`, position: `bottom` }
+      },
+      scales: chartType === `doughnut` ? {} : {
+        y: { beginAtZero: true }
+      }
+    }
+  });
+}
+
+// ================= LAB 7: C++ SIMULATOR =================
+function loadCppPreset() {
+  const key = (document.getElementById(`cpp-preset`) || { value: `seq` }).value;
+  const cfg = CPP_PRESETS[key] || CPP_PRESETS.seq;
+  const lblA = document.getElementById(`cpp-param-a-label`);
+  const inpA = document.getElementById(`cpp-param-a`);
+  const wrapB = document.getElementById(`cpp-param-b-wrap`);
+  const lblB = document.getElementById(`cpp-param-b-label`);
+  const inpB = document.getElementById(`cpp-param-b`);
+
+  if (lblA) lblA.textContent = cfg.labelA;
+  if (inpA) inpA.value = cfg.defA;
+  if (wrapB) wrapB.style.display = cfg.showB ? `flex` : `none`;
+  if (lblB) lblB.textContent = cfg.labelB;
+  if (inpB) inpB.value = cfg.defB;
+
+  runCppSimulation(false);
+}
+
+function runCppSimulation(mark = true) {
+  if (mark) markLabExplored(7);
+  const key = (document.getElementById(`cpp-preset`) || { value: `seq` }).value;
+  const a = parseFloat((document.getElementById(`cpp-param-a`) || { value: `7` }).value) || 0;
+  const b = parseFloat((document.getElementById(`cpp-param-b`) || { value: `4` }).value) || 0;
+  const codeView = document.getElementById(`cpp-code-view`);
+  const termView = document.getElementById(`cpp-terminal-view`);
+  if (!codeView || !termView) return;
+
+  let code = ``;
+  let out = ``;
+
+  if (key === `seq`) {
+    const luas = a * b;
+    const keliling = 2 * (a + b);
+    code = `#include <iostream>\nusing namespace std;\n\nint main() {\n  float p = ${a}, l = ${b};\n  float luas = p * l;\n  float keliling = 2 * (p + l);\n  cout << "Luas kamar     : " << luas << " m2\\n";\n  cout << "Keliling kamar : " << keliling << " m\\n";\n  return 0;\n}`;
+    out = `> g++ kamar.cpp -o kamar && ./kamar\nLuas kamar     : ${luas} m2\nKeliling kamar : ${keliling} m\n\n[Program selesai dengan exit code 0]`;
+  } else if (key === `branch`) {
+    const lengkap = a >= 1;
+    code = `#include <iostream>\nusing namespace std;\n\nint main() {\n  int punyaSIM = ${lengkap ? 1 : 0};\n  int kecepatan = ${b};\n  if (punyaSIM == 1 && kecepatan <= 60) {\n    cout << "Patuh aturan lalu lintas.\\n";\n  } else {\n    cout << "Melanggar aturan: berpotensi kena tilang.\\n";\n  }\n  return 0;\n}`;
+    const status = (lengkap && b <= 60)
+      ? `Patuh aturan lalu lintas.`
+      : `Melanggar aturan: berpotensi kena tilang.`;
+    out = `> ./cek_lalulintas\nInput SIM=${lengkap ? 1 : 0}, Kecepatan=${b} km/jam\nOutput: ${status}\n\n[Program selesai dengan exit code 0]`;
+  } else if (key === `loop`) {
+    const n = Math.min(Math.max(Math.round(a), 1), 15);
+    code = `#include <iostream>\nusing namespace std;\n\nint main() {\n  cout << "MEMBUAT TEH MANIS\\n";\n  for (int i = 1; i <= ${n}; i++) {\n    cout << "Diaduk-aduk (" << i << ")\\n";\n  }\n  cout << "Teh manis siap dihidangkan!\\n";\n  return 0;\n}`;
+    let loopLines = ``;
+    for (let i = 1; i <= n; i++) loopLines += `Diaduk-aduk (${i})\n`;
+    out = `> ./teh_manis\nMEMBUAT TEH MANIS\n${loopLines}Teh manis siap dihidangkan!\n\n[Program selesai dengan exit code 0]`;
+  } else {
+    const nilaiExtra = Math.min(Math.max(Math.round(a), 0), 100);
+    const arr = [80, 85, 90, nilaiExtra];
+    const sum = arr.reduce((x, y) => x + y, 0);
+    const avg = (sum / arr.length).toFixed(2);
+    code = `#include <iostream>\nusing namespace std;\n\nint main() {\n  int nilai[4] = {80, 85, 90, ${nilaiExtra}};\n  int total = 0;\n  for (int i = 0; i < 4; i++) {\n    total += nilai[i];\n  }\n  cout << "Rata-rata = " << total / 4.0 << endl;\n  return 0;\n}`;
+    out = `> ./array_nilai\nElemen: [80, 85, 90, ${nilaiExtra}]\nTotal = ${sum}\nRata-rata = ${avg}\n\n[Program selesai dengan exit code 0]`;
+  }
+
+  codeView.textContent = code;
+  termView.textContent = out;
+}
+
+// ================= LAB 8: GENERASI KOMPUTER & HKI =================
+function selectGen(gen, btn, mark = true) {
+  const lab = document.getElementById(`lab-8`);
+  if (lab) {
+    lab.querySelectorAll(`.btn-group button`).forEach((b, idx) => {
+      if (idx < 5) {
+        b.className = (idx + 1 === gen) ? `btn btn-primary btn-sm` : `btn btn-ghost btn-sm`;
+      }
+    });
+  }
+  const data = GEN_DATA[gen] || GEN_DATA[1];
+  const detail = document.getElementById(`gen-detail`);
+  if (detail) {
+    detail.innerHTML = `<div class="callout-title">${data.title}</div><p style="margin:0;">${data.body}</p>`;
+  }
+  if (mark) markLabExplored(8);
+}
+
+function checkHki(label, isHki) {
+  markLabExplored(8);
+  const fb = document.getElementById(`hki-feedback`);
+  if (!fb) return;
+  if (isHki) {
+    fb.style.color = `var(--tertiary)`;
+    fb.textContent = `Benar: "${label}" TERMASUK produk Hak Kekayaan Intelektual yang dilindungi hukum.`;
+  } else {
+    fb.style.color = `var(--error)`;
+    fb.textContent = `"${label}" TIDAK termasuk Hak Kekayaan Intelektual karena merupakan ciptaan alam, bukan inovasi manusia.`;
+  }
+}
+
+// ================= LAB 9: PLB CHECKLIST & PROTOTYPE =================
+function togglePlbCheck(idx, checked) {
+  appState.plbChecks[idx] = checked;
+  updatePlbLabel();
+  markLabExplored(9);
+  saveState();
+}
+
+function restorePlbChecks() {
+  const list = document.getElementById(`plb-checklist`);
+  if (!list) return;
+  list.querySelectorAll(`input[type="checkbox"]`).forEach((cb, idx) => {
+    cb.checked = !!appState.plbChecks[idx];
+  });
+  updatePlbLabel();
+}
+
+function updatePlbLabel() {
+  const done = appState.plbChecks.filter(Boolean).length;
+  const lbl = document.getElementById(`plb-progress-label`);
+  if (lbl) lbl.textContent = `Progres proyek: ${done} / 5 tahap selesai`;
+}
+
+function showPlbScreen(screen, mark = true) {
+  if (mark) markLabExplored(9);
+  const out = document.getElementById(`plb-screen-out`);
+  if (!out) return;
+  if (screen === `profil`) {
+    out.textContent = `=== PROFIL UNIT PRODUKSI SMK ===\nNama Unit : Unit Produksi RPL & DKV\nLayanan   : Desain Kemasan & Web UMKM\nStatus    : Terdigitalisasi dari brosur manual`;
+  } else if (screen === `produk`) {
+    out.textContent = `=== MENU PRODUK UNIT PRODUKSI ===\n1. Cetak Stiker Kemasan  - Rp 25.000\n2. Desain Logo Usaha     - Rp 150.000\n3. Website Katalog UMKM  - Rp 450.000\nMasukkan pilihan [1-3], lanjut pesan? (Y/N): Y`;
+  } else {
+    out.textContent = `=== MENU PEMESANAN DIGITAL ===\nPelanggan : Koperasi Siswa\nProduk    : Cetak Stiker Kemasan (10 paket)\nTotal     : Rp 250.000\nStatus    : Tersimpan otomatis ke basis data`;
+  }
+}
+
+// ================= SCROLL SPY & BOOTSTRAP =================
+function setupTocObserver() {
+  const sections = document.querySelectorAll(`.chapter-section`);
+  const links = document.querySelectorAll(`.toc-link`);
+  if (!sections.length || !links.length || typeof IntersectionObserver === `undefined`) return;
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const ch = entry.target.getAttribute(`data-chapter`);
+        links.forEach(link => {
+          link.classList.toggle(`is-active`, link.getAttribute(`data-toc`) === ch);
+        });
+      }
+    });
+  }, { threshold: 0.15, rootMargin: `-10% 0px -65% 0px` });
+
+  sections.forEach(sec => observer.observe(sec));
+}
+
+async function initApp() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === 'object') {
+        if (Array.isArray(saved.doneChapters)) appState.doneChapters = saved.doneChapters;
+        if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+        if (Array.isArray(saved.labsExplored)) appState.labsExplored = saved.labsExplored;
+        if (Array.isArray(saved.plbChecks) && saved.plbChecks.length === 5) appState.plbChecks = saved.plbChecks;
+      }
+    }
+  } catch (err) {
+    // Continue with default state
+  }
+
+  renderAllQuizzes();
+  initAlgoLab();
+  renderStackQueue();
+  updateMailMerge(0, false);
+  buildSearchQuery(false);
+  renderOsSim();
+  updateCipherLab(false);
+  updateDataChart(false);
+  loadCppPreset();
+  selectGen(1, null, false);
+  restorePlbChecks();
+  showPlbScreen(`profil`, false);
+  updateDashboardKPIs();
+  setupTocObserver();
+
+  if (window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>
